@@ -13,7 +13,7 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="no-print h-[2.5px] w-full origin-left bg-gradient-to-r from-gold via-navy to-terracotta transform-gpu"
+      className="h-[2.5px] w-full origin-left bg-gradient-to-r from-gold via-navy to-terracotta transform-gpu"
     />
   );
 }

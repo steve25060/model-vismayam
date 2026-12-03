@@ -27,7 +27,7 @@ export function RulesPage() {
             General Rules &amp; Awards
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-navy/80">
-            Mandatory participation guidelines adapted from the official Model Vismayam brochure.
+            Official inter-collegiate participation guidelines, awards, and eligibility rules for Model Vismayam 2027.
           </p>
         </div>
 

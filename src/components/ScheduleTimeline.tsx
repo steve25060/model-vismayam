@@ -26,6 +26,7 @@ import { ClashBanner } from './ClashBanner';
 import { events, getCommitteeById } from '../data/festData';
 import { useSavedSchedule } from '../hooks/useSavedSchedule';
 import { OFFICIAL_BRANDING } from '../lib/branding';
+import { renderMultilingualText } from '../lib/textFormat';
 import type { FestEvent } from '../types/fest';
 import { formatTime12h, toMinutes } from '../utils/clashChecker';
 import { downloadScheduleIcs } from '../utils/icsExport';
@@ -386,20 +387,20 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
             </span>
 
             <div className="min-w-0 flex-1">
-              <span className="block font-mono text-[11px] font-semibold text-gold-text tabular-nums">
+              <span className="block font-mono text-xs font-semibold text-gold-text tabular-nums">
                 {formatTime12h(stop.startTime)} – {formatTime12h(stop.endTime)}
               </span>
               {compactHeading ? (
                 <h4 className="mt-0.5 font-display text-sm font-bold leading-snug text-navy sm:text-base">
-                  {stop.title}
+                  {renderMultilingualText(stop.title)}
                 </h4>
               ) : (
                 <h3 className="mt-0.5 font-display text-sm font-bold leading-snug text-navy sm:text-base">
-                  {stop.title}
+                  {renderMultilingualText(stop.title)}
                 </h3>
               )}
-              <span className="mt-0.5 block text-[11px] font-semibold text-gold-text min-[900px]:hidden">
-                {stop.committeeName}
+              <span className="mt-0.5 block text-xs font-semibold text-gold-text min-[900px]:hidden">
+                {renderMultilingualText(stop.committeeName)}
               </span>
             </div>
 
@@ -407,13 +408,15 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
               {hasClash && (
                 <span
                   title="Timing clash with another saved event"
-                  className="inline-flex items-center gap-1 rounded-full bg-terracotta px-2 py-0.5 text-[10px] font-bold uppercase text-parchment-elevated"
+                  className="inline-flex items-center gap-1 rounded-full bg-terracotta px-2.5 py-0.5 text-xs font-bold uppercase text-parchment-elevated"
                 >
                   <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                   Clash
                 </span>
               )}
-              <span className="v-pill hidden min-[900px]:inline-flex">{stop.committeeName}</span>
+              <span className="v-pill hidden min-[900px]:inline-flex">
+                {renderMultilingualText(stop.committeeName)}
+              </span>
               <span className="v-chev" aria-hidden="true">
                 <Plus className="h-4 w-4" />
               </span>
@@ -423,7 +426,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
           <div id={`stop-body-${stop.id}`} className="v-body">
             <div>
               <p className="pt-3 text-xs leading-relaxed text-navy/85 sm:text-sm">
-                {stop.description}
+                {renderMultilingualText(stop.description)}
               </p>
 
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-navy/80">
@@ -521,7 +524,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
         <div className="flex flex-col justify-between gap-3 rounded-2xl border border-gold/45 bg-parchment-elevated px-4 py-3.5 shadow-sm sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <div>
-              <span className="block font-mono text-[10px] font-bold uppercase tracking-widest text-gold-text">
+              <span className="block font-mono text-xs font-bold uppercase tracking-widest text-gold-text">
                 Status
               </span>
               <span className="text-sm font-bold text-navy">

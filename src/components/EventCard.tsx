@@ -11,6 +11,7 @@ import {
   Users,
 } from 'lucide-react';
 import { getCommitteeById } from '../data/festData';
+import { renderMultilingualText } from '../lib/textFormat';
 import type { FestEvent } from '../types/fest';
 import { formatTime12h } from '../utils/clashChecker';
 
@@ -43,23 +44,23 @@ export function EventCard({
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center rounded-full border border-gold/40 bg-parchment-subtle px-2.5 py-0.5 text-xs font-semibold text-gold-text">
-            {committee?.shortName ?? event.committeeId}
+            {renderMultilingualText(committee?.shortName ?? event.committeeId)}
           </span>
 
           <div className="flex flex-wrap items-center gap-1.5">
             {event.isFlagship && (
-              <span className="rounded-full bg-navy px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-parchment-elevated">
+              <span className="rounded-full bg-navy px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-parchment-elevated">
                 Flagship
               </span>
             )}
             {event.preSub && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-terracotta-soft px-2.5 py-0.5 text-[11px] font-semibold text-terracotta">
+              <span className="inline-flex items-center gap-1 rounded-full bg-terracotta-soft px-2.5 py-0.5 text-xs font-semibold text-terracotta">
                 <FileWarning className="h-3 w-3" aria-hidden="true" />
                 Pre-Sub
               </span>
             )}
             {event.onSpotEntry && (
-              <span className="rounded-full bg-sage-soft px-2.5 py-0.5 text-[11px] font-semibold text-sage">
+              <span className="rounded-full bg-sage-soft px-2.5 py-0.5 text-xs font-semibold text-sage">
                 Spot Entry
               </span>
             )}
@@ -71,15 +72,17 @@ export function EventCard({
             to={`/events/${event.slug}`}
             className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
           >
-            {event.title}
+            {renderMultilingualText(event.title)}
           </Link>
         </HeadingTag>
         {event.subtitle && (
-          <p className="mt-0.5 text-xs font-medium text-gold-text">{event.subtitle}</p>
+          <p className="mt-0.5 text-xs font-medium text-gold-text">
+            {renderMultilingualText(event.subtitle)}
+          </p>
         )}
 
         <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-navy/80">
-          {event.description}
+          {renderMultilingualText(event.description)}
         </p>
 
         <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-parchment-hairline/70 pt-3 text-xs text-navy/85">
@@ -109,7 +112,7 @@ export function EventCard({
 
       <div className="mt-5 flex items-center justify-between gap-2 border-t border-parchment-hairline pt-3.5">
         <div>
-          <span className="block text-[11px] font-semibold uppercase tracking-wider text-navy/80">
+          <span className="block text-xs font-semibold uppercase tracking-wider text-navy/80">
             Entry Fee
           </span>
           <span className="font-display text-base font-bold text-navy tabular-nums">

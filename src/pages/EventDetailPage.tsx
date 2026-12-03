@@ -19,6 +19,7 @@ import {
 import { PageReveal } from '../components/MotionPrimitives';
 import { getCommitteeById, getEventBySlug } from '../data/festData';
 import { useSavedSchedule } from '../hooks/useSavedSchedule';
+import { renderMultilingualText } from '../lib/textFormat';
 import { eventsOverlap, formatTime12h, toTelHref } from '../utils/clashChecker';
 
 type DetailTab = 'about' | 'rules' | 'timeline' | 'faqs' | 'contact';
@@ -184,17 +185,17 @@ export function EventDetailPage() {
           </div>
 
           <h1 className="mt-4 font-display text-3xl font-extrabold text-navy sm:text-4xl">
-            {event.title}
+            {renderMultilingualText(event.title)}
           </h1>
           {event.subtitle && (
             <p className="mt-1 font-script text-xl italic font-semibold text-gold-text">
-              {event.subtitle}
+              {renderMultilingualText(event.subtitle)}
             </p>
           )}
 
           <dl className="mt-6 grid grid-cols-2 gap-4 rounded-2xl border border-parchment-hairline bg-parchment p-4 sm:grid-cols-4">
             <div>
-              <dt className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-gold-text">
+              <dt className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                 Schedule
               </dt>
@@ -207,7 +208,7 @@ export function EventDetailPage() {
             </div>
 
             <div>
-              <dt className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-gold-text">
+              <dt className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
                 <Users className="h-3.5 w-3.5" aria-hidden="true" />
                 Format
               </dt>
@@ -218,7 +219,7 @@ export function EventDetailPage() {
             </div>
 
             <div>
-              <dt className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-gold-text">
+              <dt className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                 Venue
               </dt>
@@ -226,7 +227,7 @@ export function EventDetailPage() {
             </div>
 
             <div>
-              <dt className="text-[11px] font-semibold uppercase tracking-wider text-gold-text">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-gold-text">
                 Entry Fee
               </dt>
               <dd className="mt-1 font-display text-xl font-extrabold text-navy tabular-nums">
@@ -336,7 +337,7 @@ export function EventDetailPage() {
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   className={`relative min-h-[44px] rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
                     active
-                      ? 'text-parchment-elevated'
+                      ? 'bg-navy text-parchment-elevated'
                       : 'bg-parchment text-navy/85 hover:bg-parchment-subtle hover:text-navy'
                   }`}
                 >

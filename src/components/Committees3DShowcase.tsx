@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronLeft, ChevronRight, Sparkles, Users } from 'lucide-react';
+import { ArrowRight, Calendar, Sparkles, Users } from 'lucide-react';
 import { getEventsByCommittee } from '../data/festData';
-import type { Committee } from '../types/fest';
+import { renderMultilingualText } from '../lib/textFormat';
+import type { Committee, FestEvent } from '../types/fest';
 
 interface Committees3DShowcaseProps {
   committees: Committee[];
@@ -19,6 +20,18 @@ interface MarbledTexture {
   glow: string;
   veinA: string;
   veinB: string;
+}
+
+interface SnakeMilestone {
+  y: number;
+  len: number;
+}
+
+interface SnakeGeometry {
+  d: string;
+  totalLen: number;
+  milestones: SnakeMilestone[];
+  nodeLens: number[];
 }
 
 // Cohesive Vismayam वलय watercolor/ebru palettes harmonizing Parchment, Gold, Navy, Terracotta & Sage
@@ -42,77 +55,76 @@ function getCommitteeArtworkStyle(committee: Committee, idx: number): MarbledTex
 
   return {
     backdrop: [
-      `radial-gradient(ellipse 68% 58% at ${pos1}, ${pA}88 0%, transparent 64%)`,
-      `radial-gradient(ellipse 64% 56% at ${pos2}, ${pB}96 0%, transparent 66%)`,
-      `radial-gradient(circle at ${pos3}, ${accent}82 0%, ${pC}66 44%, transparent 74%)`,
-      `radial-gradient(ellipse 56% 48% at ${pos4}, ${pC}72 0%, transparent 66%)`,
-      `conic-gradient(from ${angle}deg at 50% 48%, #F6EAD2 0deg, ${pB}58 68deg, #EFE0C1 148deg, ${pA}54 228deg, ${pC}48 302deg, #F6EAD2 360deg)`,
-      '#FBF5E8',
+      `radial-gradient(ellipse 68% 58% at ${pos1}, ${pA}70 0%, transparent 64%)`,
+      `radial-gradient(ellipse 64% 56% at ${pos2}, ${pB}7a 0%, transparent 66%)`,
+      `radial-gradient(circle at ${pos3}, ${accent}68 0%, ${pC}52 44%, transparent 74%)`,
+      `radial-gradient(ellipse 56% 48% at ${pos4}, ${pC}5c 0%, transparent 66%)`,
+      `conic-gradient(from ${angle}deg at 50% 48%, #FBF5E8 0deg, ${pB}3f 68deg, #F4E8CF 148deg, ${pA}3f 228deg, ${pC}3a 302deg, #FBF5E8 360deg)`,
+      '#FBF6EC',
     ].join(', '),
-    glow: `${pB}58`,
+    glow: `${pB}52`,
     veinA: pA,
     veinB: pB,
   };
 }
 
-function CommitteeMarbledLayers({ art, index }: { art: MarbledTexture; index: number }) {
+function CommitteeMarbledLayers({
+  art,
+  index,
+  uid,
+}: {
+  art: MarbledTexture;
+  index: number;
+  uid: string;
+}) {
   const shift = (index % 4) * 18;
+  const inkId = `${uid}-ink-${index}`;
+  const washId = `${uid}-wash-${index}`;
+
   return (
     <>
-      {/* Rich Ebru / watercolor marbled ribbons & mineral veins matching Vismayam वलय craft */}
       <svg
         aria-hidden="true"
         viewBox="0 0 600 380"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-90"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-85"
       >
         <defs>
-          <linearGradient id={`mv-ink-${index}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor={art.veinA} stopOpacity="0.62" />
-            <stop offset="50%" stopColor={art.veinB} stopOpacity="0.72" />
-            <stop offset="100%" stopColor={art.veinA} stopOpacity="0.58" />
+          <linearGradient id={inkId} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor={art.veinA} stopOpacity="0.48" />
+            <stop offset="50%" stopColor={art.veinB} stopOpacity="0.56" />
+            <stop offset="100%" stopColor={art.veinA} stopOpacity="0.45" />
           </linearGradient>
-          <linearGradient id={`mv-wash-${index}`} x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor={art.veinB} stopOpacity="0.22" />
-            <stop offset="100%" stopColor={art.veinA} stopOpacity="0.16" />
+          <linearGradient id={washId} x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor={art.veinB} stopOpacity="0.18" />
+            <stop offset="100%" stopColor={art.veinA} stopOpacity="0.12" />
           </linearGradient>
         </defs>
         <path
           d={`M-40 ${64 + shift} C 110 ${10 + shift}, 235 ${215 - shift}, 360 ${102 + shift} S 530 ${26 + shift}, 640 ${136 - shift} L 640 0 L -40 0 Z`}
-          fill={`url(#mv-wash-${index})`}
+          fill={`url(#${washId})`}
         />
         <path
           d={`M-40 ${88 + shift} C 110 ${22 + shift}, 215 ${198 - shift}, 345 ${112 + shift} S 520 ${34 + shift}, 640 ${146 - shift}`}
           fill="none"
-          stroke={`url(#mv-ink-${index})`}
-          strokeWidth="2.8"
+          stroke={`url(#${inkId})`}
+          strokeWidth="2.4"
         />
         <path
           d={`M-20 ${264 - shift} C 132 ${182 + shift}, 260 ${324 - shift}, 402 ${212 + shift} S 544 ${280 - shift}, 640 ${192 + shift}`}
           fill="none"
           stroke={art.veinB}
-          strokeWidth="2"
-          strokeOpacity="0.52"
-        />
-        <path
-          d={`M42 ${340 - shift} Q ${214 + shift} ${92 + shift}, 580 ${46 + shift}`}
-          fill="none"
-          stroke={art.veinA}
-          strokeWidth="1.4"
-          strokeDasharray="4 6"
+          strokeWidth="1.8"
           strokeOpacity="0.42"
         />
-        <circle cx={88 + shift * 2} cy={76 + shift} r="3" fill="#B68135" fillOpacity="0.75" />
-        <circle cx={492 - shift * 2} cy={92 + shift} r="3.4" fill={art.veinA} fillOpacity="0.62" />
-        <circle cx={382 + shift} cy={296 - shift} r="2.6" fill="#9E4726" fillOpacity="0.62" />
       </svg>
 
-      {/* Luminous Ivory Parchment center wash keeping >=10:1 navy ink readability while rims radiate marbled watercolor */}
+      {/* Luminous Ivory Parchment wash preserving >= 10:1 navy ink readability */}
       <div
         aria-hidden="true"
         style={{
           background:
-            'radial-gradient(ellipse 76% 62% at 50% 48%, rgba(255, 253, 248, 0.90) 0%, rgba(251, 246, 236, 0.62) 58%, rgba(244, 233, 212, 0.08) 100%)',
+            'radial-gradient(ellipse 84% 72% at 50% 48%, rgba(255, 253, 248, 0.94) 0%, rgba(251, 246, 236, 0.78) 62%, rgba(244, 233, 212, 0.18) 100%)',
         }}
         className="pointer-events-none absolute inset-0"
       />
@@ -133,33 +145,32 @@ export function Committees3DShowcase({
   ctaTo,
   headingLevel = 'h2',
 }: Committees3DShowcaseProps) {
-  const arenaRef = useRef<HTMLDivElement | null>(null);
-  const cardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
-  const smoothVirtRef = useRef(0);
-  const targetVirtRef = useRef(0);
-  const didSwipeRef = useRef(false);
-  const wheelCooldownRef = useRef(0);
-  const committeesRef = useRef(committees);
-  const committeesKey = useMemo(() => committees.map((c) => c.id).join('|'), [committees]);
+  const uid = useId().replace(/:/g, '');
+  const canvasRef = useRef<HTMLDivElement | null>(null);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const dotRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const guidePathRef = useRef<SVGPathElement | null>(null);
+  const glowPathRef = useRef<SVGPathElement | null>(null);
+  const activePathRef = useRef<SVGPathElement | null>(null);
+  const headRef = useRef<SVGGElement | null>(null);
+  const geometryRef = useRef<SnakeGeometry | null>(null);
 
-  useEffect(() => {
-    committeesRef.current = committees;
-  }, [committees]);
-
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [reachedIdx, setReachedIdx] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
       : false,
   );
 
-  const eventCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
+  const eventsByCommittee = useMemo(() => {
+    const map: Record<string, FestEvent[]> = {};
     for (const c of committees) {
-      counts[c.id] = getEventsByCommittee(c.id).length;
+      map[c.id] = getEventsByCommittee(c.id);
     }
-    return counts;
+    return map;
   }, [committees]);
+
+  const committeesKey = useMemo(() => committees.map((c) => c.id).join('|'), [committees]);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -168,525 +179,473 @@ export function Committees3DShowcase({
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  const selectCard = useCallback(
-    (idx: number) => {
-      const clampedIdx = clamp(idx, 0, Math.max(0, committees.length - 1));
-      targetVirtRef.current = clampedIdx;
-      setActiveIndex(clampedIdx);
-    },
-    [committees.length],
-  );
-
-  // Horizontal Swipe / Drag & Desktop Pointer Parallax Engine (zero vertical scroll hijacking)
+  // Measure live serpentine anchor coordinates & drive scroll-drawn SVG snake path + glowing orb
   useEffect(() => {
-    const list = committeesRef.current;
-    const arenaEl = arenaRef.current;
-    if (reducedMotion || list.length === 0 || !arenaEl) return;
+    const canvasEl = canvasRef.current;
+    const guideEl = guidePathRef.current;
+    const glowEl = glowPathRef.current;
+    const activeEl = activePathRef.current;
+    const headEl = headRef.current;
+    if (!canvasEl || !guideEl || !glowEl || !activeEl || committees.length === 0) return;
 
-    let rafId = 0;
-    let pointerX = 0;
-    let pointerY = 0;
-    let smoothPx = 0;
-    let smoothPy = 0;
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const probePath = document.createElementNS(svgNS, 'path');
 
-    let dragging = false;
-    let dragPointerId = -1;
-    let dragStartX = 0;
-    let dragStartY = 0;
-    let dragStartVirt = 0;
-    let dragAxis: 'none' | 'x' | 'y' = 'none';
-    let lastMoveX = 0;
-    let lastMoveTime = 0;
-    let velocityX = 0;
-    let clearSwipeTimer = 0;
-
-    const isFine = window.matchMedia('(pointer: fine)').matches;
-
-    const onStagePointerMove = (e: PointerEvent) => {
-      if (!isFine || dragging) return;
-      pointerX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-      pointerY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-    };
-
-    const onStagePointerLeave = () => {
-      if (!dragging) {
-        pointerX = 0;
-        pointerY = 0;
+    const measureLength = (d: string): number => {
+      probePath.setAttribute('d', d);
+      try {
+        return probePath.getTotalLength();
+      } catch {
+        return 0;
       }
     };
 
-    const onWindowPointerMove = (e: PointerEvent) => {
-      if (!dragging || e.pointerId !== dragPointerId) return;
+    const updateStrokeAtScroll = () => {
+      const geo = geometryRef.current;
+      if (!geo || geo.totalLen <= 0) return;
 
-      const dx = e.clientX - dragStartX;
-      const dy = e.clientY - dragStartY;
-
-      if (dragAxis === 'none') {
-        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-        if (Math.abs(dy) > Math.abs(dx) * 1.1) {
-          dragAxis = 'y';
-          dragging = false;
-          return;
-        }
-        dragAxis = 'x';
-        didSwipeRef.current = true;
-      }
-
-      if (dragAxis === 'x') {
-        const now = performance.now();
-        const dt = Math.max(1, now - lastMoveTime);
-        velocityX = (e.clientX - lastMoveX) / dt;
-        lastMoveX = e.clientX;
-        lastMoveTime = now;
-
-        const maxIdx = Math.max(0, committeesRef.current.length - 1);
-        const swipeUnitPx = window.innerWidth < 640 ? 210 : 310;
-        const rawTarget = dragStartVirt - dx / swipeUnitPx;
-        targetVirtRef.current = clamp(rawTarget, -0.25, maxIdx + 0.25);
-        smoothVirtRef.current = targetVirtRef.current;
-
-        const hovered = clamp(Math.round(targetVirtRef.current), 0, maxIdx);
-        setActiveIndex((prev) => (prev === hovered ? prev : hovered));
-      }
-    };
-
-    const finishDrag = (e: PointerEvent) => {
-      if (!dragging || e.pointerId !== dragPointerId) return;
-      dragging = false;
-
-      if (dragAxis === 'x') {
-        const items = committeesRef.current;
-        const maxIdx = Math.max(0, items.length - 1);
-        const dx = e.clientX - dragStartX;
-        const baseIdx = clamp(Math.round(dragStartVirt), 0, maxIdx);
-
-        let nextIdx = clamp(Math.round(targetVirtRef.current), 0, maxIdx);
-        if (nextIdx === baseIdx && (Math.abs(velocityX) > 0.28 || Math.abs(dx) > 48)) {
-          nextIdx = clamp(baseIdx + (dx < 0 ? 1 : -1), 0, maxIdx);
-        }
-
-        targetVirtRef.current = nextIdx;
-        setActiveIndex(nextIdx);
-
-        window.clearTimeout(clearSwipeTimer);
-        clearSwipeTimer = window.setTimeout(() => {
-          didSwipeRef.current = false;
-        }, 90);
-      } else {
-        didSwipeRef.current = false;
-      }
-      dragAxis = 'none';
-    };
-
-    const onArenaPointerDown = (e: PointerEvent) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      dragging = true;
-      dragPointerId = e.pointerId;
-      dragStartX = e.clientX;
-      dragStartY = e.clientY;
-      lastMoveX = e.clientX;
-      lastMoveTime = performance.now();
-      dragStartVirt = smoothVirtRef.current;
-      dragAxis = 'none';
-      velocityX = 0;
-      didSwipeRef.current = false;
-    };
-
-    // Pure horizontal trackpad two-finger swipe support (vertical scroll never touches cards)
-    const onArenaWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 2.2 || Math.abs(e.deltaX) < 20) return;
-      const now = performance.now();
-      if (now - wheelCooldownRef.current < 340) return;
-      wheelCooldownRef.current = now;
-      const maxIdx = Math.max(0, committeesRef.current.length - 1);
-      const step = e.deltaX > 0 ? 1 : -1;
-      const nextIdx = clamp(Math.round(targetVirtRef.current) + step, 0, maxIdx);
-      targetVirtRef.current = nextIdx;
-      setActiveIndex(nextIdx);
-    };
-
-    arenaEl.addEventListener('pointerdown', onArenaPointerDown, { passive: true });
-    arenaEl.addEventListener('pointermove', onStagePointerMove, { passive: true });
-    arenaEl.addEventListener('pointerleave', onStagePointerLeave, { passive: true });
-    arenaEl.addEventListener('wheel', onArenaWheel, { passive: true });
-    window.addEventListener('pointermove', onWindowPointerMove, { passive: true });
-    window.addEventListener('pointerup', finishDrag, { passive: true });
-    window.addEventListener('pointercancel', finishDrag, { passive: true });
-
-    const tick = () => {
-      const items = committeesRef.current;
-      if (items.length === 0) {
-        rafId = window.requestAnimationFrame(tick);
+      if (reducedMotion) {
+        activeEl.style.strokeDasharray = `${geo.totalLen}`;
+        activeEl.style.strokeDashoffset = '0';
+        glowEl.style.strokeDasharray = `${geo.totalLen}`;
+        glowEl.style.strokeDashoffset = '0';
+        if (headEl) headEl.style.opacity = '0';
+        setReachedIdx(committees.length - 1);
         return;
       }
 
-      const maxIdx = Math.max(0, items.length - 1);
-      const targetVirt = clamp(targetVirtRef.current, -0.35, maxIdx + 0.35);
-      const prevVirt = smoothVirtRef.current;
+      const trackRect = canvasEl.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const focusY = vh * 0.62 - trackRect.top;
+      const { milestones, totalLen, nodeLens } = geo;
 
-      let nextVirt = prevVirt;
-      if (!dragging) {
-        nextVirt =
-          Math.abs(targetVirt - prevVirt) < 0.002
-            ? targetVirt
-            : prevVirt + (targetVirt - prevVirt) * 0.18;
-        smoothVirtRef.current = nextVirt;
-      }
-
-      smoothPx += (pointerX - smoothPx) * 0.1;
-      smoothPy += (pointerY - smoothPy) * 0.1;
-
-      const vw = window.innerWidth;
-      const stageW = arenaEl.clientWidth || vw;
-      const isMobile = vw < 640;
-      const isTablet = vw >= 640 && vw < 1024;
-
-      const spreadX = isMobile
-        ? Math.max(222, stageW * 0.65)
-        : isTablet
-          ? Math.min(410, stageW * 0.48)
-          : Math.min(520, stageW * 0.38);
-
-      const maxTy = isMobile ? 16 : 36;
-      const ptrX = isFine && !dragging ? smoothPx : 0;
-      const ptrY = isFine && !dragging ? smoothPy : 0;
-
-      for (let i = 0; i < items.length; i += 1) {
-        const el = cardRefs.current[i];
-        if (!el) continue;
-
-        const d = i - nextVirt;
-        const absD = Math.abs(d);
-
-        if (absD > 2.45) {
-          el.style.opacity = '0';
-          el.style.pointerEvents = 'none';
-          el.style.transform = 'translate3d(-50%, -50%, 0) scale(0.6)';
-          continue;
-        }
-
-        const dir = i % 2 === 0 ? 1 : -1;
-        const staggerFade = Math.min(1, absD * 1.15);
-        const tx = d * spreadX + ptrX * (12 - absD * 4);
-        const ty =
-          (dir * Math.min(maxTy, Math.pow(absD, 0.9) * maxTy) - d * (isMobile ? 4 : 9)) *
-            staggerFade +
-          ptrY * (9 - absD * 3);
-
-        let scale = 1.0;
-        let opacity = 1;
-        let brightness = 1;
-        let rotY = -d * (isMobile ? 23 : 22) + ptrX * 4.5;
-        const rotX = clamp(-ptrY * 3.5, -9, 9);
-        const rotZ = d * (isMobile ? 1.8 : 2.1);
-
-        if (d < 0) {
-          scale = (isMobile ? 1.0 : 1.02) + Math.abs(d) * (isMobile ? 0.04 : 0.08);
-          brightness = clamp(1 - Math.abs(d) * 0.16, 0.72, 1);
-          opacity = absD <= 1.15 ? 1 : clamp(1 - (absD - 1.15) * 1.15, 0, 1);
-          rotY = clamp((isMobile ? 25 : 24) * Math.abs(d), -32, 32) + ptrX * 4;
+      let drawLen = 0;
+      if (milestones.length >= 2) {
+        if (focusY <= milestones[0].y) {
+          drawLen = 0;
+        } else if (focusY >= milestones[milestones.length - 1].y) {
+          drawLen = totalLen;
         } else {
-          scale = clamp((isMobile ? 1.0 : 1.02) - d * (isMobile ? 0.14 : 0.16), 0.66, 1.03);
-          brightness = clamp(1 - d * 0.11, 0.74, 1);
-          opacity = absD <= 1.75 ? 1 : clamp(1 - (absD - 1.75) * 1.25, 0, 1);
+          for (let i = 0; i < milestones.length - 1; i += 1) {
+            const a = milestones[i];
+            const b = milestones[i + 1];
+            if (focusY >= a.y && focusY <= b.y) {
+              const span = Math.max(1, b.y - a.y);
+              const t = clamp((focusY - a.y) / span, 0, 1);
+              drawLen = a.len + (b.len - a.len) * t;
+              break;
+            }
+          }
         }
-
-        rotY = clamp(rotY, -34, 34);
-
-        el.style.zIndex = String(Math.round(100 - absD * 22));
-        el.style.opacity = opacity.toFixed(3);
-        el.style.filter = `brightness(${brightness.toFixed(2)})`;
-        el.style.pointerEvents = absD < 1.8 ? 'auto' : 'none';
-        el.style.transform = `translate3d(calc(-50% + ${tx.toFixed(1)}px), calc(-50% + ${ty.toFixed(1)}px), 0) perspective(1100px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       }
 
-      rafId = window.requestAnimationFrame(tick);
+      const dashOffset = Math.max(0, totalLen - drawLen);
+      activeEl.style.strokeDasharray = `${totalLen}`;
+      activeEl.style.strokeDashoffset = `${dashOffset}`;
+      glowEl.style.strokeDasharray = `${totalLen}`;
+      glowEl.style.strokeDashoffset = `${dashOffset}`;
+
+      if (headEl) {
+        try {
+          const pt = activeEl.getPointAtLength(clamp(drawLen, 0, totalLen));
+          headEl.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+          headEl.style.opacity = drawLen > 4 && drawLen < totalLen - 2 ? '1' : '0';
+        } catch {
+          headEl.style.opacity = '0';
+        }
+      }
+
+      let highest = 0;
+      for (let i = 0; i < nodeLens.length; i += 1) {
+        if (drawLen >= nodeLens[i] - 32) {
+          highest = i;
+        }
+      }
+      setReachedIdx((prev) => (prev === highest ? prev : highest));
     };
 
-    rafId = window.requestAnimationFrame(tick);
-    return () => {
-      window.clearTimeout(clearSwipeTimer);
-      window.cancelAnimationFrame(rafId);
-      arenaEl.removeEventListener('pointerdown', onArenaPointerDown);
-      arenaEl.removeEventListener('pointermove', onStagePointerMove);
-      arenaEl.removeEventListener('pointerleave', onStagePointerLeave);
-      arenaEl.removeEventListener('wheel', onArenaWheel);
-      window.removeEventListener('pointermove', onWindowPointerMove);
-      window.removeEventListener('pointerup', finishDrag);
-      window.removeEventListener('pointercancel', finishDrag);
+    const buildGeometry = () => {
+      const trackRect = canvasEl.getBoundingClientRect();
+      if (trackRect.width <= 0 || trackRect.height <= 0) return;
+
+      const pts: { cx: number; cy: number; top: number; bottom: number }[] = [];
+      for (let i = 0; i < committees.length; i += 1) {
+        const dotEl = dotRefs.current[i];
+        const cardEl = cardRefs.current[i];
+        if (!dotEl || !cardEl) continue;
+        const dRect = dotEl.getBoundingClientRect();
+        const cRect = cardEl.getBoundingClientRect();
+        pts.push({
+          cx: dRect.left + dRect.width / 2 - trackRect.left,
+          cy: dRect.top + dRect.height / 2 - trackRect.top,
+          top: cRect.top - trackRect.top,
+          bottom: cRect.bottom - trackRect.top,
+        });
+      }
+
+      if (pts.length === 0) return;
+
+      const leadInY = Math.max(4, pts[0].top - 22);
+      const leadOutY = Math.min(trackRect.height - 4, pts[pts.length - 1].bottom + 24);
+
+      let prefixD = `M ${pts[0].cx.toFixed(1)} ${leadInY.toFixed(1)} L ${pts[0].cx.toFixed(1)} ${pts[0].cy.toFixed(1)}`;
+      const nodeLens: number[] = [measureLength(prefixD)];
+      const milestones: SnakeMilestone[] = [
+        { y: leadInY, len: 0 },
+        { y: pts[0].cy, len: nodeLens[0] },
+      ];
+
+      for (let i = 0; i < pts.length - 1; i += 1) {
+        const cur = pts[i];
+        const next = pts[i + 1];
+        const gapY = (cur.bottom + next.top) / 2;
+        const dx = next.cx - cur.cx;
+        const sign = dx >= 0 ? 1 : -1;
+        const dy1 = Math.max(2, gapY - cur.cy);
+        const dy2 = Math.max(2, next.cy - gapY);
+        const r = Math.min(28, Math.abs(dx) * 0.25, dy1 * 0.45, dy2 * 0.45);
+
+        const seg1End = gapY - r;
+        const seg2X = cur.cx + sign * r;
+        const seg3X = next.cx - sign * r;
+        const seg4Start = gapY + r;
+
+        prefixD +=
+          ` L ${cur.cx.toFixed(1)} ${seg1End.toFixed(1)}` +
+          ` Q ${cur.cx.toFixed(1)} ${gapY.toFixed(1)}, ${seg2X.toFixed(1)} ${gapY.toFixed(1)}` +
+          ` L ${seg3X.toFixed(1)} ${gapY.toFixed(1)}` +
+          ` Q ${next.cx.toFixed(1)} ${gapY.toFixed(1)}, ${next.cx.toFixed(1)} ${seg4Start.toFixed(1)}` +
+          ` L ${next.cx.toFixed(1)} ${next.cy.toFixed(1)}`;
+
+        const lenAtNode = measureLength(prefixD);
+        nodeLens.push(lenAtNode);
+        milestones.push({ y: next.cy, len: lenAtNode });
+      }
+
+      const finalD = `${prefixD} L ${pts[pts.length - 1].cx.toFixed(1)} ${leadOutY.toFixed(1)}`;
+      const totalLen = measureLength(finalD);
+      milestones.push({ y: leadOutY, len: totalLen });
+
+      guideEl.setAttribute('d', finalD);
+      glowEl.setAttribute('d', finalD);
+      activeEl.setAttribute('d', finalD);
+
+      geometryRef.current = { d: finalD, totalLen, milestones, nodeLens };
+      updateStrokeAtScroll();
     };
-  }, [committeesKey, reducedMotion]);
+
+    let rafId = 0;
+    const scheduleScrollUpdate = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateStrokeAtScroll();
+      });
+    };
+
+    const ro = new ResizeObserver(() => {
+      buildGeometry();
+    });
+    ro.observe(canvasEl);
+    for (const el of cardRefs.current) {
+      if (el) ro.observe(el);
+    }
+
+    buildGeometry();
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => buildGeometry()).catch(() => {});
+    }
+
+    window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+    window.addEventListener('resize', buildGeometry, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      ro.disconnect();
+      window.removeEventListener('scroll', scheduleScrollUpdate);
+      window.removeEventListener('resize', buildGeometry);
+    };
+  }, [committees.length, committeesKey, reducedMotion]);
 
   const HeadingTag = headingLevel;
   const CardHeadingTag = headingLevel === 'h1' ? 'h2' : 'h3';
-  const currentCommittee = committees[activeIndex] ?? committees[0];
-
-  if (reducedMotion) {
-    return (
-      <section
-        data-chapter="six-realms"
-        className="relative overflow-x-clip border-t border-parchment-hairline bg-parchment py-14 text-navy lg:py-20"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-parchment-elevated px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                {eyebrow}
-              </span>
-              <HeadingTag className="mt-3 font-display text-2xl font-bold text-navy sm:text-4xl">
-                {heading}
-              </HeadingTag>
-              <p className="mt-1.5 max-w-prose text-sm text-navy/80">{description}</p>
-            </div>
-            {ctaLabel && ctaTo && (
-              <Link
-                to={ctaTo}
-                className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-xl border border-gold/50 bg-parchment-elevated px-4 py-2 text-sm font-semibold text-navy hover:border-gold"
-              >
-                {ctaLabel}
-                <ArrowRight className="h-4 w-4 text-gold-text" aria-hidden="true" />
-              </Link>
-            )}
-          </div>
-
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {committees.map((c, idx) => {
-              const art = getCommitteeArtworkStyle(c, idx);
-              const count = eventCounts[c.id] ?? 0;
-              return (
-                <Link
-                  key={c.id}
-                  to={`/committees/${c.slug}`}
-                  style={{ background: art.backdrop }}
-                  className="group relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-3xl border border-gold/45 p-6 shadow-parchment hover:border-gold"
-                >
-                  <CommitteeMarbledLayers art={art} index={idx} />
-                  <div className="relative z-10 flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold uppercase tracking-widest text-gold-text">
-                      Realm {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase ${
-                        c.status === 'live'
-                          ? 'bg-sage-soft text-sage'
-                          : 'bg-terracotta-soft text-terracotta'
-                      }`}
-                    >
-                      {c.status === 'live' ? 'Live' : 'Coming Soon'}
-                    </span>
-                  </div>
-                  <div className="relative z-10 my-4">
-                    <CardHeadingTag className="font-display text-2xl font-extrabold text-navy">
-                      {c.name}
-                    </CardHeadingTag>
-                    <p className="mt-1 text-xs font-semibold text-terracotta">{c.department}</p>
-                  </div>
-                  <div className="relative z-10 flex items-center justify-between border-t border-gold/25 pt-3 text-xs font-semibold text-navy">
-                    <span>{count > 0 ? `${count} Competitions` : 'Lineup Updating'}</span>
-                    <ArrowRight className="h-4 w-4 text-gold-text" aria-hidden="true" />
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-    );
-  }
+  const activeCommittee = committees[reachedIdx] ?? committees[0];
 
   return (
     <section
       data-chapter="six-realms"
-      onKeyDown={(e) => {
-        if (e.key === 'ArrowLeft') selectCard(activeIndex - 1);
-        if (e.key === 'ArrowRight') selectCard(activeIndex + 1);
-      }}
-      className="relative overflow-hidden border-t border-parchment-hairline bg-parchment py-10 text-navy sm:py-14 lg:py-16"
+      className="relative overflow-x-clip border-t border-parchment-hairline bg-parchment py-12 text-navy sm:py-16 lg:py-20"
     >
-      {/* Ambient Parchment Gold Mandala Halo & Watercolor Aura behind active card */}
+      {/* Subtle Ambient Parchment Gold Glow */}
       <div
         aria-hidden="true"
         style={{
-          background: `radial-gradient(600px circle at 50% 56%, ${currentCommittee?.accentHex ?? '#B68135'}22, rgba(223, 207, 175, 0.22) 45%, transparent 72%)`,
+          background:
+            'radial-gradient(ellipse 75% 45% at 50% 15%, rgba(214, 160, 75, 0.14), transparent 70%)',
         }}
-        className="pointer-events-none absolute inset-0 transition-colors duration-500"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[56%] h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/20 sm:h-[420px] sm:w-[420px] lg:h-[520px] lg:w-[520px]"
+        className="pointer-events-none absolute inset-0"
       />
 
-      {/* Top Header */}
-      <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-between gap-2.5 px-4 sm:flex-row sm:items-end sm:gap-4 sm:px-6">
+      {/* Section Header */}
+      <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-end sm:px-6">
         <div className="min-w-0">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-parchment-elevated px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-text sm:text-xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-parchment-elevated px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             {eyebrow}
           </span>
           <HeadingTag className="mt-2 font-display text-2xl font-bold leading-tight text-navy sm:text-3xl xl:text-4xl">
             {heading}
           </HeadingTag>
-          <p className="mt-1 hidden max-w-prose text-sm text-navy/80 min-[360px]:line-clamp-2 sm:block">
+          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-navy/80">
             {description}
           </p>
         </div>
 
-        {ctaLabel && ctaTo && (
-          <Link
-            to={ctaTo}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-xl border border-gold/55 bg-parchment-elevated px-3.5 py-2 text-xs font-semibold text-navy shadow-sm transition-all hover:-translate-y-0.5 hover:border-gold sm:self-auto sm:px-4 sm:text-sm"
-          >
-            {ctaLabel}
-            <ArrowRight className="h-4 w-4 text-gold-text" aria-hidden="true" />
-          </Link>
-        )}
+        <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
+          {activeCommittee && (
+            <span className="inline-flex min-h-[44px] items-center rounded-xl border border-gold/35 bg-parchment-elevated px-3.5 py-2 font-mono text-xs font-semibold text-gold-text tabular-nums">
+              Trail {String(reachedIdx + 1).padStart(2, '0')} / {String(committees.length).padStart(2, '0')} ·{' '}
+              {renderMultilingualText(activeCommittee.shortName)}
+            </span>
+          )}
+          {ctaLabel && ctaTo && (
+            <Link
+              to={ctaTo}
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl bg-navy px-4 py-2 text-xs font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover sm:text-sm"
+            >
+              {ctaLabel}
+              <ArrowRight className="h-4 w-4 text-gold-soft" aria-hidden="true" />
+            </Link>
+          )}
+        </div>
       </div>
 
-      {/* Swipe-Only 3D Perspective Watercolor Marbled Cards Arena (Mobile Touch Swipe + Desktop Drag) */}
-      <div
-        ref={arenaRef}
-        aria-roledescription="carousel"
-        aria-label="Swipe committees carousel"
-        className="relative z-10 mt-6 h-[300px] w-full touch-pan-y select-none cursor-grab active:cursor-grabbing min-[375px]:h-[320px] sm:mt-8 sm:h-[360px] lg:h-[385px]"
-      >
-        {committees.map((c, idx) => {
-          const art = getCommitteeArtworkStyle(c, idx);
-          const count = eventCounts[c.id] ?? 0;
-          const isFront = idx === activeIndex;
-          return (
-            <Link
-              key={c.id}
-              ref={(el) => {
-                cardRefs.current[idx] = el;
-              }}
-              to={`/committees/${c.slug}`}
-              draggable={false}
-              onDragStart={(e) => e.preventDefault()}
-              onClick={(e) => {
-                if (didSwipeRef.current) {
-                  e.preventDefault();
-                  return;
-                }
-                if (Math.abs(idx - activeIndex) >= 1) {
-                  e.preventDefault();
-                  selectCard(idx);
-                }
-              }}
-              style={{
-                background: art.backdrop,
-                boxShadow: isFront
-                  ? `0 24px 58px -14px rgba(27, 33, 69, 0.24), 0 0 36px -8px ${art.glow}`
-                  : '0 14px 36px -14px rgba(27, 33, 69, 0.18)',
-              }}
-              className={`group absolute left-1/2 top-1/2 flex h-[270px] w-[82vw] max-w-[308px] flex-col justify-between overflow-hidden rounded-3xl border p-5 transition-[border-color,box-shadow] duration-300 will-change-transform min-[375px]:h-[285px] sm:h-[310px] sm:w-[415px] sm:max-w-none sm:p-6 lg:h-[330px] lg:w-[505px] lg:p-7 xl:h-[342px] xl:w-[530px] ${
-                isFront
-                  ? 'border-gold/75 ring-1 ring-gold/25'
-                  : 'border-gold/35 hover:border-gold/70'
-              }`}
-            >
-              <CommitteeMarbledLayers art={art} index={idx} />
+      {/* Scroll-Drawn Serpentine Snake Matrix */}
+      <div className="relative z-10 mx-auto mt-10 max-w-6xl px-3 sm:mt-14 sm:px-6">
+        <div ref={canvasRef} className="relative space-y-12 py-4 sm:space-y-14 lg:space-y-16">
+          {/* Continuous Measured S-Curve SVG Snake Spine */}
+          <svg
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible"
+          >
+            <defs>
+              <linearGradient id={`snake-grad-${uid}`} x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#B68135" />
+                <stop offset="35%" stopColor="#9E4726" />
+                <stop offset="70%" stopColor="#1E2448" />
+                <stop offset="100%" stopColor="#B68135" />
+              </linearGradient>
+            </defs>
 
-              <div className="relative z-10 flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold-text tabular-nums sm:text-xs">
-                  Realm {String(idx + 1).padStart(2, '0')} / {String(committees.length).padStart(2, '0')}
-                </span>
+            {/* Full upcoming dotted blueprint snake guide */}
+            <path
+              ref={guidePathRef}
+              fill="none"
+              stroke="rgba(182, 129, 53, 0.34)"
+              strokeWidth="2.5"
+              strokeDasharray="6 8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+
+            {/* Soft luminous aura along drawn segment */}
+            <path
+              ref={glowPathRef}
+              fill="none"
+              stroke="rgba(214, 160, 75, 0.24)"
+              strokeWidth="12"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+
+            {/* Crisp gradient snake path scrubbed by vertical scroll */}
+            <path
+              ref={activePathRef}
+              fill="none"
+              stroke={`url(#snake-grad-${uid})`}
+              strokeWidth="4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+
+            {/* Traveling Valay Bead gliding along the drawn tip */}
+            <g ref={headRef} style={{ opacity: 0 }}>
+              <circle r="12" fill="rgba(214, 160, 75, 0.34)" />
+              <circle r="6" fill="#1E2448" stroke="#F4C46A" strokeWidth="2.2" />
+              <circle r="2" fill="#FFFDF8" />
+            </g>
+          </svg>
+
+          {committees.map((c, idx) => {
+            const isLeft = idx % 2 === 0;
+            const isReached = idx <= reachedIdx;
+            const committeeEvents = eventsByCommittee[c.id] ?? [];
+            const art = getCommitteeArtworkStyle(c, idx);
+
+            return (
+              <div key={c.id} className="relative flex min-w-0 items-center">
+                {/* Rail Medallion Anchor + Horizontal Spur connecting card to snake line */}
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${
-                    c.status === 'live'
-                      ? 'bg-sage-soft text-sage'
-                      : 'bg-terracotta-soft text-terracotta'
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute top-1/2 z-10 h-[2px] -translate-y-1/2 transition-colors duration-500 ${
+                    isLeft
+                      ? 'left-[18px] w-[22px] md:left-[26px] md:w-[30px]'
+                      : 'right-[18px] w-[22px] md:right-[26px] md:w-[30px]'
+                  } ${isReached ? 'bg-gold' : 'bg-gold/30'}`}
+                />
+
+                <span
+                  ref={(el) => {
+                    dotRefs.current[idx] = el;
+                  }}
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute top-1/2 z-20 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border-2 font-mono text-xs font-extrabold tabular-nums transition-all duration-500 sm:h-10 sm:w-10 ${
+                    isLeft
+                      ? 'left-[18px] -translate-x-1/2 md:left-[26px]'
+                      : 'right-[18px] translate-x-1/2 md:right-[26px]'
+                  } ${
+                    isReached
+                      ? 'scale-105 border-gold-soft bg-navy text-gold-soft shadow-[0_0_0_5px_rgba(214,160,75,0.22)]'
+                      : 'border-gold/55 bg-parchment-elevated text-navy/75 shadow-sm'
                   }`}
                 >
-                  {c.status === 'live' && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-sage motion-safe:animate-pulse" />
-                  )}
-                  {c.status === 'live' ? 'Live' : 'Coming Soon'}
+                  {String(idx + 1).padStart(2, '0')}
                 </span>
-              </div>
 
-              <div className="relative z-10 my-auto py-2 text-center sm:py-3">
-                <CardHeadingTag className="font-display text-2xl font-extrabold tracking-wide text-navy transition-transform duration-300 group-hover:scale-[1.03] sm:text-3xl xl:text-4xl">
-                  {c.name}
-                </CardHeadingTag>
-                <p className="mt-1 font-script text-base italic font-semibold text-terracotta sm:mt-1.5 sm:text-xl">
-                  {c.tagline}
-                </p>
-              </div>
+                {/* Serpentine Committee Card & Connected Events */}
+                <article
+                  ref={(el) => {
+                    cardRefs.current[idx] = el;
+                  }}
+                  style={{
+                    background: art.backdrop,
+                    boxShadow: isReached
+                      ? `0 22px 48px -14px rgba(27, 33, 69, 0.2), 0 0 28px -8px ${art.glow}`
+                      : '0 10px 28px -12px rgba(27, 33, 69, 0.12)',
+                  }}
+                  className={`relative z-20 min-w-0 overflow-hidden rounded-3xl border p-5 transition-all duration-500 sm:p-6 ${
+                    isLeft
+                      ? 'ml-10 mr-0 w-[calc(100%-2.5rem)] md:ml-14 md:mr-auto md:w-[56%] lg:w-[54%]'
+                      : 'ml-0 mr-10 w-[calc(100%-2.5rem)] md:ml-auto md:mr-14 md:w-[56%] lg:w-[54%]'
+                  } ${
+                    isReached
+                      ? 'border-gold/75 ring-1 ring-gold/25'
+                      : 'border-gold/35 opacity-95'
+                  }`}
+                >
+                  <CommitteeMarbledLayers art={art} index={idx} uid={uid} />
 
-              <div className="relative z-10 flex items-center justify-between gap-2 border-t border-gold/25 pt-3 text-xs sm:gap-3 sm:pt-4">
-                <div className="min-w-0">
-                  <span className="block truncate font-semibold text-navy/85">
-                    {c.department}
-                  </span>
-                  <span className="mt-0.5 inline-flex items-center gap-1 font-medium text-gold-text tabular-nums">
-                    <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                    {count > 0 ? `${count} Competitions` : 'Lineup Updating'}
-                  </span>
-                </div>
-                <span className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full bg-navy px-3.5 py-1.5 font-semibold text-parchment-elevated shadow-sm transition-transform group-hover:translate-x-0.5 sm:px-4">
-                  Explore
-                  <ArrowRight className="h-3.5 w-3.5 text-gold-soft" aria-hidden="true" />
-                </span>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
+                  <div className="relative z-10">
+                    {/* Top Metadata Bar */}
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-gold-text tabular-nums">
+                        Realm {String(idx + 1).padStart(2, '0')} · {c.department}
+                      </span>
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider ${
+                          c.status === 'live'
+                            ? 'bg-sage-soft text-sage'
+                            : 'bg-terracotta-soft text-terracotta'
+                        }`}
+                      >
+                        {c.status === 'live' && (
+                          <span className="h-1.5 w-1.5 rounded-full bg-sage motion-safe:animate-pulse" />
+                        )}
+                        {c.status === 'live' ? 'Live' : 'Coming Soon'}
+                      </span>
+                    </div>
 
-      {/* Bottom Swipe Stepper & Controls */}
-      <div className="relative z-20 mx-auto mt-5 flex w-full max-w-7xl items-center justify-between gap-2 px-4 sm:mt-6 sm:gap-4 sm:px-6">
-        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
-          <button
-            type="button"
-            onClick={() => selectCard(activeIndex - 1)}
-            disabled={activeIndex === 0}
-            aria-label="Previous committee"
-            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-gold/45 bg-parchment-elevated text-navy shadow-sm transition-colors hover:border-gold disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => selectCard(activeIndex + 1)}
-            disabled={activeIndex >= committees.length - 1}
-            aria-label="Next committee"
-            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-gold/45 bg-parchment-elevated text-navy shadow-sm transition-colors hover:border-gold disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <span className="ml-1 truncate font-mono text-xs font-semibold text-gold-text tabular-nums sm:ml-2">
-            {String(activeIndex + 1).padStart(2, '0')} /{' '}
-            {String(committees.length).padStart(2, '0')} · {currentCommittee?.shortName}
-          </span>
+                    {/* Committee Heading & Narrative */}
+                    <Link
+                      to={`/committees/${c.slug}`}
+                      className="group mt-2 inline-flex min-h-[44px] flex-col justify-center py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    >
+                      <CardHeadingTag className="font-display text-xl font-extrabold text-navy transition-colors group-hover:text-gold-text sm:text-2xl lg:text-3xl">
+                        {renderMultilingualText(c.name)}
+                      </CardHeadingTag>
+                    </Link>
+                    <p className="mt-1 font-script text-base italic font-semibold text-terracotta sm:text-lg">
+                      {renderMultilingualText(c.tagline)}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-navy/85">{c.description}</p>
+
+                    {/* Connected Competitions Spine inside this Committee Node */}
+                    <div className="mt-4 rounded-2xl border border-gold/30 bg-parchment-elevated/90 p-3.5 backdrop-blur-xs">
+                      <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-gold-text">
+                        {committeeEvents.length > 0
+                          ? `Connected Competitions (${committeeEvents.length})`
+                          : 'Upcoming 2027 Lineup'}
+                      </p>
+
+                      {committeeEvents.length > 0 ? (
+                        <ul className="mt-2 space-y-1.5 border-l-2 border-gold/45 pl-3">
+                          {committeeEvents.map((evt) => (
+                            <li key={evt.id} className="relative">
+                              <span
+                                aria-hidden="true"
+                                className="absolute -left-[17px] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full border border-gold bg-navy"
+                              />
+                              <Link
+                                to={`/events/${evt.slug}`}
+                                className="group/evt flex min-h-[44px] items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-sm font-semibold text-navy transition-colors hover:bg-parchment-subtle"
+                              >
+                                <span className="min-w-0 truncate group-hover/evt:text-gold-text">
+                                  {renderMultilingualText(evt.title)}
+                                </span>
+                                <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-medium text-navy/80 tabular-nums">
+                                  <Calendar className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
+                                  {evt.day}
+                                  <ArrowRight
+                                    className="h-3.5 w-3.5 text-gold-text transition-transform group-hover/evt:translate-x-0.5"
+                                    aria-hidden="true"
+                                  />
+                                </span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="mt-1.5 text-xs text-navy/80">
+                          Street theatre, civic challenges &amp; 2027 registrations opening soon on the committee micro-site.
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Card Footer */}
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-gold/25 pt-3 text-xs">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-navy/85 tabular-nums">
+                        <Users className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
+                        {committeeEvents.length > 0
+                          ? `Lead: ${c.leadName}`
+                          : `Desk: ${c.leadName}`}
+                      </span>
+                      <Link
+                        to={`/committees/${c.slug}`}
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-navy px-4 py-2 font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover"
+                      >
+                        Explore Realm
+                        <ArrowRight className="h-3.5 w-3.5 text-gold-soft" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            );
+          })}
         </div>
 
-        <span className="text-[11px] font-medium uppercase tracking-wider text-gold-text sm:hidden">
-          Swipe &harr;
-        </span>
-
-        <div
-          className="hidden flex-wrap items-center gap-1 sm:flex"
-          role="group"
-          aria-label="Jump to committee"
-        >
-          {committees.map((c, idx) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => selectCard(idx)}
-              aria-label={`Focus ${c.name}`}
-              aria-pressed={activeIndex === idx}
-              className="inline-flex min-h-[44px] min-w-[26px] items-center justify-center px-0.5"
+        {/* Bottom Trail Conclusion CTA */}
+        {ctaLabel && ctaTo && (
+          <div className="mt-8 flex justify-center">
+            <Link
+              to={ctaTo}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl border border-gold bg-parchment-elevated px-6 py-3 text-sm font-bold text-navy shadow-parchment transition-all hover:-translate-y-0.5 hover:border-gold-text hover:bg-parchment-subtle"
             >
-              <span
-                className={`block h-1.5 rounded-full transition-all duration-300 ${
-                  activeIndex === idx ? 'w-7 bg-navy' : 'w-2 bg-gold/40 hover:bg-gold'
-                }`}
-              />
-            </button>
-          ))}
-        </div>
+              {ctaLabel}
+              <ArrowRight className="h-4 w-4 text-gold-text" aria-hidden="true" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

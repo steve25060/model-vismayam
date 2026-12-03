@@ -127,22 +127,6 @@ export function initHomeTimeline(root: HTMLElement): () => void {
         );
 
         gsap.fromTo(
-          '[data-campus-strip]',
-          { y: 28, scale: 0.96 },
-          {
-            y: -18,
-            scale: 1.02,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '[data-campus-strip]',
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 1,
-            },
-          },
-        );
-
-        gsap.fromTo(
           '[data-realm-copy]',
           { y: 32, opacity: 0 },
           {
@@ -157,22 +141,36 @@ export function initHomeTimeline(root: HTMLElement): () => void {
             },
           },
         );
+        gsap.fromTo(
+          '[data-campus-strip]',
+          { y: 24, scale: 0.985 },
+          {
+            y: -14,
+            scale: 1.01,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: realmEl,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1,
+            },
+          },
+        );
       }
 
-      const spotlightCards = root.querySelectorAll<HTMLElement>('[data-spotlight-card]');
-      if (spotlightCards.length > 0) {
+      const countdownDeck = root.querySelector<HTMLElement>('[data-countdown-deck]');
+      if (countdownDeck) {
         gsap.fromTo(
-          spotlightCards,
-          { y: 24, scale: 0.97 },
+          countdownDeck,
+          { scale: 0.96, y: 26 },
           {
-            y: 0,
             scale: 1,
-            duration: 0.6,
-            stagger: 0.08,
+            y: 0,
+            duration: 0.7,
             ease: 'power2.out',
             scrollTrigger: {
-              trigger: '[data-chapter="spotlight"]',
-              start: 'top 82%',
+              trigger: countdownDeck,
+              start: 'top 86%',
               once: true,
             },
           },
@@ -279,19 +277,17 @@ export function initHomeTimeline(root: HTMLElement): () => void {
             },
           },
         );
-
         gsap.fromTo(
           '[data-campus-strip]',
-          { y: 14, scale: 0.96 },
+          { y: 14 },
           {
             y: -10,
-            scale: 1.02,
             ease: 'none',
             scrollTrigger: {
-              trigger: '[data-campus-strip]',
-              start: 'top 95%',
-              end: 'center center',
-              scrub: 0.4,
+              trigger: realmEl,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.35,
             },
           },
         );

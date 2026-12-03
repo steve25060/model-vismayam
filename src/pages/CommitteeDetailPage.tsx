@@ -4,6 +4,7 @@ import { EventCard } from '../components/EventCard';
 import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
 import { getCommitteeBySlug, getEventsByCommittee } from '../data/festData';
 import { useSavedSchedule } from '../hooks/useSavedSchedule';
+import { renderMultilingualText } from '../lib/textFormat';
 import { toTelHref } from '../utils/clashChecker';
 
 export function CommitteeDetailPage() {
@@ -58,10 +59,10 @@ export function CommitteeDetailPage() {
         </div>
 
         <h1 className="mt-4 font-display text-3xl font-extrabold text-navy sm:text-4xl">
-          {committee.name}
+          {renderMultilingualText(committee.name)}
         </h1>
         <p className="mt-1 font-script text-xl italic font-semibold text-gold-text">
-          {committee.tagline}
+          {renderMultilingualText(committee.tagline)}
         </p>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy/85">
           {committee.description}

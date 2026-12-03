@@ -59,34 +59,6 @@
   background: #8A5A1E;
 }
 
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 12mm;
-  }
-
-  body,
-  #root {
-    background: #FFFFFF !important;
-    color: #1E2448 !important;
-    overflow: visible !important;
-  }
-
-  .no-print {
-    display: none !important;
-  }
-
-  .print-break-inside-avoid {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .print-break-before {
-    break-before: page;
-    page-break-before: always;
-  }
-}
-
 /* Techage-inspired Alternating Center-Spine Timeline (Vismayam वलय Palette) */
 .v-chips {
   scrollbar-width: none;

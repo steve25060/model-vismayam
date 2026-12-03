@@ -1,6 +1,38 @@
-import { ExternalLink, Mail, MapPin, Train } from 'lucide-react';
+import { ExternalLink, GraduationCap, Mail, MapPin, Phone, Train, UserCheck } from 'lucide-react';
 import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
 import { OFFICIAL_BRANDING } from '../lib/branding';
+
+interface CouncilMember {
+  name: string;
+  classLabel: string;
+  post: string;
+  phoneDisplay: string;
+  telHref: string;
+}
+
+const FEST_CORE_COUNCIL: CouncilMember[] = [
+  {
+    name: 'Krithika Purandar Anchan',
+    classLabel: 'TY BAF',
+    post: 'President',
+    phoneDisplay: '+91 98337 40690',
+    telHref: 'tel:+919833740690',
+  },
+  {
+    name: 'Stavan Wadekar',
+    classLabel: 'TY B.Sc. CS',
+    post: 'General Secretary',
+    phoneDisplay: '+91 86929 48825',
+    telHref: 'tel:+918692948825',
+  },
+  {
+    name: 'Shreya Suresh Shetty',
+    classLabel: 'TY B.Sc. Microbiology',
+    post: 'Lady Representative',
+    phoneDisplay: '+91 90297 87817',
+    telHref: 'tel:+919029787817',
+  },
+];
 
 export function ContactPage() {
   return (
@@ -90,6 +122,53 @@ export function ContactPage() {
             </div>
           </StaggerReveal>
         </div>
+
+        {/* Fest Core Student Council */}
+        <section className="mt-12 border-t border-parchment-hairline pt-10" aria-labelledby="core-council-heading">
+          <div>
+            <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
+              Student Leadership
+            </p>
+            <h2 id="core-council-heading" className="mt-2 font-display text-2xl font-bold text-navy sm:text-3xl">
+              Fest Core Council
+            </h2>
+            <p className="mt-1.5 max-w-2xl text-sm text-navy/80">
+              Reach out directly to our student council leads for contingent registrations, coordination, or general queries.
+            </p>
+          </div>
+
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {FEST_CORE_COUNCIL.map((member, idx) => (
+              <StaggerReveal key={member.name} index={idx + 2}>
+                <article className="flex h-full flex-col justify-between rounded-2xl border border-parchment-hairline bg-parchment-elevated p-6 shadow-parchment transition-colors hover:border-gold">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-parchment px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold-text">
+                      <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                      {member.post}
+                    </span>
+                    <h3 className="mt-3 font-display text-xl font-bold text-navy">
+                      {member.name}
+                    </h3>
+                    <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-terracotta">
+                      <GraduationCap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      {member.classLabel}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 border-t border-parchment-hairline pt-4">
+                    <a
+                      href={member.telHref}
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-navy px-4 py-2.5 font-mono text-sm font-semibold text-parchment-elevated tabular-nums transition-transform hover:-translate-y-0.5 hover:bg-navy-hover"
+                    >
+                      <Phone className="h-4 w-4 text-gold-soft" aria-hidden="true" />
+                      {member.phoneDisplay}
+                    </a>
+                  </div>
+                </article>
+              </StaggerReveal>
+            ))}
+          </div>
+        </section>
       </main>
     </PageReveal>
   );

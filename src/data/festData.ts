@@ -2,14 +2,16 @@ import committeesJson from './committees.json';
 import eventsJson from './events.json';
 import type { Committee, FestEvent } from '../types/fest';
 
-export const committees = committeesJson as Committee[];
+const COMMITTEE_SORT_KEYS: Record<string, string> = {
+  marathi: 'Marathi Vangmay Mandal',
+};
+
+export const committees: Committee[] = [...(committeesJson as Committee[])].sort((a, b) => {
+  const keyA = COMMITTEE_SORT_KEYS[a.id] ?? a.name;
+  const keyB = COMMITTEE_SORT_KEYS[b.id] ?? b.name;
+  return keyA.localeCompare(keyB, 'en', { sensitivity: 'base' });
+});
 export const events = eventsJson as FestEvent[];
-
-export const featuredRealms: Committee[] = committees
-  .filter((c) => c.featuredRealm)
-  .sort((a, b) => (a.realmOrder ?? 99) - (b.realmOrder ?? 99));
-
-export const flagshipEvents: FestEvent[] = events.filter((e) => e.isFlagship);
 
 const eventsByCommitteeMap = new Map<string, FestEvent[]>();
 for (const evt of events) {
@@ -32,12 +34,4 @@ export function getEventsByCommittee(committeeId: string): FestEvent[] {
 
 export function getEventBySlug(slug: string): FestEvent | undefined {
   return events.find((e) => e.slug === slug);
-}
-
-export function getFeaturedRealms(): Committee[] {
-  return featuredRealms;
-}
-
-export function getFlagshipEvents(): FestEvent[] {
-  return flagshipEvents;
 }

@@ -27,9 +27,6 @@ const RulesPage = lazy(() =>
 const ContactPage = lazy(() =>
   import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })),
 );
-const BrochurePage = lazy(() =>
-  import('./pages/BrochurePage').then((m) => ({ default: m.BrochurePage })),
-);
 const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
 );
@@ -43,7 +40,6 @@ function resolveRouteTitle(pathname: string): string {
   if (pathname === '/schedule') return `Schedule & Clash Checker · ${BASE_TITLE}`;
   if (pathname === '/rules') return `Official Rules & Awards · ${BASE_TITLE}`;
   if (pathname === '/contact') return `Campus Directions & Contact · ${BASE_TITLE}`;
-  if (pathname === '/brochure') return `Printable PDF Brochure · ${BASE_TITLE}`;
   if (pathname.startsWith('/events/')) {
     const evt = getEventBySlug(pathname.replace('/events/', ''));
     return evt ? `${evt.title} · ${BASE_TITLE}` : `Competition Not Found · ${BASE_TITLE}`;
@@ -141,7 +137,6 @@ function AppShell() {
             <Route path="/schedule" element={<SchedulePage />} />
             <Route path="/rules" element={<RulesPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="/brochure" element={<BrochurePage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>

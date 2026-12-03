@@ -34,6 +34,7 @@ export default {
         script: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         devanagari: ['"Noto Serif Devanagari"', 'serif'],
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       boxShadow: {
         parchment: '0 12px 34px -12px rgba(30, 36, 72, 0.14)',

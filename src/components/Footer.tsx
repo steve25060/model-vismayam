@@ -1,40 +1,61 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Printer } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { OFFICIAL_BRANDING } from '../lib/branding';
+import { BrandLogo } from './BrandLogo';
 
 export function Footer() {
   return (
-    <footer className="no-print mt-auto border-t border-parchment-hairline bg-parchment-subtle/80 text-navy">
+    <footer className="mt-auto border-t border-parchment-hairline bg-parchment-subtle/80 text-navy">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-12">
-          <div className="space-y-3 md:col-span-6">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold bg-parchment-elevated font-display text-lg font-bold text-navy">
-                V
-              </span>
-              <div>
-                <p className="font-display text-lg font-bold tracking-wide text-navy">
+          <div className="space-y-4 md:col-span-6">
+            <div className="flex items-center gap-3.5">
+              <BrandLogo className="h-12 w-12 shrink-0 drop-shadow-xs" />
+              <div className="min-w-0 leading-tight">
+                <p className="whitespace-nowrap font-display text-[15px] font-extrabold tracking-wide text-navy min-[390px]:text-base sm:text-xl">
                   {OFFICIAL_BRANDING.festTitle} ·{' '}
                   <span className="font-devanagari-clean text-terracotta">
                     {OFFICIAL_BRANDING.themeDevanagari}
                   </span>
                 </p>
-                <p className="font-script text-base italic font-semibold text-gold-text">
+                <p className="mt-0.5 font-script text-sm italic font-semibold text-gold-text sm:text-lg">
                   {OFFICIAL_BRANDING.themeEnglish} — {OFFICIAL_BRANDING.themeTagline}
                 </p>
               </div>
             </div>
 
-            <p className="text-sm font-semibold text-navy">
-              {OFFICIAL_BRANDING.trustAndCollege}
-            </p>
-            <p className="max-w-prose text-xs leading-relaxed text-navy/85">
-              {OFFICIAL_BRANDING.accreditation}
-            </p>
-            <p className="flex items-start gap-2 pt-1 text-xs text-navy/85">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-text" aria-hidden="true" />
-              <span>{OFFICIAL_BRANDING.address.line2}</span>
-            </p>
+            <div className="space-y-2 border-l-2 border-gold/45 pl-3.5">
+              <div>
+                <p className="font-display text-[11px] font-bold uppercase tracking-[0.06em] text-gold-text">
+                  Keraleeya Samajam (Regd.) Dombivli&apos;s
+                </p>
+                <p className="mt-0.5 font-display text-sm font-extrabold uppercase tracking-wide text-navy sm:text-base">
+                  Model College{' '}
+                  <span className="block text-xs font-semibold text-gold-text sm:inline sm:text-sm">
+                    (Empowered Autonomous)
+                  </span>
+                </p>
+              </div>
+
+              <div className="space-y-0.5 text-xs leading-relaxed text-navy/85">
+                <p>
+                  Affiliated to the University of Mumbai · Re-Accredited with Grade{' '}
+                  <span className="font-bold text-terracotta">&lsquo;A&rsquo;</span> by NAAC
+                </p>
+                <p>
+                  Awarded{' '}
+                  <span className="font-semibold text-gold-text">
+                    &lsquo;Best College (Urban Category)&rsquo;
+                  </span>{' '}
+                  for 2024–25 by the University of Mumbai
+                </p>
+              </div>
+
+              <p className="flex items-start gap-2 pt-0.5 text-xs leading-relaxed text-navy/85">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-terracotta" aria-hidden="true" />
+                <span>{OFFICIAL_BRANDING.address.line2}</span>
+              </p>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:col-span-6">
@@ -85,11 +106,10 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    className="inline-flex min-h-[44px] items-center gap-1.5 py-1 hover:text-gold-text"
-                    to="/brochure"
+                    className="inline-flex min-h-[44px] items-center py-1 hover:text-gold-text"
+                    to="/contact"
                   >
-                    <Printer className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
-                    Print Brochure
+                    Campus &amp; Core Council
                   </Link>
                 </li>
               </ul>
@@ -120,24 +140,15 @@ export function Footer() {
                     Facebook
                   </a>
                 </li>
-                <li>
-                  <Link
-                    className="inline-flex min-h-[44px] items-center py-1 hover:text-gold-text"
-                    to="/contact"
-                  >
-                    Campus Directions
-                  </Link>
-                </li>
               </ul>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-parchment-hairline pt-6 text-xs text-navy/80 sm:flex-row sm:items-center">
+        <div className="mt-8 border-t border-parchment-hairline pt-6 text-xs text-navy/80">
           <p>
             © 2027 Keraleeya Samajam (Regd.) Dombivli&apos;s Model College (Empowered Autonomous).
           </p>
-          <p>Model Vismayam 2027 · Offline-Ready Campus Web App</p>
         </div>
       </div>
     </footer>
