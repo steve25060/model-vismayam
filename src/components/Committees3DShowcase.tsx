@@ -1,4 +1,4 @@
-import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight, Sparkles, Users } from 'lucide-react';
 import { getEventsByCommittee } from '../data/festData';
@@ -133,10 +133,12 @@ export function Committees3DShowcase({
   ctaTo,
   headingLevel = 'h2',
 }: Committees3DShowcaseProps) {
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const stageRef = useRef<HTMLDivElement | null>(null);
+  const arenaRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
-  const smoothVirtRef = useRef<number | null>(null);
+  const smoothVirtRef = useRef(0);
+  const targetVirtRef = useRef(0);
+  const didSwipeRef = useRef(false);
+  const wheelCooldownRef = useRef(0);
   const committeesRef = useRef(committees);
   const committeesKey = useMemo(() => committees.map((c) => c.id).join('|'), [committees]);
 
@@ -166,93 +168,179 @@ export function Committees3DShowcase({
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  const scrollToCard = useCallback(
+  const selectCard = useCallback(
     (idx: number) => {
       const clampedIdx = clamp(idx, 0, Math.max(0, committees.length - 1));
-      if (!trackRef.current || !stageRef.current) return;
-
-      const trackRect = trackRef.current.getBoundingClientRect();
-      const trackTopPage = trackRect.top + window.scrollY;
-      const stageH = stageRef.current.offsetHeight;
-      const maxScrollDist = Math.max(1, trackRef.current.offsetHeight - stageH);
-      const navOffset = window.innerWidth >= 768 ? 64 : 60;
-      const ratio = committees.length > 1 ? clampedIdx / (committees.length - 1) : 0;
-
-      window.scrollTo({
-        top: trackTopPage - navOffset + ratio * maxScrollDist,
-        behavior: reducedMotion ? 'auto' : 'smooth',
-      });
+      targetVirtRef.current = clampedIdx;
+      setActiveIndex(clampedIdx);
     },
-    [committees.length, reducedMotion],
+    [committees.length],
   );
 
-  // Unified Sticky Scroll-Driven 3D Spatial Gallery across Mobile Touch & Desktop Pointer
+  // Horizontal Swipe / Drag & Desktop Pointer Parallax Engine (zero vertical scroll hijacking)
   useEffect(() => {
     const list = committeesRef.current;
-    if (reducedMotion || list.length === 0) return;
+    const arenaEl = arenaRef.current;
+    if (reducedMotion || list.length === 0 || !arenaEl) return;
 
     let rafId = 0;
     let pointerX = 0;
     let pointerY = 0;
     let smoothPx = 0;
     let smoothPy = 0;
-    let lastReportedIdx = -1;
+
+    let dragging = false;
+    let dragPointerId = -1;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let dragStartVirt = 0;
+    let dragAxis: 'none' | 'x' | 'y' = 'none';
+    let lastMoveX = 0;
+    let lastMoveTime = 0;
+    let velocityX = 0;
+    let clearSwipeTimer = 0;
 
     const isFine = window.matchMedia('(pointer: fine)').matches;
-    const onPointerMove = (e: PointerEvent) => {
-      if (!isFine) return;
+
+    const onStagePointerMove = (e: PointerEvent) => {
+      if (!isFine || dragging) return;
       pointerX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
       pointerY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
     };
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+    const onStagePointerLeave = () => {
+      if (!dragging) {
+        pointerX = 0;
+        pointerY = 0;
+      }
+    };
+
+    const onWindowPointerMove = (e: PointerEvent) => {
+      if (!dragging || e.pointerId !== dragPointerId) return;
+
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+
+      if (dragAxis === 'none') {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        if (Math.abs(dy) > Math.abs(dx) * 1.1) {
+          dragAxis = 'y';
+          dragging = false;
+          return;
+        }
+        dragAxis = 'x';
+        didSwipeRef.current = true;
+      }
+
+      if (dragAxis === 'x') {
+        const now = performance.now();
+        const dt = Math.max(1, now - lastMoveTime);
+        velocityX = (e.clientX - lastMoveX) / dt;
+        lastMoveX = e.clientX;
+        lastMoveTime = now;
+
+        const maxIdx = Math.max(0, committeesRef.current.length - 1);
+        const swipeUnitPx = window.innerWidth < 640 ? 210 : 310;
+        const rawTarget = dragStartVirt - dx / swipeUnitPx;
+        targetVirtRef.current = clamp(rawTarget, -0.25, maxIdx + 0.25);
+        smoothVirtRef.current = targetVirtRef.current;
+
+        const hovered = clamp(Math.round(targetVirtRef.current), 0, maxIdx);
+        setActiveIndex((prev) => (prev === hovered ? prev : hovered));
+      }
+    };
+
+    const finishDrag = (e: PointerEvent) => {
+      if (!dragging || e.pointerId !== dragPointerId) return;
+      dragging = false;
+
+      if (dragAxis === 'x') {
+        const items = committeesRef.current;
+        const maxIdx = Math.max(0, items.length - 1);
+        const dx = e.clientX - dragStartX;
+        const baseIdx = clamp(Math.round(dragStartVirt), 0, maxIdx);
+
+        let nextIdx = clamp(Math.round(targetVirtRef.current), 0, maxIdx);
+        if (nextIdx === baseIdx && (Math.abs(velocityX) > 0.28 || Math.abs(dx) > 48)) {
+          nextIdx = clamp(baseIdx + (dx < 0 ? 1 : -1), 0, maxIdx);
+        }
+
+        targetVirtRef.current = nextIdx;
+        setActiveIndex(nextIdx);
+
+        window.clearTimeout(clearSwipeTimer);
+        clearSwipeTimer = window.setTimeout(() => {
+          didSwipeRef.current = false;
+        }, 90);
+      } else {
+        didSwipeRef.current = false;
+      }
+      dragAxis = 'none';
+    };
+
+    const onArenaPointerDown = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragging = true;
+      dragPointerId = e.pointerId;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      lastMoveX = e.clientX;
+      lastMoveTime = performance.now();
+      dragStartVirt = smoothVirtRef.current;
+      dragAxis = 'none';
+      velocityX = 0;
+      didSwipeRef.current = false;
+    };
+
+    // Pure horizontal trackpad two-finger swipe support (vertical scroll never touches cards)
+    const onArenaWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 2.2 || Math.abs(e.deltaX) < 20) return;
+      const now = performance.now();
+      if (now - wheelCooldownRef.current < 340) return;
+      wheelCooldownRef.current = now;
+      const maxIdx = Math.max(0, committeesRef.current.length - 1);
+      const step = e.deltaX > 0 ? 1 : -1;
+      const nextIdx = clamp(Math.round(targetVirtRef.current) + step, 0, maxIdx);
+      targetVirtRef.current = nextIdx;
+      setActiveIndex(nextIdx);
+    };
+
+    arenaEl.addEventListener('pointerdown', onArenaPointerDown, { passive: true });
+    arenaEl.addEventListener('pointermove', onStagePointerMove, { passive: true });
+    arenaEl.addEventListener('pointerleave', onStagePointerLeave, { passive: true });
+    arenaEl.addEventListener('wheel', onArenaWheel, { passive: true });
+    window.addEventListener('pointermove', onWindowPointerMove, { passive: true });
+    window.addEventListener('pointerup', finishDrag, { passive: true });
+    window.addEventListener('pointercancel', finishDrag, { passive: true });
 
     const tick = () => {
       const items = committeesRef.current;
-      const trackEl = trackRef.current;
-      const stageEl = stageRef.current;
-      if (!trackEl || !stageEl || items.length === 0) {
+      if (items.length === 0) {
         rafId = window.requestAnimationFrame(tick);
         return;
       }
 
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const isCompactLandscape = vh <= 500 && vw < 1024;
-      const navOffset = vw >= 768 ? 64 : 60;
+      const maxIdx = Math.max(0, items.length - 1);
+      const targetVirt = clamp(targetVirtRef.current, -0.35, maxIdx + 0.35);
+      const prevVirt = smoothVirtRef.current;
 
-      // Measure scroll progress along track container
-      const trackRect = trackEl.getBoundingClientRect();
-      const scrollable = Math.max(1, trackEl.offsetHeight - stageEl.offsetHeight);
-      const progress = isCompactLandscape
-        ? 0
-        : clamp((navOffset - trackRect.top) / scrollable, 0, 1);
-
-      const rawVirt = progress * Math.max(0, items.length - 1);
-      // Gentle monotonic dwell bias so each card lingers cleanly centered without sticky auto-scroll
-      const targetVirt = rawVirt - (0.24 / (2 * Math.PI)) * Math.sin(rawVirt * 2 * Math.PI);
-      const prevVirt = smoothVirtRef.current === null ? targetVirt : smoothVirtRef.current;
-      // Responsive crisp follow factor so thumb momentum stops cleanly with zero drift
-      const lerpFactor = vw < 1024 ? 0.36 : 0.22;
-      const nextVirt =
-        Math.abs(targetVirt - prevVirt) < 0.002
-          ? targetVirt
-          : prevVirt + (targetVirt - prevVirt) * lerpFactor;
-      smoothVirtRef.current = nextVirt;
+      let nextVirt = prevVirt;
+      if (!dragging) {
+        nextVirt =
+          Math.abs(targetVirt - prevVirt) < 0.002
+            ? targetVirt
+            : prevVirt + (targetVirt - prevVirt) * 0.18;
+        smoothVirtRef.current = nextVirt;
+      }
 
       smoothPx += (pointerX - smoothPx) * 0.1;
       smoothPy += (pointerY - smoothPy) * 0.1;
 
-      const rounded = Math.round(nextVirt);
-      if (rounded !== lastReportedIdx) {
-        lastReportedIdx = rounded;
-        setActiveIndex(rounded);
-      }
-
-      const stageW = stageEl.clientWidth || vw;
+      const vw = window.innerWidth;
+      const stageW = arenaEl.clientWidth || vw;
       const isMobile = vw < 640;
       const isTablet = vw >= 640 && vw < 1024;
 
-      // Spread balances clear center focus with peeking angled sibling cards on both mobile and desktop
       const spreadX = isMobile
         ? Math.max(222, stageW * 0.65)
         : isTablet
@@ -260,8 +348,8 @@ export function Committees3DShowcase({
           : Math.min(520, stageW * 0.38);
 
       const maxTy = isMobile ? 16 : 36;
-      const ptrX = isFine ? smoothPx : 0;
-      const ptrY = isFine ? smoothPy : 0;
+      const ptrX = isFine && !dragging ? smoothPx : 0;
+      const ptrY = isFine && !dragging ? smoothPy : 0;
 
       for (let i = 0; i < items.length; i += 1) {
         const el = cardRefs.current[i];
@@ -317,8 +405,15 @@ export function Committees3DShowcase({
 
     rafId = window.requestAnimationFrame(tick);
     return () => {
+      window.clearTimeout(clearSwipeTimer);
       window.cancelAnimationFrame(rafId);
-      window.removeEventListener('pointermove', onPointerMove);
+      arenaEl.removeEventListener('pointerdown', onArenaPointerDown);
+      arenaEl.removeEventListener('pointermove', onStagePointerMove);
+      arenaEl.removeEventListener('pointerleave', onStagePointerLeave);
+      arenaEl.removeEventListener('wheel', onArenaWheel);
+      window.removeEventListener('pointermove', onWindowPointerMove);
+      window.removeEventListener('pointerup', finishDrag);
+      window.removeEventListener('pointercancel', finishDrag);
     };
   }, [committeesKey, reducedMotion]);
 
@@ -400,193 +495,197 @@ export function Committees3DShowcase({
     );
   }
 
-  // Balanced vertical scroll travel across both Mobile & Laptop so scrubbing feels responsive without marathon scroll
-  const trackHeight = `${Math.min(340, Math.max(195, committees.length * (committees.length > 8 ? 23 : 32)))}svh`;
-
   return (
     <section
       data-chapter="six-realms"
-      className="relative overflow-x-clip border-t border-parchment-hairline bg-parchment text-navy"
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowLeft') selectCard(activeIndex - 1);
+        if (e.key === 'ArrowRight') selectCard(activeIndex + 1);
+      }}
+      className="relative overflow-hidden border-t border-parchment-hairline bg-parchment py-10 text-navy sm:py-14 lg:py-16"
     >
-      {/* Unified Sticky Scroll-Driven 3D Gallery Track (active across BOTH Mobile & Desktop) */}
+      {/* Ambient Parchment Gold Mandala Halo & Watercolor Aura behind active card */}
       <div
-        ref={trackRef}
-        style={{ '--track-h': trackHeight } as CSSProperties}
-        className="[@media(min-height:501px)]:h-[var(--track-h)]"
+        aria-hidden="true"
+        style={{
+          background: `radial-gradient(600px circle at 50% 56%, ${currentCommittee?.accentHex ?? '#B68135'}22, rgba(223, 207, 175, 0.22) 45%, transparent 72%)`,
+        }}
+        className="pointer-events-none absolute inset-0 transition-colors duration-500"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-[56%] h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/20 sm:h-[420px] sm:w-[420px] lg:h-[520px] lg:w-[520px]"
+      />
+
+      {/* Top Header */}
+      <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-between gap-2.5 px-4 sm:flex-row sm:items-end sm:gap-4 sm:px-6">
+        <div className="min-w-0">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-parchment-elevated px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-text sm:text-xs">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            {eyebrow}
+          </span>
+          <HeadingTag className="mt-2 font-display text-2xl font-bold leading-tight text-navy sm:text-3xl xl:text-4xl">
+            {heading}
+          </HeadingTag>
+          <p className="mt-1 hidden max-w-prose text-sm text-navy/80 min-[360px]:line-clamp-2 sm:block">
+            {description}
+          </p>
+        </div>
+
+        {ctaLabel && ctaTo && (
+          <Link
+            to={ctaTo}
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-xl border border-gold/55 bg-parchment-elevated px-3.5 py-2 text-xs font-semibold text-navy shadow-sm transition-all hover:-translate-y-0.5 hover:border-gold sm:self-auto sm:px-4 sm:text-sm"
+          >
+            {ctaLabel}
+            <ArrowRight className="h-4 w-4 text-gold-text" aria-hidden="true" />
+          </Link>
+        )}
+      </div>
+
+      {/* Swipe-Only 3D Perspective Watercolor Marbled Cards Arena (Mobile Touch Swipe + Desktop Drag) */}
+      <div
+        ref={arenaRef}
+        aria-roledescription="carousel"
+        aria-label="Swipe committees carousel"
+        className="relative z-10 mt-6 h-[300px] w-full touch-pan-y select-none cursor-grab active:cursor-grabbing min-[375px]:h-[320px] sm:mt-8 sm:h-[360px] lg:h-[385px]"
       >
-        <div
-          ref={stageRef}
-          className="relative flex min-h-[430px] flex-col justify-between overflow-hidden px-3 py-4 sm:px-6 sm:py-6 [@media(min-height:501px)]:sticky [@media(min-height:501px)]:top-[60px] md:[@media(min-height:501px)]:top-[64px] [@media(min-height:501px)]:h-[calc(100svh-60px)] md:[@media(min-height:501px)]:h-[calc(100svh-64px)]"
-        >
-          {/* Ambient Parchment Gold Mandala Halo & Watercolor Aura behind centered card */}
-          <div
-            aria-hidden="true"
-            style={{
-              background: `radial-gradient(600px circle at 50% 54%, ${currentCommittee?.accentHex ?? '#B68135'}22, rgba(223, 207, 175, 0.22) 45%, transparent 72%)`,
-            }}
-            className="pointer-events-none absolute inset-0 transition-colors duration-500"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-[53%] h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/20 sm:h-[420px] sm:w-[420px] lg:h-[520px] lg:w-[520px]"
-          />
+        {committees.map((c, idx) => {
+          const art = getCommitteeArtworkStyle(c, idx);
+          const count = eventCounts[c.id] ?? 0;
+          const isFront = idx === activeIndex;
+          return (
+            <Link
+              key={c.id}
+              ref={(el) => {
+                cardRefs.current[idx] = el;
+              }}
+              to={`/committees/${c.slug}`}
+              draggable={false}
+              onDragStart={(e) => e.preventDefault()}
+              onClick={(e) => {
+                if (didSwipeRef.current) {
+                  e.preventDefault();
+                  return;
+                }
+                if (Math.abs(idx - activeIndex) >= 1) {
+                  e.preventDefault();
+                  selectCard(idx);
+                }
+              }}
+              style={{
+                background: art.backdrop,
+                boxShadow: isFront
+                  ? `0 24px 58px -14px rgba(27, 33, 69, 0.24), 0 0 36px -8px ${art.glow}`
+                  : '0 14px 36px -14px rgba(27, 33, 69, 0.18)',
+              }}
+              className={`group absolute left-1/2 top-1/2 flex h-[270px] w-[82vw] max-w-[308px] flex-col justify-between overflow-hidden rounded-3xl border p-5 transition-[border-color,box-shadow] duration-300 will-change-transform min-[375px]:h-[285px] sm:h-[310px] sm:w-[415px] sm:max-w-none sm:p-6 lg:h-[330px] lg:w-[505px] lg:p-7 xl:h-[342px] xl:w-[530px] ${
+                isFront
+                  ? 'border-gold/75 ring-1 ring-gold/25'
+                  : 'border-gold/35 hover:border-gold/70'
+              }`}
+            >
+              <CommitteeMarbledLayers art={art} index={idx} />
 
-          {/* Top Bar */}
-          <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-between gap-2.5 sm:flex-row sm:items-end sm:gap-4">
-            <div className="min-w-0">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-parchment-elevated px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-text sm:text-xs">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                {eyebrow}
-              </span>
-              <HeadingTag className="mt-2 font-display text-2xl font-bold leading-tight text-navy sm:text-3xl xl:text-4xl">
-                {heading}
-              </HeadingTag>
-              <p className="mt-1 hidden max-w-prose text-sm text-navy/80 min-[360px]:line-clamp-2 sm:block">
-                {description}
-              </p>
-            </div>
-
-            {ctaLabel && ctaTo && (
-              <Link
-                to={ctaTo}
-                className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-xl border border-gold/55 bg-parchment-elevated px-3.5 py-2 text-xs font-semibold text-navy shadow-sm transition-all hover:-translate-y-0.5 hover:border-gold sm:self-auto sm:px-4 sm:text-sm"
-              >
-                {ctaLabel}
-                <ArrowRight className="h-4 w-4 text-gold-text" aria-hidden="true" />
-              </Link>
-            )}
-          </div>
-
-          {/* Unified Floating 3D Perspective Watercolor Marbled Cards Arena (Mobile + Laptop) */}
-          <div className="relative z-10 min-h-[275px] w-full flex-1 sm:min-h-[320px]">
-            {committees.map((c, idx) => {
-              const art = getCommitteeArtworkStyle(c, idx);
-              const count = eventCounts[c.id] ?? 0;
-              const isFront = idx === activeIndex;
-              return (
-                <Link
-                  key={c.id}
-                  ref={(el) => {
-                    cardRefs.current[idx] = el;
-                  }}
-                  to={`/committees/${c.slug}`}
-                  onClick={(e) => {
-                    if (Math.abs(idx - activeIndex) >= 1) {
-                      e.preventDefault();
-                      scrollToCard(idx);
-                    }
-                  }}
-                  style={{
-                    background: art.backdrop,
-                    boxShadow: isFront
-                      ? `0 24px 58px -14px rgba(27, 33, 69, 0.24), 0 0 36px -8px ${art.glow}`
-                      : '0 14px 36px -14px rgba(27, 33, 69, 0.18)',
-                  }}
-                  className={`group absolute left-1/2 top-1/2 flex h-[270px] w-[82vw] max-w-[308px] flex-col justify-between overflow-hidden rounded-3xl border p-5 transition-[border-color,box-shadow] duration-300 will-change-transform min-[375px]:h-[285px] sm:h-[310px] sm:w-[415px] sm:max-w-none sm:p-6 lg:h-[330px] lg:w-[505px] lg:p-7 xl:h-[342px] xl:w-[530px] ${
-                    isFront
-                      ? 'border-gold/75 ring-1 ring-gold/25'
-                      : 'border-gold/35 hover:border-gold/70'
+              <div className="relative z-10 flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold-text tabular-nums sm:text-xs">
+                  Realm {String(idx + 1).padStart(2, '0')} / {String(committees.length).padStart(2, '0')}
+                </span>
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${
+                    c.status === 'live'
+                      ? 'bg-sage-soft text-sage'
+                      : 'bg-terracotta-soft text-terracotta'
                   }`}
                 >
-                  <CommitteeMarbledLayers art={art} index={idx} />
+                  {c.status === 'live' && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-sage motion-safe:animate-pulse" />
+                  )}
+                  {c.status === 'live' ? 'Live' : 'Coming Soon'}
+                </span>
+              </div>
 
-                  <div className="relative z-10 flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold-text tabular-nums sm:text-xs">
-                      Realm {String(idx + 1).padStart(2, '0')} / {String(committees.length).padStart(2, '0')}
-                    </span>
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${
-                        c.status === 'live'
-                          ? 'bg-sage-soft text-sage'
-                          : 'bg-terracotta-soft text-terracotta'
-                      }`}
-                    >
-                      {c.status === 'live' && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-sage motion-safe:animate-pulse" />
-                      )}
-                      {c.status === 'live' ? 'Live' : 'Coming Soon'}
-                    </span>
-                  </div>
+              <div className="relative z-10 my-auto py-2 text-center sm:py-3">
+                <CardHeadingTag className="font-display text-2xl font-extrabold tracking-wide text-navy transition-transform duration-300 group-hover:scale-[1.03] sm:text-3xl xl:text-4xl">
+                  {c.name}
+                </CardHeadingTag>
+                <p className="mt-1 font-script text-base italic font-semibold text-terracotta sm:mt-1.5 sm:text-xl">
+                  {c.tagline}
+                </p>
+              </div>
 
-                  <div className="relative z-10 my-auto py-2 text-center sm:py-3">
-                    <CardHeadingTag className="font-display text-2xl font-extrabold tracking-wide text-navy transition-transform duration-300 group-hover:scale-[1.03] sm:text-3xl xl:text-4xl">
-                      {c.name}
-                    </CardHeadingTag>
-                    <p className="mt-1 font-script text-base italic font-semibold text-terracotta sm:mt-1.5 sm:text-xl">
-                      {c.tagline}
-                    </p>
-                  </div>
+              <div className="relative z-10 flex items-center justify-between gap-2 border-t border-gold/25 pt-3 text-xs sm:gap-3 sm:pt-4">
+                <div className="min-w-0">
+                  <span className="block truncate font-semibold text-navy/85">
+                    {c.department}
+                  </span>
+                  <span className="mt-0.5 inline-flex items-center gap-1 font-medium text-gold-text tabular-nums">
+                    <Users className="h-3.5 w-3.5" aria-hidden="true" />
+                    {count > 0 ? `${count} Competitions` : 'Lineup Updating'}
+                  </span>
+                </div>
+                <span className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full bg-navy px-3.5 py-1.5 font-semibold text-parchment-elevated shadow-sm transition-transform group-hover:translate-x-0.5 sm:px-4">
+                  Explore
+                  <ArrowRight className="h-3.5 w-3.5 text-gold-soft" aria-hidden="true" />
+                </span>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
 
-                  <div className="relative z-10 flex items-center justify-between gap-2 border-t border-gold/25 pt-3 text-xs sm:gap-3 sm:pt-4">
-                    <div className="min-w-0">
-                      <span className="block truncate font-semibold text-navy/85">
-                        {c.department}
-                      </span>
-                      <span className="mt-0.5 inline-flex items-center gap-1 font-medium text-gold-text tabular-nums">
-                        <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                        {count > 0 ? `${count} Competitions` : 'Lineup Updating'}
-                      </span>
-                    </div>
-                    <span className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full bg-navy px-3.5 py-1.5 font-semibold text-parchment-elevated shadow-sm transition-transform group-hover:translate-x-0.5 sm:px-4">
-                      Explore
-                      <ArrowRight className="h-3.5 w-3.5 text-gold-soft" aria-hidden="true" />
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+      {/* Bottom Swipe Stepper & Controls */}
+      <div className="relative z-20 mx-auto mt-5 flex w-full max-w-7xl items-center justify-between gap-2 px-4 sm:mt-6 sm:gap-4 sm:px-6">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={() => selectCard(activeIndex - 1)}
+            disabled={activeIndex === 0}
+            aria-label="Previous committee"
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-gold/45 bg-parchment-elevated text-navy shadow-sm transition-colors hover:border-gold disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => selectCard(activeIndex + 1)}
+            disabled={activeIndex >= committees.length - 1}
+            aria-label="Next committee"
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-gold/45 bg-parchment-elevated text-navy shadow-sm transition-colors hover:border-gold disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <span className="ml-1 truncate font-mono text-xs font-semibold text-gold-text tabular-nums sm:ml-2">
+            {String(activeIndex + 1).padStart(2, '0')} /{' '}
+            {String(committees.length).padStart(2, '0')} · {currentCommittee?.shortName}
+          </span>
+        </div>
 
-          {/* Bottom Spatial Stepper & Controls (Responsive for Mobile & Desktop) */}
-          <div className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between gap-2 sm:gap-4">
-            <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
-              <button
-                type="button"
-                onClick={() => scrollToCard(activeIndex - 1)}
-                disabled={activeIndex === 0}
-                aria-label="Previous committee"
-                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-gold/45 bg-parchment-elevated text-navy shadow-sm transition-colors hover:border-gold disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToCard(activeIndex + 1)}
-                disabled={activeIndex >= committees.length - 1}
-                aria-label="Next committee"
-                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-gold/45 bg-parchment-elevated text-navy shadow-sm transition-colors hover:border-gold disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <span className="ml-1 truncate font-mono text-xs font-semibold text-gold-text tabular-nums sm:ml-2">
-                {String(activeIndex + 1).padStart(2, '0')} /{' '}
-                {String(committees.length).padStart(2, '0')} · {currentCommittee?.shortName}
-              </span>
-            </div>
+        <span className="text-[11px] font-medium uppercase tracking-wider text-gold-text sm:hidden">
+          Swipe &harr;
+        </span>
 
-            <div
-              className="hidden flex-wrap items-center gap-1 sm:flex"
-              role="group"
-              aria-label="Jump to committee"
+        <div
+          className="hidden flex-wrap items-center gap-1 sm:flex"
+          role="group"
+          aria-label="Jump to committee"
+        >
+          {committees.map((c, idx) => (
+            <button
+              key={c.id}
+              type="button"
+              onClick={() => selectCard(idx)}
+              aria-label={`Focus ${c.name}`}
+              aria-pressed={activeIndex === idx}
+              className="inline-flex min-h-[44px] min-w-[26px] items-center justify-center px-0.5"
             >
-              {committees.map((c, idx) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => scrollToCard(idx)}
-                  aria-label={`Focus ${c.name}`}
-                  aria-pressed={activeIndex === idx}
-                  className="inline-flex min-h-[44px] min-w-[26px] items-center justify-center px-0.5"
-                >
-                  <span
-                    className={`block h-1.5 rounded-full transition-all duration-300 ${
-                      activeIndex === idx ? 'w-7 bg-navy' : 'w-2 bg-gold/40 hover:bg-gold'
-                    }`}
-                  />
-                </button>
-              ))}
-            </div>
-          </div>
+              <span
+                className={`block h-1.5 rounded-full transition-all duration-300 ${
+                  activeIndex === idx ? 'w-7 bg-navy' : 'w-2 bg-gold/40 hover:bg-gold'
+                }`}
+              />
+            </button>
+          ))}
         </div>
       </div>
     </section>

@@ -13,7 +13,7 @@ export function CommitteesPage() {
           committees={committees}
           eyebrow="14 Departments & Student Forums"
           heading="Committees & Realms"
-          description="Scroll through the 3D spatial archive of all 14 committees, or tap any card to open its dedicated micro-site."
+          description="Swipe or drag across the 3D spatial archive of all 14 committees, or tap any card to open its dedicated micro-site."
           headingLevel="h1"
         />
 
