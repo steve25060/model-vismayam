@@ -1,0 +1,371 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #FBF6EC;
+    color: #1E2448;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    background-color: #FBF6EC;
+    color: #1E2448;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #root {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8A5A1E;
+    outline-offset: 2px;
+  }
+}
+
+.font-devanagari-clean {
+  font-family: "Noto Serif Devanagari", serif;
+  letter-spacing: normal;
+  line-height: 1.55;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle parchment scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F3E8D2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B68135;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8A5A1E;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body,
+  #root {
+    background: #FFFFFF !important;
+    color: #1E2448 !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-break-before {
+    break-before: page;
+    page-break-before: always;
+  }
+}
+
+/* Techage-inspired Alternating Center-Spine Timeline (Vismayam वलय Palette) */
+.v-chips {
+  scrollbar-width: none;
+}
+.v-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.v-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+  background: #FFFDF8;
+  color: #1E2448;
+  border: 1px solid #DFCFAF;
+  border-radius: 9999px;
+  padding: 9px 15px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.v-chip:hover {
+  border-color: #B68135;
+  background: #F3E8D2;
+}
+
+.v-chip.on {
+  background: #1E2448;
+  color: #FFFDF8;
+  border-color: #1E2448;
+}
+
+.v-flow {
+  position: relative;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 12px 0;
+}
+
+.v-spine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: #DFCFAF;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.v-spine-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #B68135 0%, #1E2448 58%, #9E4726 100%);
+  box-shadow: 0 0 12px rgba(182, 129, 53, 0.45);
+  transform-origin: top center;
+  transform: scaleY(0.06);
+  will-change: transform;
+}
+
+.v-stop {
+  position: relative;
+  width: 50%;
+  padding: 0 38px 18px 0;
+  opacity: 0;
+  transform: translateX(-28px);
+  transition: opacity 0.55s var(--d, 0ms) ease, transform 0.55s var(--d, 0ms) ease;
+}
+
+.v-stop.r {
+  margin-left: 50%;
+  padding: 0 0 18px 38px;
+  transform: translateX(28px);
+}
+
+.v-stop.show {
+  opacity: 1;
+  transform: none;
+}
+
+.v-node {
+  position: absolute;
+  top: 24px;
+  right: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #FBF6EC;
+  border: 2px solid #8A5A1E;
+  z-index: 2;
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.v-stop.r .v-node {
+  right: auto;
+  left: -8px;
+}
+
+.v-stop.lit .v-node {
+  border-color: #B68135;
+  background: #B68135;
+  box-shadow: 0 0 0 4px rgba(182, 129, 53, 0.22), 0 0 14px rgba(182, 129, 53, 0.5);
+}
+
+.v-stop::before {
+  content: '';
+  position: absolute;
+  top: 31px;
+  right: 0;
+  width: 38px;
+  height: 2px;
+  background: #DFCFAF;
+  transition: background 0.35s ease;
+}
+
+.v-stop.r::before {
+  right: auto;
+  left: 0;
+}
+
+.v-stop.lit::before {
+  background: linear-gradient(90deg, transparent, #B68135);
+}
+
+.v-stop.r.lit::before {
+  background: linear-gradient(270deg, transparent, #B68135);
+}
+
+.v-card {
+  position: relative;
+  cursor: pointer;
+  background: #FFFDF8;
+  border: 1px solid #DFCFAF;
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 10px 26px -14px rgba(30, 36, 72, 0.16);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v-card:hover {
+    border-color: #B68135;
+    box-shadow: 0 14px 32px -12px rgba(138, 90, 30, 0.22);
+    transform: translateY(-2px);
+  }
+}
+
+.v-sh {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+}
+
+.v-ic {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #F3E8D2;
+  border: 1px solid #DFCFAF;
+  flex: 0 0 auto;
+  transition: transform 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v-card:hover .v-ic {
+    transform: rotate(-6deg) scale(1.08);
+  }
+}
+
+.v-pill {
+  border: 1px solid #DFCFAF;
+  background: #F3E8D2;
+  color: #8A5A1E;
+  border-radius: 9999px;
+  padding: 3px 10px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.v-chev {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #1E2448;
+  transition: transform 0.32s ease;
+}
+
+.v-card.open .v-chev {
+  transform: rotate(45deg);
+  color: #9E4726;
+}
+
+.v-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.36s ease, visibility 0.36s ease;
+}
+
+.v-body > div {
+  overflow: hidden;
+}
+
+.v-card.open .v-body {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+@media (max-width: 899px) {
+  .v-spine {
+    left: 14px;
+    margin-left: 0;
+  }
+
+  .v-stop,
+  .v-stop.r {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 0 14px 38px;
+    transform: translateY(14px);
+    transition: opacity 0.26s ease, transform 0.26s ease;
+    transition-delay: 0ms !important;
+  }
+
+  .v-stop.show {
+    transform: none;
+  }
+
+  .v-card {
+    padding: 12px 13px;
+  }
+
+  .v-ic {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .v-node,
+  .v-stop.r .v-node {
+    left: 7px;
+    right: auto;
+  }
+
+  .v-stop::before,
+  .v-stop.r::before {
+    left: 23px;
+    right: auto;
+    width: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-stop,
+  .v-card,
+  .v-ic,
+  .v-chev,
+  .v-node,
+  .v-node::before,
+  .v-stop::before,
+  .v-body,
+  .v-chip {
+    transition: none !important;
+  }
+
+  .v-stop,
+  [data-scroll-line] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

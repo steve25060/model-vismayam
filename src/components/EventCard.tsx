@@ -1,0 +1,160 @@
+import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
+import {
+  AlertTriangle,
+  ArrowUpRight,
+  BookmarkCheck,
+  BookmarkPlus,
+  Clock,
+  FileWarning,
+  MapPin,
+  Users,
+} from 'lucide-react';
+import { getCommitteeById } from '../data/festData';
+import type { FestEvent } from '../types/fest';
+import { formatTime12h } from '../utils/clashChecker';
+
+interface EventCardProps {
+  event: FestEvent;
+  isSaved: boolean;
+  hasClash?: boolean;
+  headingLevel?: 'h2' | 'h3';
+  onToggleSave: (eventId: string) => void;
+}
+
+export function EventCard({
+  event,
+  isSaved,
+  hasClash = false,
+  headingLevel = 'h3',
+  onToggleSave,
+}: EventCardProps) {
+  const committee = getCommitteeById(event.committeeId);
+  const HeadingTag = headingLevel;
+
+  return (
+    <article
+      className={`group flex h-full flex-col justify-between rounded-2xl border bg-parchment-elevated p-5 shadow-parchment transition-[transform,border-color,box-shadow] duration-200 lg:hover:-translate-y-1 ${
+        hasClash
+          ? 'border-terracotta ring-1 ring-terracotta/40'
+          : 'border-parchment-hairline hover:border-gold'
+      }`}
+    >
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center rounded-full border border-gold/40 bg-parchment-subtle px-2.5 py-0.5 text-xs font-semibold text-gold-text">
+            {committee?.shortName ?? event.committeeId}
+          </span>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            {event.isFlagship && (
+              <span className="rounded-full bg-navy px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-parchment-elevated">
+                Flagship
+              </span>
+            )}
+            {event.preSub && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-terracotta-soft px-2.5 py-0.5 text-[11px] font-semibold text-terracotta">
+                <FileWarning className="h-3 w-3" aria-hidden="true" />
+                Pre-Sub
+              </span>
+            )}
+            {event.onSpotEntry && (
+              <span className="rounded-full bg-sage-soft px-2.5 py-0.5 text-[11px] font-semibold text-sage">
+                Spot Entry
+              </span>
+            )}
+          </div>
+        </div>
+
+        <HeadingTag className="mt-2 font-display text-lg font-bold leading-snug text-navy">
+          <Link
+            to={`/events/${event.slug}`}
+            className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
+          >
+            {event.title}
+          </Link>
+        </HeadingTag>
+        {event.subtitle && (
+          <p className="mt-0.5 text-xs font-medium text-gold-text">{event.subtitle}</p>
+        )}
+
+        <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-navy/80">
+          {event.description}
+        </p>
+
+        <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-parchment-hairline/70 pt-3 text-xs text-navy/85">
+          <div className="flex items-center gap-1.5">
+            <Clock className="h-3.5 w-3.5 shrink-0 text-gold-text" aria-hidden="true" />
+            <span className="tabular-nums font-medium">
+              {event.day} · {formatTime12h(event.startTime)}
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <Users className="h-3.5 w-3.5 shrink-0 text-gold-text" aria-hidden="true" />
+            <span>{event.teamSize}</span>
+          </div>
+          <div className="col-span-2 flex items-center gap-1.5">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-gold-text" aria-hidden="true" />
+            <span className="truncate">{event.venue}</span>
+          </div>
+        </dl>
+
+        {hasClash && (
+          <div className="mt-3 flex items-center gap-1.5 rounded-lg bg-terracotta-soft px-2.5 py-1.5 text-xs font-semibold text-terracotta">
+            <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            Time clash with another saved event
+          </div>
+        )}
+      </div>
+
+      <div className="mt-5 flex items-center justify-between gap-2 border-t border-parchment-hairline pt-3.5">
+        <div>
+          <span className="block text-[11px] font-semibold uppercase tracking-wider text-navy/80">
+            Entry Fee
+          </span>
+          <span className="font-display text-base font-bold text-navy tabular-nums">
+            ₹{event.fee}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.94 }}
+            onClick={() => onToggleSave(event.id)}
+            aria-pressed={isSaved}
+            title={isSaved ? 'Remove from My Schedule' : 'Add to My Schedule'}
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
+              isSaved
+                ? 'border-sage bg-sage-soft text-sage hover:bg-sage/15'
+                : 'border-parchment-hairline bg-parchment text-navy hover:border-gold hover:bg-parchment-subtle'
+            }`}
+          >
+            {isSaved ? (
+              <>
+                <BookmarkCheck className="h-4 w-4" aria-hidden="true" />
+                Saved
+              </>
+            ) : (
+              <>
+                <BookmarkPlus className="h-4 w-4" aria-hidden="true" />
+                Schedule
+              </>
+            )}
+          </motion.button>
+
+          <Link
+            to={`/events/${event.slug}`}
+            className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-parchment-elevated transition-all hover:bg-navy-hover group-hover:shadow-sm"
+          >
+            Details
+            <ArrowUpRight
+              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}

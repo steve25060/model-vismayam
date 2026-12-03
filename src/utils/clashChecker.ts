@@ -1,0 +1,61 @@
+import type { FestEvent } from '../types/fest';
+
+export interface ClashPair {
+  a: FestEvent;
+  b: FestEvent;
+  overlapMinutes: number;
+}
+
+export function toMinutes(hhmm: string): number {
+  const [hours, minutes] = hhmm.split(':').map(Number);
+  return (hours || 0) * 60 + (minutes || 0);
+}
+
+export function formatTime12h(hhmm: string): string {
+  const [hStr, mStr] = hhmm.split(':');
+  const h = Number(hStr);
+  const period = h >= 12 ? 'PM' : 'AM';
+  const displayHour = h % 12 === 0 ? 12 : h % 12;
+  return `${displayHour}:${mStr} ${period}`;
+}
+
+export function eventsOverlap(a: FestEvent, b: FestEvent): boolean {
+  if (a.id === b.id || a.day !== b.day) return false;
+  return toMinutes(a.startTime) < toMinutes(b.endTime) && toMinutes(b.startTime) < toMinutes(a.endTime);
+}
+
+export function findScheduleClashes(savedEvents: FestEvent[]): ClashPair[] {
+  const clashes: ClashPair[] = [];
+
+  for (let i = 0; i < savedEvents.length; i += 1) {
+    for (let j = i + 1; j < savedEvents.length; j += 1) {
+      const a = savedEvents[i];
+      const b = savedEvents[j];
+      if (eventsOverlap(a, b)) {
+        const overlapStart = Math.max(toMinutes(a.startTime), toMinutes(b.startTime));
+        const overlapEnd = Math.min(toMinutes(a.endTime), toMinutes(b.endTime));
+        clashes.push({
+          a,
+          b,
+          overlapMinutes: Math.max(0, overlapEnd - overlapStart),
+        });
+      }
+    }
+  }
+
+  return clashes;
+}
+
+export function toTelHref(phone: string): string {
+  const digits = phone.replace(/[^\d]/g, '').replace(/^0+/, '');
+  return `tel:+91${digits}`;
+}
+
+export function getClashingEventIds(savedEvents: FestEvent[]): Set<string> {
+  const ids = new Set<string>();
+  for (const pair of findScheduleClashes(savedEvents)) {
+    ids.add(pair.a.id);
+    ids.add(pair.b.id);
+  }
+  return ids;
+}

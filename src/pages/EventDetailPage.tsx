@@ -1,0 +1,496 @@
+import { useRef, useState, type KeyboardEvent } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  BookmarkCheck,
+  BookmarkPlus,
+  Check,
+  Clock,
+  ExternalLink,
+  FileWarning,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Share2,
+  Users,
+} from 'lucide-react';
+import { PageReveal } from '../components/MotionPrimitives';
+import { getCommitteeById, getEventBySlug } from '../data/festData';
+import { useSavedSchedule } from '../hooks/useSavedSchedule';
+import { eventsOverlap, formatTime12h, toTelHref } from '../utils/clashChecker';
+
+type DetailTab = 'about' | 'rules' | 'timeline' | 'faqs' | 'contact';
+
+export function EventDetailPage() {
+  const { slug } = useParams<{ slug: string }>();
+  const event = slug ? getEventBySlug(slug) : undefined;
+  const [activeTab, setActiveTab] = useState<DetailTab>('about');
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'blocked'>('idle');
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const { isSaved, toggleEvent, savedEvents } = useSavedSchedule();
+
+  if (!event) {
+    return (
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
+        <h1 className="font-display text-3xl font-bold text-navy">Competition Not Found</h1>
+        <p className="mt-3 text-sm text-navy/80">
+          The event URL you visited does not match an active 2027 competition.
+        </p>
+        <Link
+          to="/events"
+          className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-parchment-elevated"
+        >
+          Browse All Events
+        </Link>
+      </main>
+    );
+  }
+
+  const committee = getCommitteeById(event.committeeId);
+  const saved = isSaved(event.id);
+  const potentialClashes = savedEvents.filter((other) => eventsOverlap(event, other));
+
+  const handleCopyShareLink = async () => {
+    const shareUrl = window.location.href;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+        setCopyStatus('copied');
+        window.setTimeout(() => setCopyStatus('idle'), 2600);
+        return;
+      }
+      throw new Error('Clipboard API unavailable');
+    } catch {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = shareUrl;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        const ok = document.execCommand('copy');
+        temp.remove();
+        setCopyStatus(ok ? 'copied' : 'blocked');
+      } catch {
+        setCopyStatus('blocked');
+      }
+      window.setTimeout(() => setCopyStatus('idle'), 3000);
+    }
+  };
+
+  const faqs = event.faqs ?? [
+    {
+      q: 'Is valid college ID proof mandatory at check-in?',
+      a: 'Yes. Per official fest rules, upload and carry your current academic year college ID card or fee receipt.',
+    },
+    {
+      q: 'Can timings be adjusted if I register for another overlapping event?',
+      a: 'No. Organizers cannot adjust schedules on event day. Check your personal timetable on the /schedule Clash Checker before registering.',
+    },
+  ];
+
+  const tabs: { id: DetailTab; label: string }[] = [
+    { id: 'about', label: 'About' },
+    { id: 'rules', label: `Rules (${event.rules.length})` },
+    { id: 'timeline', label: 'Timeline' },
+    { id: 'faqs', label: `FAQs (${faqs.length})` },
+    { id: 'contact', label: 'Contact' },
+  ];
+
+  const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    let nextIdx = -1;
+    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = tabs.length - 1;
+
+    if (nextIdx >= 0) {
+      e.preventDefault();
+      const targetTab = tabs[nextIdx];
+      setActiveTab(targetTab.id);
+      tabRefs.current[nextIdx]?.focus();
+    }
+  };
+
+  return (
+    <PageReveal>
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <Link
+            to="/events"
+            className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm font-semibold text-gold-text hover:text-navy"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back to All Competitions
+          </Link>
+
+          <button
+            type="button"
+            onClick={handleCopyShareLink}
+            aria-live="polite"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-parchment-hairline bg-parchment-elevated px-3.5 py-2 text-xs font-semibold text-navy hover:border-gold"
+          >
+            {copyStatus === 'copied' ? (
+              <>
+                <Check className="h-4 w-4 text-sage" aria-hidden="true" />
+                Share Link Copied
+              </>
+            ) : copyStatus === 'blocked' ? (
+              <>
+                <Share2 className="h-4 w-4 text-terracotta" aria-hidden="true" />
+                Copy URL from Address Bar
+              </>
+            ) : (
+              <>
+                <Share2 className="h-4 w-4 text-gold-text" aria-hidden="true" />
+                Copy Share Link
+              </>
+            )}
+          </button>
+        </div>
+
+        {/* Header Card */}
+        <section className="rounded-3xl border border-parchment-hairline bg-parchment-elevated p-6 shadow-parchment sm:p-8">
+          <div className="flex flex-wrap items-center gap-2">
+            {committee && (
+              <Link
+                to={`/committees/${committee.slug}`}
+                className="inline-flex min-h-[44px] items-center rounded-full border border-gold/50 bg-parchment-subtle px-3.5 py-1.5 text-xs font-semibold text-gold-text hover:bg-parchment-hairline/50"
+              >
+                {committee.name}
+              </Link>
+            )}
+            {event.isFlagship && (
+              <span className="rounded-full bg-navy px-3 py-1 text-xs font-bold uppercase tracking-wider text-parchment-elevated">
+                Flagship Event
+              </span>
+            )}
+            {event.preSub && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-terracotta-soft px-3 py-1 text-xs font-semibold text-terracotta">
+                <FileWarning className="h-3.5 w-3.5" aria-hidden="true" />
+                Pre-Submission Required
+                {event.preSubDeadline ? ` · ${event.preSubDeadline}` : ''}
+              </span>
+            )}
+            {event.onSpotEntry && (
+              <span className="rounded-full bg-sage-soft px-3 py-1 text-xs font-semibold text-sage">
+                On-the-Spot Entry Available
+              </span>
+            )}
+          </div>
+
+          <h1 className="mt-4 font-display text-3xl font-extrabold text-navy sm:text-4xl">
+            {event.title}
+          </h1>
+          {event.subtitle && (
+            <p className="mt-1 font-script text-xl italic font-semibold text-gold-text">
+              {event.subtitle}
+            </p>
+          )}
+
+          <dl className="mt-6 grid grid-cols-2 gap-4 rounded-2xl border border-parchment-hairline bg-parchment p-4 sm:grid-cols-4">
+            <div>
+              <dt className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-gold-text">
+                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                Schedule
+              </dt>
+              <dd className="mt-1 text-sm font-bold text-navy tabular-nums">
+                {event.day}
+                <span className="block text-xs font-medium text-navy/80">
+                  {formatTime12h(event.startTime)} – {formatTime12h(event.endTime)}
+                </span>
+              </dd>
+            </div>
+
+            <div>
+              <dt className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-gold-text">
+                <Users className="h-3.5 w-3.5" aria-hidden="true" />
+                Format
+              </dt>
+              <dd className="mt-1 text-sm font-bold text-navy">
+                {event.format}
+                <span className="block text-xs font-medium text-navy/80">{event.teamSize}</span>
+              </dd>
+            </div>
+
+            <div>
+              <dt className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-gold-text">
+                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                Venue
+              </dt>
+              <dd className="mt-1 text-sm font-bold text-navy">{event.venue}</dd>
+            </div>
+
+            <div>
+              <dt className="text-[11px] font-semibold uppercase tracking-wider text-gold-text">
+                Entry Fee
+              </dt>
+              <dd className="mt-1 font-display text-xl font-extrabold text-navy tabular-nums">
+                ₹{event.fee}
+                {event.prizePool && (
+                  <span className="block font-sans text-xs font-medium text-sage">
+                    {event.prizePool}
+                  </span>
+                )}
+              </dd>
+            </div>
+          </dl>
+
+          {potentialClashes.length > 0 && (
+            <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-terracotta/50 bg-terracotta-soft px-4 py-3 text-sm text-navy">
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-terracotta" aria-hidden="true" />
+              <div>
+                <p className="font-semibold text-terracotta">
+                  Overlaps with your saved schedule on {event.day}
+                </p>
+                <p className="mt-0.5 text-xs text-navy/85">
+                  Conflicts with:{' '}
+                  {potentialClashes
+                    .map((c) => `${c.title} (${formatTime12h(c.startTime)}–${formatTime12h(c.endTime)})`)
+                    .join(', ')}
+                  .
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Primary Action CTAs */}
+          <div className="mt-6 flex flex-wrap gap-3">
+            {event.onSpotEntry ? (
+              <span className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-sage px-5 py-3 text-sm font-semibold text-parchment-elevated">
+                On-the-Spot Venue Registration (No Form Needed)
+              </span>
+            ) : (
+              <a
+                href={event.registrationUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-navy px-6 py-3 text-sm font-semibold text-parchment-elevated hover:bg-navy-hover"
+              >
+                Register Now
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
+            )}
+
+            <a
+              href={event.whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-sage bg-sage-soft px-5 py-3 text-sm font-semibold text-sage hover:bg-sage/15"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              Join WhatsApp Group
+            </a>
+
+            <button
+              type="button"
+              onClick={() => toggleEvent(event.id)}
+              aria-pressed={saved}
+              className={`inline-flex min-h-[46px] items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition-colors ${
+                saved
+                  ? 'border-gold bg-parchment-subtle text-gold-text'
+                  : 'border-parchment-hairline bg-parchment text-navy hover:border-gold'
+              }`}
+            >
+              {saved ? (
+                <>
+                  <BookmarkCheck className="h-4 w-4" aria-hidden="true" />
+                  Saved in My Schedule
+                </>
+              ) : (
+                <>
+                  <BookmarkPlus className="h-4 w-4" aria-hidden="true" />
+                  Add to My Schedule
+                </>
+              )}
+            </button>
+          </div>
+        </section>
+
+        {/* Interactive Tabs: About · Rules · Timeline · FAQs · Contact */}
+        <section className="mt-8 rounded-3xl border border-parchment-hairline bg-parchment-elevated p-6 sm:p-8">
+          <div
+            role="tablist"
+            aria-label="Event information sections"
+            className="flex flex-wrap gap-2 border-b border-parchment-hairline pb-4"
+          >
+            {tabs.map((tab, idx) => {
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
+                  id={`tab-${tab.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-controls={`panel-${tab.id}`}
+                  tabIndex={active ? 0 : -1}
+                  onClick={() => setActiveTab(tab.id)}
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                  className={`relative min-h-[44px] rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
+                    active
+                      ? 'text-parchment-elevated'
+                      : 'bg-parchment text-navy/85 hover:bg-parchment-subtle hover:text-navy'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="event-detail-tab"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-xl bg-navy"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-6">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                id={`panel-${activeTab}`}
+                role="tabpanel"
+                aria-labelledby={`tab-${activeTab}`}
+                tabIndex={0}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22 }}
+              >
+                {activeTab === 'about' && (
+                  <div className="space-y-4">
+                    <h2 className="font-display text-xl font-bold text-navy">About This Competition</h2>
+                    <p className="max-w-prose leading-relaxed text-navy/85">{event.description}</p>
+                    {event.topics && event.topics.length > 0 && (
+                      <div className="rounded-2xl border border-parchment-hairline bg-parchment p-5">
+                        <h3 className="font-display text-sm font-bold uppercase tracking-wider text-gold-text">
+                          Themes / Topics
+                        </h3>
+                        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-navy/90">
+                          {event.topics.map((topic) => (
+                            <li key={topic}>{topic}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {activeTab === 'rules' && (
+                  <div>
+                    <h2 className="font-display text-xl font-bold text-navy">
+                      Official Rules &amp; Guidelines
+                    </h2>
+                    <ol className="mt-4 space-y-2.5 text-sm leading-relaxed text-navy/90">
+                      {event.rules.map((rule, idx) => (
+                        <li
+                          key={rule}
+                          className="flex items-start gap-3 rounded-xl border border-parchment-hairline/70 bg-parchment p-3.5"
+                        >
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy text-xs font-bold text-parchment-elevated tabular-nums">
+                            {idx + 1}
+                          </span>
+                          <span>{rule}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+
+                {activeTab === 'timeline' && (
+                  <div className="space-y-4">
+                    <h2 className="font-display text-xl font-bold text-navy">Rounds &amp; Timeline</h2>
+                    <p className="text-sm text-navy/85">
+                      Reporting time is <strong>30 minutes prior</strong> to the slot start ({event.day},{' '}
+                      {formatTime12h(event.startTime)} – {formatTime12h(event.endTime)}) at{' '}
+                      <strong>{event.venue}</strong>.
+                    </p>
+                    <div className="space-y-3">
+                      {(event.rounds ?? ['Single Championship Round']).map((round, idx) => (
+                        <div
+                          key={round}
+                          className="flex items-center gap-3 rounded-xl border border-parchment-hairline bg-parchment px-4 py-3"
+                        >
+                          <span className="rounded-md bg-gold/20 px-2.5 py-1 font-display text-xs font-bold text-gold-text tabular-nums">
+                            Stage {idx + 1}
+                          </span>
+                          <span className="text-sm font-semibold text-navy">{round}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {activeTab === 'faqs' && (
+                  <div className="space-y-3">
+                    <h2 className="font-display text-xl font-bold text-navy">
+                      Frequently Asked Questions
+                    </h2>
+                    {faqs.map((faq) => (
+                      <div
+                        key={faq.q}
+                        className="rounded-xl border border-parchment-hairline bg-parchment p-4"
+                      >
+                        <h3 className="font-semibold text-navy">{faq.q}</h3>
+                        <p className="mt-1.5 text-sm text-navy/80">{faq.a}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {activeTab === 'contact' && (
+                  <div className="space-y-4">
+                    <h2 className="font-display text-xl font-bold text-navy">
+                      Student Coordinator Desk
+                    </h2>
+                    <div className="flex flex-col justify-between gap-4 rounded-2xl border border-parchment-hairline bg-parchment p-5 sm:flex-row sm:items-center">
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-gold-text">
+                          {committee?.name ?? 'Event Desk'}
+                        </p>
+                        <p className="mt-1 font-display text-xl font-bold text-navy">
+                          {event.coordinatorName}
+                        </p>
+                        <p className="mt-0.5 text-sm text-navy/80 tabular-nums">
+                          +91 {event.coordinatorPhone}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap gap-3">
+                        <a
+                          href={toTelHref(event.coordinatorPhone)}
+                          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-semibold text-parchment-elevated hover:bg-navy-hover"
+                        >
+                          <Phone className="h-4 w-4" aria-hidden="true" />
+                          Call Coordinator
+                        </a>
+                        <a
+                          href={event.whatsappUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-sage bg-sage-soft px-4 py-2.5 text-sm font-semibold text-sage"
+                        >
+                          <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                          WhatsApp Desk
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </section>
+      </main>
+    </PageReveal>
+  );
+}

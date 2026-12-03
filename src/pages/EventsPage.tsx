@@ -1,0 +1,256 @@
+import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { FilterX, Search, X } from 'lucide-react';
+import { EventCard } from '../components/EventCard';
+import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
+import { committees, events } from '../data/festData';
+import { useSavedSchedule } from '../hooks/useSavedSchedule';
+
+export function EventsPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { isSaved, toggleEvent, clashingIds } = useSavedSchedule();
+
+  const urlQuery = searchParams.get('q') ?? '';
+  const committeeFilter = searchParams.get('committee') ?? 'all';
+  const dayFilter = searchParams.get('day') ?? 'all';
+  const formatFilter = searchParams.get('format') ?? 'all';
+  const presubOnly = searchParams.get('presub') === '1';
+
+  const [searchInput, setSearchInput] = useState(urlQuery);
+
+  const updateParam = (key: string, value: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (!value || value === 'all' || value === '0') {
+      next.delete(key);
+    } else {
+      next.set(key, value);
+    }
+    setSearchParams(next, { replace: true });
+  };
+
+  useEffect(() => {
+    if (searchInput === urlQuery) return;
+    const id = window.setTimeout(() => {
+      const next = new URLSearchParams(searchParams);
+      if (!searchInput.trim()) {
+        next.delete('q');
+      } else {
+        next.set('q', searchInput);
+      }
+      setSearchParams(next, { replace: true });
+    }, 200);
+    return () => window.clearTimeout(id);
+  }, [searchInput, searchParams, setSearchParams, urlQuery]);
+
+  const resetFilters = () => {
+    setSearchInput('');
+    setSearchParams({}, { replace: true });
+  };
+
+  const filteredEvents = useMemo(() => {
+    const needle = searchInput.trim().toLowerCase();
+    return events.filter((evt) => {
+      if (committeeFilter !== 'all' && evt.committeeId !== committeeFilter) return false;
+      if (dayFilter !== 'all' && evt.day !== dayFilter) return false;
+      if (formatFilter !== 'all' && evt.format !== formatFilter) return false;
+      if (presubOnly && !evt.preSub) return false;
+
+      if (needle) {
+        const hay = `${evt.title} ${evt.subtitle ?? ''} ${evt.description} ${evt.venue} ${evt.coordinatorName}`.toLowerCase();
+        if (!hay.includes(needle)) return false;
+      }
+      return true;
+    });
+  }, [committeeFilter, dayFilter, formatFilter, presubOnly, searchInput]);
+
+  const hasActiveFilters =
+    Boolean(searchInput) ||
+    committeeFilter !== 'all' ||
+    dayFilter !== 'all' ||
+    formatFilter !== 'all' ||
+    presubOnly;
+
+  return (
+    <PageReveal>
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
+        <div className="border-b border-parchment-hairline pb-6">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
+            Model Vismayam 2027 · Directory
+          </p>
+          <h1 className="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl">
+            All Competitions ({events.length})
+          </h1>
+          <p className="mt-2 max-w-prose text-sm text-navy/80">
+            Filter by committee, festival day, Solo/Team format, or pre-submission requirements. Every filter updates the shareable URL.
+          </p>
+        </div>
+
+        {/* Filter Bar */}
+        <section
+          aria-label="Filter events"
+          className="mt-6 space-y-4 rounded-2xl border border-parchment-hairline bg-parchment-elevated p-4 shadow-sm sm:p-5"
+        >
+          <div className="grid gap-3 md:grid-cols-12">
+            <div className="relative md:col-span-5">
+              <label htmlFor="event-search" className="sr-only">
+                Search competitions by name, venue, or coordinator
+              </label>
+              <Search
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-text"
+                aria-hidden="true"
+              />
+              <input
+                id="event-search"
+                name="q"
+                type="search"
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                autoComplete="off"
+                enterKeyHint="search"
+                placeholder="Search event, venue, or coordinator..."
+                className="min-h-[44px] w-full rounded-xl border border-parchment-hairline bg-parchment py-2 pl-10 pr-11 text-sm text-navy placeholder:text-navy/60 focus:border-gold focus:outline-none"
+              />
+              {searchInput && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchInput('');
+                    updateParam('q', '');
+                  }}
+                  aria-label="Clear search query"
+                  className="absolute right-1 top-1/2 inline-flex min-h-[40px] min-w-[40px] -translate-y-1/2 items-center justify-center rounded-lg text-navy/70 hover:bg-parchment-subtle hover:text-navy"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+
+            <div className="md:col-span-4">
+              <label htmlFor="committee-filter" className="sr-only">
+                Filter by committee
+              </label>
+              <select
+                id="committee-filter"
+                name="committee"
+                value={committeeFilter}
+                onChange={(e) => updateParam('committee', e.target.value)}
+                className="min-h-[44px] w-full rounded-xl border border-parchment-hairline bg-parchment px-3.5 py-2 text-sm font-medium text-navy focus:border-gold focus:outline-none"
+              >
+                <option value="all">All Committees ({committees.length})</option>
+                {committees.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                    {c.status === 'coming_soon' ? ' (Coming Soon)' : ''}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 md:col-span-3 md:justify-end">
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-terracotta/40 bg-terracotta-soft px-3.5 py-2 text-xs font-semibold text-terracotta hover:bg-terracotta/15"
+                >
+                  <FilterX className="h-4 w-4" aria-hidden="true" />
+                  Reset
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Filter Chips */}
+          <div className="flex flex-wrap items-center gap-2">
+            {(['all', 'Day 1', 'Day 2'] as const).map((day) => (
+              <button
+                key={day}
+                type="button"
+                onClick={() => updateParam('day', day)}
+                className={`min-h-[44px] rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                  dayFilter === day
+                    ? 'border-navy bg-navy text-parchment-elevated'
+                    : 'border-parchment-hairline bg-parchment text-navy hover:border-gold'
+                }`}
+              >
+                {day === 'all' ? 'All Days' : day}
+              </button>
+            ))}
+
+            <span className="mx-1 hidden h-4 w-px bg-parchment-hairline sm:inline-block" aria-hidden="true" />
+
+            {(['all', 'Solo', 'Team'] as const).map((fmt) => (
+              <button
+                key={fmt}
+                type="button"
+                onClick={() => updateParam('format', fmt)}
+                className={`min-h-[44px] rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                  formatFilter === fmt
+                    ? 'border-navy bg-navy text-parchment-elevated'
+                    : 'border-parchment-hairline bg-parchment text-navy hover:border-gold'
+                }`}
+              >
+                {fmt === 'all' ? 'Solo & Team' : fmt}
+              </button>
+            ))}
+
+            <span className="mx-1 hidden h-4 w-px bg-parchment-hairline sm:inline-block" aria-hidden="true" />
+
+            <button
+              type="button"
+              onClick={() => updateParam('presub', presubOnly ? '0' : '1')}
+              aria-pressed={presubOnly}
+              className={`min-h-[44px] rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                presubOnly
+                  ? 'border-terracotta bg-terracotta text-parchment-elevated'
+                  : 'border-parchment-hairline bg-parchment text-navy hover:border-terracotta/50'
+              }`}
+            >
+              Pre-Submission Required
+            </button>
+          </div>
+        </section>
+
+        {/* Results Header */}
+        <div className="mt-6 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-gold-text">
+          <p className="tabular-nums" aria-live="polite">
+            Showing {filteredEvents.length} of {events.length} competitions
+          </p>
+        </div>
+
+        {/* Results Grid / Empty State */}
+        {filteredEvents.length === 0 ? (
+          <div className="mt-6 rounded-2xl border border-parchment-hairline bg-parchment-elevated p-10 text-center">
+            <h2 className="font-display text-xl font-bold text-navy">
+              No Matching Competitions Found
+            </h2>
+            <p className="mx-auto mt-2 max-w-md text-sm text-navy/80">
+              Try clearing one of your active filters or switching between Day 1 and Day 2.
+            </p>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-parchment-elevated hover:bg-navy-hover"
+            >
+              Show All Events
+            </button>
+          </div>
+        ) : (
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredEvents.map((evt, idx) => (
+              <StaggerReveal key={evt.id} index={idx}>
+                <EventCard
+                  event={evt}
+                  headingLevel="h2"
+                  isSaved={isSaved(evt.id)}
+                  hasClash={clashingIds.has(evt.id)}
+                  onToggleSave={toggleEvent}
+                />
+              </StaggerReveal>
+            ))}
+          </div>
+        )}
+      </main>
+    </PageReveal>
+  );
+}
