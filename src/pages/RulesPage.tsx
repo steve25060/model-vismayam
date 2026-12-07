@@ -77,14 +77,19 @@ export function RulesPage() {
 
           <ol className="mt-6 space-y-3">
             {GENERAL_RULES.map((rule, idx) => (
-              <StaggerReveal key={rule} index={idx}>
-                <li className="flex items-start gap-3 rounded-xl border border-parchment-hairline/80 bg-parchment p-4 text-sm leading-relaxed text-navy/90 transition-colors hover:border-gold">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-xs font-bold text-parchment-elevated tabular-nums">
-                    {idx + 1}
-                  </span>
-                  <span className="pt-0.5">{rule}</span>
-                </li>
-              </StaggerReveal>
+              <li key={`${idx}-${rule.slice(0, 24)}`}>
+                <StaggerReveal index={idx}>
+                  <div className="flex items-start gap-3 rounded-xl border border-parchment-hairline/80 bg-parchment p-4 text-sm leading-relaxed text-navy/90 transition-colors hover:border-gold">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-xs font-bold text-parchment-elevated tabular-nums"
+                    >
+                      {idx + 1}
+                    </span>
+                    <span className="pt-0.5">{rule}</span>
+                  </div>
+                </StaggerReveal>
+              </li>
             ))}
           </ol>
 

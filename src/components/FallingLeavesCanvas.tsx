@@ -129,6 +129,16 @@ export function FallingLeavesCanvas({ variant = 'hero' }: { variant?: 'hero' | '
     const count = isAmbient ? (width >= 768 ? 16 : 8) : width >= 768 ? 28 : 14;
     const leaves: LeafParticle[] = Array.from({ length: count }, () => spawnLeaf(true));
 
+    let rectLeft = 0;
+    let rectTop = 0;
+    const updateCachedRect = () => {
+      if (isAmbient || !canvas) return;
+      const r = canvas.getBoundingClientRect();
+      rectLeft = r.left;
+      rectTop = r.top;
+    };
+    updateCachedRect();
+
     const onResize = () => {
       if (!canvas) return;
       width = canvas.offsetWidth;
@@ -137,17 +147,14 @@ export function FallingLeavesCanvas({ variant = 'hero' }: { variant?: 'hero' | '
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      updateCachedRect();
     };
     window.addEventListener('resize', onResize, { passive: true });
+    if (!isAmbient) {
+      window.addEventListener('scroll', updateCachedRect, { passive: true });
+    }
 
     let isInView = true;
-    const visObserver = new IntersectionObserver(
-      (entries) => {
-        isInView = entries[0]?.isIntersecting ?? true;
-      },
-      { threshold: 0.02 },
-    );
-    visObserver.observe(canvas);
 
     // Interactive Wind Field: pointer movement or mobile touch gently swirls nearby leaves
     const windPoint = { x: -9999, y: -9999, vx: 0, vy: 0, energy: 0 };
@@ -188,6 +195,9 @@ export function FallingLeavesCanvas({ variant = 'hero' }: { variant?: 'hero' | '
     let lastTime = performance.now();
 
     const frame = (now: number) => {
+      rafId = 0;
+      if (document.hidden || !isInView) return;
+
       if (isAmbient && now - lastTime < 32) {
         rafId = window.requestAnimationFrame(frame);
         return;
@@ -198,57 +208,79 @@ export function FallingLeavesCanvas({ variant = 'hero' }: { variant?: 'hero' | '
         windPoint.energy = Math.max(0, windPoint.energy - dt * 2.2);
       }
 
-      if (!document.hidden && isInView) {
-        ctx.clearRect(0, 0, width, height);
-        const t = now * 0.001;
-        const rect = isAmbient ? null : canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, width, height);
+      const t = now * 0.001;
 
-        for (let i = 0; i < leaves.length; i += 1) {
-          const leaf = leaves[i];
-          const wind = Math.sin(t * leaf.swayFreq + leaf.phase) * leaf.swayAmp;
+      for (let i = 0; i < leaves.length; i += 1) {
+        const leaf = leaves[i];
+        const wind = Math.sin(t * leaf.swayFreq + leaf.phase) * leaf.swayAmp;
 
-          let gustX = 0;
-          let gustY = 0;
-          if (windPoint.energy > 0.04) {
-            const localPx = rect ? windPoint.x - rect.left : windPoint.x;
-            const localPy = rect ? windPoint.y - rect.top : windPoint.y;
-            const dx = leaf.x - localPx;
-            const dy = leaf.y - localPy;
-            const distSq = dx * dx + dy * dy;
-            if (distSq < 18000 && distSq > 4) {
-              const dist = Math.sqrt(distSq);
-              const force = (1 - dist / 134) * windPoint.energy;
-              gustX = ((dx / dist) * 145 + windPoint.vx * 3.5) * force;
-              gustY = ((dy / dist) * 105 + windPoint.vy * 3.5) * force;
-              leaf.vr += (dx > 0 ? 0.6 : -0.6) * force * dt;
-            }
+        let gustX = 0;
+        let gustY = 0;
+        if (windPoint.energy > 0.04) {
+          const localPx = isAmbient ? windPoint.x : windPoint.x - rectLeft;
+          const localPy = isAmbient ? windPoint.y : windPoint.y - rectTop;
+          const dx = leaf.x - localPx;
+          const dy = leaf.y - localPy;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 18000 && distSq > 4) {
+            const dist = Math.sqrt(distSq);
+            const force = (1 - dist / 134) * windPoint.energy;
+            gustX = ((dx / dist) * 145 + windPoint.vx * 3.5) * force;
+            gustY = ((dy / dist) * 105 + windPoint.vy * 3.5) * force;
+            leaf.vr += (dx > 0 ? 0.6 : -0.6) * force * dt;
           }
-
-          leaf.x += (leaf.vx + wind + gustX) * dt;
-          leaf.y += (leaf.vy + gustY) * dt;
-          leaf.rotation += leaf.vr * dt;
-          leaf.tiltPhase += leaf.tiltSpeed * dt;
-
-          if (leaf.y > height + 28) {
-            leaves[i] = spawnLeaf(false);
-          } else if (leaf.x < -30) {
-            leaf.x = width + 20;
-          } else if (leaf.x > width + 30) {
-            leaf.x = -20;
-          }
-
-          drawBotanicalLeaf(ctx, leaf);
         }
+
+        leaf.x += (leaf.vx + wind + gustX) * dt;
+        leaf.y += (leaf.vy + gustY) * dt;
+        leaf.rotation += leaf.vr * dt;
+        leaf.tiltPhase += leaf.tiltSpeed * dt;
+
+        if (leaf.y > height + 28) {
+          leaves[i] = spawnLeaf(false);
+        } else if (leaf.x < -30) {
+          leaf.x = width + 20;
+        } else if (leaf.x > width + 30) {
+          leaf.x = -20;
+        }
+
+        drawBotanicalLeaf(ctx, leaf);
       }
 
       rafId = window.requestAnimationFrame(frame);
     };
 
-    rafId = window.requestAnimationFrame(frame);
+    const syncPlayback = () => {
+      if (!document.hidden && isInView) {
+        if (!rafId) {
+          lastTime = performance.now();
+          rafId = window.requestAnimationFrame(frame);
+        }
+      } else if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const visObserver = new IntersectionObserver(
+      (entries) => {
+        isInView = entries[0]?.isIntersecting ?? true;
+        if (isInView) updateCachedRect();
+        syncPlayback();
+      },
+      { threshold: 0.02 },
+    );
+    visObserver.observe(canvas);
+    document.addEventListener('visibilitychange', syncPlayback);
+
+    syncPlayback();
     return () => {
-      window.cancelAnimationFrame(rafId);
+      if (rafId) window.cancelAnimationFrame(rafId);
       visObserver.disconnect();
+      document.removeEventListener('visibilitychange', syncPlayback);
       window.removeEventListener('resize', onResize);
+      if (!isAmbient) window.removeEventListener('scroll', updateCachedRect);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
     };

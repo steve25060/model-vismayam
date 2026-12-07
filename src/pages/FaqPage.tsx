@@ -179,11 +179,12 @@ export function FaqPage() {
             />
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter FAQs by category">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
+                aria-pressed={category === cat}
                 onClick={() => setCategory(cat)}
                 className={`min-h-[44px] rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                   category === cat
@@ -197,8 +198,15 @@ export function FaqPage() {
           </div>
         </section>
 
+        <p
+          aria-live="polite"
+          className="mt-5 font-mono text-xs font-semibold uppercase tracking-wider text-gold-text tabular-nums"
+        >
+          Showing {filteredFaqs.length} of {FAQ_ITEMS.length} FAQs
+        </p>
+
         {/* Accordion List */}
-        <section aria-label="Questions and answers" className="mt-6 space-y-3">
+        <section aria-label="Questions and answers" className="mt-3 space-y-3">
           {filteredFaqs.length === 0 ? (
             <div className="rounded-2xl border border-parchment-hairline bg-parchment-card p-8 text-center">
               <p className="font-display text-lg font-bold text-navy">No matching FAQ found</p>
@@ -224,37 +232,36 @@ export function FaqPage() {
                   key={item.id}
                   className="rounded-2xl border border-parchment-hairline bg-parchment-card shadow-sm transition-colors hover:border-gold"
                 >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={`faq-panel-${item.id}`}
-                    onClick={() => toggleItem(item.id)}
-                    className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left"
-                  >
-                    <div className="min-w-0">
-                      <span className="block font-mono text-[11px] font-bold uppercase tracking-wider text-gold-text">
-                        {item.category}
-                      </span>
-                      <h2 className="mt-0.5 font-display text-base font-bold leading-snug text-navy sm:text-lg">
-                        {item.question}
-                      </h2>
-                    </div>
-                    <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-navy transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-terracotta' : ''
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-
-                  {isOpen && (
-                    <div
-                      id={`faq-panel-${item.id}`}
-                      className="border-t border-parchment-hairline/70 px-5 pb-5 pt-3.5 text-sm leading-relaxed text-navy-ink/90"
+                  <h2 className="font-display text-base font-bold leading-snug text-navy sm:text-lg">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-panel-${item.id}`}
+                      onClick={() => toggleItem(item.id)}
+                      className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left"
                     >
-                      {item.answer}
-                    </div>
-                  )}
+                      <span className="min-w-0">
+                        <span className="block font-mono text-[11px] font-bold uppercase tracking-wider text-gold-text">
+                          {item.category}
+                        </span>
+                        <span className="mt-0.5 block">{item.question}</span>
+                      </span>
+                      <ChevronDown
+                        className={`h-5 w-5 shrink-0 text-navy transition-transform duration-200 ${
+                          isOpen ? 'rotate-180 text-terracotta' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </h2>
+
+                  <div
+                    id={`faq-panel-${item.id}`}
+                    hidden={!isOpen}
+                    className="border-t border-parchment-hairline/70 px-5 pb-5 pt-3.5 text-sm leading-relaxed text-navy-ink/90"
+                  >
+                    {item.answer}
+                  </div>
                 </article>
               );
             })

@@ -6,7 +6,7 @@ Official web platform for **Model Vismayam 2027** (*Vismayam वलय — The W
 
 - **Framework:** React 19 + TypeScript (strict) + Vite + Tailwind CSS
 - **Routing:** React Router (`/` 6-chapter scroll portal + 11 functional routes + `*` fallback)
-- **Motion:** GSAP (`ScrollTrigger` + `matchMedia`) + Lenis smooth scroll + Canvas 2D golden dust motes
+- **Motion:** GSAP (`ScrollTrigger` + `matchMedia`) + native scroll sync + Canvas 2D golden dust & botanical leaves
 - **Offline PWA:** `vite-plugin-pwa` (`registerType: 'autoUpdate'`) precaching app shell, layered artwork, and competition schedules
 
 ## Data Pipeline (`scripts/sync-sheet.ts`)

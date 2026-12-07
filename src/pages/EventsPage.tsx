@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { FilterX, Search, X } from 'lucide-react';
 import { EventCard } from '../components/EventCard';
@@ -6,18 +6,30 @@ import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
 import { committees, events } from '../data/festData';
 import { useSavedSchedule } from '../hooks/useSavedSchedule';
 
+const VALID_COMMITTEE_IDS = new Set(committees.map((c) => c.id));
+
 export function EventsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { isSaved, toggleEvent, clashingIds } = useSavedSchedule();
 
   const urlQuery = searchParams.get('q') ?? '';
-  const committeeFilter = searchParams.get('committee') ?? 'all';
+  const rawCommitteeFilter = searchParams.get('committee') ?? 'all';
+  const committeeFilter = VALID_COMMITTEE_IDS.has(rawCommitteeFilter) ? rawCommitteeFilter : 'all';
   const dayFilter = searchParams.get('day') ?? 'all';
   const formatFilter = searchParams.get('format') ?? 'all';
   const presubOnly = searchParams.get('presub') === '1';
 
   const [searchInput, setSearchInput] = useState(urlQuery);
   const [hasFiltered, setHasFiltered] = useState(false);
+  const lastPushedQueryRef = useRef(urlQuery);
+
+  // Sync local searchInput cleanly when URL changes externally (e.g. Back/Forward or Nav link)
+  useEffect(() => {
+    if (urlQuery !== lastPushedQueryRef.current) {
+      lastPushedQueryRef.current = urlQuery;
+      setSearchInput(urlQuery);
+    }
+  }, [urlQuery]);
 
   const updateParam = (key: string, value: string) => {
     setHasFiltered(true);
@@ -31,13 +43,16 @@ export function EventsPage() {
   };
 
   useEffect(() => {
-    if (searchInput === urlQuery) return;
+    const trimmed = searchInput.trim();
+    if (trimmed === urlQuery.trim()) return;
     const id = window.setTimeout(() => {
       const next = new URLSearchParams(searchParams);
-      if (!searchInput.trim()) {
+      if (!trimmed) {
         next.delete('q');
+        lastPushedQueryRef.current = '';
       } else {
-        next.set('q', searchInput);
+        next.set('q', trimmed);
+        lastPushedQueryRef.current = trimmed;
       }
       setSearchParams(next, { replace: true });
     }, 200);
@@ -46,9 +61,18 @@ export function EventsPage() {
 
   const resetFilters = () => {
     setHasFiltered(true);
+    lastPushedQueryRef.current = '';
     setSearchInput('');
     setSearchParams({}, { replace: true });
   };
+
+  const eventCountByCommittee = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const evt of events) {
+      counts[evt.committeeId] = (counts[evt.committeeId] ?? 0) + 1;
+    }
+    return counts;
+  }, []);
 
   const filteredEvents = useMemo(() => {
     const needle = searchInput.trim().toLowerCase();
@@ -67,7 +91,7 @@ export function EventsPage() {
   }, [committeeFilter, dayFilter, formatFilter, presubOnly, searchInput]);
 
   const hasActiveFilters =
-    Boolean(searchInput) ||
+    Boolean(searchInput.trim()) ||
     committeeFilter !== 'all' ||
     dayFilter !== 'all' ||
     formatFilter !== 'all' ||
@@ -114,12 +138,13 @@ export function EventsPage() {
                 autoComplete="off"
                 enterKeyHint="search"
                 placeholder="Search event, venue, or coordinator..."
-                className="min-h-[44px] w-full rounded-xl border border-parchment-hairline bg-parchment-elevated py-2 pl-10 pr-11 text-sm text-navy placeholder:text-navy/60 focus:border-gold focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-parchment-hairline bg-parchment-elevated py-2 pl-10 pr-11 text-sm text-navy placeholder:text-navy/60 focus:border-gold focus:outline-none [&::-webkit-search-cancel-button]:hidden"
               />
               {searchInput && (
                 <button
                   type="button"
                   onClick={() => {
+                    lastPushedQueryRef.current = '';
                     setSearchInput('');
                     updateParam('q', '');
                   }}
@@ -145,7 +170,7 @@ export function EventsPage() {
                 <option value="all">All Committees ({committees.length})</option>
                 {committees.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.name} ({events.filter((e) => e.committeeId === c.id).length})
+                    {c.name} ({eventCountByCommittee[c.id] ?? 0})
                   </option>
                 ))}
               </select>
@@ -173,6 +198,7 @@ export function EventsPage() {
                   <button
                     key={day}
                     type="button"
+                    aria-pressed={dayFilter === day}
                     onClick={() => updateParam('day', day)}
                     className={`min-h-[44px] rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                       dayFilter === day
@@ -191,6 +217,7 @@ export function EventsPage() {
               <button
                 key={fmt}
                 type="button"
+                aria-pressed={formatFilter === fmt}
                 onClick={() => updateParam('format', fmt)}
                 className={`min-h-[44px] rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                   formatFilter === fmt

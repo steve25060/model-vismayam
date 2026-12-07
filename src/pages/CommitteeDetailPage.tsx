@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Clock, Phone, QrCode } from 'lucide-react';
 import { EventCard } from '../components/EventCard';
 import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
-import { getCommitteeBySlug, getEventsByCommittee } from '../data/festData';
+import { committees, getCommitteeBySlug, getEventsByCommittee } from '../data/festData';
 import { useSavedSchedule } from '../hooks/useSavedSchedule';
 import { renderMultilingualText } from '../lib/textFormat';
 import { toTelHref } from '../utils/clashChecker';
@@ -30,6 +30,7 @@ export function CommitteeDetailPage() {
   }
 
   const committeeEvents = getEventsByCommittee(committee.id);
+  const leadTelHref = committee.leadPhone ? toTelHref(committee.leadPhone) : '';
 
   return (
     <PageReveal>
@@ -39,7 +40,7 @@ export function CommitteeDetailPage() {
           className="mb-6 inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm font-semibold text-gold-text hover:text-navy"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          All 14 Committees
+          All {committees.length} Committees
         </Link>
 
       <section className="rounded-3xl border border-parchment-hairline bg-parchment-card p-6 shadow-parchment sm:p-8">
@@ -69,13 +70,15 @@ export function CommitteeDetailPage() {
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-parchment-hairline pt-5 text-sm">
-          <a
-            href={toTelHref(committee.leadPhone)}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-4 py-2 font-semibold text-parchment-elevated hover:bg-navy-hover"
-          >
-            <Phone className="h-4 w-4" aria-hidden="true" />
-            Lead: {committee.leadName} ({committee.leadPhone})
-          </a>
+          {leadTelHref && (
+            <a
+              href={leadTelHref}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-4 py-2 font-semibold text-parchment-elevated hover:bg-navy-hover"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              Lead: {committee.leadName} ({committee.leadPhone})
+            </a>
+          )}
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-navy/70">
             <QrCode className="h-4 w-4 text-gold-text" aria-hidden="true" />
             Shareable QR Micro-Site: <code>/committees/{committee.slug}</code>
@@ -95,7 +98,7 @@ export function CommitteeDetailPage() {
               Events Dropping Soon
             </h3>
             <p className="mx-auto mt-2 max-w-md text-sm text-navy/80">
-              {committee.name} is finalizing its 2027 problem statements, timings, and registration links. Check back shortly or explore other live committees!
+              {renderMultilingualText(committee.name)} is finalizing its 2027 problem statements, timings, and registration links. Check back shortly or explore other live committees!
             </p>
             <Link
               to="/events"

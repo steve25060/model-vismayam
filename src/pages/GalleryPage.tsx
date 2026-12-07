@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -358,6 +358,9 @@ const RECAP_2027_VAULTS = [
 export function GalleryPage() {
   const [selectedCategory, setSelectedCategory] = useState<GalleryCategory>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<GalleryCategory, number> = {
@@ -381,12 +384,33 @@ export function GalleryPage() {
 
   const activePhoto =
     lightboxIndex !== null && filteredPhotos[lightboxIndex] ? filteredPhotos[lightboxIndex] : null;
+  const isLightboxOpen = lightboxIndex !== null;
+
+  const openLightbox = (idx: number, trigger: HTMLButtonElement) => {
+    lastTriggerRef.current = trigger;
+    setLightboxIndex(idx);
+  };
+
+  const closeLightbox = () => {
+    setLightboxIndex(null);
+    window.requestAnimationFrame(() => {
+      lastTriggerRef.current?.focus();
+    });
+  };
 
   useEffect(() => {
-    if (lightboxIndex === null) return;
+    if (!isLightboxOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus();
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setLightboxIndex(null);
+        window.requestAnimationFrame(() => {
+          lastTriggerRef.current?.focus();
+        });
       } else if (e.key === 'ArrowRight') {
         setLightboxIndex((prev) =>
           prev === null ? null : (prev + 1) % filteredPhotos.length,
@@ -395,11 +419,29 @@ export function GalleryPage() {
         setLightboxIndex((prev) =>
           prev === null ? null : (prev - 1 + filteredPhotos.length) % filteredPhotos.length,
         );
+      } else if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
+
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxIndex, filteredPhotos.length]);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isLightboxOpen, filteredPhotos.length]);
 
   const handleCategoryChange = (cat: GalleryCategory) => {
     setSelectedCategory(cat);
@@ -488,21 +530,20 @@ export function GalleryPage() {
               </h2>
             </div>
 
-            <span className="font-mono text-xs font-semibold text-navy/75 tabular-nums">
+            <span aria-live="polite" className="font-mono text-xs font-semibold text-navy/75 tabular-nums">
               Showing {filteredPhotos.length} of {OFFICIAL_ARCHIVE_PHOTOS.length} photos · Click any frame to enlarge
             </span>
           </div>
 
           {/* Instant Category Filters (zero fade washout) */}
-          <div className="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Gallery category filter">
+          <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Gallery category filter">
             {ARCHIVE_CATEGORIES.map((cat) => {
               const active = selectedCategory === cat;
               return (
                 <button
                   key={cat}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   onClick={() => handleCategoryChange(cat)}
                   className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                     active
@@ -532,7 +573,7 @@ export function GalleryPage() {
               >
                 <button
                   type="button"
-                  onClick={() => setLightboxIndex(idx)}
+                  onClick={(e) => openLightbox(idx, e.currentTarget)}
                   aria-label={`Open full view of ${photo.title}`}
                   className="group relative block w-full overflow-hidden bg-parchment-sand text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
@@ -710,10 +751,11 @@ export function GalleryPage() {
             role="dialog"
             aria-modal="true"
             aria-label={activePhoto.title}
-            onClick={() => setLightboxIndex(null)}
+            onClick={closeLightbox}
             className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
           >
             <div
+              ref={dialogRef}
               onClick={(e) => e.stopPropagation()}
               className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-gold/40 bg-navy p-4 text-parchment-elevated shadow-2xl sm:p-6"
             >
@@ -728,8 +770,9 @@ export function GalleryPage() {
                   </h3>
                 </div>
                 <button
+                  ref={closeBtnRef}
                   type="button"
-                  onClick={() => setLightboxIndex(null)}
+                  onClick={closeLightbox}
                   aria-label="Close photo preview"
                   className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >

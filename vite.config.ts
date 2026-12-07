@@ -26,9 +26,15 @@ function spaAndSeoFilesPlugin(baseUrl: string): Plugin {
     },
     closeBundle() {
       const indexHtml = path.join(outDir, 'index.html');
+      const isGhPages = baseUrl === '/model-vismayam/';
       if (fs.existsSync(indexHtml)) {
-        fs.copyFileSync(indexHtml, path.join(outDir, '404.html'));
-        fs.writeFileSync(path.join(outDir, '.nojekyll'), '');
+        if (isGhPages) {
+          fs.copyFileSync(indexHtml, path.join(outDir, '404.html'));
+          fs.writeFileSync(path.join(outDir, '.nojekyll'), '');
+        } else {
+          // Cloudflare Pages uses _redirects (200) for SPA deep links and must not have 404.html
+          fs.writeFileSync(path.join(outDir, '_redirects'), '/* /index.html 200\n', 'utf8');
+        }
       }
 
       const siteOrigin =

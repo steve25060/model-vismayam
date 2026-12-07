@@ -9,9 +9,9 @@ export function CommitteesPage() {
         {/* Interactive Scroll-Drawn Serpentine Snake Showcase across all 14 Committees */}
         <Committees3DShowcase
           committees={committees}
-          eyebrow="14 Departments & Student Forums"
+          eyebrow={`${committees.length} Departments & Student Forums`}
           heading="Committees & Realms"
-          description="Scroll along the golden snake trail connecting all 14 committees and their competitions, or jump to any dedicated micro-site."
+          description={`Scroll along the golden snake trail connecting all ${committees.length} committees and their competitions, or jump to any dedicated micro-site.`}
           headingLevel="h1"
         />
       </main>

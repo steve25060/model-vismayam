@@ -70,7 +70,10 @@ export function findScheduleClashes(savedEvents: FestEvent[]): ClashPair[] {
 
 export function toTelHref(phone: string): string {
   const digits = phone.replace(/[^\d]/g, '').replace(/^0+/, '');
-  return `tel:+91${digits}`;
+  if (!digits) return '';
+  // Strip +91/91 country code only when stored as a full 12-digit number (preserve 10-digit 91xxxxxxxx numbers)
+  const localDigits = digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits;
+  return `tel:+91${localDigits}`;
 }
 
 export function getClashingEventIds(savedEvents: FestEvent[]): Set<string> {

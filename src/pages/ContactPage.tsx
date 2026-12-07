@@ -1,6 +1,7 @@
 import { ExternalLink, GraduationCap, Mail, MapPin, Phone, Train, UserCheck } from 'lucide-react';
 import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
 import { OFFICIAL_BRANDING } from '../lib/branding';
+import { toTelHref } from '../utils/clashChecker';
 
 interface CouncilMember {
   name: string;
@@ -82,14 +83,14 @@ export function ContactPage() {
                   <Phone className="h-4 w-4 shrink-0 text-gold-text" aria-hidden="true" />
                   <span className="inline-flex flex-wrap items-center gap-x-2">
                     <a
-                      href="tel:02517045682157"
+                      href={toTelHref(OFFICIAL_BRANDING.collegePortal.phonePrimary)}
                       className="inline-flex min-h-[44px] items-center font-mono text-xs font-semibold underline hover:text-gold-text"
                     >
                       {OFFICIAL_BRANDING.collegePortal.phonePrimary}
                     </a>
                     <span aria-hidden="true">/</span>
                     <a
-                      href="tel:02517045682158"
+                      href={toTelHref(OFFICIAL_BRANDING.collegePortal.phoneSecondary)}
                       className="inline-flex min-h-[44px] items-center font-mono text-xs font-semibold underline hover:text-gold-text"
                     >
                       {OFFICIAL_BRANDING.collegePortal.phoneSecondary}
@@ -112,7 +113,10 @@ export function ContactPage() {
 
           <StaggerReveal index={1} className="lg:col-span-7">
             <div className="relative h-[360px] overflow-hidden rounded-2xl border border-parchment-hairline bg-parchment-card shadow-parchment">
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-parchment p-6 text-center">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 flex flex-col items-center justify-center bg-parchment p-6 text-center"
+              >
                 <MapPin className="h-7 w-7 text-terracotta" aria-hidden="true" />
                 <p className="mt-2 font-display text-sm font-bold text-navy">
                   {OFFICIAL_BRANDING.address.line1}
@@ -124,6 +128,7 @@ export function ContactPage() {
                   href={OFFICIAL_BRANDING.address.mapsQueryUrl}
                   target="_blank"
                   rel="noreferrer"
+                  tabIndex={-1}
                   className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold bg-parchment-elevated px-4 py-2 text-xs font-semibold text-navy hover:bg-parchment-subtle"
                 >
                   Open External Google Map
@@ -157,7 +162,7 @@ export function ContactPage() {
 
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {FEST_CORE_COUNCIL.map((member, idx) => (
-              <StaggerReveal key={member.name} index={idx + 2}>
+              <StaggerReveal key={`${member.post}-${member.name}`} index={idx + 2}>
                 <article className="flex h-full flex-col justify-between rounded-2xl border border-parchment-hairline bg-parchment-card p-6 shadow-parchment transition-colors hover:border-gold">
                   <div>
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-parchment px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold-text">
@@ -176,6 +181,7 @@ export function ContactPage() {
                   <div className="mt-5 border-t border-parchment-hairline pt-4">
                     <a
                       href={member.telHref}
+                      aria-label={`Call ${member.name}, ${member.post} at ${member.phoneDisplay}`}
                       className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-navy px-4 py-2.5 font-mono text-sm font-semibold text-parchment-elevated tabular-nums transition-transform hover:-translate-y-0.5 hover:bg-navy-hover"
                     >
                       <Phone className="h-4 w-4 text-gold-soft" aria-hidden="true" />

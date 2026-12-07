@@ -8,6 +8,7 @@ export function NotFoundPage() {
     <PageReveal className="flex flex-1 flex-col">
       <main id="main-content" tabIndex={-1} className="mx-auto flex max-w-xl flex-1 flex-col items-center justify-center px-4 py-20 text-center">
         <motion.div
+          aria-hidden="true"
           animate={{ rotate: [0, 12, -10, 0] }}
           transition={{ duration: 7, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
           className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-gold bg-parchment-elevated shadow-parchment"

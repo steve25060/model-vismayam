@@ -54,41 +54,56 @@ export function GoldenDustCanvas({ variant = 'hero' }: { variant?: 'hero' | 'amb
     window.addEventListener('resize', onResize, { passive: true });
 
     let isInView = true;
+
+    const render = (time: number) => {
+      rafId = 0;
+      if (document.hidden || !isInView) return;
+
+      ctx.clearRect(0, 0, width, height);
+      for (const m of motes) {
+        m.x += m.vx + Math.sin(time * 0.001 + m.phase) * 0.12;
+        m.y += m.vy;
+        if (m.y < -8) {
+          m.y = height + 8;
+          m.x = Math.random() * width;
+        }
+        if (m.x < -8) m.x = width + 8;
+        if (m.x > width + 8) m.x = -8;
+
+        const twinkle = 0.65 + 0.35 * Math.sin(time * 0.002 + m.phase);
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(182, 129, 53, ${m.alpha * twinkle})`;
+        ctx.fill();
+      }
+
+      rafId = window.requestAnimationFrame(render);
+    };
+
+    const syncPlayback = () => {
+      if (!document.hidden && isInView) {
+        if (!rafId) rafId = window.requestAnimationFrame(render);
+      } else if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
     const visObserver = new IntersectionObserver(
       (entries) => {
         isInView = entries[0]?.isIntersecting ?? true;
+        syncPlayback();
       },
       { threshold: 0.02 },
     );
     visObserver.observe(canvas);
+    document.addEventListener('visibilitychange', syncPlayback);
 
-    const render = (time: number) => {
-      if (!document.hidden && isInView) {
-        ctx.clearRect(0, 0, width, height);
-        for (const m of motes) {
-          m.x += m.vx + Math.sin(time * 0.001 + m.phase) * 0.12;
-          m.y += m.vy;
-          if (m.y < -8) {
-            m.y = height + 8;
-            m.x = Math.random() * width;
-          }
-          if (m.x < -8) m.x = width + 8;
-          if (m.x > width + 8) m.x = -8;
-
-          const twinkle = 0.65 + 0.35 * Math.sin(time * 0.002 + m.phase);
-          ctx.beginPath();
-          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(182, 129, 53, ${m.alpha * twinkle})`;
-          ctx.fill();
-        }
-      }
-      rafId = window.requestAnimationFrame(render);
-    };
-
-    rafId = window.requestAnimationFrame(render);
+    syncPlayback();
     return () => {
-      window.cancelAnimationFrame(rafId);
+      if (rafId) window.cancelAnimationFrame(rafId);
       visObserver.disconnect();
+      document.removeEventListener('visibilitychange', syncPlayback);
       window.removeEventListener('resize', onResize);
     };
   }, [variant]);

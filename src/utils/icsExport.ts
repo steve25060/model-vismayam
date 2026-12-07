@@ -1,3 +1,4 @@
+import { OFFICIAL_BRANDING } from '../lib/branding';
 import type { FestEvent } from '../types/fest';
 import { hasScheduledSlot } from './clashChecker';
 
@@ -29,6 +30,16 @@ export function buildIcsCalendar(events: FestEvent[]): string {
     'METHOD:PUBLISH',
     'X-WR-CALNAME:Model Vismayam 2027 — My Schedule',
     'X-WR-TIMEZONE:Asia/Kolkata',
+    'BEGIN:VTIMEZONE',
+    'TZID:Asia/Kolkata',
+    'X-LIC-LOCATION:Asia/Kolkata',
+    'BEGIN:STANDARD',
+    'TZOFFSETFROM:+0530',
+    'TZOFFSETTO:+0530',
+    'TZNAME:IST',
+    'DTSTART:19700101T000000',
+    'END:STANDARD',
+    'END:VTIMEZONE',
   ];
 
   for (const evt of events) {
@@ -40,7 +51,7 @@ export function buildIcsCalendar(events: FestEvent[]): string {
       evt.subtitle || evt.description,
       `Format: ${evt.format} (${evt.teamSize}) · Entry Fee: ${feeText}`,
       `Coordinator: ${evt.coordinatorName} (+91 ${evt.coordinatorPhone})`,
-      `Details: https://vismayam.model-college.edu.in/events/${evt.slug}`,
+      `Details: ${OFFICIAL_BRANDING.socials.website}/events/${evt.slug}`,
     ].join('\n');
 
     lines.push(

@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
@@ -30,6 +30,15 @@ export function EventDetailPage() {
   const [activeTab, setActiveTab] = useState<DetailTab>('about');
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'blocked'>('idle');
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const { isSaved, toggleEvent, savedEvents } = useSavedSchedule();
 
@@ -54,19 +63,29 @@ export function EventDetailPage() {
   const saved = isSaved(event.id);
   const potentialClashes = savedEvents.filter((other) => eventsOverlap(event, other));
 
+  const scheduleResetCopyStatus = (delayMs: number) => {
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      copyTimerRef.current = null;
+      setCopyStatus('idle');
+    }, delayMs);
+  };
+
   const handleCopyShareLink = async () => {
     const shareUrl = window.location.href;
     try {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(shareUrl);
         setCopyStatus('copied');
-        window.setTimeout(() => setCopyStatus('idle'), 2600);
+        scheduleResetCopyStatus(2600);
         return;
       }
       throw new Error('Clipboard API unavailable');
     } catch {
+      const temp = document.createElement('textarea');
       try {
-        const temp = document.createElement('textarea');
         temp.value = shareUrl;
         temp.setAttribute('readonly', '');
         temp.style.position = 'fixed';
@@ -74,25 +93,32 @@ export function EventDetailPage() {
         document.body.appendChild(temp);
         temp.select();
         const ok = document.execCommand('copy');
-        temp.remove();
         setCopyStatus(ok ? 'copied' : 'blocked');
       } catch {
         setCopyStatus('blocked');
+      } finally {
+        temp.remove();
       }
-      window.setTimeout(() => setCopyStatus('idle'), 3000);
+      scheduleResetCopyStatus(3000);
     }
   };
 
-  const faqs = event.faqs ?? [
-    {
-      q: 'Is valid college ID proof mandatory at check-in?',
-      a: 'Yes. Per official fest rules, upload and carry your current academic year college ID card or fee receipt.',
-    },
-    {
-      q: 'Can timings be adjusted if I register for another overlapping event?',
-      a: 'No. Organizers cannot adjust schedules on event day. Check your personal timetable on the /schedule Clash Checker before registering.',
-    },
-  ];
+  const faqs =
+    event.faqs && event.faqs.length > 0
+      ? event.faqs
+      : [
+          {
+            q: 'Is valid college ID proof mandatory at check-in?',
+            a: 'Yes. Per official fest rules, upload and carry your current academic year college ID card or fee receipt.',
+          },
+          {
+            q: 'Can timings be adjusted if I register for another overlapping event?',
+            a: 'No. Organizers cannot adjust schedules on event day. Check your personal timetable on the /schedule Clash Checker before registering.',
+          },
+        ];
+
+  const totalRounds = event.rounds?.length ?? event.roundsCount ?? 1;
+  const coordinatorTelHref = toTelHref(event.coordinatorPhone);
 
   const tabs: { id: DetailTab; label: string }[] = [
     { id: 'about', label: 'About' },
@@ -129,29 +155,37 @@ export function EventDetailPage() {
             Back to All Competitions
           </Link>
 
-          <button
-            type="button"
-            onClick={handleCopyShareLink}
-            aria-live="polite"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-parchment-hairline bg-parchment-elevated px-3.5 py-2 text-xs font-semibold text-navy hover:border-gold"
-          >
-            {copyStatus === 'copied' ? (
-              <>
-                <Check className="h-4 w-4 text-sage" aria-hidden="true" />
-                Share Link Copied
-              </>
-            ) : copyStatus === 'blocked' ? (
-              <>
-                <Share2 className="h-4 w-4 text-terracotta" aria-hidden="true" />
-                Copy URL from Address Bar
-              </>
-            ) : (
-              <>
-                <Share2 className="h-4 w-4 text-gold-text" aria-hidden="true" />
-                Copy Share Link
-              </>
-            )}
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopyShareLink}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-parchment-hairline bg-parchment-elevated px-3.5 py-2 text-xs font-semibold text-navy hover:border-gold"
+            >
+              {copyStatus === 'copied' ? (
+                <>
+                  <Check className="h-4 w-4 text-sage" aria-hidden="true" />
+                  Share Link Copied
+                </>
+              ) : copyStatus === 'blocked' ? (
+                <>
+                  <Share2 className="h-4 w-4 text-terracotta" aria-hidden="true" />
+                  Copy URL from Address Bar
+                </>
+              ) : (
+                <>
+                  <Share2 className="h-4 w-4 text-gold-text" aria-hidden="true" />
+                  Copy Share Link
+                </>
+              )}
+            </button>
+            <span role="status" aria-live="polite" className="sr-only">
+              {copyStatus === 'copied'
+                ? 'Competition share link copied to clipboard.'
+                : copyStatus === 'blocked'
+                  ? 'Clipboard access blocked. Copy the URL from your browser address bar.'
+                  : ''}
+            </span>
+          </div>
         </div>
 
         {/* Header Card */}
@@ -254,9 +288,12 @@ export function EventDetailPage() {
                 </p>
                 <p className="mt-0.5 text-xs text-navy/85">
                   Conflicts with:{' '}
-                  {potentialClashes
-                    .map((c) => `${c.title} (${formatTime12h(c.startTime)}–${formatTime12h(c.endTime)})`)
-                    .join(', ')}
+                  {potentialClashes.map((c, idx) => (
+                    <span key={c.id}>
+                      {idx > 0 ? ', ' : ''}
+                      {renderMultilingualText(c.title)} ({formatTime12h(c.startTime)}–{formatTime12h(c.endTime)})
+                    </span>
+                  ))}
                   .
                 </p>
               </div>
@@ -365,148 +402,168 @@ export function EventDetailPage() {
           </div>
 
           <div className="mt-6">
-            <motion.div
-              key={activeTab}
-              id={`panel-${activeTab}`}
+            <div
+              id="panel-about"
               role="tabpanel"
-              aria-labelledby={`tab-${activeTab}`}
+              aria-labelledby="tab-about"
               tabIndex={0}
-              initial={{ opacity: 0.72, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.14, ease: 'easeOut' }}
+              hidden={activeTab !== 'about'}
+              className="space-y-4"
             >
-                {activeTab === 'about' && (
-                  <div className="space-y-4">
-                    <h2 className="font-display text-xl font-bold text-navy">About This Competition</h2>
-                    <p className="max-w-prose leading-relaxed text-navy/85">{event.description}</p>
-                    {event.topics && event.topics.length > 0 && (
-                      <div className="rounded-2xl border border-parchment-hairline bg-parchment p-5">
-                        <h3 className="font-display text-sm font-bold uppercase tracking-wider text-gold-text">
-                          Themes / Topics
-                        </h3>
-                        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-navy/90">
-                          {event.topics.map((topic) => (
-                            <li key={topic}>{topic}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {activeTab === 'rules' && (
-                  <div>
-                    <h2 className="font-display text-xl font-bold text-navy">
-                      Official Rules &amp; Guidelines
-                    </h2>
-                    <ol className="mt-4 space-y-2.5 text-sm leading-relaxed text-navy/90">
-                      {event.rules.map((rule, idx) => (
-                        <li
-                          key={rule}
-                          className="flex items-start gap-3 rounded-xl border border-parchment-hairline/70 bg-parchment p-3.5"
-                        >
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy text-xs font-bold text-parchment-elevated tabular-nums">
-                            {idx + 1}
-                          </span>
-                          <span>{rule}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                )}
-
-                {activeTab === 'timeline' && (
-                  <div className="space-y-4">
-                    <h2 className="font-display text-xl font-bold text-navy">Rounds &amp; Timeline</h2>
-                    <p className="text-sm text-navy/85">
-                      {hasScheduledSlot(event) ? (
-                        <>
-                          Reporting time is <strong>30 minutes prior</strong> to the slot start ({event.day},{' '}
-                          {formatTime12h(event.startTime)} – {formatTime12h(event.endTime)}) at{' '}
-                          <strong>{event.venue ?? 'Venue TBA'}</strong>.
-                        </>
-                      ) : (
-                        <>
-                          Reporting is <strong>30 minutes prior</strong> to the scheduled round. Exact timings and room allocations for this{' '}
-                          <strong>{event.roundsCount ?? event.rounds?.length ?? 1}-round</strong> event will be published shortly.
-                        </>
-                      )}
-                    </p>
-                    <div className="space-y-3">
-                      {(event.rounds ?? ['Single Championship Round']).map((round, idx) => (
-                        <div
-                          key={round}
-                          className="flex items-center gap-3 rounded-xl border border-parchment-hairline bg-parchment px-4 py-3"
-                        >
-                          <span className="rounded-md bg-gold/20 px-2.5 py-1 font-display text-xs font-bold text-gold-text tabular-nums">
-                            Stage {idx + 1}
-                          </span>
-                          <span className="text-sm font-semibold text-navy">{round}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {activeTab === 'faqs' && (
-                  <div className="space-y-3">
-                    <h2 className="font-display text-xl font-bold text-navy">
-                      Frequently Asked Questions
-                    </h2>
-                    {faqs.map((faq) => (
-                      <div
-                        key={faq.q}
-                        className="rounded-xl border border-parchment-hairline bg-parchment p-4"
-                      >
-                        <h3 className="font-semibold text-navy">{faq.q}</h3>
-                        <p className="mt-1.5 text-sm text-navy/80">{faq.a}</p>
-                      </div>
+              <h2 className="font-display text-xl font-bold text-navy">About This Competition</h2>
+              <p className="max-w-prose leading-relaxed text-navy/85">{event.description}</p>
+              {event.topics && event.topics.length > 0 && (
+                <div className="rounded-2xl border border-parchment-hairline bg-parchment p-5">
+                  <h3 className="font-display text-sm font-bold uppercase tracking-wider text-gold-text">
+                    Themes / Topics
+                  </h3>
+                  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-navy/90">
+                    {event.topics.map((topic, idx) => (
+                      <li key={`${idx}-${topic.slice(0, 24)}`}>{topic}</li>
                     ))}
-                  </div>
-                )}
+                  </ul>
+                </div>
+              )}
+            </div>
 
-                {activeTab === 'contact' && (
-                  <div className="space-y-4">
-                    <h2 className="font-display text-xl font-bold text-navy">
-                      Student Coordinator Desk
-                    </h2>
-                    <div className="flex flex-col justify-between gap-4 rounded-2xl border border-parchment-hairline bg-parchment p-5 sm:flex-row sm:items-center">
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-gold-text">
-                          {committee?.name ?? 'Event Desk'}
-                        </p>
-                        <p className="mt-1 font-display text-xl font-bold text-navy">
-                          {event.coordinatorName}
-                        </p>
-                        <p className="mt-0.5 text-sm text-navy/80 tabular-nums">
-                          +91 {event.coordinatorPhone}
-                        </p>
-                      </div>
+            <div
+              id="panel-rules"
+              role="tabpanel"
+              aria-labelledby="tab-rules"
+              tabIndex={0}
+              hidden={activeTab !== 'rules'}
+            >
+              <h2 className="font-display text-xl font-bold text-navy">
+                Official Rules &amp; Guidelines
+              </h2>
+              <ol className="mt-4 space-y-2.5 text-sm leading-relaxed text-navy/90">
+                {event.rules.map((rule, idx) => (
+                  <li
+                    key={`${idx}-${rule.slice(0, 24)}`}
+                    className="flex items-start gap-3 rounded-xl border border-parchment-hairline/70 bg-parchment p-3.5"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy text-xs font-bold text-parchment-elevated tabular-nums"
+                    >
+                      {idx + 1}
+                    </span>
+                    <span>{rule}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
 
-                      <div className="flex flex-wrap gap-3">
-                        <a
-                          href={toTelHref(event.coordinatorPhone)}
-                          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-semibold text-parchment-elevated hover:bg-navy-hover"
-                        >
-                          <Phone className="h-4 w-4" aria-hidden="true" />
-                          Call Coordinator
-                        </a>
-                        {event.whatsappUrl && (
-                          <a
-                            href={event.whatsappUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-sage bg-sage-soft px-4 py-2.5 text-sm font-semibold text-sage"
-                          >
-                            <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                            WhatsApp Desk
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
+            <div
+              id="panel-timeline"
+              role="tabpanel"
+              aria-labelledby="tab-timeline"
+              tabIndex={0}
+              hidden={activeTab !== 'timeline'}
+              className="space-y-4"
+            >
+              <h2 className="font-display text-xl font-bold text-navy">Rounds &amp; Timeline</h2>
+              <p className="text-sm text-navy/85">
+                {hasScheduledSlot(event) ? (
+                  <>
+                    Reporting time is <strong>30 minutes prior</strong> to the slot start ({event.day},{' '}
+                    {formatTime12h(event.startTime)} – {formatTime12h(event.endTime)}) at{' '}
+                    <strong>{event.venue ?? 'Venue TBA'}</strong>.
+                  </>
+                ) : (
+                  <>
+                    Reporting is <strong>30 minutes prior</strong> to the scheduled round. Exact timings and room allocations for this{' '}
+                    <strong>{totalRounds}-round</strong> event will be published shortly.
+                  </>
                 )}
-            </motion.div>
+              </p>
+              <div className="space-y-3">
+                {(event.rounds ?? ['Single Championship Round']).map((round, idx) => (
+                  <div
+                    key={`${idx}-${round.slice(0, 24)}`}
+                    className="flex items-center gap-3 rounded-xl border border-parchment-hairline bg-parchment px-4 py-3"
+                  >
+                    <span className="rounded-md bg-gold/20 px-2.5 py-1 font-display text-xs font-bold text-gold-text tabular-nums">
+                      Stage {idx + 1}
+                    </span>
+                    <span className="text-sm font-semibold text-navy">{round}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div
+              id="panel-faqs"
+              role="tabpanel"
+              aria-labelledby="tab-faqs"
+              tabIndex={0}
+              hidden={activeTab !== 'faqs'}
+              className="space-y-3"
+            >
+              <h2 className="font-display text-xl font-bold text-navy">
+                Frequently Asked Questions
+              </h2>
+              {faqs.map((faq, idx) => (
+                <div
+                  key={`${idx}-${faq.q.slice(0, 24)}`}
+                  className="rounded-xl border border-parchment-hairline bg-parchment p-4"
+                >
+                  <h3 className="font-semibold text-navy">{faq.q}</h3>
+                  <p className="mt-1.5 text-sm text-navy/80">{faq.a}</p>
+                </div>
+              ))}
+            </div>
+
+            <div
+              id="panel-contact"
+              role="tabpanel"
+              aria-labelledby="tab-contact"
+              tabIndex={0}
+              hidden={activeTab !== 'contact'}
+              className="space-y-4"
+            >
+              <h2 className="font-display text-xl font-bold text-navy">
+                Student Coordinator Desk
+              </h2>
+              <div className="flex flex-col justify-between gap-4 rounded-2xl border border-parchment-hairline bg-parchment p-5 sm:flex-row sm:items-center">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-gold-text">
+                    {committee?.name ?? 'Event Desk'}
+                  </p>
+                  <p className="mt-1 font-display text-xl font-bold text-navy">
+                    {event.coordinatorName}
+                  </p>
+                  {event.coordinatorPhone && (
+                    <p className="mt-0.5 text-sm text-navy/80 tabular-nums">
+                      +91 {event.coordinatorPhone}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap gap-3">
+                  {coordinatorTelHref && (
+                    <a
+                      href={coordinatorTelHref}
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-semibold text-parchment-elevated hover:bg-navy-hover"
+                    >
+                      <Phone className="h-4 w-4" aria-hidden="true" />
+                      Call Coordinator
+                    </a>
+                  )}
+                  {event.whatsappUrl && (
+                    <a
+                      href={event.whatsappUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-sage bg-sage-soft px-4 py-2.5 text-sm font-semibold text-sage"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      WhatsApp Desk
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
           </div>
         </section>
       </main>
