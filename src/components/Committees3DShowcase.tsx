@@ -70,7 +70,6 @@ export function Committees3DShowcase({
   const uid = useId().replace(/:/g, '');
   const canvasRef = useRef<HTMLDivElement | null>(null);
   const headerRef = useRef<HTMLDivElement | null>(null);
-  const trailTextRef = useRef<HTMLSpanElement | null>(null);
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const dotRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -122,16 +121,6 @@ export function Committees3DShowcase({
       }
     };
 
-    const syncTrailLabel = (idx: number) => {
-      if (!trailTextRef.current) return;
-      const activeC = committees[idx] ?? committees[0];
-      if (!activeC) return;
-      const nextText = `Trail ${String(idx + 1).padStart(2, '0')} / ${String(committees.length).padStart(2, '0')} · ${activeC.shortName}`;
-      if (trailTextRef.current.textContent !== nextText) {
-        trailTextRef.current.textContent = nextText;
-      }
-    };
-
     const setDomStage = (
       firstVis: number,
       lastVis: number,
@@ -139,7 +128,6 @@ export function Committees3DShowcase({
       highest: number,
       allIn = false,
     ) => {
-      syncTrailLabel(highest);
       for (let i = 0; i < committees.length; i += 1) {
         const rowEl = rowRefs.current[i];
         if (!rowEl) continue;
@@ -376,7 +364,6 @@ export function Committees3DShowcase({
 
   const HeadingTag = headingLevel;
   const CardHeadingTag = headingLevel === 'h1' ? 'h2' : 'h3';
-  const initialCommittee = committees[0];
 
   return (
     <section
@@ -405,16 +392,8 @@ export function Committees3DShowcase({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
-          {initialCommittee && (
-            <span
-              ref={trailTextRef}
-              className="inline-flex min-h-[44px] items-center rounded-xl border border-gold/35 bg-parchment-elevated px-3.5 py-2 font-mono text-xs font-semibold text-gold-text tabular-nums"
-            >
-              Trail 01 / {String(committees.length).padStart(2, '0')} · {initialCommittee.shortName}
-            </span>
-          )}
-          {ctaLabel && ctaTo && (
+        {ctaLabel && ctaTo && (
+          <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
             <Link
               to={ctaTo}
               className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl bg-navy px-4 py-2 text-xs font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover sm:text-sm"
@@ -422,8 +401,8 @@ export function Committees3DShowcase({
               {ctaLabel}
               <ArrowRight className="h-4 w-4 text-gold-soft" aria-hidden="true" />
             </Link>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       {/* Scroll-Drawn Serpentine Snake Matrix */}
