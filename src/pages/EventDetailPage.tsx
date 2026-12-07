@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -20,7 +20,7 @@ import { PageReveal } from '../components/MotionPrimitives';
 import { getCommitteeById, getEventBySlug } from '../data/festData';
 import { useSavedSchedule } from '../hooks/useSavedSchedule';
 import { renderMultilingualText } from '../lib/textFormat';
-import { eventsOverlap, formatTime12h, toTelHref } from '../utils/clashChecker';
+import { eventsOverlap, formatTime12h, hasScheduledSlot, toTelHref } from '../utils/clashChecker';
 
 type DetailTab = 'about' | 'rules' | 'timeline' | 'faqs' | 'contact';
 
@@ -155,7 +155,7 @@ export function EventDetailPage() {
         </div>
 
         {/* Header Card */}
-        <section className="rounded-3xl border border-parchment-hairline bg-parchment-elevated p-6 shadow-parchment sm:p-8">
+        <section className="rounded-3xl border border-parchment-hairline bg-parchment-card p-6 shadow-parchment sm:p-8">
           <div className="flex flex-wrap items-center gap-2">
             {committee && (
               <Link
@@ -166,7 +166,7 @@ export function EventDetailPage() {
               </Link>
             )}
             {event.isFlagship && (
-              <span className="rounded-full bg-navy px-3 py-1 text-xs font-bold uppercase tracking-wider text-parchment-elevated">
+              <span className="rounded-full bg-navy px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#F3DDA8]">
                 Flagship Event
               </span>
             )}
@@ -200,9 +200,11 @@ export function EventDetailPage() {
                 Schedule
               </dt>
               <dd className="mt-1 text-sm font-bold text-navy tabular-nums">
-                {event.day}
+                {event.day ?? 'Dates TBA'}
                 <span className="block text-xs font-medium text-navy/80">
-                  {formatTime12h(event.startTime)} – {formatTime12h(event.endTime)}
+                  {event.startTime && event.endTime
+                    ? `${formatTime12h(event.startTime)} – ${formatTime12h(event.endTime)}`
+                    : 'Timings TBA'}
                 </span>
               </dd>
             </div>
@@ -223,7 +225,9 @@ export function EventDetailPage() {
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                 Venue
               </dt>
-              <dd className="mt-1 text-sm font-bold text-navy">{event.venue}</dd>
+              <dd className="mt-1 text-sm font-bold text-navy">
+                {event.venue ?? 'Venue TBA'}
+              </dd>
             </div>
 
             <div>
@@ -231,7 +235,7 @@ export function EventDetailPage() {
                 Entry Fee
               </dt>
               <dd className="mt-1 font-display text-xl font-extrabold text-navy tabular-nums">
-                ₹{event.fee}
+                {event.feeLabel ?? (event.fee !== null ? `₹${event.fee}` : 'TBA')}
                 {event.prizePool && (
                   <span className="block font-sans text-xs font-medium text-sage">
                     {event.prizePool}
@@ -265,7 +269,7 @@ export function EventDetailPage() {
               <span className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-sage px-5 py-3 text-sm font-semibold text-parchment-elevated">
                 On-the-Spot Venue Registration (No Form Needed)
               </span>
-            ) : (
+            ) : event.registrationUrl ? (
               <a
                 href={event.registrationUrl}
                 target="_blank"
@@ -275,17 +279,23 @@ export function EventDetailPage() {
                 Register Now
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
+            ) : (
+              <span className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-gold/55 bg-parchment-sand px-5 py-3 text-sm font-semibold text-gold-text">
+                Registration Link Opening Soon
+              </span>
             )}
 
-            <a
-              href={event.whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-sage bg-sage-soft px-5 py-3 text-sm font-semibold text-sage hover:bg-sage/15"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              Join WhatsApp Group
-            </a>
+            {event.whatsappUrl && (
+              <a
+                href={event.whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-sage bg-sage-soft px-5 py-3 text-sm font-semibold text-sage hover:bg-sage/15"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                Join WhatsApp Group
+              </a>
+            )}
 
             <button
               type="button"
@@ -313,7 +323,7 @@ export function EventDetailPage() {
         </section>
 
         {/* Interactive Tabs: About · Rules · Timeline · FAQs · Contact */}
-        <section className="mt-8 rounded-3xl border border-parchment-hairline bg-parchment-elevated p-6 sm:p-8">
+        <section className="mt-8 rounded-3xl border border-parchment-hairline bg-parchment-card p-6 sm:p-8">
           <div
             role="tablist"
             aria-label="Event information sections"
@@ -355,18 +365,16 @@ export function EventDetailPage() {
           </div>
 
           <div className="mt-6">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTab}
-                id={`panel-${activeTab}`}
-                role="tabpanel"
-                aria-labelledby={`tab-${activeTab}`}
-                tabIndex={0}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.22 }}
-              >
+            <motion.div
+              key={activeTab}
+              id={`panel-${activeTab}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${activeTab}`}
+              tabIndex={0}
+              initial={{ opacity: 0.72, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.14, ease: 'easeOut' }}
+            >
                 {activeTab === 'about' && (
                   <div className="space-y-4">
                     <h2 className="font-display text-xl font-bold text-navy">About This Competition</h2>
@@ -411,9 +419,18 @@ export function EventDetailPage() {
                   <div className="space-y-4">
                     <h2 className="font-display text-xl font-bold text-navy">Rounds &amp; Timeline</h2>
                     <p className="text-sm text-navy/85">
-                      Reporting time is <strong>30 minutes prior</strong> to the slot start ({event.day},{' '}
-                      {formatTime12h(event.startTime)} – {formatTime12h(event.endTime)}) at{' '}
-                      <strong>{event.venue}</strong>.
+                      {hasScheduledSlot(event) ? (
+                        <>
+                          Reporting time is <strong>30 minutes prior</strong> to the slot start ({event.day},{' '}
+                          {formatTime12h(event.startTime)} – {formatTime12h(event.endTime)}) at{' '}
+                          <strong>{event.venue ?? 'Venue TBA'}</strong>.
+                        </>
+                      ) : (
+                        <>
+                          Reporting is <strong>30 minutes prior</strong> to the scheduled round. Exact timings and room allocations for this{' '}
+                          <strong>{event.roundsCount ?? event.rounds?.length ?? 1}-round</strong> event will be published shortly.
+                        </>
+                      )}
                     </p>
                     <div className="space-y-3">
                       {(event.rounds ?? ['Single Championship Round']).map((round, idx) => (
@@ -474,21 +491,22 @@ export function EventDetailPage() {
                           <Phone className="h-4 w-4" aria-hidden="true" />
                           Call Coordinator
                         </a>
-                        <a
-                          href={event.whatsappUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-sage bg-sage-soft px-4 py-2.5 text-sm font-semibold text-sage"
-                        >
-                          <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                          WhatsApp Desk
-                        </a>
+                        {event.whatsappUrl && (
+                          <a
+                            href={event.whatsappUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-sage bg-sage-soft px-4 py-2.5 text-sm font-semibold text-sage"
+                          >
+                            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                            WhatsApp Desk
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>
                 )}
-              </motion.div>
-            </AnimatePresence>
+            </motion.div>
           </div>
         </section>
       </main>

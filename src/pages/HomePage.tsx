@@ -9,11 +9,12 @@ import {
 } from 'lucide-react';
 import { initHomeTimeline } from '../animations/homeTimeline';
 import { useLenis } from '../animations/useLenis';
+import { VismayamWordmark } from '../components/BrandLogo';
 import { Committees3DShowcase } from '../components/Committees3DShowcase';
 import { FallingLeavesCanvas } from '../components/FallingLeavesCanvas';
 import { GoldenDustCanvas } from '../components/GoldenDustCanvas';
 import { ScheduleTimeline } from '../components/ScheduleTimeline';
-import { committees } from '../data/festData';
+import { committees, events } from '../data/festData';
 import { OFFICIAL_BRANDING } from '../lib/branding';
 
 const ART_BASE = `${import.meta.env.BASE_URL}art`;
@@ -107,23 +108,20 @@ export function HomePage() {
   }, []);
 
   return (
-    <main id="main-content" tabIndex={-1} ref={rootRef} className="w-full bg-parchment text-navy">
+    <main id="main-content" tabIndex={-1} ref={rootRef} className="relative w-full bg-transparent text-navy">
+      {/* Full-Homepage Falling Botanical Leaves */}
+      <FallingLeavesCanvas variant="ambient" />
+
       {/* HERO — THE AWAKENING PORTAL (Sticky Scroll Dive on Mobile & Pinned 3D Portal on Desktop) */}
       <div
         data-portal-track
-        className="relative z-10 [@media(max-width:1023px)_and_(min-height:501px)]:h-[168svh] motion-reduce:h-auto"
+        className="relative z-20 [@media(max-width:1023px)_and_(min-height:501px)]:h-[124svh] motion-reduce:h-auto"
       >
         <section
           data-chapter="portal"
           className="relative flex min-h-[calc(100svh-64px)] max-h-[840px] flex-col items-center justify-center gap-3 overflow-hidden px-3 py-3 sm:gap-4 sm:px-6 sm:py-5 lg:h-[calc(100svh-68px)] lg:min-h-[580px] lg:justify-between lg:py-5 [@media(max-width:1023px)_and_(min-height:501px)]:sticky [@media(max-width:1023px)_and_(min-height:501px)]:top-[60px] [@media(max-height:520px)]:min-h-0 [@media(max-height:520px)]:max-h-none [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:py-2.5 motion-reduce:static"
         >
-        {/* Background Parchment Layer */}
-        <img
-          src={`${ART_BASE}/hero-parchment.webp`}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        />
+        {/* Seamless canvas rendered once by AppShell — avoid duplicate blend seams */}
 
         {/* Hand-drawn Botanical Vines Frame */}
         <img
@@ -138,25 +136,32 @@ export function HomePage() {
         <GoldenDustCanvas />
         <FallingLeavesCanvas />
 
-        {/* Top Official College Accreditation Copy (exact hierarchical poster pyramid alignment) */}
+        {/* Top Official College Accreditation Copy (Canva staggered Rise + Pop sequence) */}
         <div data-hero-title className="relative z-20 mx-auto w-full max-w-4xl px-2 text-center sm:px-4">
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col items-center text-center"
-          >
-            <p className="whitespace-nowrap font-display text-[clamp(0.56rem,2.55vw,0.85rem)] font-bold uppercase tracking-[0.06em] text-gold-text sm:tracking-[0.14em]">
-              Keraleeya Samajam (Regd.) Dombivli&apos;s
-            </p>
-            <p className="mt-0.5 whitespace-nowrap font-display text-[clamp(1.02rem,4.5vw,1.8rem)] font-extrabold uppercase leading-[1.08] tracking-[0.05em] text-navy sm:tracking-[0.09em] [@media(max-height:500px)]:text-sm">
-              Model College
-            </p>
-            <p className="mt-0.5 whitespace-nowrap font-display text-[clamp(0.56rem,2.45vw,0.82rem)] font-bold uppercase tracking-[0.08em] text-gold-text sm:tracking-[0.16em]">
-              (Empowered Autonomous)
-            </p>
+          <div className="flex flex-col items-center text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col items-center"
+            >
+              <p className="whitespace-nowrap font-display text-[clamp(0.56rem,2.55vw,0.85rem)] font-bold uppercase tracking-[0.06em] text-gold-text sm:tracking-[0.14em]">
+                Keraleeya Samajam (Regd.) Dombivli&apos;s
+              </p>
+              <p className="mt-0.5 whitespace-nowrap font-display text-[clamp(1.02rem,4.5vw,1.8rem)] font-extrabold uppercase leading-[1.08] tracking-[0.05em] text-navy sm:tracking-[0.09em] [@media(max-height:500px)]:text-sm">
+                Model College
+              </p>
+              <p className="mt-0.5 whitespace-nowrap font-display text-[clamp(0.56rem,2.45vw,0.82rem)] font-bold uppercase tracking-[0.08em] text-gold-text sm:tracking-[0.16em]">
+                (Empowered Autonomous)
+              </p>
+            </motion.div>
 
-            <div className="mt-1 flex flex-col items-center space-y-[1px] font-sans text-[clamp(0.54rem,2.35vw,0.78rem)] font-semibold uppercase leading-[1.3] tracking-[0.03em] text-navy/90 sm:mt-1.5 sm:tracking-[0.06em] [@media(max-height:500px)]:hidden">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-1 flex flex-col items-center space-y-[1px] font-sans text-[clamp(0.54rem,2.35vw,0.78rem)] font-semibold uppercase leading-[1.3] tracking-[0.03em] text-navy-ink sm:mt-1.5 sm:tracking-[0.06em] [@media(max-height:500px)]:hidden"
+            >
               <p className="whitespace-nowrap">Affiliated to the University of Mumbai,</p>
               <p className="whitespace-nowrap">
                 Re-Accredited with Grade{' '}
@@ -164,58 +169,65 @@ export function HomePage() {
               </p>
               <p className="whitespace-nowrap">
                 Awarded{' '}
-                <span className="font-bold text-gold-text">
+                <span className="font-bold text-terracotta">
                   &lsquo;Best College (Urban Category)&rsquo;
                 </span>
               </p>
               <p className="whitespace-nowrap">for 2024–25 by the University of Mumbai</p>
-            </div>
+            </motion.div>
 
-            <h1 className="mt-1.5 whitespace-nowrap font-display text-[clamp(1.36rem,6vw,3.5rem)] font-extrabold leading-[1.06] tracking-[0.02em] text-navy sm:mt-2 [@media(max-height:500px)]:text-2xl">
-              {OFFICIAL_BRANDING.festTitle}
-            </h1>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.52, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col items-center"
+            >
+              <h1 className="mt-1.5 whitespace-nowrap font-display text-[clamp(1.36rem,6vw,3.5rem)] font-extrabold leading-[1.06] tracking-[0.02em] sm:mt-2 [@media(max-height:500px)]:text-2xl">
+                <VismayamWordmark />
+              </h1>
 
-            <div className="mt-0.5 inline-flex items-center justify-center gap-2 whitespace-nowrap sm:mt-1 sm:gap-3">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 36 12"
-                className="h-2.5 w-6 shrink-0 text-gold-text/80 sm:h-3 sm:w-8"
-              >
-                <path
-                  d="M2 7 C 9 2, 17 11, 25 5 C 29 2, 33 4, 34 6"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                />
-                <circle cx="3" cy="7" r="1.4" fill="currentColor" />
-              </svg>
-              <span className="font-display text-[clamp(0.58rem,2.45vw,0.9rem)] font-bold uppercase tracking-[0.14em] text-navy sm:tracking-[0.22em]">
-                An Inter Collegiate Fest
-              </span>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 36 12"
-                className="h-2.5 w-6 shrink-0 -scale-x-100 text-gold-text/80 sm:h-3 sm:w-8"
-              >
-                <path
-                  d="M2 7 C 9 2, 17 11, 25 5 C 29 2, 33 4, 34 6"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                />
-                <circle cx="3" cy="7" r="1.4" fill="currentColor" />
-              </svg>
-            </div>
-          </motion.div>
+              <div className="mt-0.5 inline-flex items-center justify-center gap-2 whitespace-nowrap sm:mt-1 sm:gap-3">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 36 12"
+                  className="h-2.5 w-6 shrink-0 text-gold-text/80 sm:h-3 sm:w-8"
+                >
+                  <path
+                    d="M2 7 C 9 2, 17 11, 25 5 C 29 2, 33 4, 34 6"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                  />
+                  <circle cx="3" cy="7" r="1.4" fill="currentColor" />
+                </svg>
+                <span className="font-display text-[clamp(0.58rem,2.45vw,0.9rem)] font-bold uppercase tracking-[0.14em] text-navy sm:tracking-[0.22em]">
+                  An Inter Collegiate Fest
+                </span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 36 12"
+                  className="h-2.5 w-6 shrink-0 -scale-x-100 text-gold-text/80 sm:h-3 sm:w-8"
+                >
+                  <path
+                    d="M2 7 C 9 2, 17 11, 25 5 C 29 2, 33 4, 34 6"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                  />
+                  <circle cx="3" cy="7" r="1.4" fill="currentColor" />
+                </svg>
+              </div>
+            </motion.div>
+          </div>
         </div>
 
-        {/* Centerpiece Valay Portal Medallion (3D pointer tilt + ambient spin + scroll dive) */}
+        {/* Centerpiece Valay Portal Medallion (Canva Pop + 3D pointer tilt + ambient spin + scroll dive) */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.84 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.82, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-20 my-0.5 flex h-[146px] w-[146px] shrink-0 items-center justify-center min-[360px]:h-[192px] min-[360px]:w-[192px] sm:my-1.5 sm:h-[265px] sm:w-[265px] lg:my-0 lg:h-[min(330px,38vh)] lg:w-[min(330px,38vh)] xl:h-[min(365px,41vh)] xl:w-[min(365px,41vh)] [@media(max-height:500px)]:my-0.5 [@media(max-height:500px)]:h-[110px] [@media(max-height:500px)]:w-[110px]"
         >
           <div
@@ -223,22 +235,39 @@ export function HomePage() {
             style={{ transformStyle: 'preserve-3d' }}
             className="relative flex h-full w-full items-center justify-center will-change-transform"
           >
+            {/* Soft Radiant Vellum-Gold Aura */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-[14%] rounded-full motion-safe:animate-[pulse_4.5s_ease-in-out_infinite]"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(248, 236, 211, 0.58) 0%, rgba(239, 224, 192, 0.26) 44%, transparent 72%)',
+              }}
+            />
+
             <div data-valay-ring className="pointer-events-none absolute inset-0 h-full w-full">
               <img
                 src={`${ART_BASE}/valay-outer-ring.webp`}
                 alt="Ornate golden Valay ring motif"
                 width={1200}
                 height={1200}
-                className="h-full w-full object-contain drop-shadow-lg motion-safe:animate-[spin_56s_linear_infinite]"
+                className="h-full w-full rounded-full object-contain [filter:sepia(0.18)_saturate(1.26)_contrast(1.06)] drop-shadow-[0_14px_26px_rgba(30,36,72,0.3)] motion-safe:animate-[spin_56s_linear_infinite]"
               />
             </div>
+
+            {/* Orbital Navy & Brass Groove uniting the Outer Ring & Inner Seal */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute h-[64.5%] w-[64.5%] rounded-full border border-dashed border-navy/55 bg-[#EFE0C0]/55 ring-1 ring-gold/45 motion-safe:animate-[spin_42s_linear_infinite_reverse]"
+            />
+
             <img
               data-valay-core
               src={`${ART_BASE}/valay-inner-core.webp`}
               alt="Vismayam वलय — The World Beyond Imagination"
               width={800}
               height={800}
-              className="pointer-events-none relative h-[59%] w-[59%] rounded-full object-contain shadow-medallion"
+              className="pointer-events-none relative h-[59%] w-[59%] rounded-full object-contain ring-2 ring-navy/75 [filter:sepia(0.12)_saturate(1.16)_contrast(1.04)] shadow-[0_0_26px_rgba(182,129,53,0.42),0_12px_28px_rgba(30,36,72,0.28)]"
             />
           </div>
         </motion.div>
@@ -249,9 +278,9 @@ export function HomePage() {
           className="relative z-20 flex w-full max-w-2xl flex-col items-center gap-2 text-center sm:gap-3"
         >
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.58, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
             className="flex w-full flex-col items-center gap-2 sm:gap-3"
           >
             <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
@@ -259,7 +288,7 @@ export function HomePage() {
                 to="/events"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-xs font-semibold text-parchment-elevated shadow-parchment transition-all hover:-translate-y-0.5 hover:bg-navy-hover active:scale-95 sm:px-6 sm:py-3 sm:text-sm"
               >
-                Explore 26+ Competitions
+                Explore {events.length}+ Competitions
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
@@ -278,53 +307,66 @@ export function HomePage() {
         </section>
       </div>
 
-      {/* INTO THE REALM (Layered Parallax + Campus Strip) */}
+      {/* INTO THE REALM (Layered Parallax + 14-Committee Campus Plate) */}
       <section
         data-chapter="realm"
-        className="relative z-20 overflow-x-clip bg-parchment-subtle/60 pt-4 sm:pt-8"
+        className="relative z-10 overflow-x-clip bg-transparent pt-10 sm:pt-14"
       >
-        <img
-          data-wipe-band
-          src={`${ART_BASE}/watercolor-wipe.webp`}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          className="pointer-events-none relative z-20 -mt-8 -ml-12 h-24 w-[calc(100%+96px)] max-w-none object-cover opacity-95 sm:-mt-20 sm:h-36 lg:mx-auto lg:ml-0 lg:w-full lg:max-w-[1920px]"
-        />
-
         <div className="mx-auto max-w-7xl px-4 pb-8 pt-2 sm:px-6">
           <div
             data-realm-copy
             data-mobile-reveal
             className="mx-auto max-w-3xl text-center"
           >
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-parchment-elevated px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
+            <span
+              data-canva-rise
+              className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-parchment-elevated px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text"
+            >
               <Compass className="h-3.5 w-3.5" aria-hidden="true" />
               About Model Vismayam
             </span>
-            <h2 className="mt-4 font-display text-2xl font-bold text-navy sm:text-4xl">
+            <h2
+              data-canva-rise
+              className="mt-4 font-display text-2xl font-bold text-navy sm:text-4xl"
+            >
               A Legacy of Wonder Since 1989
             </h2>
-            <p className="mx-auto mt-4 max-w-prose text-base leading-relaxed text-navy/85">
-              Hosted uninterrupted by{' '}
+            <p
+              data-canva-rise
+              className="mx-auto mt-4 max-w-prose text-base leading-relaxed text-navy/90"
+            >
+              Proudly hosted by{' '}
               <strong>{OFFICIAL_BRANDING.trustAndCollege}</strong>, Model Vismayam
-              brings together coding arenas, moot courtrooms, fine arts, robotics,
-              esports, street theatre, and commerce strategy into one vibrant two-day
-              inter-collegiate celebration.
+              unites performing arts, logic and mathematics relays, legal role-play,
+              Marathi advertising, mystery deduction, campus treasure hunts, sculpture,
+              collage craft, and pop-culture challenges into one vibrant inter-collegiate
+              celebration.
             </p>
-            <p className="mx-auto mt-3 max-w-prose text-sm leading-relaxed text-navy/80">
-              Under the 2027 theme{' '}
+            <p
+              data-canva-rise
+              className="mx-auto mt-3 max-w-prose text-sm leading-relaxed text-navy/85 sm:text-base"
+            >
+              Guided by the 2027 theme{' '}
               <em className="font-script text-lg font-semibold text-gold-text">
-                Vismayam{' '}
+                {OFFICIAL_BRANDING.themeEnglish}{' '}
                 <span className="font-devanagari-clean not-italic text-terracotta">
-                  वलय
+                  {OFFICIAL_BRANDING.themeDevanagari}
                 </span>{' '}
-                — The World Beyond Imagination
+                — {OFFICIAL_BRANDING.themeTagline}
               </em>
-              , every committee crafts an independent universe of skill, teamwork, and
-              merit.
+              , {committees.length} student-led committees curate {events.length}{' '}
+              distinctive competitions—each shaping an independent realm of skill,
+              teamwork, and merit.
             </p>
+            <div data-canva-rise className="mt-5 flex justify-center">
+              <Link
+                to="/gallery"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold/60 bg-parchment-elevated px-4 py-2 text-xs font-semibold text-navy shadow-sm transition-colors hover:border-gold-text hover:bg-parchment-subtle"
+              >
+                Explore Legacy &amp; Visual Archive
+                <ArrowRight className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
 
@@ -351,12 +393,13 @@ export function HomePage() {
         description={`Follow the winding festival trail connecting all ${committees.length} participating committees, academic forums, and live competitions.`}
         ctaLabel="Open Committees Page"
         ctaTo="/committees"
+        transparentBg
       />
 
       {/* FEST COUNTDOWN & INTERACTIVE TIMELINE */}
       <section
         data-chapter="pulse"
-        className="border-t border-parchment-hairline bg-parchment py-14 lg:py-20"
+        className="relative z-10 border-t border-parchment-hairline/70 bg-transparent py-14 lg:py-20"
       >
         <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6">
           <div
@@ -394,7 +437,7 @@ export function HomePage() {
                     to="/events"
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold bg-parchment px-5 py-2.5 text-sm font-semibold text-navy transition-colors hover:border-gold-text hover:bg-parchment-subtle"
                   >
-                    Browse All 26 Events
+                    Browse All {events.length} Events
                     <ArrowRight className="h-4 w-4 text-gold-text" aria-hidden="true" />
                   </Link>
                 </div>
@@ -411,7 +454,7 @@ export function HomePage() {
       {/* CAMPUS MAP & CONTACTS */}
       <section
         data-chapter="footer-realm"
-        className="border-t border-parchment-hairline bg-parchment-subtle/60 py-14 lg:py-20"
+        className="relative z-10 border-t border-parchment-hairline/70 bg-transparent py-14 lg:py-20"
       >
         <div
           data-reveal-block
@@ -440,7 +483,7 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-parchment-hairline bg-parchment-elevated p-6 shadow-parchment transition-colors hover:border-gold sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-parchment-hairline bg-parchment-card p-6 shadow-parchment transition-colors hover:border-gold sm:flex-row sm:items-center">
             <div className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-terracotta" aria-hidden="true" />
               <div>

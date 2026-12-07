@@ -1,19 +1,19 @@
 import { Link } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
 import { OFFICIAL_BRANDING } from '../lib/branding';
-import { BrandLogo } from './BrandLogo';
+import { BrandLogo, VismayamWordmark } from './BrandLogo';
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-parchment-hairline bg-parchment-subtle/80 text-navy">
+    <footer className="relative z-20 mt-auto border-t border-parchment-hairline/80 bg-[#CFA972]/80 text-navy backdrop-blur-xs">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="space-y-4 md:col-span-6">
             <div className="flex items-center gap-3.5">
               <BrandLogo className="h-12 w-12 shrink-0 drop-shadow-xs" />
               <div className="min-w-0 leading-tight">
-                <p className="whitespace-nowrap font-display text-[15px] font-extrabold tracking-wide text-navy min-[390px]:text-base sm:text-xl">
-                  {OFFICIAL_BRANDING.festTitle} ·{' '}
+                <p className="whitespace-nowrap font-display text-[15px] font-extrabold tracking-wide min-[390px]:text-base sm:text-xl">
+                  <VismayamWordmark /> <span className="text-navy">·</span>{' '}
                   <span className="font-devanagari-clean text-terracotta">
                     {OFFICIAL_BRANDING.themeDevanagari}
                   </span>
@@ -37,14 +37,14 @@ export function Footer() {
                 </p>
               </div>
 
-              <div className="space-y-0.5 text-xs leading-relaxed text-navy/85">
+              <div className="space-y-0.5 text-xs leading-relaxed text-navy-ink">
                 <p>
                   Affiliated to the University of Mumbai · Re-Accredited with Grade{' '}
                   <span className="font-bold text-terracotta">&lsquo;A&rsquo;</span> by NAAC
                 </p>
                 <p>
                   Awarded{' '}
-                  <span className="font-semibold text-gold-text">
+                  <span className="font-bold text-terracotta">
                     &lsquo;Best College (Urban Category)&rsquo;
                   </span>{' '}
                   for 2024–25 by the University of Mumbai
@@ -88,6 +88,14 @@ export function Footer() {
                     My Schedule &amp; Clash Check
                   </Link>
                 </li>
+                <li>
+                  <Link
+                    className="inline-flex min-h-[44px] items-center py-1 hover:text-gold-text"
+                    to="/gallery"
+                  >
+                    Legacy &amp; Gallery
+                  </Link>
+                </li>
               </ul>
             </div>
 
@@ -102,6 +110,14 @@ export function Footer() {
                     to="/rules"
                   >
                     Official Rules
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    className="inline-flex min-h-[44px] items-center py-1 hover:text-gold-text"
+                    to="/faq"
+                  >
+                    Participant FAQs
                   </Link>
                 </li>
                 <li>
@@ -145,10 +161,16 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-parchment-hairline pt-6 text-xs text-navy/80">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-parchment-hairline pt-6 text-xs text-navy/80">
           <p>
             © 2027 Keraleeya Samajam (Regd.) Dombivli&apos;s Model College (Empowered Autonomous).
           </p>
+          <a
+            href={`${import.meta.env.BASE_URL}sitemap.xml`}
+            className="inline-flex min-h-[44px] items-center font-medium text-gold-text hover:text-navy"
+          >
+            XML Sitemap
+          </a>
         </div>
       </div>
     </footer>

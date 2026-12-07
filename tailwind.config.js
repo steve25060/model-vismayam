@@ -5,10 +5,12 @@ export default {
     extend: {
       colors: {
         parchment: {
-          DEFAULT: '#FBF6EC',
-          elevated: '#FFFDF8',
-          subtle: '#F3E8D2',
-          hairline: '#DFCFAF',
+          DEFAULT: '#E0C08D',
+          card: '#EFE0C0',
+          sand: '#DFBE8B',
+          elevated: '#F8ECD3',
+          subtle: '#DABA84',
+          hairline: '#B38D59',
         },
         navy: {
           DEFAULT: '#1E2448',
@@ -17,16 +19,16 @@ export default {
         },
         gold: {
           DEFAULT: '#B68135',
-          text: '#8A5A1E',
-          soft: '#DFCFAF',
+          text: '#59350A',
+          soft: '#E2C99E',
         },
         terracotta: {
-          DEFAULT: '#9E4726',
-          soft: '#F8EAE4',
+          DEFAULT: '#752B11',
+          soft: '#F1D4C8',
         },
         sage: {
-          DEFAULT: '#4B6A44',
-          soft: '#EAF1E8',
+          DEFAULT: '#385433',
+          soft: '#DCE7D6',
         },
       },
       fontFamily: {

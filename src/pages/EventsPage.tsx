@@ -17,8 +17,10 @@ export function EventsPage() {
   const presubOnly = searchParams.get('presub') === '1';
 
   const [searchInput, setSearchInput] = useState(urlQuery);
+  const [hasFiltered, setHasFiltered] = useState(false);
 
   const updateParam = (key: string, value: string) => {
+    setHasFiltered(true);
     const next = new URLSearchParams(searchParams);
     if (!value || value === 'all' || value === '0') {
       next.delete(key);
@@ -43,6 +45,7 @@ export function EventsPage() {
   }, [searchInput, searchParams, setSearchParams, urlQuery]);
 
   const resetFilters = () => {
+    setHasFiltered(true);
     setSearchInput('');
     setSearchParams({}, { replace: true });
   };
@@ -88,7 +91,7 @@ export function EventsPage() {
         {/* Filter Bar */}
         <section
           aria-label="Filter events"
-          className="mt-6 space-y-4 rounded-2xl border border-parchment-hairline bg-parchment-elevated p-4 shadow-sm sm:p-5"
+          className="mt-6 space-y-4 rounded-2xl border border-parchment-hairline bg-parchment-sand p-4 shadow-sm sm:p-5"
         >
           <div className="grid gap-3 md:grid-cols-12">
             <div className="relative md:col-span-5">
@@ -104,11 +107,14 @@ export function EventsPage() {
                 name="q"
                 type="search"
                 value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
+                onChange={(e) => {
+                  setHasFiltered(true);
+                  setSearchInput(e.target.value);
+                }}
                 autoComplete="off"
                 enterKeyHint="search"
                 placeholder="Search event, venue, or coordinator..."
-                className="min-h-[44px] w-full rounded-xl border border-parchment-hairline bg-parchment py-2 pl-10 pr-11 text-sm text-navy placeholder:text-navy/60 focus:border-gold focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-parchment-hairline bg-parchment-elevated py-2 pl-10 pr-11 text-sm text-navy placeholder:text-navy/60 focus:border-gold focus:outline-none"
               />
               {searchInput && (
                 <button
@@ -134,13 +140,12 @@ export function EventsPage() {
                 name="committee"
                 value={committeeFilter}
                 onChange={(e) => updateParam('committee', e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-parchment-hairline bg-parchment px-3.5 py-2 text-sm font-medium text-navy focus:border-gold focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-parchment-hairline bg-parchment-elevated px-3.5 py-2 text-sm font-medium text-navy focus:border-gold focus:outline-none"
               >
                 <option value="all">All Committees ({committees.length})</option>
                 {committees.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.name}
-                    {c.status === 'coming_soon' ? ' (Coming Soon)' : ''}
+                    {c.name} ({events.filter((e) => e.committeeId === c.id).length})
                   </option>
                 ))}
               </select>
@@ -162,22 +167,25 @@ export function EventsPage() {
 
           {/* Filter Chips */}
           <div className="flex flex-wrap items-center gap-2">
-            {(['all', 'Day 1', 'Day 2'] as const).map((day) => (
-              <button
-                key={day}
-                type="button"
-                onClick={() => updateParam('day', day)}
-                className={`min-h-[44px] rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
-                  dayFilter === day
-                    ? 'border-navy bg-navy text-parchment-elevated'
-                    : 'border-parchment-hairline bg-parchment text-navy hover:border-gold'
-                }`}
-              >
-                {day === 'all' ? 'All Days' : day}
-              </button>
-            ))}
-
-            <span className="mx-1 hidden h-4 w-px bg-parchment-hairline sm:inline-block" aria-hidden="true" />
+            {events.some((evt) => Boolean(evt.day)) && (
+              <>
+                {(['all', 'Day 1', 'Day 2'] as const).map((day) => (
+                  <button
+                    key={day}
+                    type="button"
+                    onClick={() => updateParam('day', day)}
+                    className={`min-h-[44px] rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                      dayFilter === day
+                        ? 'border-navy bg-navy text-parchment-elevated'
+                        : 'border-parchment-hairline bg-parchment-elevated text-navy hover:border-gold'
+                    }`}
+                  >
+                    {day === 'all' ? 'All Days' : day}
+                  </button>
+                ))}
+                <span className="mx-1 hidden h-4 w-px bg-parchment-hairline sm:inline-block" aria-hidden="true" />
+              </>
+            )}
 
             {(['all', 'Solo', 'Team'] as const).map((fmt) => (
               <button
@@ -187,7 +195,7 @@ export function EventsPage() {
                 className={`min-h-[44px] rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                   formatFilter === fmt
                     ? 'border-navy bg-navy text-parchment-elevated'
-                    : 'border-parchment-hairline bg-parchment text-navy hover:border-gold'
+                    : 'border-parchment-hairline bg-parchment-elevated text-navy hover:border-gold'
                 }`}
               >
                 {fmt === 'all' ? 'Solo & Team' : fmt}
@@ -203,7 +211,7 @@ export function EventsPage() {
               className={`min-h-[44px] rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                 presubOnly
                   ? 'border-terracotta bg-terracotta text-parchment-elevated'
-                  : 'border-parchment-hairline bg-parchment text-navy hover:border-terracotta/50'
+                  : 'border-parchment-hairline bg-parchment-elevated text-navy hover:border-terracotta/50'
               }`}
             >
               Pre-Submission Required
@@ -220,7 +228,7 @@ export function EventsPage() {
 
         {/* Results Grid / Empty State */}
         {filteredEvents.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-parchment-hairline bg-parchment-elevated p-10 text-center">
+          <div className="mt-6 rounded-2xl border border-parchment-hairline bg-parchment-card p-10 text-center">
             <h2 className="font-display text-xl font-bold text-navy">
               No Matching Competitions Found
             </h2>
@@ -238,7 +246,7 @@ export function EventsPage() {
         ) : (
           <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filteredEvents.map((evt, idx) => (
-              <StaggerReveal key={evt.id} index={idx}>
+              <StaggerReveal key={evt.id} index={idx} immediate={hasFiltered || hasActiveFilters}>
                 <EventCard
                   event={evt}
                   headingLevel="h2"

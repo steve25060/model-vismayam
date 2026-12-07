@@ -52,7 +52,7 @@ export function ContactPage() {
 
         <div className="mt-8 grid gap-8 lg:grid-cols-12">
           <StaggerReveal index={0} className="space-y-5 lg:col-span-5">
-            <div className="rounded-2xl border border-parchment-hairline bg-parchment-elevated p-6 shadow-parchment transition-colors hover:border-gold">
+            <div className="rounded-2xl border border-parchment-hairline bg-parchment-card p-6 shadow-parchment transition-colors hover:border-gold">
               <h2 className="font-display text-xl font-bold text-navy">College Campus</h2>
               <p className="mt-2 text-sm font-semibold text-navy">
                 {OFFICIAL_BRANDING.address.line1}
@@ -72,11 +72,29 @@ export function ContactPage() {
                 <p className="flex items-center gap-2">
                   <Mail className="h-4 w-4 shrink-0 text-gold-text" aria-hidden="true" />
                   <a
-                    href={`mailto:${OFFICIAL_BRANDING.socials.email}`}
+                    href={`mailto:${OFFICIAL_BRANDING.collegePortal.email}`}
                     className="inline-flex min-h-[44px] items-center font-medium underline hover:text-gold-text"
                   >
-                    {OFFICIAL_BRANDING.socials.email}
+                    {OFFICIAL_BRANDING.collegePortal.email}
                   </a>
+                </p>
+                <p className="flex items-center gap-2">
+                  <Phone className="h-4 w-4 shrink-0 text-gold-text" aria-hidden="true" />
+                  <span className="inline-flex flex-wrap items-center gap-x-2">
+                    <a
+                      href="tel:02517045682157"
+                      className="inline-flex min-h-[44px] items-center font-mono text-xs font-semibold underline hover:text-gold-text"
+                    >
+                      {OFFICIAL_BRANDING.collegePortal.phonePrimary}
+                    </a>
+                    <span aria-hidden="true">/</span>
+                    <a
+                      href="tel:02517045682158"
+                      className="inline-flex min-h-[44px] items-center font-mono text-xs font-semibold underline hover:text-gold-text"
+                    >
+                      {OFFICIAL_BRANDING.collegePortal.phoneSecondary}
+                    </a>
+                  </span>
                 </p>
               </div>
 
@@ -93,7 +111,7 @@ export function ContactPage() {
           </StaggerReveal>
 
           <StaggerReveal index={1} className="lg:col-span-7">
-            <div className="relative h-[360px] overflow-hidden rounded-2xl border border-parchment-hairline bg-parchment-elevated shadow-parchment">
+            <div className="relative h-[360px] overflow-hidden rounded-2xl border border-parchment-hairline bg-parchment-card shadow-parchment">
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-parchment p-6 text-center">
                 <MapPin className="h-7 w-7 text-terracotta" aria-hidden="true" />
                 <p className="mt-2 font-display text-sm font-bold text-navy">
@@ -140,7 +158,7 @@ export function ContactPage() {
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {FEST_CORE_COUNCIL.map((member, idx) => (
               <StaggerReveal key={member.name} index={idx + 2}>
-                <article className="flex h-full flex-col justify-between rounded-2xl border border-parchment-hairline bg-parchment-elevated p-6 shadow-parchment transition-colors hover:border-gold">
+                <article className="flex h-full flex-col justify-between rounded-2xl border border-parchment-hairline bg-parchment-card p-6 shadow-parchment transition-colors hover:border-gold">
                   <div>
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-parchment px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold-text">
                       <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />

@@ -20,11 +20,11 @@ interface LeafParticle {
 }
 
 const LEAF_PALETTE = [
-  { fill: 'rgba(182, 129, 53, 0.72)', stroke: 'rgba(72, 54, 32, 0.42)' }, // Antique Gold
-  { fill: 'rgba(75, 106, 68, 0.68)', stroke: 'rgba(42, 60, 38, 0.42)' },  // Botanical Sage
-  { fill: 'rgba(158, 71, 38, 0.62)', stroke: 'rgba(78, 36, 20, 0.40)' },  // Terracotta Leaf
-  { fill: 'rgba(202, 154, 78, 0.72)', stroke: 'rgba(92, 68, 36, 0.38)' }, // Ochre Gold
-  { fill: 'rgba(138, 90, 30, 0.65)', stroke: 'rgba(64, 42, 18, 0.40)' },  // Bronze Leaf
+  { fill: 'rgba(104, 62, 14, 0.84)', stroke: 'rgba(48, 28, 6, 0.62)' },  // Roasted Antique Bronze
+  { fill: 'rgba(128, 46, 20, 0.82)', stroke: 'rgba(66, 20, 8, 0.62)' },  // Terracotta Copper
+  { fill: 'rgba(48, 82, 44, 0.82)', stroke: 'rgba(22, 42, 20, 0.60)' },   // Deep Botanical Sage
+  { fill: 'rgba(30, 36, 72, 0.80)', stroke: 'rgba(18, 22, 48, 0.62)' },   // Imperial Navy
+  { fill: 'rgba(38, 78, 84, 0.78)', stroke: 'rgba(18, 42, 46, 0.58)' },   // Slate Peacock Leaf
 ] as const;
 
 function drawBotanicalLeaf(ctx: CanvasRenderingContext2D, leaf: LeafParticle) {
@@ -73,7 +73,7 @@ function drawBotanicalLeaf(ctx: CanvasRenderingContext2D, leaf: LeafParticle) {
   ctx.restore();
 }
 
-export function FallingLeavesCanvas() {
+export function FallingLeavesCanvas({ variant = 'hero' }: { variant?: 'hero' | 'ambient' }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -85,52 +85,55 @@ export function FallingLeavesCanvas() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const isAmbient = variant === 'ambient';
     let width = canvas.offsetWidth;
     let height = canvas.offsetHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, width >= 768 ? 2 : 1.5);
+    let dpr = isAmbient ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.max(1, Math.floor(width * dpr));
     canvas.height = Math.max(1, Math.floor(height * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const spawnLeaf = (randomY: boolean): LeafParticle => {
       const palette = LEAF_PALETTE[Math.floor(Math.random() * LEAF_PALETTE.length)];
-      // Bias ~55% near left/right botanical vine edges, ~45% drifting across the entire canvas
+      // Ambient biases ~74% into outer page gutters so center cards stay completely uncluttered
       const edgeBias = Math.random();
+      const edgeThreshold = isAmbient ? 0.37 : 0.28;
+      const edgeWidth = isAmbient ? 0.2 : 0.24;
       let startX = Math.random() * width;
-      if (edgeBias < 0.28) {
-        startX = Math.random() * (width * 0.24);
-      } else if (edgeBias < 0.56) {
-        startX = width * (0.76 + Math.random() * 0.24);
+      if (edgeBias < edgeThreshold) {
+        startX = Math.random() * (width * edgeWidth);
+      } else if (edgeBias < edgeThreshold * 2) {
+        startX = width * (1 - edgeWidth + Math.random() * edgeWidth);
       }
 
       return {
         x: startX,
         y: randomY ? Math.random() * height : -18 - Math.random() * 60,
-        vx: (Math.random() - 0.5) * 14,
-        vy: 24 + Math.random() * 26, // calm 24-50 px/s continuous downward drift
-        size: 6.5 + Math.random() * 5.5,
+        vx: (Math.random() - 0.5) * (isAmbient ? 10 : 14),
+        vy: isAmbient ? 18 + Math.random() * 18 : 24 + Math.random() * 26,
+        size: isAmbient ? 5.5 + Math.random() * 4.5 : 6.5 + Math.random() * 5.5,
         rotation: Math.random() * Math.PI * 2,
-        vr: (Math.random() - 0.5) * 0.9,
-        swayAmp: 14 + Math.random() * 20,
+        vr: (Math.random() - 0.5) * 0.85,
+        swayAmp: isAmbient ? 10 + Math.random() * 14 : 14 + Math.random() * 20,
         swayFreq: 0.75 + Math.random() * 0.8,
         tiltPhase: Math.random() * Math.PI * 2,
         tiltSpeed: 1.1 + Math.random() * 1.4,
         phase: Math.random() * Math.PI * 2,
-        alpha: 0.45 + Math.random() * 0.35,
+        alpha: isAmbient ? 0.36 + Math.random() * 0.24 : 0.58 + Math.random() * 0.3,
         shape: (Math.floor(Math.random() * 3) as 0 | 1 | 2),
         fill: palette.fill,
         stroke: palette.stroke,
       };
     };
 
-    const count = width >= 768 ? 28 : 14;
+    const count = isAmbient ? (width >= 768 ? 16 : 8) : width >= 768 ? 28 : 14;
     const leaves: LeafParticle[] = Array.from({ length: count }, () => spawnLeaf(true));
 
     const onResize = () => {
       if (!canvas) return;
       width = canvas.offsetWidth;
       height = canvas.offsetHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, width >= 768 ? 2 : 1.5);
+      dpr = isAmbient ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -146,22 +149,83 @@ export function FallingLeavesCanvas() {
     );
     visObserver.observe(canvas);
 
+    // Interactive Wind Field: pointer movement or mobile touch gently swirls nearby leaves
+    const windPoint = { x: -9999, y: -9999, vx: 0, vy: 0, energy: 0 };
+    let prevPx = 0;
+    let prevPy = 0;
+    let hasPrev = false;
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (!hasPrev) {
+        prevPx = e.clientX;
+        prevPy = e.clientY;
+        hasPrev = true;
+        return;
+      }
+      const dx = e.clientX - prevPx;
+      const dy = e.clientY - prevPy;
+      prevPx = e.clientX;
+      prevPy = e.clientY;
+      windPoint.x = e.clientX;
+      windPoint.y = e.clientY;
+      windPoint.vx = Math.max(-24, Math.min(24, dx * 1.4));
+      windPoint.vy = Math.max(-24, Math.min(24, dy * 1.4));
+      windPoint.energy = 1;
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      windPoint.x = e.clientX;
+      windPoint.y = e.clientY;
+      windPoint.vx = 0;
+      windPoint.vy = -14;
+      windPoint.energy = 1.4;
+    };
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerdown', onPointerDown, { passive: true });
+
     let rafId = 0;
     let lastTime = performance.now();
 
     const frame = (now: number) => {
+      if (isAmbient && now - lastTime < 32) {
+        rafId = window.requestAnimationFrame(frame);
+        return;
+      }
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
+      if (windPoint.energy > 0) {
+        windPoint.energy = Math.max(0, windPoint.energy - dt * 2.2);
+      }
 
       if (!document.hidden && isInView) {
         ctx.clearRect(0, 0, width, height);
         const t = now * 0.001;
+        const rect = isAmbient ? null : canvas.getBoundingClientRect();
 
         for (let i = 0; i < leaves.length; i += 1) {
           const leaf = leaves[i];
           const wind = Math.sin(t * leaf.swayFreq + leaf.phase) * leaf.swayAmp;
-          leaf.x += (leaf.vx + wind) * dt;
-          leaf.y += leaf.vy * dt;
+
+          let gustX = 0;
+          let gustY = 0;
+          if (windPoint.energy > 0.04) {
+            const localPx = rect ? windPoint.x - rect.left : windPoint.x;
+            const localPy = rect ? windPoint.y - rect.top : windPoint.y;
+            const dx = leaf.x - localPx;
+            const dy = leaf.y - localPy;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 18000 && distSq > 4) {
+              const dist = Math.sqrt(distSq);
+              const force = (1 - dist / 134) * windPoint.energy;
+              gustX = ((dx / dist) * 145 + windPoint.vx * 3.5) * force;
+              gustY = ((dy / dist) * 105 + windPoint.vy * 3.5) * force;
+              leaf.vr += (dx > 0 ? 0.6 : -0.6) * force * dt;
+            }
+          }
+
+          leaf.x += (leaf.vx + wind + gustX) * dt;
+          leaf.y += (leaf.vy + gustY) * dt;
           leaf.rotation += leaf.vr * dt;
           leaf.tiltPhase += leaf.tiltSpeed * dt;
 
@@ -185,14 +249,20 @@ export function FallingLeavesCanvas() {
       window.cancelAnimationFrame(rafId);
       visObserver.disconnect();
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerdown', onPointerDown);
     };
-  }, []);
+  }, [variant]);
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-[5] h-full w-full"
+      className={
+        variant === 'ambient'
+          ? 'pointer-events-none fixed inset-0 z-[1] h-full w-full'
+          : 'pointer-events-none absolute inset-0 z-[5] h-full w-full'
+      }
     />
   );
 }

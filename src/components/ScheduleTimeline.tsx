@@ -28,7 +28,7 @@ import { useSavedSchedule } from '../hooks/useSavedSchedule';
 import { OFFICIAL_BRANDING } from '../lib/branding';
 import { renderMultilingualText } from '../lib/textFormat';
 import type { FestEvent } from '../types/fest';
-import { formatTime12h, toMinutes } from '../utils/clashChecker';
+import { formatTime12h, hasScheduledSlot, toMinutes } from '../utils/clashChecker';
 import { downloadScheduleIcs } from '../utils/icsExport';
 
 type TimelineCategory =
@@ -113,13 +113,13 @@ function StopIcon({ event }: { event: { committeeId: string; slug: string } }) {
 interface TimelineStopItem {
   id: string;
   isCeremony?: boolean;
-  day: 'Day 1' | 'Day 2';
-  startTime: string;
-  endTime: string;
+  day?: 'Day 1' | 'Day 2';
+  startTime?: string;
+  endTime?: string;
   title: string;
   category: Exclude<TimelineCategory, 'All'>;
   committeeName: string;
-  venue: string;
+  venue?: string;
   description: string;
   event?: FestEvent;
 }
@@ -162,12 +162,18 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
     clashes,
     clashingIds,
     totalFee,
+    hasTbaFee,
     isSaved,
     toggleEvent,
     clearSchedule,
   } = useSavedSchedule();
 
-  const { day1Stops, day2Stops, allStops } = useMemo(() => {
+  const scheduledSavedCount = useMemo(
+    () => savedEvents.filter(hasScheduledSlot).length,
+    [savedEvents],
+  );
+
+  const { day1Stops, day2Stops, tbaStops, allStops } = useMemo(() => {
     const baseEvents = viewMode === 'saved' ? savedEvents : events;
 
     const mapped: TimelineStopItem[] = baseEvents.map((evt) => {
@@ -196,16 +202,19 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
 
     const d1 = filtered
       .filter((item) => item.day === 'Day 1')
-      .sort((a, b) => toMinutes(a.startTime) - toMinutes(b.startTime));
+      .sort((a, b) => toMinutes(a.startTime ?? '23:59') - toMinutes(b.startTime ?? '23:59'));
 
     const d2 = filtered
       .filter((item) => item.day === 'Day 2')
-      .sort((a, b) => toMinutes(a.startTime) - toMinutes(b.startTime));
+      .sort((a, b) => toMinutes(a.startTime ?? '23:59') - toMinutes(b.startTime ?? '23:59'));
+
+    const tba = filtered.filter((item) => !item.day);
 
     return {
       day1Stops: d1,
       day2Stops: d2,
-      allStops: [...d1, ...d2],
+      tbaStops: tba,
+      allStops: [...d1, ...d2, ...tba],
     };
   }, [categoryFilter, savedEvents, viewMode]);
 
@@ -229,16 +238,24 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+        setVisibleMap((prev) => {
+          let changed = false;
+          const next = { ...prev };
+          entries.forEach((entry) => {
             const id = entry.target.getAttribute('data-stop-id');
-            if (id) {
-              setVisibleMap((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
+            if (!id) return;
+            const vh = window.innerHeight || 800;
+            const r = entry.boundingClientRect;
+            const inBand = entry.isIntersecting || (r.bottom > -vh * 0.04 && r.top < vh * 1.04);
+            if (Boolean(next[id]) !== inBand) {
+              next[id] = inBand;
+              changed = true;
             }
-          }
+          });
+          return changed ? next : prev;
         });
       },
-      { threshold: 0.01, rootMargin: '120px 0px 80px 0px' },
+      { threshold: 0.02, rootMargin: '6% 0px -6% 0px' },
     );
 
     allStops.forEach((s) => {
@@ -251,7 +268,8 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
       const flow = flowRef.current;
       if (!flow) return;
       const rect = flow.getBoundingClientRect();
-      const triggerY = window.innerHeight * 0.65;
+      const vh = window.innerHeight || 800;
+      const triggerY = vh * 0.65;
       const total = Math.max(rect.height, 1);
       const passed = triggerY - rect.top;
       const ratio = Math.max(0.06, Math.min(1, passed / total));
@@ -262,34 +280,27 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
       }
 
       const nextLit: Record<string, boolean> = {};
-      const newlyVisible: string[] = [];
+      const nextVisible: Record<string, boolean> = {};
       allStops.forEach((s) => {
         const el = stopRefs.current[s.id];
         if (!el) return;
         const r = el.getBoundingClientRect();
-        if (r.top <= window.innerHeight * 1.1) {
-          newlyVisible.push(s.id);
+        if (r.bottom > -vh * 0.04 && r.top < vh * 1.04) {
+          nextVisible[s.id] = true;
         }
         if (r.top + 28 <= triggerY) {
           nextLit[s.id] = true;
         }
       });
 
-      if (newlyVisible.length > 0) {
-        setVisibleMap((prev) => {
-          let changed = false;
-          for (const id of newlyVisible) {
-            if (!prev[id]) {
-              changed = true;
-              break;
-            }
-          }
-          if (!changed) return prev;
-          const merged = { ...prev };
-          for (const id of newlyVisible) merged[id] = true;
-          return merged;
-        });
-      }
+      setVisibleMap((prev) => {
+        const prevKeys = Object.keys(prev).filter((k) => prev[k]);
+        const nextKeys = Object.keys(nextVisible);
+        if (prevKeys.length === nextKeys.length && nextKeys.every((k) => prev[k])) {
+          return prev;
+        }
+        return nextVisible;
+      });
 
       setLitIds((prev) => {
         const prevKeys = Object.keys(prev);
@@ -348,7 +359,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
   const renderStop = (stop: TimelineStopItem, idx: number) => {
     const sideClass = idx % 2 === 0 ? 'l' : 'r';
     const isOpen = Boolean(openStopIds[stop.id]);
-    const isShown = Boolean(visibleMap[stop.id]);
+    const isShown = Boolean(visibleMap[stop.id]) || isOpen;
     const isLit = Boolean(litIds[stop.id]);
     const evt = stop.event;
     const saved = evt ? isSaved(evt.id) : false;
@@ -388,7 +399,11 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
 
             <div className="min-w-0 flex-1">
               <span className="block font-mono text-xs font-semibold text-gold-text tabular-nums">
-                {formatTime12h(stop.startTime)} – {formatTime12h(stop.endTime)}
+                {stop.startTime && stop.endTime
+                  ? `${formatTime12h(stop.startTime)} – ${formatTime12h(stop.endTime)}`
+                  : evt?.roundsCount
+                    ? `Schedule TBA · ${evt.roundsCount} Round${evt.roundsCount > 1 ? 's' : ''}`
+                    : 'Schedule TBA'}
               </span>
               {compactHeading ? (
                 <h4 className="mt-0.5 font-display text-sm font-bold leading-snug text-navy sm:text-base">
@@ -425,19 +440,19 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
 
           <div id={`stop-body-${stop.id}`} className="v-body">
             <div>
-              <p className="pt-3 text-xs leading-relaxed text-navy/85 sm:text-sm">
+              <p className="pt-3 text-xs leading-relaxed text-navy-ink/90 sm:text-sm">
                 {renderMultilingualText(stop.description)}
               </p>
 
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-navy/80">
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-navy-ink/85">
                 <span className="inline-flex items-center gap-1 font-medium">
                   <MapPin className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
-                  {stop.venue}
+                  {stop.venue ?? 'Campus Venue TBA'}
                 </span>
                 {evt && (
                   <span className="inline-flex items-center gap-1 font-medium">
                     <Users className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
-                    {evt.teamSize} · ₹{evt.fee}
+                    {evt.teamSize} · {evt.feeLabel ?? (evt.fee !== null ? `₹${evt.fee}` : 'Fee TBA')}
                   </span>
                 )}
               </div>
@@ -446,9 +461,9 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                 <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-parchment-hairline/80 pt-3">
                   {evt.onSpotEntry ? (
                     <span className="inline-flex min-h-[44px] items-center rounded-lg bg-sage-soft px-3 py-2 text-xs font-semibold text-sage">
-                      On-the-Spot Entry (₹{evt.fee})
+                      On-the-Spot Entry ({evt.fee !== null ? `₹${evt.fee}` : 'Fee TBA'})
                     </span>
-                  ) : (
+                  ) : evt.registrationUrl ? (
                     <a
                       href={evt.registrationUrl}
                       target="_blank"
@@ -458,7 +473,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                       Register
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
                     </a>
-                  )}
+                  ) : null}
 
                   <button
                     type="button"
@@ -521,7 +536,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
 
       {/* Status + Day Jump / Saved Filter + Category Chips */}
       <div className="mb-7 space-y-4">
-        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-gold/45 bg-parchment-elevated px-4 py-3.5 shadow-sm sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-gold/45 bg-parchment-sand px-4 py-3.5 shadow-sm sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <div>
               <span className="block font-mono text-xs font-bold uppercase tracking-widest text-gold-text">
@@ -529,8 +544,14 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
               </span>
               <span className="text-sm font-bold text-navy">
                 {savedEvents.length === 0
-                  ? 'Tap + inside any stop to build your itinerary'
-                  : `${savedEvents.length} Saved · ₹${totalFee} Total Fees`}
+                  ? 'Expand any stop (+), then tap Save to build your itinerary'
+                  : `${savedEvents.length} Saved · ${
+                      totalFee > 0
+                        ? `₹${totalFee}${hasTbaFee ? ' (+ TBA fees)' : ''} Total Fees`
+                        : hasTbaFee
+                          ? 'Fees TBA'
+                          : '₹0 Total Fees'
+                    }`}
               </span>
             </div>
 
@@ -553,11 +574,11 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
             <button
               type="button"
               onClick={() => downloadScheduleIcs(savedEvents)}
-              disabled={savedEvents.length === 0}
+              disabled={scheduledSavedCount === 0}
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-navy px-4 py-2 text-xs font-semibold text-parchment-elevated transition-colors hover:bg-navy-hover disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              Download .ics ({savedEvents.length})
+              Download .ics ({scheduledSavedCount})
             </button>
             {savedEvents.length > 0 && !confirmClear && (
               <button
@@ -594,12 +615,16 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
         </div>
 
         {savedEvents.length > 0 && (
-          <ClashBanner clashes={clashes} savedCount={savedEvents.length} />
+          <ClashBanner
+            clashes={clashes}
+            savedCount={savedEvents.length}
+            scheduledCount={scheduledSavedCount}
+          />
         )}
 
         {/* Day Jump / View Switch + Category Chips */}
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="inline-flex w-fit shrink-0 flex-wrap rounded-2xl border border-parchment-hairline bg-parchment-elevated p-1 sm:rounded-full">
+          <div className="inline-flex w-fit shrink-0 flex-wrap rounded-2xl border border-parchment-hairline bg-parchment-sand p-1 sm:rounded-full">
             <button
               type="button"
               onClick={() => scrollToDay('Day 1')}
@@ -652,7 +677,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
 
       {/* Continuous Two-Day Alternating Timeline Spine */}
       {allStops.length === 0 ? (
-        <div className="rounded-2xl border border-parchment-hairline bg-parchment-elevated p-10 text-center">
+        <div className="rounded-2xl border border-parchment-hairline bg-parchment-card p-10 text-center">
           <CalendarCheck2 className="mx-auto h-9 w-9 text-gold-text" aria-hidden="true" />
           {compactHeading ? (
             <h3 className="mt-3 font-display text-xl font-bold text-navy">
@@ -693,8 +718,8 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
           {day1Stops.length > 0 && (
             <div ref={day1MarkerRef} className="scroll-mt-24">
               <div className="relative z-10 mb-6 flex justify-start pl-10 min-[900px]:justify-center min-[900px]:pl-0">
-                <div className="inline-flex items-center gap-2.5 rounded-full border-2 border-gold bg-parchment-elevated px-5 py-2 shadow-parchment">
-                  <span className="h-2.5 w-2.5 rounded-full bg-gold" aria-hidden="true" />
+                <div className="inline-flex items-center gap-2.5 rounded-full border-2 border-navy/75 bg-parchment-card px-5 py-2 shadow-parchment">
+                  <span className="h-2.5 w-2.5 rounded-full bg-navy" aria-hidden="true" />
                   {compactHeading ? (
                     <h3 className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-navy sm:text-sm">
                       {OFFICIAL_BRANDING.dates.day1Label}
@@ -717,14 +742,14 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
           {day2Stops.length > 0 && (
             <div ref={day2MarkerRef} className="scroll-mt-24 pt-4">
               <div className="relative z-10 mb-6 flex justify-start pl-10 min-[900px]:justify-center min-[900px]:pl-0">
-                <div className="inline-flex items-center gap-2.5 rounded-full border-2 border-terracotta bg-parchment-elevated px-5 py-2 shadow-parchment">
+                <div className="inline-flex items-center gap-2.5 rounded-full border-2 border-terracotta bg-terracotta-soft px-5 py-2 shadow-parchment">
                   <span className="h-2.5 w-2.5 rounded-full bg-terracotta" aria-hidden="true" />
                   {compactHeading ? (
-                    <h3 className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-navy sm:text-sm">
+                    <h3 className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-terracotta sm:text-sm">
                       {OFFICIAL_BRANDING.dates.day2Label}
                     </h3>
                   ) : (
-                    <h2 className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-navy sm:text-sm">
+                    <h2 className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-terracotta sm:text-sm">
                       {OFFICIAL_BRANDING.dates.day2Label}
                     </h2>
                   )}
@@ -733,6 +758,32 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
 
               <div className="relative">
                 {day2Stops.map((stop, idx) => renderStop(stop, idx + day1Stops.length))}
+              </div>
+            </div>
+          )}
+
+          {/* 2027 BROCHURE LINEUP · SCHEDULE TBA */}
+          {tbaStops.length > 0 && (
+            <div className="scroll-mt-24 pt-4">
+              <div className="relative z-10 mb-6 flex justify-start pl-10 min-[900px]:justify-center min-[900px]:pl-0">
+                <div className="inline-flex items-center gap-2.5 rounded-full border-2 border-gold bg-parchment-card px-5 py-2 shadow-parchment">
+                  <span className="h-2.5 w-2.5 rounded-full bg-gold" aria-hidden="true" />
+                  {compactHeading ? (
+                    <h3 className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-gold-text sm:text-sm">
+                      2027 Brochure Lineup · Time Slots TBA ({tbaStops.length})
+                    </h3>
+                  ) : (
+                    <h2 className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-gold-text sm:text-sm">
+                      2027 Brochure Lineup · Time Slots TBA ({tbaStops.length})
+                    </h2>
+                  )}
+                </div>
+              </div>
+
+              <div className="relative">
+                {tbaStops.map((stop, idx) =>
+                  renderStop(stop, idx + day1Stops.length + day2Stops.length),
+                )}
               </div>
             </div>
           )}

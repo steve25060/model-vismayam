@@ -26,9 +26,9 @@ interface PageRevealProps {
 export function PageReveal({ children, className = '' }: PageRevealProps) {
   return (
     <motion.div
-      initial={{ opacity: 0 }}
+      initial={{ opacity: 0.7 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -39,16 +39,18 @@ export function PageReveal({ children, className = '' }: PageRevealProps) {
 interface StaggerRevealProps {
   children: ReactNode;
   index?: number;
+  immediate?: boolean;
   className?: string;
 }
 
 export function StaggerReveal({
   children,
   index = 0,
+  immediate = false,
   className = '',
 }: StaggerRevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [revealed, setRevealed] = useState(false);
+  const [revealed, setRevealed] = useState(immediate);
 
   useEffect(() => {
     const el = ref.current;
@@ -100,16 +102,17 @@ export function StaggerReveal({
     };
   }, [revealed]);
 
-  const delayMs = Math.min(index % 4, 3) * 40;
+  const isRevealed = immediate || revealed;
+  const delayMs = immediate ? 0 : Math.min(index % 3, 2) * 24;
 
   return (
     <div
       ref={ref}
       style={{
-        transitionDelay: revealed ? `${delayMs}ms` : '0ms',
+        transitionDelay: isRevealed ? `${delayMs}ms` : '0ms',
       }}
-      className={`transition-[opacity,transform] duration-300 ease-out ${
-        revealed ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
+      className={`transition-[opacity,transform] duration-150 ease-out ${
+        isRevealed ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
       } ${className}`}
     >
       {children}

@@ -6,12 +6,19 @@ export interface ClashPair {
   overlapMinutes: number;
 }
 
+export function hasScheduledSlot(
+  event: Pick<FestEvent, 'day' | 'startTime' | 'endTime'>,
+): event is { day: 'Day 1' | 'Day 2'; startTime: string; endTime: string } {
+  return Boolean(event.day && event.startTime && event.endTime);
+}
+
 export function toMinutes(hhmm: string): number {
   const [hours, minutes] = hhmm.split(':').map(Number);
   return (hours || 0) * 60 + (minutes || 0);
 }
 
-export function formatTime12h(hhmm: string): string {
+export function formatTime12h(hhmm?: string): string {
+  if (!hhmm || !hhmm.includes(':')) return 'TBA';
   const [hStr, mStr] = hhmm.split(':');
   const h = Number(hStr);
   const period = h >= 12 ? 'PM' : 'AM';
@@ -19,8 +26,23 @@ export function formatTime12h(hhmm: string): string {
   return `${displayHour}:${mStr} ${period}`;
 }
 
+export function formatEventSlot(event: Pick<FestEvent, 'day' | 'startTime' | 'endTime'>): string {
+  if (event.day && event.startTime && event.endTime) {
+    return `${event.day} · ${formatTime12h(event.startTime)} – ${formatTime12h(event.endTime)}`;
+  }
+  if (event.day && event.startTime) {
+    return `${event.day} · ${formatTime12h(event.startTime)}`;
+  }
+  if (event.day) {
+    return `${event.day} · Timings TBA`;
+  }
+  return 'Schedule TBA';
+}
+
 export function eventsOverlap(a: FestEvent, b: FestEvent): boolean {
-  if (a.id === b.id || a.day !== b.day) return false;
+  if (a.id === b.id || !hasScheduledSlot(a) || !hasScheduledSlot(b) || a.day !== b.day) {
+    return false;
+  }
   return toMinutes(a.startTime) < toMinutes(b.endTime) && toMinutes(b.startTime) < toMinutes(a.endTime);
 }
 
@@ -32,8 +54,8 @@ export function findScheduleClashes(savedEvents: FestEvent[]): ClashPair[] {
       const a = savedEvents[i];
       const b = savedEvents[j];
       if (eventsOverlap(a, b)) {
-        const overlapStart = Math.max(toMinutes(a.startTime), toMinutes(b.startTime));
-        const overlapEnd = Math.min(toMinutes(a.endTime), toMinutes(b.endTime));
+        const overlapStart = Math.max(toMinutes(a.startTime!), toMinutes(b.startTime!));
+        const overlapEnd = Math.min(toMinutes(a.endTime!), toMinutes(b.endTime!));
         clashes.push({
           a,
           b,

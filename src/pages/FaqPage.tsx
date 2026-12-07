@@ -1,0 +1,300 @@
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  CalendarCheck2,
+  ChevronDown,
+  HelpCircle,
+  MapPin,
+  Search,
+  ShieldCheck,
+} from 'lucide-react';
+import { PageReveal } from '../components/MotionPrimitives';
+import { OFFICIAL_BRANDING } from '../lib/branding';
+
+type FaqCategory = 'All' | 'Eligibility & Check-In' | 'Registration & Fees' | 'Schedule & Planner' | 'Campus & Conduct';
+
+interface FaqItem {
+  id: string;
+  category: Exclude<FaqCategory, 'All'>;
+  question: string;
+  answer: string;
+}
+
+const CATEGORIES: FaqCategory[] = [
+  'All',
+  'Eligibility & Check-In',
+  'Registration & Fees',
+  'Schedule & Planner',
+  'Campus & Conduct',
+];
+
+const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'faq-id-proof',
+    category: 'Eligibility & Check-In',
+    question: 'What ID proof is mandatory at registration and on fest day?',
+    answer:
+      'Every participant must upload and physically carry a valid current Academic Year College ID Card or official current-year Fee Receipt. Entry to competition rooms and registration desks is permitted only after ID verification.',
+  },
+  {
+    id: 'faq-intercollegiate',
+    category: 'Eligibility & Check-In',
+    question: 'Can students from different colleges form a single team?',
+    answer:
+      'Team composition follows each competition’s official rules on its event page. Individual (Solo) entries represent your home college, and every team member must carry valid academic ID proof on fest day.',
+  },
+  {
+    id: 'faq-reporting-time',
+    category: 'Eligibility & Check-In',
+    question: 'How early should participants report before their slot starts?',
+    answer:
+      'Participants must report at least 30 minutes prior to their scheduled round start time for attendance, briefing, and team/sheet allotment. Late arrivals risk slot forfeiture as per judges’ and coordinators’ discretion.',
+  },
+  {
+    id: 'faq-registration-open',
+    category: 'Registration & Fees',
+    question: 'When will registration forms and TBA fees open for 2027 events?',
+    answer:
+      'As each committee finalizes room capacities and Google Forms for 2027, individual Register Now links and exact entry fees go live directly on the event page. Bookmark competitions in My Schedule in the meantime so you can check back in one tap.',
+  },
+  {
+    id: 'faq-fee-unit',
+    category: 'Registration & Fees',
+    question: 'Are listed team entry fees charged per participant or per team?',
+    answer:
+      'Where noted (such as ₹50 per team or ₹100 per team), the fee covers the full registered squad. In solo events, the listed fee applies per individual entry. Check the Entry Fee box on each competition page before paying.',
+  },
+  {
+    id: 'faq-refunds-clash',
+    category: 'Registration & Fees',
+    question: 'Can organizers adjust my event timing or refund fees if two slots overlap?',
+    answer:
+      'No. Under official Model Vismayam rules, organizers cannot modify round schedules on fest day for overlapping registrations. Always verify your saved shortlist using the Clash Checker before completing payment.',
+  },
+  {
+    id: 'faq-schedule-builder',
+    category: 'Schedule & Planner',
+    question: 'How do I use the My Schedule & Clash Check builder?',
+    answer:
+      'Open the Events or Schedule page, expand any event (+), and tap Save. Your browser stores your shortlist locally, flags any overlapping Day 1 or Day 2 windows once timings are published, sums known entry fees, and lets you export an offline .ics calendar file.',
+  },
+  {
+    id: 'faq-ics-download',
+    category: 'Schedule & Planner',
+    question: 'Why does the .ics export button activate only after timings are confirmed?',
+    answer:
+      'Calendar (.ics) invites require confirmed festival dates, start times, and end times. As soon as a committee locks its Day 1 or Day 2 slot, saved events automatically become exportable for Google Calendar, Apple Calendar, and Outlook.',
+  },
+  {
+    id: 'faq-materials-props',
+    category: 'Campus & Conduct',
+    question: 'Do we need to bring our own art supplies, clay, or props?',
+    answer:
+      'Yes, unless an event rule explicitly states supplies are provided (for example, A4 paper in Bolka Brand Round 2). Events like Clay Carnival require bringing your own clay and sculpting tools, and Wings & Wonders requires newspaper materials, glue, scissors, and sketch pens. Props that could damage college property are strictly prohibited.',
+  },
+  {
+    id: 'faq-phones-rules',
+    category: 'Campus & Conduct',
+    question: 'Are mobile phones allowed inside competition rounds?',
+    answer:
+      'Mobile phone rules vary strictly by round. Photography/video rounds allow phones where stated, whereas events like Clay Carnival, Wings & Wonders, and Legal Clinic’s Act it Out strictly prohibit phones or internet references during active rounds.',
+  },
+  {
+    id: 'faq-campus-reach',
+    category: 'Campus & Conduct',
+    question: 'Where is the venue located and how do teams reach it from Dombivli Station?',
+    answer:
+      `All on-campus events are held at ${OFFICIAL_BRANDING.address.line1}, ${OFFICIAL_BRANDING.address.line2}. Auto-rickshaws and KDMT buses run frequently from Dombivli (East) Railway Station (~10–15 minutes to MIDC Phase II Residential Area).`,
+  },
+  {
+    id: 'faq-updates',
+    category: 'Campus & Conduct',
+    question: 'Where are room updates, reporting alerts, and rule clarifications shared?',
+    answer:
+      'After registering, join your event’s official coordinator WhatsApp desk linked on the competition page, or contact the student committee lead listed under Contact & Core Council.',
+  },
+];
+
+export function FaqPage() {
+  const [category, setCategory] = useState<FaqCategory>('All');
+  const [query, setQuery] = useState('');
+  const [openIds, setOpenIds] = useState<Record<string, boolean>>({
+    'faq-id-proof': true,
+    'faq-schedule-builder': true,
+  });
+
+  const filteredFaqs = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return FAQ_ITEMS.filter((item) => {
+      if (category !== 'All' && item.category !== category) return false;
+      if (!needle) return true;
+      return `${item.question} ${item.answer} ${item.category}`.toLowerCase().includes(needle);
+    });
+  }, [category, query]);
+
+  const toggleItem = (id: string) => {
+    setOpenIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  return (
+    <PageReveal>
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
+        <div className="border-b border-parchment-hairline pb-6">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-parchment-elevated px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
+            <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
+            Participant Help Desk
+          </span>
+          <h1 className="mt-3 font-display text-3xl font-bold text-navy sm:text-4xl">
+            Frequently Asked Questions
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-navy/85">
+            Practical answers on college ID verification, team fees, the Clash Checker &amp;{' '}
+            <code className="rounded border border-gold/30 bg-parchment-elevated px-1.5 py-0.5 font-mono text-xs font-semibold text-navy">
+              .ics
+            </code>{' '}
+            planner, campus transit, and fest-day reporting.
+          </p>
+        </div>
+
+        {/* Search & Category Filter Bar */}
+        <section
+          aria-label="Filter frequently asked questions"
+          className="mt-6 space-y-4 rounded-2xl border border-parchment-hairline bg-parchment-sand p-4 shadow-sm sm:p-5"
+        >
+          <div className="relative">
+            <label htmlFor="faq-search" className="sr-only">
+              Search FAQ topics
+            </label>
+            <Search
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-text"
+              aria-hidden="true"
+            />
+            <input
+              id="faq-search"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search ID card, fees, .ics calendar, transport, materials..."
+              className="min-h-[44px] w-full rounded-xl border border-parchment-hairline bg-parchment-elevated py-2 pl-10 pr-4 text-sm text-navy placeholder:text-navy/60 focus:border-gold focus:outline-none"
+            />
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setCategory(cat)}
+                className={`min-h-[44px] rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                  category === cat
+                    ? 'border-navy bg-navy text-parchment-elevated'
+                    : 'border-parchment-hairline bg-parchment-elevated text-navy hover:border-gold'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* Accordion List */}
+        <section aria-label="Questions and answers" className="mt-6 space-y-3">
+          {filteredFaqs.length === 0 ? (
+            <div className="rounded-2xl border border-parchment-hairline bg-parchment-card p-8 text-center">
+              <p className="font-display text-lg font-bold text-navy">No matching FAQ found</p>
+              <p className="mt-1 text-sm text-navy/80">
+                Try clearing your search or checking the Official Rules &amp; Campus Contact pages.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setCategory('All');
+                  setQuery('');
+                }}
+                className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-navy px-4 py-2 text-xs font-semibold text-parchment-elevated hover:bg-navy-hover"
+              >
+                Reset Filters
+              </button>
+            </div>
+          ) : (
+            filteredFaqs.map((item) => {
+              const isOpen = Boolean(openIds[item.id]);
+              return (
+                <article
+                  key={item.id}
+                  className="rounded-2xl border border-parchment-hairline bg-parchment-card shadow-sm transition-colors hover:border-gold"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${item.id}`}
+                    onClick={() => toggleItem(item.id)}
+                    className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                  >
+                    <div className="min-w-0">
+                      <span className="block font-mono text-[11px] font-bold uppercase tracking-wider text-gold-text">
+                        {item.category}
+                      </span>
+                      <h2 className="mt-0.5 font-display text-base font-bold leading-snug text-navy sm:text-lg">
+                        {item.question}
+                      </h2>
+                    </div>
+                    <ChevronDown
+                      className={`h-5 w-5 shrink-0 text-navy transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-terracotta' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {isOpen && (
+                    <div
+                      id={`faq-panel-${item.id}`}
+                      className="border-t border-parchment-hairline/70 px-5 pb-5 pt-3.5 text-sm leading-relaxed text-navy-ink/90"
+                    >
+                      {item.answer}
+                    </div>
+                  )}
+                </article>
+              );
+            })
+          )}
+        </section>
+
+        {/* Bottom Helpful Links */}
+        <section className="mt-10 grid gap-4 sm:grid-cols-3">
+          <Link
+            to="/rules"
+            className="flex min-h-[44px] items-center gap-3 rounded-2xl border border-parchment-hairline bg-parchment-card p-4 transition-colors hover:border-gold"
+          >
+            <ShieldCheck className="h-5 w-5 shrink-0 text-terracotta" aria-hidden="true" />
+            <div>
+              <p className="font-display text-sm font-bold text-navy">Official Rules &amp; Awards</p>
+              <p className="text-xs text-navy/75">Mandatory campus &amp; prize guidelines</p>
+            </div>
+          </Link>
+          <Link
+            to="/schedule"
+            className="flex min-h-[44px] items-center gap-3 rounded-2xl border border-parchment-hairline bg-parchment-card p-4 transition-colors hover:border-gold"
+          >
+            <CalendarCheck2 className="h-5 w-5 shrink-0 text-gold-text" aria-hidden="true" />
+            <div>
+              <p className="font-display text-sm font-bold text-navy">Schedule &amp; Clash Check</p>
+              <p className="text-xs text-navy/75">Build your personal fest shortlist</p>
+            </div>
+          </Link>
+          <Link
+            to="/contact"
+            className="flex min-h-[44px] items-center gap-3 rounded-2xl border border-parchment-hairline bg-parchment-card p-4 transition-colors hover:border-gold"
+          >
+            <MapPin className="h-5 w-5 shrink-0 text-sage" aria-hidden="true" />
+            <div>
+              <p className="font-display text-sm font-bold text-navy">Campus &amp; Core Council</p>
+              <p className="text-xs text-navy/75">Directions &amp; direct phone contacts</p>
+            </div>
+          </Link>
+        </section>
+      </main>
+    </PageReveal>
+  );
+}

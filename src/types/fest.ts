@@ -8,20 +8,22 @@ export interface FestEvent {
   slug: string;
   title: string;
   committeeId: string;
-  day: 'Day 1' | 'Day 2';
-  startTime: string; // 24h "09:30"
-  endTime: string;   // 24h "11:30"
-  venue: string;
+  day?: 'Day 1' | 'Day 2';
+  startTime?: string; // 24h "09:30"
+  endTime?: string;   // 24h "11:30"
+  venue?: string;
   format: 'Solo' | 'Team';
   teamSize: string;
-  fee: number;
+  fee: number | null;
+  feeLabel?: string;
+  roundsCount?: number;
   prizePool?: string;
   preSub: boolean;
   preSubDeadline?: string;
   description: string;
   rules: string[];
-  registrationUrl: string;
-  whatsappUrl: string;
+  registrationUrl?: string;
+  whatsappUrl?: string;
   coordinatorName: string;
   coordinatorPhone: string;
   posterUrl?: string;

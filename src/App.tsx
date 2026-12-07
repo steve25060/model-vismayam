@@ -3,6 +3,7 @@ import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-do
 import { MotionConfig } from 'motion/react';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { ADMIN_CREDIT } from './config/admin';
 import { getCommitteeBySlug, getEventBySlug } from './data/festData';
 import { HomePage } from './pages/HomePage';
 
@@ -24,6 +25,12 @@ const SchedulePage = lazy(() =>
 const RulesPage = lazy(() =>
   import('./pages/RulesPage').then((m) => ({ default: m.RulesPage })),
 );
+const FaqPage = lazy(() =>
+  import('./pages/FaqPage').then((m) => ({ default: m.FaqPage })),
+);
+const GalleryPage = lazy(() =>
+  import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage })),
+);
 const ContactPage = lazy(() =>
   import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })),
 );
@@ -39,6 +46,10 @@ function resolveRouteTitle(pathname: string): string {
   if (pathname === '/committees') return `Committees & Realms · ${BASE_TITLE}`;
   if (pathname === '/schedule') return `Schedule & Clash Checker · ${BASE_TITLE}`;
   if (pathname === '/rules') return `Official Rules & Awards · ${BASE_TITLE}`;
+  if (pathname === '/faq') return `Participant FAQs · ${BASE_TITLE}`;
+  if (pathname === '/gallery' || pathname === '/archive') {
+    return `Legacy & Visual Archive · ${BASE_TITLE}`;
+  }
   if (pathname === '/contact') return `Campus Directions & Contact · ${BASE_TITLE}`;
   if (pathname.startsWith('/events/')) {
     const evt = getEventBySlug(pathname.replace('/events/', ''));
@@ -118,6 +129,18 @@ function AppShell() {
   const { pathname } = useLocation();
   return (
     <>
+      {/* Continuous Golden Sandstone Parchment Canvas matching across every page on the website (zero blend overhead) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#D0AB75]"
+      >
+        <img
+          src={`${import.meta.env.BASE_URL}art/hero-parchment.webp`}
+          alt=""
+          className="h-full w-full object-cover opacity-[0.16]"
+        />
+      </div>
+
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-xl focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-parchment-elevated focus:shadow-lg"
@@ -125,22 +148,30 @@ function AppShell() {
         Skip to main content
       </a>
       <RouteMetaAndScroll />
+      <div hidden aria-hidden="true" data-admin-credit={ADMIN_CREDIT}>
+        {ADMIN_CREDIT}
+      </div>
       <Navbar />
-      <RouteErrorBoundary key={pathname}>
-        <Suspense fallback={<RouteFallback />}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/events" element={<EventsPage />} />
-            <Route path="/events/:slug" element={<EventDetailPage />} />
-            <Route path="/committees" element={<CommitteesPage />} />
-            <Route path="/committees/:slug" element={<CommitteeDetailPage />} />
-            <Route path="/schedule" element={<SchedulePage />} />
-            <Route path="/rules" element={<RulesPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Suspense>
-      </RouteErrorBoundary>
+      <div className="relative z-10 flex flex-1 flex-col">
+        <RouteErrorBoundary key={pathname}>
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/events" element={<EventsPage />} />
+              <Route path="/events/:slug" element={<EventDetailPage />} />
+              <Route path="/committees" element={<CommitteesPage />} />
+              <Route path="/committees/:slug" element={<CommitteeDetailPage />} />
+              <Route path="/schedule" element={<SchedulePage />} />
+              <Route path="/rules" element={<RulesPage />} />
+              <Route path="/faq" element={<FaqPage />} />
+              <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/archive" element={<GalleryPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
+        </RouteErrorBoundary>
+      </div>
       <Footer />
     </>
   );

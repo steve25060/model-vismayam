@@ -57,9 +57,9 @@ export function initHomeTimeline(root: HTMLElement): () => void {
           scrollTrigger: {
             trigger: portalEl,
             start: 'top 64px',
-            end: '+=125%',
+            end: '+=62%',
             pin: true,
-            scrub: 1,
+            scrub: 0.65,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
@@ -110,49 +110,58 @@ export function initHomeTimeline(root: HTMLElement): () => void {
 
       const realmEl = root.querySelector<HTMLElement>('[data-chapter="realm"]');
       if (realmEl) {
+        const riseItems = realmEl.querySelectorAll<HTMLElement>('[data-canva-rise]');
+        if (riseItems.length > 0) {
+          gsap.fromTo(
+            riseItems,
+            { y: 22, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.52,
+              stagger: 0.07,
+              force3D: true,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: '[data-realm-copy]',
+                start: 'top 86%',
+                end: 'bottom 12%',
+                toggleActions: 'play reverse play reverse',
+              },
+            },
+          );
+        }
+
         gsap.fromTo(
-          '[data-wipe-band]',
-          { x: -36, opacity: 0.85 },
+          '[data-campus-strip]',
+          { opacity: 0.2, scale: 0.97 },
           {
-            x: 36,
             opacity: 1,
-            ease: 'none',
+            scale: 1,
+            duration: 0.55,
+            force3D: true,
+            ease: 'power2.out',
             scrollTrigger: {
-              trigger: realmEl,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 1,
+              trigger: '[data-campus-strip]',
+              start: 'top 90%',
+              end: 'bottom 10%',
+              toggleActions: 'play reverse play reverse',
             },
           },
         );
 
         gsap.fromTo(
-          '[data-realm-copy]',
-          { y: 32, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: realmEl,
-              start: 'top 78%',
-              once: true,
-            },
-          },
-        );
-        gsap.fromTo(
           '[data-campus-strip]',
-          { y: 24, scale: 0.985 },
+          { y: 20 },
           {
             y: -14,
-            scale: 1.01,
+            force3D: true,
             ease: 'none',
             scrollTrigger: {
               trigger: realmEl,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: 1,
+              scrub: 0.75,
             },
           },
         );
@@ -162,34 +171,40 @@ export function initHomeTimeline(root: HTMLElement): () => void {
       if (countdownDeck) {
         gsap.fromTo(
           countdownDeck,
-          { scale: 0.96, y: 26 },
+          { opacity: 0, scale: 0.96, y: 24 },
           {
+            opacity: 1,
             scale: 1,
             y: 0,
-            duration: 0.7,
-            ease: 'power2.out',
+            duration: 0.54,
+            force3D: true,
+            ease: 'power3.out',
             scrollTrigger: {
               trigger: countdownDeck,
-              start: 'top 86%',
-              once: true,
+              start: 'top 88%',
+              end: 'bottom 10%',
+              toggleActions: 'play reverse play reverse',
             },
           },
         );
       }
 
-      root.querySelectorAll<HTMLElement>('[data-reveal-block]').forEach((block) => {
+      root.querySelectorAll<HTMLElement>('[data-reveal-block]:not([data-countdown-deck])').forEach((block) => {
         gsap.fromTo(
           block,
-          { y: 24, opacity: 0 },
+          { opacity: 0, y: 22, scale: 0.98 },
           {
-            y: 0,
             opacity: 1,
-            duration: 0.65,
-            ease: 'power2.out',
+            y: 0,
+            scale: 1,
+            duration: 0.52,
+            force3D: true,
+            ease: 'power3.out',
             scrollTrigger: {
               trigger: block,
-              start: 'top 86%',
-              once: true,
+              start: 'top 90%',
+              end: 'bottom 6%',
+              toggleActions: 'play reverse play reverse',
             },
           },
         );
@@ -264,20 +279,6 @@ export function initHomeTimeline(root: HTMLElement): () => void {
       const realmEl = root.querySelector<HTMLElement>('[data-chapter="realm"]');
       if (realmEl) {
         gsap.fromTo(
-          '[data-wipe-band]',
-          { x: -18 },
-          {
-            x: 18,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: realmEl,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.35,
-            },
-          },
-        );
-        gsap.fromTo(
           '[data-campus-strip]',
           { y: 14 },
           {
@@ -295,58 +296,69 @@ export function initHomeTimeline(root: HTMLElement): () => void {
 
       const revealEls = Array.from(root.querySelectorAll<HTMLElement>('[data-mobile-reveal]'));
       if (revealEls.length > 0) {
-        const revealedSet = new WeakSet<HTMLElement>();
-        const revealEl = (el: HTMLElement) => {
-          if (revealedSet.has(el)) return;
-          revealedSet.add(el);
-          gsap.to(el, {
-            opacity: 1,
-            y: 0,
-            duration: 0.28,
-            ease: 'power2.out',
-            overwrite: true,
-          });
-        };
+        const stateMap = new WeakMap<HTMLElement, 'in' | 'out'>();
 
-        revealEls.forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= window.innerHeight * 1.05) {
-            revealedSet.add(el);
-            gsap.set(el, { opacity: 1, y: 0 });
-          } else {
-            gsap.set(el, { opacity: 0, y: 14 });
+        const setElState = (el: HTMLElement, next: 'in' | 'out', immediate = false) => {
+          if (stateMap.get(el) === next) return;
+          stateMap.set(el, next);
+          if (immediate) {
+            gsap.set(
+              el,
+              next === 'in'
+                ? { opacity: 1, y: 0, scale: 1 }
+                : { opacity: 0.12, y: 18, scale: 0.97 },
+            );
+            return;
           }
-        });
-
-        const sweepReveals = () => {
-          const cutoff = window.innerHeight * 1.06;
-          revealEls.forEach((el) => {
-            if (!revealedSet.has(el) && el.getBoundingClientRect().top <= cutoff) {
-              revealEl(el);
-            }
+          gsap.to(el, {
+            opacity: next === 'in' ? 1 : 0.12,
+            y: next === 'in' ? 0 : 18,
+            scale: next === 'in' ? 1 : 0.97,
+            duration: next === 'in' ? 0.36 : 0.28,
+            ease: 'power2.out',
+            overwrite: 'auto',
           });
         };
+
+        const syncVisible = (immediate = false) => {
+          const vh = window.innerHeight || 800;
+          revealEls.forEach((el) => {
+            const r = el.getBoundingClientRect();
+            const inView = r.bottom > -vh * 0.08 && r.top < vh * 1.06;
+            setElState(el, inView ? 'in' : 'out', immediate);
+          });
+        };
+
+        syncVisible(true);
 
         const io = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                revealEl(entry.target as HTMLElement);
-              }
+              const el = entry.target as HTMLElement;
+              const vh = window.innerHeight || 800;
+              const r = el.getBoundingClientRect();
+              const inView = entry.isIntersecting || (r.bottom > 0 && r.top < vh);
+              setElState(el, inView ? 'in' : 'out');
             });
-            sweepReveals();
           },
-          { rootMargin: '120px 0px 80px 0px', threshold: 0.01 },
+          { rootMargin: '8% 0px -6% 0px', threshold: 0.02 },
         );
 
-        revealEls.forEach((el) => {
-          if (!revealedSet.has(el)) io.observe(el);
-        });
+        revealEls.forEach((el) => io.observe(el));
 
-        window.addEventListener('scroll', sweepReveals, { passive: true });
+        let mobileRaf = 0;
+        const onScrollSync = () => {
+          if (mobileRaf) return;
+          mobileRaf = window.requestAnimationFrame(() => {
+            mobileRaf = 0;
+            syncVisible(false);
+          });
+        };
+        window.addEventListener('scroll', onScrollSync, { passive: true });
         return () => {
+          if (mobileRaf) window.cancelAnimationFrame(mobileRaf);
           io.disconnect();
-          window.removeEventListener('scroll', sweepReveals);
+          window.removeEventListener('scroll', onScrollSync);
         };
       }
       return undefined;

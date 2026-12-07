@@ -11,7 +11,9 @@ const NAV_LINKS = [
   { to: '/events', label: 'Events' },
   { to: '/committees', label: 'Committees' },
   { to: '/schedule', label: 'Schedule' },
+  { to: '/gallery', label: 'Gallery' },
   { to: '/rules', label: 'Rules' },
+  { to: '/faq', label: 'FAQ' },
   { to: '/contact', label: 'Contact' },
 ] as const;
 
@@ -66,7 +68,7 @@ export function Navbar() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 border-b border-parchment-hairline bg-parchment lg:bg-parchment/95 lg:backdrop-blur-md"
+      className="sticky top-0 z-40 border-b border-parchment-hairline/80 bg-[#D5B380]/97"
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-2 sm:gap-4 sm:px-6 sm:py-2.5">
         <Link
@@ -84,14 +86,14 @@ export function Navbar() {
           </div>
         </Link>
 
-        <nav aria-label="Primary Navigation" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Primary Navigation" className="hidden items-center gap-0.5 lg:flex">
           {NAV_LINKS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `inline-flex min-h-[44px] items-center rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200 ${
+                `inline-flex min-h-[44px] items-center whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium transition-all duration-200 ${
                   isActive
                     ? 'bg-navy text-parchment-elevated shadow-sm'
                     : 'text-navy/85 hover:bg-parchment-subtle hover:text-navy'
@@ -144,7 +146,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-parchment-hairline bg-parchment-elevated text-navy transition-transform active:scale-95 hover:bg-parchment-subtle lg:hidden"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-parchment-hairline bg-parchment-card text-navy transition-transform active:scale-95 hover:bg-parchment-subtle lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -160,7 +162,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-parchment-hairline bg-parchment-elevated lg:hidden"
+            className="overflow-hidden border-t border-parchment-hairline bg-parchment-card lg:hidden"
           >
             <div className="grid grid-cols-2 gap-2 px-4 py-3">
               {NAV_LINKS.map((item, idx) => (

@@ -10,7 +10,7 @@ interface Mote {
   phase: number;
 }
 
-export function GoldenDustCanvas() {
+export function GoldenDustCanvas({ variant = 'hero' }: { variant?: 'hero' | 'ambient' }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -22,6 +22,7 @@ export function GoldenDustCanvas() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const isAmbient = variant === 'ambient';
     let rafId = 0;
     let width = canvas.offsetWidth;
     let height = canvas.offsetHeight;
@@ -30,14 +31,14 @@ export function GoldenDustCanvas() {
     canvas.height = Math.max(1, Math.floor(height * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const moteCount = width >= 768 ? 38 : 20;
+    const moteCount = isAmbient ? (width >= 768 ? 22 : 11) : width >= 768 ? 38 : 20;
     const motes: Mote[] = Array.from({ length: moteCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: 1.1 + Math.random() * 2.1,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: -0.15 - Math.random() * 0.35,
-      alpha: 0.22 + Math.random() * 0.45,
+      r: isAmbient ? 1.0 + Math.random() * 1.8 : 1.1 + Math.random() * 2.1,
+      vx: (Math.random() - 0.5) * 0.24,
+      vy: -0.14 - Math.random() * 0.3,
+      alpha: isAmbient ? 0.14 + Math.random() * 0.24 : 0.22 + Math.random() * 0.45,
       phase: Math.random() * Math.PI * 2,
     }));
 
@@ -90,13 +91,17 @@ export function GoldenDustCanvas() {
       visObserver.disconnect();
       window.removeEventListener('resize', onResize);
     };
-  }, []);
+  }, [variant]);
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full"
+      className={
+        variant === 'ambient'
+          ? 'pointer-events-none fixed inset-0 z-[1] h-full w-full'
+          : 'pointer-events-none absolute inset-0 h-full w-full'
+      }
     />
   );
 }

@@ -42,19 +42,19 @@ export function CommitteeDetailPage() {
           All 14 Committees
         </Link>
 
-      <section className="rounded-3xl border border-parchment-hairline bg-parchment-elevated p-6 shadow-parchment sm:p-8">
+      <section className="rounded-3xl border border-parchment-hairline bg-parchment-card p-6 shadow-parchment sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="rounded-full border border-gold/50 bg-parchment-subtle px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
             {committee.department}
           </span>
           <span
             className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${
-              committee.status === 'live'
+              committeeEvents.length > 0
                 ? 'bg-sage-soft text-sage'
                 : 'bg-terracotta-soft text-terracotta'
             }`}
           >
-            {committee.status === 'live' ? '2027 Lineup Live' : '2027 Lineup Coming Soon'}
+            {committeeEvents.length > 0 ? '2027 Lineup Live' : '2027 Lineup Updating'}
           </span>
         </div>
 
@@ -89,7 +89,7 @@ export function CommitteeDetailPage() {
         </h2>
 
         {committeeEvents.length === 0 ? (
-          <div className="mt-5 rounded-2xl border border-gold/40 bg-parchment-elevated p-8 text-center">
+          <div className="mt-5 rounded-2xl border border-gold/40 bg-parchment-card p-8 text-center">
             <Clock className="mx-auto h-8 w-8 text-terracotta" aria-hidden="true" />
             <h3 className="mt-3 font-display text-xl font-bold text-navy">
               Events Dropping Soon

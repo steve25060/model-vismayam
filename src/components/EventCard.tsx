@@ -13,7 +13,7 @@ import {
 import { getCommitteeById } from '../data/festData';
 import { renderMultilingualText } from '../lib/textFormat';
 import type { FestEvent } from '../types/fest';
-import { formatTime12h } from '../utils/clashChecker';
+import { formatEventSlot } from '../utils/clashChecker';
 
 interface EventCardProps {
   event: FestEvent;
@@ -35,7 +35,7 @@ export function EventCard({
 
   return (
     <article
-      className={`group flex h-full flex-col justify-between rounded-2xl border bg-parchment-elevated p-5 shadow-parchment transition-[transform,border-color,box-shadow] duration-200 lg:hover:-translate-y-1 ${
+      className={`group flex h-full flex-col justify-between rounded-2xl border bg-parchment-card p-5 shadow-parchment transition-[transform,border-color,box-shadow] duration-200 lg:hover:-translate-y-1 ${
         hasClash
           ? 'border-terracotta ring-1 ring-terracotta/40'
           : 'border-parchment-hairline hover:border-gold'
@@ -43,24 +43,24 @@ export function EventCard({
     >
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center rounded-full border border-gold/40 bg-parchment-subtle px-2.5 py-0.5 text-xs font-semibold text-gold-text">
+          <span className="inline-flex items-center rounded-full border border-gold/45 bg-parchment-sand px-2.5 py-0.5 text-xs font-semibold text-gold-text">
             {renderMultilingualText(committee?.shortName ?? event.committeeId)}
           </span>
 
           <div className="flex flex-wrap items-center gap-1.5">
             {event.isFlagship && (
-              <span className="rounded-full bg-navy px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-parchment-elevated">
+              <span className="rounded-full bg-navy px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-[#F3DDA8]">
                 Flagship
               </span>
             )}
             {event.preSub && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-terracotta-soft px-2.5 py-0.5 text-xs font-semibold text-terracotta">
+              <span className="inline-flex items-center gap-1 rounded-full border border-terracotta/25 bg-terracotta-soft px-2.5 py-0.5 text-xs font-semibold text-terracotta">
                 <FileWarning className="h-3 w-3" aria-hidden="true" />
                 Pre-Sub
               </span>
             )}
             {event.onSpotEntry && (
-              <span className="rounded-full bg-sage-soft px-2.5 py-0.5 text-xs font-semibold text-sage">
+              <span className="rounded-full border border-sage/25 bg-sage-soft px-2.5 py-0.5 text-xs font-semibold text-sage">
                 Spot Entry
               </span>
             )}
@@ -81,15 +81,15 @@ export function EventCard({
           </p>
         )}
 
-        <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-navy/80">
+        <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-navy-ink/90">
           {renderMultilingualText(event.description)}
         </p>
 
-        <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-parchment-hairline/70 pt-3 text-xs text-navy/85">
+        <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-parchment-hairline/70 pt-3 text-xs text-navy-ink/90">
           <div className="flex items-center gap-1.5">
             <Clock className="h-3.5 w-3.5 shrink-0 text-gold-text" aria-hidden="true" />
             <span className="tabular-nums font-medium">
-              {event.day} · {formatTime12h(event.startTime)}
+              {formatEventSlot(event)}
             </span>
           </div>
           <div className="flex items-center gap-1.5">
@@ -98,7 +98,7 @@ export function EventCard({
           </div>
           <div className="col-span-2 flex items-center gap-1.5">
             <MapPin className="h-3.5 w-3.5 shrink-0 text-gold-text" aria-hidden="true" />
-            <span className="truncate">{event.venue}</span>
+            <span className="truncate">{event.venue ?? 'Campus Venue TBA'}</span>
           </div>
         </dl>
 
@@ -116,7 +116,7 @@ export function EventCard({
             Entry Fee
           </span>
           <span className="font-display text-base font-bold text-navy tabular-nums">
-            ₹{event.fee}
+            {event.feeLabel ?? (event.fee !== null ? `₹${event.fee}` : 'Fee TBA')}
           </span>
         </div>
 
@@ -130,7 +130,7 @@ export function EventCard({
             className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
               isSaved
                 ? 'border-sage bg-sage-soft text-sage hover:bg-sage/15'
-                : 'border-parchment-hairline bg-parchment text-navy hover:border-gold hover:bg-parchment-subtle'
+                : 'border-parchment-hairline bg-parchment-elevated text-navy hover:border-gold hover:bg-parchment-subtle'
             }`}
           >
             {isSaved ? (

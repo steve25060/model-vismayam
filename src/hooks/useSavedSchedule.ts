@@ -12,7 +12,8 @@ function readSavedIds(): string[] {
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter((item): item is string => typeof item === 'string');
+    const validIds = new Set(events.map((e) => e.id));
+    return parsed.filter((item): item is string => typeof item === 'string' && validIds.has(item));
   } catch {
     return [];
   }
@@ -84,9 +85,10 @@ export function useSavedSchedule() {
   const clashes = useMemo(() => findScheduleClashes(savedEvents), [savedEvents]);
   const clashingIds = useMemo(() => getClashingEventIds(savedEvents), [savedEvents]);
   const totalFee = useMemo(
-    () => savedEvents.reduce((sum, evt) => sum + evt.fee, 0),
+    () => savedEvents.reduce((sum, evt) => sum + (evt.fee ?? 0), 0),
     [savedEvents],
   );
+  const hasTbaFee = useMemo(() => savedEvents.some((evt) => evt.fee === null), [savedEvents]);
 
   return {
     savedIds,
@@ -94,6 +96,7 @@ export function useSavedSchedule() {
     clashes,
     clashingIds,
     totalFee,
+    hasTbaFee,
     isSaved,
     toggleEvent,
     clearSchedule,

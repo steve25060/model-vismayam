@@ -1,4 +1,5 @@
 import type { FestEvent } from '../types/fest';
+import { hasScheduledSlot } from './clashChecker';
 
 const DAY_DATES: Record<'Day 1' | 'Day 2', string> = {
   'Day 1': '20270122',
@@ -31,11 +32,13 @@ export function buildIcsCalendar(events: FestEvent[]): string {
   ];
 
   for (const evt of events) {
+    if (!hasScheduledSlot(evt)) continue;
     const dtStart = toIcsDateTime(evt.day, evt.startTime);
     const dtEnd = toIcsDateTime(evt.day, evt.endTime);
+    const feeText = evt.feeLabel ?? (evt.fee !== null ? `₹${evt.fee}` : 'Fee TBA');
     const description = [
       evt.subtitle || evt.description,
-      `Format: ${evt.format} (${evt.teamSize}) · Entry Fee: ₹${evt.fee}`,
+      `Format: ${evt.format} (${evt.teamSize}) · Entry Fee: ${feeText}`,
       `Coordinator: ${evt.coordinatorName} (+91 ${evt.coordinatorPhone})`,
       `Details: https://vismayam.model-college.edu.in/events/${evt.slug}`,
     ].join('\n');
@@ -47,7 +50,7 @@ export function buildIcsCalendar(events: FestEvent[]): string {
       `DTSTART;TZID=Asia/Kolkata:${dtStart}`,
       `DTEND;TZID=Asia/Kolkata:${dtEnd}`,
       `SUMMARY:${escapeIcsText(`${evt.title} — Model Vismayam 2027`)}`,
-      `LOCATION:${escapeIcsText(`${evt.venue}, KSD's Model College, Dombivli East`)}`,
+      `LOCATION:${escapeIcsText(`${evt.venue ?? 'KSD Model College Campus'}, KSD's Model College, Dombivli East`)}`,
       `DESCRIPTION:${escapeIcsText(description)}`,
       'STATUS:CONFIRMED',
       'END:VEVENT',
@@ -59,8 +62,9 @@ export function buildIcsCalendar(events: FestEvent[]): string {
 }
 
 export function downloadScheduleIcs(events: FestEvent[], filename = 'model-vismayam-2027-schedule.ics'): void {
-  if (events.length === 0) return;
-  const content = buildIcsCalendar(events);
+  const scheduled = events.filter(hasScheduledSlot);
+  if (scheduled.length === 0) return;
+  const content = buildIcsCalendar(scheduled);
   const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');

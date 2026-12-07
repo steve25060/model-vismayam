@@ -17,9 +17,9 @@ export const OFFICIAL_BRANDING = {
     line1: "Keraleeya Samajam (Regd.) Dombivli's Model College (Empowered Autonomous)",
     line2: 'Plot P-32, MIDC Phase II, Residential Area, Dombivli (East), Dist. Thane – 421203, Maharashtra',
     mapsQueryUrl:
-      'https://www.google.com/maps/search/?api=1&query=KSD+Model+College+MIDC+Dombivli+East',
+      'https://www.google.com/maps/search/?api=1&query=Keraleeya+Samajam+Model+College+Plot+P-32+MIDC+Phase+II+Dombivli+East+421203',
     mapsEmbedUrl:
-      'https://www.google.com/maps?q=KSD+Model+College+Dombivli+East&output=embed',
+      'https://www.google.com/maps?q=Keraleeya+Samajam+Model+College+Plot+P-32+MIDC+Phase+II+Dombivli+East+421203&output=embed',
   },
   socials: {
     instagram: 'https://www.instagram.com/modelcollege.official',
@@ -27,5 +27,13 @@ export const OFFICIAL_BRANDING = {
     handle: '@modelcollege.official',
     website: 'https://vismayam.model-college.edu.in',
     email: 'vismayam@model-college.edu.in',
+  },
+  collegePortal: {
+    motto: 'From Darkness to Light',
+    website: 'https://model-college.edu.in',
+    galleryAlbumUrl: 'https://model-college.edu.in/view_album/252',
+    phonePrimary: '0251-70456 82157',
+    phoneSecondary: '0251-70456 82158',
+    email: 'contact@model-college.edu.in',
   },
 } as const;

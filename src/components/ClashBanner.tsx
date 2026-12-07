@@ -5,9 +5,10 @@ import { formatTime12h, type ClashPair } from '../utils/clashChecker';
 interface ClashBannerProps {
   clashes: ClashPair[];
   savedCount: number;
+  scheduledCount?: number;
 }
 
-export function ClashBanner({ clashes, savedCount }: ClashBannerProps) {
+export function ClashBanner({ clashes, savedCount, scheduledCount = 0 }: ClashBannerProps) {
   if (savedCount === 0) return null;
 
   if (clashes.length === 0) {
@@ -22,7 +23,23 @@ export function ClashBanner({ clashes, savedCount }: ClashBannerProps) {
             Zero Timing Clashes Detected ({savedCount} saved {savedCount === 1 ? 'event' : 'events'})
           </p>
           <p className="mt-0.5 text-navy/85">
-            Your Day 1 &amp; Day 2 event windows are completely clear. Download your `.ics` calendar below so you have timings offline inside the auditorium.
+            {scheduledCount > 0 ? (
+              <>
+                Your Day 1 &amp; Day 2 scheduled windows are completely clear. Download your{' '}
+                <code className="rounded border border-sage/35 bg-parchment-elevated px-1.5 py-0.5 font-mono text-xs font-semibold text-navy">
+                  .ics
+                </code>{' '}
+                calendar below for offline timings inside the auditorium.
+              </>
+            ) : (
+              <>
+                Saved for your 2027 festival shortlist. Official Day 1 / Day 2 time slots will unlock clash checking and{' '}
+                <code className="rounded border border-sage/35 bg-parchment-elevated px-1.5 py-0.5 font-mono text-xs font-semibold text-navy">
+                  .ics
+                </code>{' '}
+                export once published.
+              </>
+            )}
           </p>
         </div>
       </div>
@@ -61,7 +78,7 @@ export function ClashBanner({ clashes, savedCount }: ClashBannerProps) {
                   ({formatTime12h(pair.b.startTime)}–{formatTime12h(pair.b.endTime)})
                 </span>
                 <span className="rounded-full bg-terracotta px-2 py-0.5 text-xs font-bold text-parchment-elevated tabular-nums">
-                  {pair.a.day} · {pair.overlapMinutes} min clash
+                  {pair.a.day ?? 'TBA'} · {pair.overlapMinutes} min clash
                 </span>
               </li>
             ))}
