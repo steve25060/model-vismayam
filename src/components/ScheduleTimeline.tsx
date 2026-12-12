@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   BookmarkCheck,
   BookmarkPlus,
+  Brain,
   CalendarCheck2,
   Cpu,
   Download,
@@ -71,6 +72,7 @@ function getEventCategory(committeeId: string): Exclude<TimelineCategory, 'All'>
       return 'Lit & Legal';
     case 'microbiology':
     case 'green-club':
+    case 'mind-labs':
       return 'Science & Eco';
     default:
       return 'Lit & Legal';
@@ -89,6 +91,9 @@ function StopIcon({ event }: { event: { committeeId: string; slug: string } }) {
   }
   if (event.committeeId === 'cultural' || event.committeeId === 'wdc') {
     return <Music className="h-5 w-5 text-terracotta" aria-hidden="true" />;
+  }
+  if (event.committeeId === 'mind-labs') {
+    return <Brain className="h-5 w-5 text-navy" aria-hidden="true" />;
   }
   if (event.committeeId === 'microbiology') {
     return <Microscope className="h-5 w-5 text-sage" aria-hidden="true" />;

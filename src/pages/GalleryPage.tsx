@@ -342,12 +342,12 @@ const RECAP_2027_VAULTS = [
     highlights: 'Nrityaverse X Duet Dhamaka · Vocal Vista · Manch Maya · Reporters Perspective',
   },
   {
-    slot: 'Craft, Culture & Pop Arena',
-    highlights: 'Wings & Wonders · Clay Carnival · बोलका ब्रांड (Bolka Brand) · Multiverse Mania · Anime Project',
+    slot: 'Craft, Commerce & Pop Arena',
+    highlights: 'Wings & Wonders · Clay Carnival · बोलका ब्रांड (Bolka Brand) · ADVENGERS · Meme-onomics · Multiverse Mania · Anime Project',
   },
   {
-    slot: 'Logic, Law & Eco Trails',
-    highlights: 'Dimag Ka Dangal · Bhool Bhulaiya 4.0 · Drishyyam · The Justice League · Chakravyuh',
+    slot: 'Logic, Mind, Law & Eco Trails',
+    highlights: 'Dimag Ka Dangal · Bhool Bhulaiya 4.0 · MIND SPARK · Drishyyam · The Justice League · Chakravyuh',
   },
   {
     slot: 'Valedictory & Closing Honours',

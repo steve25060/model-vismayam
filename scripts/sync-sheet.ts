@@ -197,14 +197,23 @@ async function main() {
     const jsonPath = path.resolve(process.cwd(), 'src/data/events.json');
     const existing = JSON.parse(fs.readFileSync(jsonPath, 'utf8')) as FestEvent[];
     const seenSlugs = new Set<string>();
+    const seenIds = new Set<string>();
     for (const evt of existing) {
+      if (seenIds.has(evt.id)) throw new Error(`Duplicate id in events.json: ${evt.id}`);
       if (seenSlugs.has(evt.slug)) throw new Error(`Duplicate slug in events.json: ${evt.slug}`);
+      seenIds.add(evt.id);
       seenSlugs.add(evt.slug);
-      if (!TIME_RE.test(evt.startTime) || !TIME_RE.test(evt.endTime)) {
-        throw new Error(`Invalid time format on ${evt.slug}`);
+      if (evt.startTime && !TIME_RE.test(evt.startTime)) {
+        throw new Error(`Invalid startTime format on ${evt.slug}: ${evt.startTime}`);
       }
-      if (!evt.registrationUrl.startsWith('https://') || !evt.whatsappUrl.startsWith('https://')) {
-        throw new Error(`Invalid HTTPS link on ${evt.slug}`);
+      if (evt.endTime && !TIME_RE.test(evt.endTime)) {
+        throw new Error(`Invalid endTime format on ${evt.slug}: ${evt.endTime}`);
+      }
+      if (evt.registrationUrl && !evt.registrationUrl.startsWith('https://')) {
+        throw new Error(`Invalid HTTPS registrationUrl on ${evt.slug}`);
+      }
+      if (evt.whatsappUrl && !evt.whatsappUrl.startsWith('https://')) {
+        throw new Error(`Invalid HTTPS whatsappUrl on ${evt.slug}`);
       }
     }
     console.log(`Validated ${existing.length} events in src/data/events.json (pass SHEET_CSV_URL or --file to sync from CSV).`);

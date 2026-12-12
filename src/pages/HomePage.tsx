@@ -385,7 +385,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ALL COMMITTEE REALMS — Scroll-Drawn Serpentine Snake Flow */}
+      {/* ALL COMMITTEE REALMS — 1-per-scroll Story Mode along the Serpentine Snake Trail */}
       <Committees3DShowcase
         committees={committees}
         eyebrow="Committees & Realms"
@@ -394,6 +394,7 @@ export function HomePage() {
         ctaLabel="Open Committees Page"
         ctaTo="/committees"
         transparentBg
+        storyMode
       />
 
       {/* FEST COUNTDOWN & INTERACTIVE TIMELINE */}

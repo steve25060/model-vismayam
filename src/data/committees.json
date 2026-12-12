@@ -206,5 +206,19 @@
     "leadName": "Prinshika Jha",
     "leadPhone": "8169234833",
     "instagramHandle": "@modelcollege.official"
+  },
+  {
+    "id": "mind-labs",
+    "slug": "model-mind-labs",
+    "name": "Model Mind Labs",
+    "shortName": "Mind Labs",
+    "department": "Psychology & Cognitive Science",
+    "tagline": "Cognition, Attention & Mind Games",
+    "description": "Game-based psychology and cognitive challenges testing memory, perception, auditory focus, and rapid reflexes.",
+    "status": "live",
+    "accentHex": "#3B4A8B",
+    "leadName": "Dr. Surabhi Gupta",
+    "leadPhone": "9975599173",
+    "instagramHandle": "@modelcollege.official"
   }
 ]

@@ -468,6 +468,19 @@
   transform: translate3d(0, 0, 0) scale(1);
 }
 
+@media (min-width: 1024px) {
+  [data-story-mode='true'] .realm-row[data-stage='in']:not([data-spot='true']) .realm-card {
+    opacity: 0.68;
+    transform: translate3d(0, 6px, 0) scale(0.955);
+  }
+
+  [data-story-mode='true'] .realm-row[data-stage='in'][data-spot='true'] .realm-card {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.015);
+    border-color: rgba(182, 129, 53, 0.85);
+  }
+}
+
 .realm-stagger {
   opacity: 0;
   transform: translate3d(0, 8px, 0);

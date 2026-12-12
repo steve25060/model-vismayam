@@ -26,6 +26,8 @@ export interface FestEvent {
   whatsappUrl?: string;
   coordinatorName: string;
   coordinatorPhone: string;
+  teacherHeadName?: string;
+  teacherHeadPhone?: string;
   posterUrl?: string;
   subtitle?: string;
   rounds?: string[];

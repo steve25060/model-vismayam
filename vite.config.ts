@@ -145,7 +145,7 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,svg,webp,jpg,json}'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
-        navigateFallbackDenylist: [/sitemap\.xml$/, /robots\.txt$/],
+        navigateFallbackDenylist: [/sitemap\.xml$/, /robots\.txt$/, /\.admin$/],
         cleanupOutdatedCaches: true,
         skipWaiting: true,
         clientsClaim: true,

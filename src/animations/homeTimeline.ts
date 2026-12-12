@@ -62,6 +62,7 @@ export function initHomeTimeline(root: HTMLElement): () => void {
             scrub: 0.65,
             anticipatePin: 1,
             invalidateOnRefresh: true,
+            refreshPriority: 2,
           },
         });
 

@@ -119,6 +119,14 @@ export function EventDetailPage() {
 
   const totalRounds = event.rounds?.length ?? event.roundsCount ?? 1;
   const coordinatorTelHref = toTelHref(event.coordinatorPhone);
+  const teacherPhones = event.teacherHeadPhone
+    ? event.teacherHeadPhone
+        .split(',')
+        .map((p) => p.trim())
+        .filter(Boolean)
+    : [];
+  const showSeparateTeacherHead =
+    Boolean(event.teacherHeadName) && event.teacherHeadName !== event.coordinatorName;
 
   const tabs: { id: DetailTab; label: string }[] = [
     { id: 'about', label: 'About' },
@@ -523,15 +531,17 @@ export function EventDetailPage() {
               className="space-y-4"
             >
               <h2 className="font-display text-xl font-bold text-navy">
-                Student Coordinator Desk
+                Coordinator &amp; Faculty Desk
               </h2>
               <div className="flex flex-col justify-between gap-4 rounded-2xl border border-parchment-hairline bg-parchment p-5 sm:flex-row sm:items-center">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-gold-text">
-                    {committee?.name ?? 'Event Desk'}
+                    {showSeparateTeacherHead
+                      ? `Student Lead · ${committee?.shortName ?? 'Event Desk'}`
+                      : `Faculty Event Head · ${committee?.shortName ?? 'Event Desk'}`}
                   </p>
                   <p className="mt-1 font-display text-xl font-bold text-navy">
-                    {event.coordinatorName}
+                    {renderMultilingualText(event.coordinatorName)}
                   </p>
                   {event.coordinatorPhone && (
                     <p className="mt-0.5 text-sm text-navy/80 tabular-nums">
@@ -547,7 +557,7 @@ export function EventDetailPage() {
                       className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-semibold text-parchment-elevated hover:bg-navy-hover"
                     >
                       <Phone className="h-4 w-4" aria-hidden="true" />
-                      Call Coordinator
+                      {showSeparateTeacherHead ? 'Call Coordinator' : 'Call Event Head'}
                     </a>
                   )}
                   {event.whatsappUrl && (
@@ -563,6 +573,44 @@ export function EventDetailPage() {
                   )}
                 </div>
               </div>
+
+              {showSeparateTeacherHead && event.teacherHeadName && (
+                <div className="flex flex-col justify-between gap-4 rounded-2xl border border-parchment-hairline bg-parchment p-5 sm:flex-row sm:items-center">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-gold-text">
+                      Teacher Event Head · {committee?.shortName ?? 'Faculty Desk'}
+                    </p>
+                    <p className="mt-1 font-display text-xl font-bold text-navy">
+                      {renderMultilingualText(event.teacherHeadName)}
+                    </p>
+                    {teacherPhones.length > 0 && (
+                      <p className="mt-0.5 text-sm text-navy/80 tabular-nums">
+                        {teacherPhones.map((ph) => `+91 ${ph}`).join(' · ')}
+                      </p>
+                    )}
+                  </div>
+
+                  {teacherPhones.length > 0 && (
+                    <div className="flex flex-wrap gap-2.5">
+                      {teacherPhones.map((ph) => {
+                        const href = toTelHref(ph);
+                        if (!href) return null;
+                        return (
+                          <a
+                            key={ph}
+                            href={href}
+                            aria-label={`Call teacher head at +91 ${ph}`}
+                            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold bg-parchment-elevated px-4 py-2.5 text-sm font-semibold text-navy hover:bg-parchment-subtle"
+                          >
+                            <Phone className="h-4 w-4 text-gold-text" aria-hidden="true" />
+                            {teacherPhones.length > 1 ? `Call ${ph}` : 'Call Teacher Head'}
+                          </a>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </section>

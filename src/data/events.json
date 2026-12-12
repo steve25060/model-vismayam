@@ -21,7 +21,9 @@
       "Detailed round-wise rules and tie-breaker guidelines will be briefed by the Mass Media Forum coordinators prior to commencement."
     ],
     "coordinatorName": "Harsh Patil",
-    "coordinatorPhone": "8779661044"
+    "coordinatorPhone": "8779661044",
+    "teacherHeadName": "Priya Gaikwad",
+    "teacherHeadPhone": "9819634901"
   },
   {
     "id": "evt-02",
@@ -44,7 +46,9 @@
       "Artwork guidelines and judging criteria will be shared at check-in by the Mass Media Forum coordinators."
     ],
     "coordinatorName": "Harsh Patil",
-    "coordinatorPhone": "8779661044"
+    "coordinatorPhone": "8779661044",
+    "teacherHeadName": "Priya Gaikwad",
+    "teacherHeadPhone": "9819634901"
   },
   {
     "id": "evt-03",
@@ -67,7 +71,9 @@
       "Final judging parameters and time limits will be decided by the panel of judges."
     ],
     "coordinatorName": "Madhulika Gupta",
-    "coordinatorPhone": "9833539941"
+    "coordinatorPhone": "9833539941",
+    "teacherHeadName": "Surekha Ma'am",
+    "teacherHeadPhone": "9167340431"
   },
   {
     "id": "evt-04",
@@ -89,7 +95,9 @@
       "Final judging parameters and performance rules will be decided by the panel of judges."
     ],
     "coordinatorName": "Madhulika Gupta",
-    "coordinatorPhone": "9833539941"
+    "coordinatorPhone": "9833539941",
+    "teacherHeadName": "Needhu Ma'am",
+    "teacherHeadPhone": "9048073362"
   },
   {
     "id": "evt-05",
@@ -111,7 +119,9 @@
       "Final judging parameters and slot durations will be decided by the panel of judges."
     ],
     "coordinatorName": "Madhulika Gupta",
-    "coordinatorPhone": "9833539941"
+    "coordinatorPhone": "9833539941",
+    "teacherHeadName": "Sangeeta Ma'am",
+    "teacherHeadPhone": "9920642142"
   },
   {
     "id": "evt-06",
@@ -134,7 +144,9 @@
       "Maintain decent language and stage decorum throughout the performance."
     ],
     "coordinatorName": "Madhulika Gupta",
-    "coordinatorPhone": "9833539941"
+    "coordinatorPhone": "9833539941",
+    "teacherHeadName": "Mahesh Sir",
+    "teacherHeadPhone": "9004901135"
   },
   {
     "id": "evt-07",
@@ -161,7 +173,9 @@
       "Specific rules for each round will be announced right before the commencement of that round."
     ],
     "coordinatorName": "Vinay Vaidya",
-    "coordinatorPhone": "9136447889"
+    "coordinatorPhone": "9136447889",
+    "teacherHeadName": "Asst. Prof. Reena Jain",
+    "teacherHeadPhone": "8055324251"
   },
   {
     "id": "evt-08",
@@ -190,7 +204,9 @@
       "Judgement will be based on Creativity & Interpretation of the theme; the judges' decision will be final."
     ],
     "coordinatorName": "Vinay Vaidya",
-    "coordinatorPhone": "9136447889"
+    "coordinatorPhone": "9136447889",
+    "teacherHeadName": "Asst. Prof. Garima R. Pillai",
+    "teacherHeadPhone": "9579134863"
   },
   {
     "id": "evt-09",
@@ -218,7 +234,9 @@
       "उत्कृष्ट कामगिरी करणारे स्पर्धक पुढील फेरीसाठी निवडले जातील; परीक्षकांचा निर्णय अंतिम व बंधनकारक राहील."
     ],
     "coordinatorName": "Soham Shinde",
-    "coordinatorPhone": "7977686567"
+    "coordinatorPhone": "7977686567",
+    "teacherHeadName": "डॉ. माधुरी रामधरणे, प्राध्यापक महेश थोरात",
+    "teacherHeadPhone": "9224970320, 9004901135"
   },
   {
     "id": "evt-10",
@@ -244,7 +262,9 @@
       "Round 3 (Rahasya Abhiyan): Uncover the mystery and complete the mission. The first team to complete all rounds wins."
     ],
     "coordinatorName": "Ritesh Panchal",
-    "coordinatorPhone": "9220164276"
+    "coordinatorPhone": "9220164276",
+    "teacherHeadName": "Meghna Joshi",
+    "teacherHeadPhone": "8452820370"
   },
   {
     "id": "evt-11",
@@ -255,7 +275,7 @@
     "format": "Team",
     "teamSize": "2 members per team",
     "fee": 50,
-    "feeLabel": "Rs. 50",
+    "feeLabel": "₹50 per team",
     "roundsCount": 1,
     "rounds": [
       "Round 1: 90-Minute Newspaper Collage Creation"
@@ -271,7 +291,9 @@
       "Use of mobile phones, magazines, and printed pictures is strictly prohibited. Judges' decision will be final."
     ],
     "coordinatorName": "Prinshika Jha",
-    "coordinatorPhone": "8169234833"
+    "coordinatorPhone": "8169234833",
+    "teacherHeadName": "Dimple Kishnani",
+    "teacherHeadPhone": "9860061287"
   },
   {
     "id": "evt-12",
@@ -294,7 +316,9 @@
       "Specific gameplay rules will be announced on the day of the event."
     ],
     "coordinatorName": "Atharva Kulkarni",
-    "coordinatorPhone": "9967201329"
+    "coordinatorPhone": "9967201329",
+    "teacherHeadName": "Karthik Iyer",
+    "teacherHeadPhone": "9029760576"
   },
   {
     "id": "evt-13",
@@ -317,7 +341,9 @@
       "Specific gameplay rules will be announced on the day of the event."
     ],
     "coordinatorName": "Atharva Kulkarni",
-    "coordinatorPhone": "9967201329"
+    "coordinatorPhone": "9967201329",
+    "teacherHeadName": "Ankita Patil",
+    "teacherHeadPhone": "7506187888"
   },
   {
     "id": "evt-14",
@@ -343,7 +369,9 @@
       "Round 3 (Act it Out: Legal Edition): Enact a picked legal term using only gestures, facial expressions, and body movements (speaking, mouthing, air-writing, phones, or external aid strictly prohibited)."
     ],
     "coordinatorName": "Srushti Angane",
-    "coordinatorPhone": "7304097174"
+    "coordinatorPhone": "7304097174",
+    "teacherHeadName": "Madhavi Khule",
+    "teacherHeadPhone": "7021079951"
   },
   {
     "id": "evt-15",
@@ -371,7 +399,9 @@
       "Final Round (Pick & Grab the Ball): A fast-paced squad challenge testing quick hands and coordination to score big before time runs out."
     ],
     "coordinatorName": "Shresth Tiwari",
-    "coordinatorPhone": "9561928010"
+    "coordinatorPhone": "9561928010",
+    "teacherHeadName": "Asst. Prof. Jyoti Waghulkar",
+    "teacherHeadPhone": "9820116320"
   },
   {
     "id": "evt-16",
@@ -399,6 +429,98 @@
       "Final Round (Escape the Room): A mystery challenge where squads hunt hidden clues and crack the final lock before time runs out."
     ],
     "coordinatorName": "Shresth Tiwari",
-    "coordinatorPhone": "9561928010"
+    "coordinatorPhone": "9561928010",
+    "teacherHeadName": "Asst. Prof. Sangeeta Patil",
+    "teacherHeadPhone": "9423947755"
+  },
+  {
+    "id": "evt-17",
+    "slug": "advengers",
+    "title": "ADVENGERS",
+    "subtitle": "3-Round Brand Strategy & Advertising Showdown",
+    "committeeId": "commerce",
+    "format": "Team",
+    "teamSize": "Team",
+    "fee": 50,
+    "feeLabel": "₹50",
+    "roundsCount": 3,
+    "rounds": [
+      "Round 1",
+      "Round 2",
+      "Round 3"
+    ],
+    "preSub": false,
+    "description": "ADVENGERS is a competitive advertising event where teams test their brand knowledge, jingle recall, and creative pitchcraft across three rounds.",
+    "rules": [
+      "Team competition hosted by the Commerce Association spanning 3 rounds.",
+      "Round-specific challenges covering brand recall, ad jingles, and creative pitches will be briefed before each round."
+    ],
+    "coordinatorName": "Astik Jha",
+    "coordinatorPhone": "9321612324",
+    "teacherHeadName": "Prof. Mithuna Nair",
+    "teacherHeadPhone": "9773832853"
+  },
+  {
+    "id": "evt-18",
+    "slug": "mind-spark",
+    "title": "MIND SPARK — Think Decode React",
+    "subtitle": "3-Round Game-Based Psychology & Cognitive Challenge",
+    "committeeId": "mind-labs",
+    "format": "Solo",
+    "teamSize": "Individual (Paired On-Spot in Round 2)",
+    "fee": 50,
+    "feeLabel": "₹50",
+    "roundsCount": 3,
+    "rounds": [
+      "Round 1: Brain Glitch",
+      "Round 2: Hear Me Out! (Paired On-Spot · Bring Earphones)",
+      "Round 3: Dhun Mein Dhundh"
+    ],
+    "preSub": false,
+    "description": "A game-based psychology competition testing memory, attention, perception, and cognitive reflexes across interactive audio-visual rounds.",
+    "rules": [
+      "Round 1 (Brain Glitch): Follow the instructions briefed on-site by the event coordinators.",
+      "Round 2 (Hear Me Out!): Teams of 2 will be formed on the spot; participants must bring their own earphones.",
+      "Round 3 (Dhun Mein Dhundh): Head-to-head cognitive duel between two participants; follow coordinator instructions strictly."
+    ],
+    "coordinatorName": "Dr. Surabhi Gupta",
+    "coordinatorPhone": "9975599173",
+    "teacherHeadName": "Dr. Surabhi Gupta",
+    "teacherHeadPhone": "9975599173"
+  },
+  {
+    "id": "evt-19",
+    "slug": "meme-onomics",
+    "title": "Meme-onomics — A Touch of Humor to the World of Economics",
+    "subtitle": "1-Hour Hand-Made Economic Meme Creation",
+    "committeeId": "economics",
+    "format": "Solo",
+    "teamSize": "Individual",
+    "fee": 30,
+    "feeLabel": "₹30",
+    "roundsCount": 1,
+    "rounds": [
+      "Round 1: 1-Hour On-Site Hand-Made A3 Meme Creation"
+    ],
+    "topics": [
+      "Tariff War",
+      "Inflation",
+      "AI and Job Loss",
+      "Infrastructure Bottlenecks"
+    ],
+    "preSub": false,
+    "description": "A 1-hour individual challenge blending economics with original hand-made A3 memes—no mobile phones, no internet, and no copy-paste templates.",
+    "rules": [
+      "Individual 1-hour event; A3 paper will be provided by the organizers while participants must bring their own colours, drawing pencils, and stationery.",
+      "All memes must be original hand-made creations; copying from the internet, social media, or pre-made templates results in immediate disqualification.",
+      "Entries must strictly align with one official theme: Tariff War, Inflation, AI and Job Loss, or Infrastructure Bottlenecks.",
+      "Text may be in English, Hindi, or a regional language (such as Marathi), provided it is clear and easily understood by the judges.",
+      "Zero profanity, 18+ content, bullying, personal targeting of students/faculty/administration, hate speech, or political propaganda.",
+      "Judging rubric (20 marks total): Humour & Wit 35% (7 marks), Creativity & Originality 30% (6 marks), Relatability & Theme Fit 25% (5 marks), Visual Clarity 10% (2 marks). Judges' decision is final."
+    ],
+    "coordinatorName": "Daksh Mehta",
+    "coordinatorPhone": "8691839110",
+    "teacherHeadName": "Mr. Ankur Nigam",
+    "teacherHeadPhone": "9921110974"
   }
 ]

@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Sparkles } from 'lucide-react';
+import { getCommitteeBackdrop, getCommitteeVisual } from '../data/committeeVisuals';
 import { getEventsByCommittee } from '../data/festData';
 import { renderMultilingualText } from '../lib/textFormat';
 import type { Committee, FestEvent } from '../types/fest';
@@ -14,10 +15,7 @@ interface Committees3DShowcaseProps {
   ctaTo?: string;
   headingLevel?: 'h1' | 'h2';
   transparentBg?: boolean;
-}
-
-interface MarbledTexture {
-  backdrop: string;
+  storyMode?: boolean;
 }
 
 interface SnakeMilestone {
@@ -34,25 +32,6 @@ interface SnakeGeometry {
   pathLookup: { x: number; y: number }[];
 }
 
-// Cohesive Vismayam वलय watercolor/ebru palettes harmonizing Parchment, Gold, Navy, Terracotta & Sage
-const PARCHMENT_PIGMENT_PALETTES: [string, string, string][] = [
-  ['#2B3875', '#C88D32', '#2E6F73'], // Imperial Sapphire, Burnished Gold & Peacock Teal
-  ['#A64B2A', '#D99B38', '#6B3458'], // Terracotta Vermilion, Marigold & Royal Plum
-  ['#4B6A44', '#C68D36', '#2D5F70'], // Botanical Sage, Antique Brass & River Indigo
-  ['#C88D32', '#9E4726', '#233063'], // Temple Gold, Terracotta & Midnight Ink
-  ['#3B4F8C', '#D18238', '#4B6A44'], // Ultramarine, Amber Ochre & Moss Green
-  ['#8F363B', '#C9953B', '#2E6570'], // Crimson Kumkum, Gold Leaf & Slate Teal
-];
-
-function getCommitteeArtworkStyle(idx: number): MarbledTexture {
-  const [pA, pB] = PARCHMENT_PIGMENT_PALETTES[idx % PARCHMENT_PIGMENT_PALETTES.length];
-  const angle = 126 + ((idx * 29) % 40);
-
-  return {
-    backdrop: `linear-gradient(${angle}deg, ${pA}14 0%, #EFE0C0 38%, #F6EAD1 72%, ${pB}18 100%)`,
-  };
-}
-
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
 }
@@ -66,6 +45,7 @@ export function Committees3DShowcase({
   ctaTo,
   headingLevel = 'h2',
   transparentBg = true,
+  storyMode = false,
 }: Committees3DShowcaseProps) {
   const uid = useId().replace(/:/g, '');
   const canvasRef = useRef<HTMLDivElement | null>(null);
@@ -307,7 +287,7 @@ export function Committees3DShowcase({
       activeEl.setAttribute('d', finalD);
       activeEl.style.strokeDasharray = `${totalLen}`;
 
-      const samples = 240;
+      const samples = storyMode ? 420 : 240;
       const pathLookup: { x: number; y: number }[] = [];
       for (let s = 0; s <= samples; s += 1) {
         try {
@@ -360,7 +340,7 @@ export function Committees3DShowcase({
       window.removeEventListener('scroll', scheduleScrollUpdate);
       window.removeEventListener('resize', buildGeometry);
     };
-  }, [committees, committeesKey, reducedMotion]);
+  }, [committees, committeesKey, reducedMotion, storyMode]);
 
   const HeadingTag = headingLevel;
   const CardHeadingTag = headingLevel === 'h1' ? 'h2' : 'h3';
@@ -368,6 +348,7 @@ export function Committees3DShowcase({
   return (
     <section
       data-chapter="six-realms"
+      data-story-mode={storyMode ? 'true' : 'false'}
       className={`relative z-10 overflow-x-clip border-t border-parchment-hairline/70 py-12 text-navy sm:py-16 lg:py-20 ${
         transparentBg ? 'bg-transparent' : 'bg-transparent'
       }`}
@@ -454,7 +435,8 @@ export function Committees3DShowcase({
           {committees.map((c, idx) => {
             const isLeft = idx % 2 === 0;
             const committeeEvents = eventsByCommittee[c.id] ?? [];
-            const art = getCommitteeArtworkStyle(idx);
+            const visual = getCommitteeVisual(c.id);
+            const RealmIcon = visual.icon;
 
             return (
               <div
@@ -466,7 +448,9 @@ export function Committees3DShowcase({
                 data-stage={idx < 2 || reducedMotion ? 'in' : 'below'}
                 data-spot={idx === 0 && !reducedMotion ? 'true' : 'false'}
                 data-reached={idx === 0 || reducedMotion ? 'true' : 'false'}
-                className="realm-row relative flex min-w-0 items-center"
+                className={`realm-row relative flex min-w-0 items-center ${
+                  storyMode ? 'lg:min-h-[76svh]' : ''
+                }`}
               >
                 {/* Rail Medallion Anchor + Horizontal Spur connecting card to snake line */}
                 <span
@@ -505,13 +489,16 @@ export function Committees3DShowcase({
                 >
                   {/* Serpentine Committee Card with GPU-composited Pan + Fade-In/Fade-Away & Spotlight */}
                   <article
-                    style={{ background: art.backdrop }}
-                    className="realm-card relative overflow-hidden rounded-3xl border p-5 shadow-sm transform-gpu sm:p-6"
+                    style={{ background: getCommitteeBackdrop(c.id) }}
+                    className="realm-card relative overflow-hidden rounded-3xl border border-gold/35 p-5 shadow-sm transform-gpu sm:p-6"
                   >
                     <div className="relative z-10">
                       {/* Top Metadata Bar */}
                       <div className="realm-stagger flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-gold-text tabular-nums">
+                        <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-gold-text tabular-nums">
+                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-gold/45 bg-parchment-elevated text-navy shadow-sm">
+                            <RealmIcon className="h-4 w-4" aria-hidden="true" />
+                          </span>
                           Realm {String(idx + 1).padStart(2, '0')} · {c.department}
                         </span>
                         <span
