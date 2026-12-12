@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calendar, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowRight, Calendar, Sparkles } from 'lucide-react';
 import { getCommitteeBackdrop, getCommitteeVisual } from '../data/committeeVisuals';
 import { getEventsByCommittee } from '../data/festData';
 import { renderMultilingualText } from '../lib/textFormat';
@@ -56,6 +56,7 @@ export function Committees3DShowcase({
   const guidePathRef = useRef<SVGPathElement | null>(null);
   const activePathRef = useRef<SVGPathElement | null>(null);
   const headRef = useRef<SVGGElement | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const geometryRef = useRef<SnakeGeometry | null>(null);
 
   const [reducedMotion, setReducedMotion] = useState(() =>
@@ -345,8 +346,14 @@ export function Committees3DShowcase({
   const HeadingTag = headingLevel;
   const CardHeadingTag = headingLevel === 'h1' ? 'h2' : 'h3';
 
+  const skipToNextSection = () => {
+    const next = sectionRef.current?.nextElementSibling as HTMLElement | null;
+    next?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  };
+
   return (
     <section
+      ref={sectionRef}
       data-chapter="six-realms"
       data-story-mode={storyMode ? 'true' : 'false'}
       className={`relative z-10 overflow-x-clip border-t border-parchment-hairline/70 py-12 text-navy sm:py-16 lg:py-20 ${
@@ -385,6 +392,20 @@ export function Committees3DShowcase({
           </div>
         )}
       </div>
+
+      {/* Story Mode Sticky Skip Action */}
+      {storyMode && committees.length > 0 && (
+        <div className="pointer-events-none sticky top-[74px] z-30 mx-auto mt-6 flex max-w-6xl justify-end px-3 sm:px-6">
+          <button
+            type="button"
+            onClick={skipToNextSection}
+            className="pointer-events-auto inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-gold/55 bg-parchment-elevated/95 px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-navy shadow-parchment backdrop-blur-sm transition-colors hover:border-gold hover:bg-parchment-subtle"
+          >
+            Skip to Schedule
+            <ArrowDown className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
+          </button>
+        </div>
+      )}
 
       {/* Scroll-Drawn Serpentine Snake Matrix */}
       <div className="relative z-10 mx-auto mt-10 max-w-6xl px-3 sm:mt-14 sm:px-6">
@@ -441,6 +462,7 @@ export function Committees3DShowcase({
             return (
               <div
                 key={c.id}
+                id={`realm-${c.slug}`}
                 ref={(el) => {
                   rowRefs.current[idx] = el;
                 }}
@@ -448,7 +470,7 @@ export function Committees3DShowcase({
                 data-stage={idx < 2 || reducedMotion ? 'in' : 'below'}
                 data-spot={idx === 0 && !reducedMotion ? 'true' : 'false'}
                 data-reached={idx === 0 || reducedMotion ? 'true' : 'false'}
-                className={`realm-row relative flex min-w-0 items-center ${
+                className={`realm-row relative flex min-w-0 scroll-mt-28 items-center ${
                   storyMode ? 'lg:min-h-[76svh]' : ''
                 }`}
               >

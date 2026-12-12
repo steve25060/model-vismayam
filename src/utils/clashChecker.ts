@@ -71,8 +71,13 @@ export function findScheduleClashes(savedEvents: FestEvent[]): ClashPair[] {
 export function toTelHref(phone: string): string {
   const digits = phone.replace(/[^\d]/g, '').replace(/^0+/, '');
   if (!digits) return '';
-  // Strip +91/91 country code only when stored as a full 12-digit number (preserve 10-digit 91xxxxxxxx numbers)
-  const localDigits = digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits;
+  // Strip +91/91 country code on 12-digit numbers, or an accidental 0251 STD prefix before a 10-digit Indian mobile
+  let localDigits = digits;
+  if (localDigits.length === 12 && localDigits.startsWith('91')) {
+    localDigits = localDigits.slice(2);
+  } else if (localDigits.length === 13 && localDigits.startsWith('251') && /^[6-9]\d{9}$/.test(localDigits.slice(3))) {
+    localDigits = localDigits.slice(3);
+  }
   return `tel:+91${localDigits}`;
 }
 

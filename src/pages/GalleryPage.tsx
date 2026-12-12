@@ -322,7 +322,7 @@ const SHOWCASE_PLATES = [
     src: `${ART_BASE}/committees-campus.webp`,
     title: '2027 Campus Courtyard Panorama',
     caption:
-      'Custom watercolor tableau illustrating all 14 Model Vismayam committee realms across the MIDC Phase II campus quad.',
+      'Custom watercolor tableau illustrating all 15 Model Vismayam committee realms across the MIDC Phase II campus quad.',
     width: 1376,
     height: 768,
   },
@@ -497,7 +497,7 @@ export function GalleryPage() {
                 <a
                   href={OFFICIAL_BRANDING.collegePortal.galleryAlbumUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-navy px-3.5 py-2 text-xs font-semibold text-parchment-elevated hover:bg-navy-hover"
                 >
                   <ExternalLink className="h-3.5 w-3.5 text-gold-soft" aria-hidden="true" />
@@ -506,7 +506,7 @@ export function GalleryPage() {
                 <a
                   href={OFFICIAL_BRANDING.collegePortal.website}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-gold bg-parchment px-3.5 py-2 text-xs font-semibold text-navy hover:bg-parchment-subtle"
                 >
                   College Portal
@@ -697,7 +697,7 @@ export function GalleryPage() {
             <a
               href={OFFICIAL_BRANDING.socials.instagram}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-xs font-semibold text-parchment-elevated hover:bg-navy-hover"
             >
               <ExternalLink className="h-4 w-4 text-gold-soft" aria-hidden="true" />
@@ -791,7 +791,12 @@ export function GalleryPage() {
               </div>
 
               <div className="mt-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                <p className="text-sm leading-relaxed text-slate-200">{activePhoto.caption}</p>
+                <div className="min-w-0">
+                  <p className="text-sm leading-relaxed text-slate-200">{activePhoto.caption}</p>
+                  <p className="mt-1 hidden font-mono text-[11px] text-slate-400 sm:block">
+                    Use ← / → arrows to navigate · Esc to close
+                  </p>
+                </div>
                 <div className="flex shrink-0 items-center gap-2 self-end sm:self-center">
                   <button
                     type="button"

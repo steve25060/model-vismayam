@@ -140,7 +140,7 @@ export function Footer() {
                   <a
                     href={OFFICIAL_BRANDING.socials.instagram}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center py-1 hover:text-gold-text"
                   >
                     Instagram ({OFFICIAL_BRANDING.socials.handle})
@@ -150,7 +150,7 @@ export function Footer() {
                   <a
                     href={OFFICIAL_BRANDING.socials.facebook}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center py-1 hover:text-gold-text"
                   >
                     Facebook

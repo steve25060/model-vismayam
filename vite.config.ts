@@ -15,6 +15,16 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
+function resolveSiteOrigin(baseUrl: string): string {
+  const envOrigin = process.env.VITE_SITE_ORIGIN?.trim();
+  const rawOrigin =
+    envOrigin ||
+    (baseUrl === '/model-vismayam/'
+      ? 'https://steve25060.github.io/model-vismayam/'
+      : 'https://vismayam.model-college.edu.in/');
+  return rawOrigin.endsWith('/') ? rawOrigin : `${rawOrigin}/`;
+}
+
 function spaAndSeoFilesPlugin(baseUrl: string): Plugin {
   let outDir = 'dist';
   let projectRoot = process.cwd();
@@ -23,6 +33,13 @@ function spaAndSeoFilesPlugin(baseUrl: string): Plugin {
     configResolved(resolved) {
       outDir = path.resolve(resolved.root, resolved.build.outDir);
       projectRoot = resolved.root;
+    },
+    transformIndexHtml(html) {
+      const siteOrigin = resolveSiteOrigin(baseUrl);
+      return html.replace(
+        /(<meta\s+property="og:image"\s+content=")[^"]+("\s*\/>)/,
+        `$1${siteOrigin}og-cover.jpg$2`,
+      );
     },
     closeBundle() {
       const indexHtml = path.join(outDir, 'index.html');
@@ -37,10 +54,7 @@ function spaAndSeoFilesPlugin(baseUrl: string): Plugin {
         }
       }
 
-      const siteOrigin =
-        baseUrl === '/model-vismayam/'
-          ? 'https://steve25060.github.io/model-vismayam/'
-          : 'https://vismayam.model-college.edu.in/';
+      const siteOrigin = resolveSiteOrigin(baseUrl);
 
       const committeesPath = path.join(projectRoot, 'src/data/committees.json');
       const eventsPath = path.join(projectRoot, 'src/data/events.json');

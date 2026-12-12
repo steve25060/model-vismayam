@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Award, CheckCircle2, FileText, ShieldAlert, Trophy } from 'lucide-react';
+import { Award, CheckCircle2, FileText, Printer, ShieldAlert, Trophy } from 'lucide-react';
 import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
 
 const GENERAL_RULES = [
@@ -19,16 +19,26 @@ export function RulesPage() {
   return (
     <PageReveal>
       <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
-        <div className="border-b border-parchment-hairline pb-6">
-          <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
-            Official Guidelines &amp; Prizes
-          </p>
-          <h1 className="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl">
-            General Rules &amp; Awards
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm text-navy/80">
-            Official inter-collegiate participation guidelines, awards, and eligibility rules for Model Vismayam 2027.
-          </p>
+        <div className="flex flex-col justify-between gap-4 border-b border-parchment-hairline pb-6 sm:flex-row sm:items-end">
+          <div>
+            <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
+              Official Guidelines &amp; Prizes
+            </p>
+            <h1 className="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl">
+              General Rules &amp; Awards
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm text-navy/80">
+              Official inter-collegiate participation guidelines, awards, and eligibility rules for Model Vismayam 2027.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="print:hidden inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl border border-gold bg-parchment-elevated px-4 py-2 text-xs font-semibold text-navy shadow-sm transition-colors hover:bg-parchment-subtle"
+          >
+            <Printer className="h-4 w-4 text-gold-text" aria-hidden="true" />
+            Print / Save PDF
+          </button>
         </div>
 
         {/* Awards & Prizes */}

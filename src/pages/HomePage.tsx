@@ -307,7 +307,7 @@ export function HomePage() {
         </section>
       </div>
 
-      {/* INTO THE REALM (Layered Parallax + 14-Committee Campus Plate) */}
+      {/* INTO THE REALM (Layered Parallax + 15-Committee Campus Plate) */}
       <section
         data-chapter="realm"
         className="relative z-10 overflow-x-clip bg-transparent pt-10 sm:pt-14"
@@ -370,12 +370,12 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Bottom All-14 Committees Campus Quad Illustration */}
+        {/* Bottom All-15 Committees Campus Quad Illustration */}
         <div className="relative z-20 mx-auto mt-2 max-w-[1440px] overflow-hidden px-2 pb-6 sm:px-6 sm:pb-10">
           <img
             data-campus-strip
             src={`${ART_BASE}/committees-campus.webp`}
-            alt="Illustrated Model Vismayam 2027 campus courtyard showcasing all 14 participating committees from Bits 'N' Bytes to Women Development Cell"
+            alt="Illustrated Model Vismayam 2027 campus courtyard showcasing all 15 participating committees from Bits 'N' Bytes to Women Development Cell"
             width={1376}
             height={768}
             loading="lazy"
@@ -500,7 +500,7 @@ export function HomePage() {
               <a
                 href={OFFICIAL_BRANDING.address.mapsQueryUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-navy px-4 py-2 text-sm font-semibold text-navy transition-colors hover:bg-parchment-subtle"
               >
                 Open in Google Maps

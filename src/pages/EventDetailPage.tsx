@@ -17,7 +17,8 @@ import {
   Users,
 } from 'lucide-react';
 import { PageReveal } from '../components/MotionPrimitives';
-import { getCommitteeById, getEventBySlug } from '../data/festData';
+import { EventCard } from '../components/EventCard';
+import { events, getCommitteeById, getEventBySlug, getEventsByCommittee } from '../data/festData';
 import { useSavedSchedule } from '../hooks/useSavedSchedule';
 import { renderMultilingualText } from '../lib/textFormat';
 import { eventsOverlap, formatTime12h, hasScheduledSlot, toTelHref } from '../utils/clashChecker';
@@ -27,8 +28,23 @@ type DetailTab = 'about' | 'rules' | 'timeline' | 'faqs' | 'contact';
 export function EventDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const event = slug ? getEventBySlug(slug) : undefined;
-  const [activeTab, setActiveTab] = useState<DetailTab>('about');
-  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'blocked'>('idle');
+  const [tabState, setTabState] = useState<{ slug?: string; tab: DetailTab }>({
+    slug,
+    tab: 'about',
+  });
+  const [copyState, setCopyState] = useState<{
+    slug?: string;
+    status: 'idle' | 'copied' | 'blocked';
+  }>({
+    slug,
+    status: 'idle',
+  });
+  const activeTab = tabState.slug === slug ? tabState.tab : 'about';
+  const copyStatus = copyState.slug === slug ? copyState.status : 'idle';
+  const setActiveTab = (tab: DetailTab) => setTabState({ slug, tab });
+  const setCopyStatus = (status: 'idle' | 'copied' | 'blocked') =>
+    setCopyState({ slug, status });
+
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const copyTimerRef = useRef<number | null>(null);
 
@@ -38,9 +54,9 @@ export function EventDetailPage() {
         window.clearTimeout(copyTimerRef.current);
       }
     };
-  }, []);
+  }, [slug]);
 
-  const { isSaved, toggleEvent, savedEvents } = useSavedSchedule();
+  const { isSaved, toggleEvent, savedEvents, clashingIds } = useSavedSchedule();
 
   if (!event) {
     return (
@@ -318,7 +334,7 @@ export function EventDetailPage() {
               <a
                 href={event.registrationUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-navy px-6 py-3 text-sm font-semibold text-parchment-elevated hover:bg-navy-hover"
               >
                 Register Now
@@ -334,7 +350,7 @@ export function EventDetailPage() {
               <a
                 href={event.whatsappUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-sage bg-sage-soft px-5 py-3 text-sm font-semibold text-sage hover:bg-sage/15"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -564,7 +580,7 @@ export function EventDetailPage() {
                     <a
                       href={event.whatsappUrl}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-sage bg-sage-soft px-4 py-2.5 text-sm font-semibold text-sage"
                     >
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -614,6 +630,44 @@ export function EventDetailPage() {
             </div>
           </div>
         </section>
+
+        {/* Related Competitions */}
+        {(() => {
+          const sameCommittee = getEventsByCommittee(event.committeeId).filter((e) => e.id !== event.id);
+          const related =
+            sameCommittee.length > 0
+              ? sameCommittee.slice(0, 3)
+              : events.filter((e) => e.id !== event.id).slice(0, 3);
+          if (related.length === 0) return null;
+          return (
+            <section className="mt-10 border-t border-parchment-hairline pt-8">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="font-display text-2xl font-bold text-navy">
+                  {sameCommittee.length > 0 && committee
+                    ? `More from ${committee.shortName}`
+                    : 'Explore More Competitions'}
+                </h2>
+                <Link
+                  to="/events"
+                  className="text-sm font-semibold text-gold-text underline-offset-4 hover:text-navy hover:underline"
+                >
+                  View all {events.length} events
+                </Link>
+              </div>
+              <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {related.map((rel) => (
+                  <EventCard
+                    key={rel.id}
+                    event={rel}
+                    isSaved={isSaved(rel.id)}
+                    hasClash={clashingIds.has(rel.id)}
+                    onToggleSave={toggleEvent}
+                  />
+                ))}
+              </div>
+            </section>
+          );
+        })()}
       </main>
     </PageReveal>
   );

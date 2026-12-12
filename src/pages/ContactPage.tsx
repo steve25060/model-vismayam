@@ -1,4 +1,5 @@
-import { ExternalLink, GraduationCap, Mail, MapPin, Phone, Train, UserCheck } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, Copy, ExternalLink, GraduationCap, Mail, MapPin, Phone, Train, UserCheck } from 'lucide-react';
 import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
 import { OFFICIAL_BRANDING } from '../lib/branding';
 import { toTelHref } from '../utils/clashChecker';
@@ -36,6 +37,45 @@ const FEST_CORE_COUNCIL: CouncilMember[] = [
 ];
 
 export function ContactPage() {
+  const [addressCopied, setAddressCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyAddress = async () => {
+    const fullAddress = `${OFFICIAL_BRANDING.address.line1}, ${OFFICIAL_BRANDING.address.line2}`;
+    try {
+      await navigator.clipboard.writeText(fullAddress);
+      setAddressCopied(true);
+    } catch {
+      const temp = document.createElement('textarea');
+      temp.value = fullAddress;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      try {
+        temp.select();
+        document.execCommand('copy');
+        setAddressCopied(true);
+      } finally {
+        temp.remove();
+      }
+    }
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setAddressCopied(false);
+      copyTimerRef.current = null;
+    }, 2400);
+  };
+
   return (
     <PageReveal>
       <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
@@ -99,15 +139,37 @@ export function ContactPage() {
                 </p>
               </div>
 
-              <a
-                href={OFFICIAL_BRANDING.address.mapsQueryUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-parchment-elevated transition-transform hover:-translate-y-0.5 hover:bg-navy-hover"
-              >
-                Open Directions in Google Maps
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </a>
+              <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                <a
+                  href={OFFICIAL_BRANDING.address.mapsQueryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-parchment-elevated transition-transform hover:-translate-y-0.5 hover:bg-navy-hover"
+                >
+                  Open Directions in Google Maps
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyAddress}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold bg-parchment-elevated px-4 py-2.5 text-sm font-semibold text-navy transition-colors hover:bg-parchment-subtle"
+                >
+                  {addressCopied ? (
+                    <>
+                      <Check className="h-4 w-4 text-sage" aria-hidden="true" />
+                      Address Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4 text-gold-text" aria-hidden="true" />
+                      Copy Address
+                    </>
+                  )}
+                </button>
+                <span className="sr-only" aria-live="polite">
+                  {addressCopied ? 'Campus address copied to clipboard.' : ''}
+                </span>
+              </div>
             </div>
           </StaggerReveal>
 
@@ -127,7 +189,7 @@ export function ContactPage() {
                 <a
                   href={OFFICIAL_BRANDING.address.mapsQueryUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   tabIndex={-1}
                   className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold bg-parchment-elevated px-4 py-2 text-xs font-semibold text-navy hover:bg-parchment-subtle"
                 >

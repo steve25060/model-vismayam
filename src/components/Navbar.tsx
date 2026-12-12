@@ -144,7 +144,7 @@ export function Navbar() {
             type="button"
             onClick={toggleMenu}
             aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-drawer"
+            aria-controls={mobileOpen ? 'mobile-nav-drawer' : undefined}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-parchment-hairline bg-parchment-card text-navy transition-transform active:scale-95 hover:bg-parchment-subtle lg:hidden"
           >

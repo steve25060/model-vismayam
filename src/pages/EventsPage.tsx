@@ -17,6 +17,7 @@ export function EventsPage() {
   const committeeFilter = VALID_COMMITTEE_IDS.has(rawCommitteeFilter) ? rawCommitteeFilter : 'all';
   const dayFilter = searchParams.get('day') ?? 'all';
   const formatFilter = searchParams.get('format') ?? 'all';
+  const sortBy = searchParams.get('sort') ?? 'default';
   const presubOnly = searchParams.get('presub') === '1';
 
   const [searchInput, setSearchInput] = useState(urlQuery);
@@ -76,22 +77,34 @@ export function EventsPage() {
 
   const filteredEvents = useMemo(() => {
     const needle = searchInput.trim().toLowerCase();
-    return events.filter((evt) => {
+    const list = events.filter((evt) => {
       if (committeeFilter !== 'all' && evt.committeeId !== committeeFilter) return false;
       if (dayFilter !== 'all' && evt.day !== dayFilter) return false;
       if (formatFilter !== 'all' && evt.format !== formatFilter) return false;
       if (presubOnly && !evt.preSub) return false;
 
       if (needle) {
-        const hay = `${evt.title} ${evt.subtitle ?? ''} ${evt.description} ${evt.venue} ${evt.coordinatorName}`.toLowerCase();
+        const hay = `${evt.title} ${evt.subtitle ?? ''} ${evt.description} ${evt.venue ?? ''} ${evt.coordinatorName}`.toLowerCase();
         if (!hay.includes(needle)) return false;
       }
       return true;
     });
-  }, [committeeFilter, dayFilter, formatFilter, presubOnly, searchInput]);
+
+    if (sortBy === 'az') {
+      return [...list].sort((a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }));
+    }
+    if (sortBy === 'fee-asc') {
+      return [...list].sort((a, b) => (a.fee ?? Number.MAX_SAFE_INTEGER) - (b.fee ?? Number.MAX_SAFE_INTEGER));
+    }
+    if (sortBy === 'fee-desc') {
+      return [...list].sort((a, b) => (b.fee ?? -1) - (a.fee ?? -1));
+    }
+    return list;
+  }, [committeeFilter, dayFilter, formatFilter, presubOnly, searchInput, sortBy]);
 
   const hasActiveFilters =
     Boolean(searchInput.trim()) ||
+    sortBy !== 'default' ||
     committeeFilter !== 'all' ||
     dayFilter !== 'all' ||
     formatFilter !== 'all' ||
@@ -177,6 +190,21 @@ export function EventsPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2 md:col-span-3 md:justify-end">
+              <label htmlFor="event-sort" className="sr-only">
+                Sort competitions
+              </label>
+              <select
+                id="event-sort"
+                name="sort"
+                value={sortBy}
+                onChange={(e) => updateParam('sort', e.target.value === 'default' ? '' : e.target.value)}
+                className="min-h-[44px] flex-1 rounded-xl border border-parchment-hairline bg-parchment-elevated px-3 py-2 text-xs font-semibold text-navy focus:border-gold focus:outline-none md:flex-none"
+              >
+                <option value="default">Sort: Featured</option>
+                <option value="az">Sort: A–Z</option>
+                <option value="fee-asc">Fee: Low to High</option>
+                <option value="fee-desc">Fee: High to Low</option>
+              </select>
               {hasActiveFilters && (
                 <button
                   type="button"

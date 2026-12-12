@@ -38,6 +38,23 @@ export function NotFoundPage() {
             Back to Portal
           </Link>
         </div>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-semibold text-gold-text">
+          <Link to="/committees" className="inline-flex min-h-[36px] items-center hover:text-navy hover:underline">
+            Committees
+          </Link>
+          <span aria-hidden="true">·</span>
+          <Link to="/schedule" className="inline-flex min-h-[36px] items-center hover:text-navy hover:underline">
+            Schedule
+          </Link>
+          <span aria-hidden="true">·</span>
+          <Link to="/rules" className="inline-flex min-h-[36px] items-center hover:text-navy hover:underline">
+            Rules
+          </Link>
+          <span aria-hidden="true">·</span>
+          <Link to="/contact" className="inline-flex min-h-[36px] items-center hover:text-navy hover:underline">
+            Contact
+          </Link>
+        </div>
       </main>
     </PageReveal>
   );

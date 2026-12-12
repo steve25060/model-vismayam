@@ -198,12 +198,34 @@ export function FaqPage() {
           </div>
         </section>
 
-        <p
-          aria-live="polite"
-          className="mt-5 font-mono text-xs font-semibold uppercase tracking-wider text-gold-text tabular-nums"
-        >
-          Showing {filteredFaqs.length} of {FAQ_ITEMS.length} FAQs
-        </p>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
+          <p
+            aria-live="polite"
+            className="font-mono text-xs font-semibold uppercase tracking-wider text-gold-text tabular-nums"
+          >
+            Showing {filteredFaqs.length} of {FAQ_ITEMS.length} FAQs
+          </p>
+          {filteredFaqs.length > 0 && (() => {
+            const allExpanded = filteredFaqs.every((item) => Boolean(openIds[item.id]));
+            return (
+              <button
+                type="button"
+                onClick={() => {
+                  if (allExpanded) {
+                    setOpenIds({});
+                  } else {
+                    const next: Record<string, boolean> = {};
+                    for (const item of filteredFaqs) next[item.id] = true;
+                    setOpenIds(next);
+                  }
+                }}
+                className="inline-flex min-h-[36px] items-center rounded-lg border border-parchment-hairline bg-parchment-elevated px-3 py-1 font-mono text-xs font-semibold text-navy transition-colors hover:border-gold hover:bg-parchment-subtle"
+              >
+                {allExpanded ? 'Collapse All' : 'Expand All'}
+              </button>
+            );
+          })()}
+        </div>
 
         {/* Accordion List */}
         <section aria-label="Questions and answers" className="mt-3 space-y-3">

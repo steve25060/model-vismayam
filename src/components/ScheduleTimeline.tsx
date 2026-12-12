@@ -161,6 +161,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
   const day1MarkerRef = useRef<HTMLDivElement | null>(null);
   const day2MarkerRef = useRef<HTMLDivElement | null>(null);
   const stopRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const scrollTimerRef = useRef<number | null>(null);
 
   const {
     savedEvents,
@@ -268,35 +269,62 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
       if (el) observer.observe(el);
     });
 
-    let rafId = 0;
-    const updateSpine = () => {
+    let flowTop = 0;
+    let flowHeight = 1;
+    let day2Top: number | null = null;
+    let stopBounds: { id: string; top: number; bottom: number }[] = [];
+
+    const measureLayout = () => {
       const flow = flowRef.current;
       if (!flow) return;
+      const scrollY = window.scrollY;
       const rect = flow.getBoundingClientRect();
+      flowTop = rect.top + scrollY;
+      flowHeight = Math.max(rect.height, 1);
+
+      const day2El = day2MarkerRef.current;
+      day2Top = day2El ? day2El.getBoundingClientRect().top + scrollY : null;
+
+      stopBounds = [];
+      for (const s of allStops) {
+        const el = stopRefs.current[s.id];
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        stopBounds.push({
+          id: s.id,
+          top: r.top + scrollY,
+          bottom: r.bottom + scrollY,
+        });
+      }
+    };
+
+    let rafId = 0;
+    const updateSpine = () => {
+      rafId = 0;
+      const scrollY = window.scrollY;
       const vh = window.innerHeight || 800;
       const triggerY = vh * 0.65;
-      const total = Math.max(rect.height, 1);
-      const passed = triggerY - rect.top;
-      const ratio = Math.max(0.06, Math.min(1, passed / total));
+      const flowViewportTop = flowTop - scrollY;
+      const passed = triggerY - flowViewportTop;
+      const ratio = Math.max(0.06, Math.min(1, passed / flowHeight));
 
-      // Update spine GPU transform directly without re-rendering 27 timeline cards every pixel
+      // Update spine GPU transform directly without re-rendering timeline cards or triggering reflows
       if (spineFillRef.current) {
         spineFillRef.current.style.transform = `scaleY(${ratio.toFixed(4)})`;
       }
 
       const nextLit: Record<string, boolean> = {};
       const nextVisible: Record<string, boolean> = {};
-      allStops.forEach((s) => {
-        const el = stopRefs.current[s.id];
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        if (r.bottom > -vh * 0.04 && r.top < vh * 1.04) {
-          nextVisible[s.id] = true;
+      for (const b of stopBounds) {
+        const top = b.top - scrollY;
+        const bottom = b.bottom - scrollY;
+        if (bottom > -vh * 0.04 && top < vh * 1.04) {
+          nextVisible[b.id] = true;
         }
-        if (r.top + 28 <= triggerY) {
-          nextLit[s.id] = true;
+        if (top + 28 <= triggerY) {
+          nextLit[b.id] = true;
         }
-      });
+      }
 
       setVisibleMap((prev) => {
         const prevKeys = Object.keys(prev).filter((k) => prev[k]);
@@ -316,31 +344,48 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
         return nextLit;
       });
 
-      const day2El = day2MarkerRef.current;
       let nextDay: 'Day 1' | 'Day 2' = 'Day 1';
-      if (day2El) {
-        const d2Rect = day2El.getBoundingClientRect();
-        nextDay = d2Rect.top <= window.innerHeight * 0.55 ? 'Day 2' : 'Day 1';
+      if (day2Top !== null) {
+        nextDay = day2Top - scrollY <= vh * 0.55 ? 'Day 2' : 'Day 1';
       } else if (day1Stops.length === 0 && day2Stops.length > 0) {
         nextDay = 'Day 2';
       }
       setActiveScrollDay((prev) => (prev === nextDay ? prev : nextDay));
     };
 
-    const onScroll = () => {
-      window.cancelAnimationFrame(rafId);
+    const scheduleUpdate = () => {
+      if (rafId) return;
       rafId = window.requestAnimationFrame(updateSpine);
     };
 
-    rafId = window.requestAnimationFrame(updateSpine);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    const onResize = () => {
+      measureLayout();
+      scheduleUpdate();
+    };
+
+    measureLayout();
+    scheduleUpdate();
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' && flowRef.current
+        ? new ResizeObserver(() => {
+            measureLayout();
+            scheduleUpdate();
+          })
+        : null;
+    if (resizeObserver && flowRef.current) {
+      resizeObserver.observe(flowRef.current);
+    }
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
 
     return () => {
       observer.disconnect();
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      resizeObserver?.disconnect();
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', onResize);
     };
   }, [allStops, day1Stops.length, day2Stops.length]);
 
@@ -348,10 +393,23 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
     setOpenStopIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  useEffect(() => {
+    return () => {
+      if (scrollTimerRef.current !== null) {
+        window.clearTimeout(scrollTimerRef.current);
+      }
+    };
+  }, []);
+
   const scrollToDay = (targetDay: 'Day 1' | 'Day 2') => {
+    if (scrollTimerRef.current !== null) {
+      window.clearTimeout(scrollTimerRef.current);
+      scrollTimerRef.current = null;
+    }
     if (viewMode !== 'all') {
       setViewMode('all');
-      window.setTimeout(() => {
+      scrollTimerRef.current = window.setTimeout(() => {
+        scrollTimerRef.current = null;
         const el = targetDay === 'Day 1' ? day1MarkerRef.current : day2MarkerRef.current;
         el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 80);
@@ -391,57 +449,58 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                 : ''
           }`}
         >
-          <button
-            type="button"
-            aria-expanded={isOpen}
-            aria-controls={`stop-body-${stop.id}`}
-            onClick={() => toggleOpen(stop.id)}
-            className="v-sh w-full text-left"
-          >
-            <span className="v-ic">
-              <StopIcon event={evt ?? { committeeId: 'ceremony', slug: stop.id }} />
-            </span>
-
-            <div className="min-w-0 flex-1">
-              <span className="block font-mono text-xs font-semibold text-gold-text tabular-nums">
-                {stop.startTime && stop.endTime
-                  ? `${formatTime12h(stop.startTime)} – ${formatTime12h(stop.endTime)}`
-                  : evt?.roundsCount
-                    ? `Schedule TBA · ${evt.roundsCount} Round${evt.roundsCount > 1 ? 's' : ''}`
-                    : 'Schedule TBA'}
-              </span>
-              {compactHeading ? (
-                <h4 className="mt-0.5 font-display text-sm font-bold leading-snug text-navy sm:text-base">
-                  {renderMultilingualText(stop.title)}
-                </h4>
-              ) : (
-                <h3 className="mt-0.5 font-display text-sm font-bold leading-snug text-navy sm:text-base">
-                  {renderMultilingualText(stop.title)}
-                </h3>
-              )}
-              <span className="mt-0.5 block text-xs font-semibold text-gold-text min-[900px]:hidden">
-                {renderMultilingualText(stop.committeeName)}
-              </span>
-            </div>
-
-            <div className="flex shrink-0 items-center gap-2">
-              {hasClash && (
-                <span
-                  title="Timing clash with another saved event"
-                  className="inline-flex items-center gap-1 rounded-full bg-terracotta px-2.5 py-0.5 text-xs font-bold uppercase text-parchment-elevated"
+          {(() => {
+            const HeadingTag = compactHeading ? 'h4' : 'h3';
+            return (
+              <HeadingTag className="m-0">
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`stop-body-${stop.id}`}
+                  onClick={() => toggleOpen(stop.id)}
+                  className="v-sh w-full text-left"
                 >
-                  <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-                  Clash
-                </span>
-              )}
-              <span className="v-pill hidden min-[900px]:inline-flex">
-                {renderMultilingualText(stop.committeeName)}
-              </span>
-              <span className="v-chev" aria-hidden="true">
-                <Plus className="h-4 w-4" />
-              </span>
-            </div>
-          </button>
+                  <span className="v-ic">
+                    <StopIcon event={evt ?? { committeeId: 'ceremony', slug: stop.id }} />
+                  </span>
+
+                  <span className="block min-w-0 flex-1">
+                    <span className="block font-mono text-xs font-semibold text-gold-text tabular-nums">
+                      {stop.startTime && stop.endTime
+                        ? `${formatTime12h(stop.startTime)} – ${formatTime12h(stop.endTime)}`
+                        : evt?.roundsCount
+                          ? `Schedule TBA · ${evt.roundsCount} Round${evt.roundsCount > 1 ? 's' : ''}`
+                          : 'Schedule TBA'}
+                    </span>
+                    <span className="mt-0.5 block font-display text-sm font-bold leading-snug text-navy sm:text-base">
+                      {renderMultilingualText(stop.title)}
+                    </span>
+                    <span className="mt-0.5 block text-xs font-semibold text-gold-text min-[900px]:hidden">
+                      {renderMultilingualText(stop.committeeName)}
+                    </span>
+                  </span>
+
+                  <span className="flex shrink-0 items-center gap-2">
+                    {hasClash && (
+                      <span
+                        title="Timing clash with another saved event"
+                        className="inline-flex items-center gap-1 rounded-full bg-terracotta px-2.5 py-0.5 text-xs font-bold uppercase text-parchment-elevated"
+                      >
+                        <AlertTriangle className="h-3 w-3" aria-hidden="true" />
+                        Clash
+                      </span>
+                    )}
+                    <span className="v-pill hidden min-[900px]:inline-flex">
+                      {renderMultilingualText(stop.committeeName)}
+                    </span>
+                    <span className="v-chev" aria-hidden="true">
+                      <Plus className="h-4 w-4" />
+                    </span>
+                  </span>
+                </button>
+              </HeadingTag>
+            );
+          })()}
 
           <div id={`stop-body-${stop.id}`} className="v-body">
             <div>
@@ -472,7 +531,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                     <a
                       href={evt.registrationUrl}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-parchment-elevated hover:bg-navy-hover"
                     >
                       Register
