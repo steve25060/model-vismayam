@@ -503,7 +503,27 @@
   transform: none;
 }
 
+@keyframes valay-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.valay-ring-spin {
+  animation: valay-ring-spin 9s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .valay-ring-spin {
+    animation: none !important;
+  }
+
   .realm-header,
   .realm-spur,
   .realm-dot,

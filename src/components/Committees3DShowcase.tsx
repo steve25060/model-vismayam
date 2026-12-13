@@ -174,7 +174,7 @@ export function Committees3DShowcase({
       activeEl.style.strokeDashoffset = `${dashOffset}`;
 
       if (headEl) {
-        if (drawLen > 4 && drawLen < totalLen - 2 && pathLookup.length > 1) {
+        if (pathLookup.length > 1) {
           const ratio = clamp(drawLen / totalLen, 0, 1);
           const fIdx = ratio * (pathLookup.length - 1);
           const i0 = Math.floor(fIdx);
@@ -182,7 +182,11 @@ export function Committees3DShowcase({
           const frac = fIdx - i0;
           const bx = pathLookup[i0].x + (pathLookup[i1].x - pathLookup[i0].x) * frac;
           const by = pathLookup[i0].y + (pathLookup[i1].y - pathLookup[i0].y) * frac;
-          headEl.setAttribute('transform', `translate(${bx.toFixed(1)}, ${by.toFixed(1)})`);
+          const spinDeg = (drawLen * 0.45) % 360;
+          headEl.setAttribute(
+            'transform',
+            `translate(${bx.toFixed(1)}, ${by.toFixed(1)}) rotate(${spinDeg.toFixed(1)})`,
+          );
           headEl.style.opacity = '1';
         } else {
           headEl.style.opacity = '0';
@@ -444,12 +448,24 @@ export function Committees3DShowcase({
               strokeLinecap="round"
               strokeLinejoin="round"
             />
+          </svg>
 
-            {/* Traveling Valay Bead gliding along the drawn tip */}
+          {/* Dedicated z-30 overlay keeps the continuously spinning Valay ring visible above trail & node badges */}
+          <svg
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-30 !mt-0 h-full w-full overflow-visible"
+          >
             <g ref={headRef} style={{ opacity: 0 }}>
-              <circle r="12" fill="rgba(214, 160, 75, 0.34)" />
-              <circle r="6" fill="#1E2448" stroke="#F4C46A" strokeWidth="2.2" />
-              <circle r="2" fill="#FFFDF8" />
+              <circle r="30" fill="rgba(214, 160, 75, 0.28)" />
+              <image
+                href={`${import.meta.env.BASE_URL}art/valay-outer-ring.webp`}
+                x="-28"
+                y="-28"
+                width="56"
+                height="56"
+                preserveAspectRatio="xMidYMid meet"
+                className={reducedMotion ? undefined : 'valay-ring-spin'}
+              />
             </g>
           </svg>
 
