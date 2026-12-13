@@ -68,7 +68,7 @@ export function Navbar() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 border-b border-parchment-hairline/80 bg-[#D5B380]/97"
+      className="sticky top-0 z-40 border-b border-parchment-hairline/80 bg-[#D5B380]/95 backdrop-blur-md"
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-2 sm:gap-4 sm:px-6 sm:py-2.5">
         <Link

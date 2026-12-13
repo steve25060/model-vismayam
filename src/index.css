@@ -72,7 +72,7 @@
   align-items: center;
   min-height: 44px;
   white-space: nowrap;
-  background: #EFE0C0;
+  background: #E5C48C;
   color: #1E2448;
   border: 1px solid #B38D59;
   border-radius: 9999px;
@@ -91,7 +91,7 @@
 
 .v-chip.on {
   background: #1E2448;
-  color: #F8ECD3;
+  color: #E9CF9B;
   border-color: #1E2448;
 }
 
@@ -156,7 +156,7 @@
   width: 16px;
   height: 16px;
   border-radius: 9999px;
-  background: #EFE0C0;
+  background: #E5C48C;
   border: 2px solid #59350A;
   z-index: 2;
   transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
@@ -200,7 +200,7 @@
 .v-card {
   position: relative;
   cursor: pointer;
-  background: #EFE0C0;
+  background: #E5C48C;
   border: 1px solid #B38D59;
   border-radius: 16px;
   padding: 14px 16px;
@@ -209,7 +209,7 @@
 }
 
 .v-card.open {
-  background: #F8ECD3;
+  background: #E9CF9B;
   border-color: #B68135;
 }
 
@@ -382,7 +382,7 @@
 
 .realm-dot {
   border-color: rgba(182, 129, 53, 0.55);
-  background-color: #F8ECD3;
+  background-color: #E9CF9B;
   color: rgba(30, 36, 72, 0.75);
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),

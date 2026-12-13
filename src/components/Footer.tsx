@@ -10,7 +10,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-12">
           <div className="space-y-4 md:col-span-6">
             <div className="flex items-center gap-3.5">
-              <BrandLogo className="h-12 w-12 shrink-0 drop-shadow-xs" />
+              <BrandLogo className="h-10 w-10 shrink-0 drop-shadow-xs sm:h-12 sm:w-12" />
               <div className="min-w-0 leading-tight">
                 <p className="whitespace-nowrap font-display text-[15px] font-extrabold tracking-wide min-[390px]:text-base sm:text-xl">
                   <VismayamWordmark /> <span className="text-navy">·</span>{' '}
@@ -24,7 +24,7 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="space-y-2 border-l-2 border-gold/45 pl-3.5">
+            <div className="ml-5 space-y-2 border-l-2 border-gold/45 pl-8 sm:ml-6 sm:pl-9">
               <div>
                 <p className="font-display text-[11px] font-bold uppercase tracking-[0.06em] text-gold-text">
                   Keraleeya Samajam (Regd.) Dombivli&apos;s

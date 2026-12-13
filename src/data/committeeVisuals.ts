@@ -56,5 +56,5 @@ export function getCommitteeVisual(committeeId: string): CommitteeVisual {
 
 export function getCommitteeBackdrop(committeeId: string): string {
   const { pigmentA, pigmentB, angle } = getCommitteeVisual(committeeId);
-  return `linear-gradient(${angle}deg, ${pigmentA}16 0%, #EFE0C0 38%, #F6EAD1 72%, ${pigmentB}1C 100%)`;
+  return `linear-gradient(${angle}deg, ${pigmentA}22 0%, #E3C188 38%, #ECD29F 70%, ${pigmentB}26 100%)`;
 }

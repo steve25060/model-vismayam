@@ -31,13 +31,13 @@ export function BrandLogo({ className = 'h-9 w-9', decorative = true }: BrandLog
           <stop offset="100%" stopColor="#8A5A1E" />
         </linearGradient>
         <radialGradient id={sealGradId} cx="50%" cy="42%" r="58%">
-          <stop offset="0%" stopColor="#FFFDF8" />
-          <stop offset="100%" stopColor="#F4E9D4" />
+          <stop offset="0%" stopColor="#F5DC9F" />
+          <stop offset="100%" stopColor="#E6BE74" />
         </radialGradient>
       </defs>
 
       {/* Outer Valay Orbital Halo */}
-      <circle cx="64" cy="64" r="56" fill="#FBF6EC" />
+      <circle cx="64" cy="64" r="56" fill="#EED39B" />
       <circle
         cx="64"
         cy="64"

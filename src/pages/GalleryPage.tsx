@@ -474,7 +474,7 @@ export function GalleryPage() {
 
             {/* Official College Crest Card from model-college.edu.in */}
             <div className="flex flex-col gap-3 rounded-2xl border border-gold/45 bg-parchment-elevated p-4 shadow-parchment sm:max-w-sm">
-              <div className="flex items-center justify-between gap-3 rounded-xl bg-white px-3 py-2">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-gold/30 bg-parchment-card px-3 py-2">
                 <img
                   src={`${GALLERY_BASE}/model-college-emblem.png`}
                   alt="Keraleeya Samajam Dombivli's Model College (Empowered Autonomous) Official Emblem"

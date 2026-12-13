@@ -6,9 +6,9 @@ export default {
       colors: {
         parchment: {
           DEFAULT: '#E0C08D',
-          card: '#EFE0C0',
+          card: '#E5C48C',
           sand: '#DFBE8B',
-          elevated: '#F8ECD3',
+          elevated: '#E9CF9B',
           subtle: '#DABA84',
           hairline: '#B38D59',
         },

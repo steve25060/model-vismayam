@@ -380,7 +380,7 @@ export function HomePage() {
             height={768}
             loading="lazy"
             decoding="async"
-            className="mx-auto w-full max-w-6xl rounded-3xl object-contain mix-blend-multiply [mask-image:radial-gradient(ellipse_96%_94%_at_50%_50%,#000_84%,transparent_100%)]"
+            className="mx-auto w-full max-w-6xl rounded-3xl object-contain"
           />
         </div>
       </section>
@@ -409,7 +409,7 @@ export function HomePage() {
             data-mobile-reveal
             style={{
               background:
-                'radial-gradient(ellipse 75% 65% at 12% 18%, rgba(214, 160, 75, 0.16), transparent 62%), radial-gradient(ellipse 70% 65% at 92% 84%, rgba(158, 71, 38, 0.11), transparent 65%), #FFFDF8',
+                'radial-gradient(ellipse 75% 65% at 12% 18%, rgba(214, 160, 75, 0.2), transparent 62%), radial-gradient(ellipse 70% 65% at 92% 84%, rgba(158, 71, 38, 0.14), transparent 65%), #E5C48C',
             }}
             className="rounded-3xl border border-gold/55 p-6 text-navy shadow-parchment ring-1 ring-gold/20 sm:p-10"
           >

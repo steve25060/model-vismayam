@@ -56,6 +56,7 @@ export function Committees3DShowcase({
   const guidePathRef = useRef<SVGPathElement | null>(null);
   const activePathRef = useRef<SVGPathElement | null>(null);
   const headRef = useRef<SVGGElement | null>(null);
+  const headRingRef = useRef<SVGGElement | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
   const geometryRef = useRef<SnakeGeometry | null>(null);
 
@@ -88,6 +89,7 @@ export function Committees3DShowcase({
     const guideEl = guidePathRef.current;
     const activeEl = activePathRef.current;
     const headEl = headRef.current;
+    const headRingEl = headRingRef.current;
     if (!canvasEl || !guideEl || !activeEl || committees.length === 0) return;
 
     const svgNS = 'http://www.w3.org/2000/svg';
@@ -183,10 +185,8 @@ export function Committees3DShowcase({
           const bx = pathLookup[i0].x + (pathLookup[i1].x - pathLookup[i0].x) * frac;
           const by = pathLookup[i0].y + (pathLookup[i1].y - pathLookup[i0].y) * frac;
           const spinDeg = (drawLen * 0.45) % 360;
-          headEl.setAttribute(
-            'transform',
-            `translate(${bx.toFixed(1)}, ${by.toFixed(1)}) rotate(${spinDeg.toFixed(1)})`,
-          );
+          headEl.setAttribute('transform', `translate(${bx.toFixed(1)}, ${by.toFixed(1)})`);
+          headRingEl?.setAttribute('transform', `rotate(${spinDeg.toFixed(1)})`);
           headEl.style.opacity = '1';
         } else {
           headEl.style.opacity = '0';
@@ -455,17 +455,47 @@ export function Committees3DShowcase({
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-30 !mt-0 h-full w-full overflow-visible"
           >
+            <defs>
+              <radialGradient id={`valay-core-${uid}`} cx="42%" cy="38%" r="65%">
+                <stop offset="0%" stopColor="#FCE9A6" />
+                <stop offset="60%" stopColor="#F2C96B" />
+                <stop offset="100%" stopColor="#D9A443" />
+              </radialGradient>
+            </defs>
             <g ref={headRef} style={{ opacity: 0 }}>
-              <circle r="30" fill="rgba(214, 160, 75, 0.28)" />
-              <image
-                href={`${import.meta.env.BASE_URL}art/valay-outer-ring.webp`}
-                x="-28"
-                y="-28"
-                width="56"
-                height="56"
-                preserveAspectRatio="xMidYMid meet"
-                className={reducedMotion ? undefined : 'valay-ring-spin'}
+              <circle r="34" fill="rgba(244, 196, 106, 0.34)" />
+              <g ref={headRingRef}>
+                <image
+                  href={`${import.meta.env.BASE_URL}art/valay-outer-ring.webp`}
+                  x="-32"
+                  y="-32"
+                  width="64"
+                  height="64"
+                  preserveAspectRatio="xMidYMid meet"
+                  className={reducedMotion ? undefined : 'valay-ring-spin'}
+                />
+              </g>
+              <circle
+                r="18"
+                fill={`url(#valay-core-${uid})`}
+                stroke="#8A5A1E"
+                strokeWidth="1.2"
               />
+              <text
+                x="0"
+                y="0.5"
+                textAnchor="middle"
+                dominantBaseline="central"
+                fill="#1E2448"
+                fontSize="13"
+                fontWeight="700"
+                style={{
+                  fontFamily: '"Noto Serif Devanagari", serif',
+                  letterSpacing: 'normal',
+                }}
+              >
+                वलय
+              </text>
             </g>
           </svg>
 
