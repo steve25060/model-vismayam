@@ -20,15 +20,18 @@
       "This is a 2-round individual quiz competition.",
       "Detailed round-wise rules and tie-breaker guidelines will be briefed by the Mass Media Forum coordinators prior to commencement."
     ],
-    "coordinatorName": "Harsh Patil",
-    "coordinatorPhone": "8779661044",
-    "teacherHeadName": "Priya Gaikwad",
-    "teacherHeadPhone": "9819634901"
+    "coordinatorName": "Laushik Chavan",
+    "coordinatorPhone": "9404565212",
+    "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSf5MeVpCYGBF7Ac1ruUpzbLgSaJ914VPBg8Btxnlx31P7jsYw/viewform?usp=publish-editor",
+    "posterUrl": "posters/event-multiverse-mania.webp",
+    "day": "Day 1",
+    "startTime": "10:30",
+    "endTime": "12:30"
   },
   {
     "id": "evt-02",
     "slug": "anime-project",
-    "title": "ANIME PROJECT",
+    "title": "PROJECT ANIME",
     "subtitle": "Anime-Themed Drawing Competition",
     "committeeId": "mass-media",
     "format": "Solo",
@@ -45,10 +48,13 @@
       "Single-round individual anime drawing competition.",
       "Artwork guidelines and judging criteria will be shared at check-in by the Mass Media Forum coordinators."
     ],
-    "coordinatorName": "Harsh Patil",
-    "coordinatorPhone": "8779661044",
-    "teacherHeadName": "Priya Gaikwad",
-    "teacherHeadPhone": "9819634901"
+    "coordinatorName": "Ronak Dalvi",
+    "coordinatorPhone": "937277662",
+    "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdIm3M9TGwdoCx-WQpaI2gjVtwadigV5vjJow57E9TkH2t9rw/viewform?usp=publish-editor",
+    "posterUrl": "posters/event-project-anime.webp",
+    "day": "Day 2",
+    "startTime": "09:45",
+    "endTime": "11:45"
   },
   {
     "id": "evt-03",
@@ -72,8 +78,9 @@
     ],
     "coordinatorName": "Madhulika Gupta",
     "coordinatorPhone": "9833539941",
-    "teacherHeadName": "Surekha Ma'am",
-    "teacherHeadPhone": "9167340431"
+    "day": "Day 1",
+    "startTime": "10:00",
+    "endTime": "13:00"
   },
   {
     "id": "evt-04",
@@ -96,8 +103,9 @@
     ],
     "coordinatorName": "Madhulika Gupta",
     "coordinatorPhone": "9833539941",
-    "teacherHeadName": "Needhu Ma'am",
-    "teacherHeadPhone": "9048073362"
+    "day": "Day 2",
+    "startTime": "11:30",
+    "endTime": "14:30"
   },
   {
     "id": "evt-05",
@@ -120,8 +128,9 @@
     ],
     "coordinatorName": "Madhulika Gupta",
     "coordinatorPhone": "9833539941",
-    "teacherHeadName": "Sangeeta Ma'am",
-    "teacherHeadPhone": "9920642142"
+    "day": "Day 1",
+    "startTime": "12:00",
+    "endTime": "15:00"
   },
   {
     "id": "evt-06",
@@ -145,15 +154,17 @@
     ],
     "coordinatorName": "Madhulika Gupta",
     "coordinatorPhone": "9833539941",
-    "teacherHeadName": "Mahesh Sir",
-    "teacherHeadPhone": "9004901135"
+    "day": "Day 2",
+    "startTime": "09:30",
+    "endTime": "12:30"
   },
   {
     "id": "evt-07",
     "slug": "drishyyam",
     "title": "Drishyyam",
-    "subtitle": "4-Round Murder Mystery Deduction",
+    "subtitle": "The Perfect Murder Mystery · 4-Round Deduction",
     "committeeId": "microbiology",
+    "day": "Day 2",
     "format": "Team",
     "teamSize": "2 participants per team",
     "fee": 100,
@@ -172,17 +183,20 @@
       "Features 4 sequential investigative rounds.",
       "Specific rules for each round will be announced right before the commencement of that round."
     ],
-    "coordinatorName": "Vinay Vaidya",
-    "coordinatorPhone": "9136447889",
-    "teacherHeadName": "Asst. Prof. Reena Jain",
-    "teacherHeadPhone": "8055324251"
+    "coordinatorName": "Rajkaran Chauhan",
+    "coordinatorPhone": "9372054860",
+    "registrationUrl": "https://forms.gle/cVbCDYk5KkntjEQMA",
+    "posterUrl": "posters/event-drishyyam.webp",
+    "startTime": "10:00",
+    "endTime": "13:00"
   },
   {
     "id": "evt-08",
     "slug": "clay-carnival",
     "title": "CLAY CARNIVAL — MUD TO MASTERPIECE",
-    "subtitle": "Theme: Wonders of Nature",
+    "subtitle": "Clay Crafting Competition · Theme: Wonders of Nature",
     "committeeId": "microbiology",
+    "day": "Day 1",
     "format": "Solo",
     "teamSize": "Individual",
     "fee": 100,
@@ -203,10 +217,12 @@
       "The use of mobile phones, internet, or external reference images/materials is strictly prohibited.",
       "Judgement will be based on Creativity & Interpretation of the theme; the judges' decision will be final."
     ],
-    "coordinatorName": "Vinay Vaidya",
-    "coordinatorPhone": "9136447889",
-    "teacherHeadName": "Asst. Prof. Garima R. Pillai",
-    "teacherHeadPhone": "9579134863"
+    "coordinatorName": "Vishal Madanlal Bharti",
+    "coordinatorPhone": "8850623913",
+    "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeocJKMEtgFQaYArGYCJKC9aeZCSyFhwEYO2C_dKAHJw4Yegw/viewform?usp=publish-editor",
+    "posterUrl": "posters/event-clay-carnival.webp",
+    "startTime": "10:45",
+    "endTime": "12:45"
   },
   {
     "id": "evt-09",
@@ -235,8 +251,9 @@
     ],
     "coordinatorName": "Soham Shinde",
     "coordinatorPhone": "7977686567",
-    "teacherHeadName": "डॉ. माधुरी रामधरणे, प्राध्यापक महेश थोरात",
-    "teacherHeadPhone": "9224970320, 9004901135"
+    "day": "Day 1",
+    "startTime": "11:15",
+    "endTime": "13:15"
   },
   {
     "id": "evt-10",
@@ -263,8 +280,9 @@
     ],
     "coordinatorName": "Ritesh Panchal",
     "coordinatorPhone": "9220164276",
-    "teacherHeadName": "Meghna Joshi",
-    "teacherHeadPhone": "8452820370"
+    "day": "Day 1",
+    "startTime": "09:45",
+    "endTime": "10:45"
   },
   {
     "id": "evt-11",
@@ -290,10 +308,13 @@
       "The collage must follow the given theme, with a compulsory title and slogan.",
       "Use of mobile phones, magazines, and printed pictures is strictly prohibited. Judges' decision will be final."
     ],
-    "coordinatorName": "Prinshika Jha",
-    "coordinatorPhone": "8169234833",
-    "teacherHeadName": "Dimple Kishnani",
-    "teacherHeadPhone": "9860061287"
+    "coordinatorName": "Rajan Bhagat",
+    "coordinatorPhone": "9931380361",
+    "registrationUrl": "https://forms.gle/MjTh3x2aCLbxcQfj9",
+    "posterUrl": "posters/event-wings-and-wonders.webp",
+    "day": "Day 1",
+    "startTime": "11:45",
+    "endTime": "13:45"
   },
   {
     "id": "evt-12",
@@ -317,8 +338,9 @@
     ],
     "coordinatorName": "Atharva Kulkarni",
     "coordinatorPhone": "9967201329",
-    "teacherHeadName": "Karthik Iyer",
-    "teacherHeadPhone": "9029760576"
+    "day": "Day 1",
+    "startTime": "09:30",
+    "endTime": "12:30"
   },
   {
     "id": "evt-13",
@@ -342,8 +364,9 @@
     ],
     "coordinatorName": "Atharva Kulkarni",
     "coordinatorPhone": "9967201329",
-    "teacherHeadName": "Ankita Patil",
-    "teacherHeadPhone": "7506187888"
+    "day": "Day 2",
+    "startTime": "12:00",
+    "endTime": "15:00"
   },
   {
     "id": "evt-14",
@@ -368,17 +391,21 @@
       "Round 2 (Think and Resolve): Analyse the given legal scenario, identify issues, and nominate one representative to present a practical, legally sound solution without inappropriate language.",
       "Round 3 (Act it Out: Legal Edition): Enact a picked legal term using only gestures, facial expressions, and body movements (speaking, mouthing, air-writing, phones, or external aid strictly prohibited)."
     ],
-    "coordinatorName": "Srushti Angane",
-    "coordinatorPhone": "7304097174",
-    "teacherHeadName": "Madhavi Khule",
-    "teacherHeadPhone": "7021079951"
+    "coordinatorName": "Aditya Iyer",
+    "coordinatorPhone": "8108024470",
+    "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfPpn2LtJ8BGQFdpz56fO8_M1e0dKe3lQhyqCusAIHu6dimpA/viewform?usp=publish-editor",
+    "posterUrl": "posters/event-the-justice-league.webp",
+    "day": "Day 2",
+    "startTime": "09:15",
+    "endTime": "11:15"
   },
   {
     "id": "evt-15",
     "slug": "dimag-ka-dangal",
     "title": "DIMAG KA DANGAL",
-    "subtitle": "4-Stage Maths & Logic Codebreaker Tournament",
+    "subtitle": "Dimaag Lagao, Baazi Jeet Jao · 4-Stage Maths & Logic Tournament",
     "committeeId": "maths",
+    "day": "Day 1",
     "format": "Team",
     "teamSize": "Team",
     "fee": 100,
@@ -398,17 +425,20 @@
       "Round 3 (Maths Auction): A strategic bidding showdown where teams risk virtual cash to unlock and solve a mystery challenge.",
       "Final Round (Pick & Grab the Ball): A fast-paced squad challenge testing quick hands and coordination to score big before time runs out."
     ],
-    "coordinatorName": "Shresth Tiwari",
-    "coordinatorPhone": "9561928010",
-    "teacherHeadName": "Asst. Prof. Jyoti Waghulkar",
-    "teacherHeadPhone": "9820116320"
+    "coordinatorName": "Yash Sontake, Hitika Nayak",
+    "coordinatorPhone": "7249597670, 9175064498",
+    "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdqiRgUO6RawFZyC81CNq2A0yZz21VOFUnagxmhrHvE3lls3A/viewform?usp=publish-editor",
+    "posterUrl": "posters/event-dimag-ka-dangal.webp",
+    "startTime": "10:15",
+    "endTime": "13:15"
   },
   {
     "id": "evt-16",
     "slug": "bhool-bhulaiya-4",
-    "title": "BHOOL BHULAIYA 4.0",
-    "subtitle": "Crack the clues, Beat the Maze",
+    "title": "BHOOL BHULAIYAA 4.0",
+    "subtitle": "Crack the Clues, Beat the Maze",
     "committeeId": "maths",
+    "day": "Day 2",
     "format": "Team",
     "teamSize": "Team",
     "fee": 100,
@@ -428,10 +458,12 @@
       "Round 3 (Object Relay): A memory and communication challenge testing how well your team passes down details under pressure.",
       "Final Round (Escape the Room): A mystery challenge where squads hunt hidden clues and crack the final lock before time runs out."
     ],
-    "coordinatorName": "Shresth Tiwari",
-    "coordinatorPhone": "9561928010",
-    "teacherHeadName": "Asst. Prof. Sangeeta Patil",
-    "teacherHeadPhone": "9423947755"
+    "coordinatorName": "Asmita Kadam, Saicharan Poojari",
+    "coordinatorPhone": "8928903273, 9920228332",
+    "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfmLE7ZhQtQnNK9zTzdzdidGIb74iLI6CXjirlw4Ju0rjBIBQ/viewform?usp=dialog",
+    "posterUrl": "posters/event-bhool-bhulaiya-4.webp",
+    "startTime": "10:30",
+    "endTime": "13:30"
   },
   {
     "id": "evt-17",
@@ -457,8 +489,9 @@
     ],
     "coordinatorName": "Astik Jha",
     "coordinatorPhone": "9321612324",
-    "teacherHeadName": "Prof. Mithuna Nair",
-    "teacherHeadPhone": "9773832853"
+    "day": "Day 2",
+    "startTime": "09:00",
+    "endTime": "12:00"
   },
   {
     "id": "evt-18",
@@ -483,10 +516,13 @@
       "Round 2 (Hear Me Out!): Teams of 2 will be formed on the spot; participants must bring their own earphones.",
       "Round 3 (Dhun Mein Dhundh): Head-to-head cognitive duel between two participants; follow coordinator instructions strictly."
     ],
-    "coordinatorName": "Dr. Surabhi Gupta",
-    "coordinatorPhone": "9975599173",
-    "teacherHeadName": "Dr. Surabhi Gupta",
-    "teacherHeadPhone": "9975599173"
+    "coordinatorName": "Deepika",
+    "coordinatorPhone": "7709638888",
+    "registrationUrl": "https://forms.gle/Jf8zopd9JGrrRMAY7",
+    "posterUrl": "posters/event-mind-spark.webp",
+    "day": "Day 2",
+    "startTime": "11:00",
+    "endTime": "13:00"
   },
   {
     "id": "evt-19",
@@ -520,7 +556,62 @@
     ],
     "coordinatorName": "Daksh Mehta",
     "coordinatorPhone": "8691839110",
-    "teacherHeadName": "Mr. Ankur Nigam",
-    "teacherHeadPhone": "9921110974"
+    "day": "Day 2",
+    "startTime": "10:15",
+    "endTime": "11:15"
+  },
+  {
+    "id": "evt-20",
+    "slug": "web-devicon",
+    "title": "WEB DEVICON",
+    "subtitle": "Web Engineering & Interface Design Challenge",
+    "committeeId": "bnb",
+    "day": "Day 1",
+    "format": "Solo",
+    "teamSize": "TBA (Details on Reg Form)",
+    "fee": null,
+    "roundsCount": 1,
+    "rounds": [
+      "Round 1: On-Site Web Development Challenge"
+    ],
+    "preSub": false,
+    "description": "Showcase your front-end craft, layout responsiveness, and clean coding under fest-day pressure in Bits 'N' Bytes' Day 1 web development challenge.",
+    "rules": [
+      "Hosted on Day 1 by Bits 'N' Bytes.",
+      "Complete format, team size, allowed frameworks, and judging guidelines are detailed on the registration form and briefed before start."
+    ],
+    "registrationUrl": "https://forms.gle/BTByg3z19YdfiQpf6",
+    "coordinatorName": "Pankaj Malik, Omkar Jadhav",
+    "coordinatorPhone": "8928480098, 9967667999",
+    "posterUrl": "posters/event-web-devicon.webp",
+    "startTime": "10:00",
+    "endTime": "13:00"
+  },
+  {
+    "id": "evt-21",
+    "slug": "canvas-clash",
+    "title": "CANVAS CLASH",
+    "subtitle": "Design · Create · Inspire",
+    "committeeId": "bnb",
+    "day": "Day 2",
+    "format": "Solo",
+    "teamSize": "TBA (Details on Reg Form)",
+    "fee": null,
+    "roundsCount": 1,
+    "rounds": [
+      "Round 1: Creative Canva Design Showdown"
+    ],
+    "preSub": false,
+    "description": "Turn creative prompts into compelling visual designs in Bits 'N' Bytes' Day 2 Canva-based design showdown.",
+    "rules": [
+      "Hosted on Day 2 by Bits 'N' Bytes.",
+      "Theme prompts, time limits, and Canva design rules are detailed on the registration form and briefed before the round begins."
+    ],
+    "registrationUrl": "https://forms.gle/xS5wtZ2NWKcaj5486",
+    "coordinatorName": "Atharva Patil, Pritam Vishwakarma",
+    "coordinatorPhone": "8080287545, 8779303400",
+    "posterUrl": "posters/event-canvas-clash.webp",
+    "startTime": "10:00",
+    "endTime": "13:00"
   }
 ]

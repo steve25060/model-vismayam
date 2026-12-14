@@ -133,7 +133,7 @@ export function EventsPage() {
           <div className="grid gap-3 md:grid-cols-12">
             <div className="relative md:col-span-5">
               <label htmlFor="event-search" className="sr-only">
-                Search competitions by name, venue, or coordinator
+                Search competitions by name or coordinator
               </label>
               <Search
                 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-text"
@@ -150,7 +150,7 @@ export function EventsPage() {
                 }}
                 autoComplete="off"
                 enterKeyHint="search"
-                placeholder="Search event, venue, or coordinator..."
+                placeholder="Search event or coordinator..."
                 className="min-h-[44px] w-full rounded-xl border border-parchment-hairline bg-parchment-elevated py-2 pl-10 pr-11 text-sm text-navy placeholder:text-navy/60 focus:border-gold focus:outline-none [&::-webkit-search-cancel-button]:hidden"
               />
               {searchInput && (

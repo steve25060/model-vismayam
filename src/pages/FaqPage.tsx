@@ -111,7 +111,7 @@ const FAQ_ITEMS: FaqItem[] = [
     category: 'Campus & Conduct',
     question: 'Where are room updates, reporting alerts, and rule clarifications shared?',
     answer:
-      'After registering, join your event’s official coordinator WhatsApp desk linked on the competition page, or contact the student committee lead listed under Contact & Core Council.',
+      'Room updates, reporting alerts, and clarifications are shared by your organizing committee after registration. You can reach any competition coordinator or student committee lead directly via the phone numbers on the competition page and under Contact & Core Council.',
   },
 ];
 

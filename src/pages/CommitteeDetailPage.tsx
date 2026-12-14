@@ -96,68 +96,89 @@ export function CommitteeDetailPage() {
           style={{ background: getCommitteeBackdrop(committee.id) }}
           className="rounded-3xl border border-gold/40 p-6 shadow-parchment sm:p-8"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-parchment-elevated px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
-              <RealmIcon className="h-3.5 w-3.5 text-navy" aria-hidden="true" />
-              {committee.department}
-            </span>
-            <span
-              className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${
-                committeeEvents.length > 0
-                  ? 'bg-sage-soft text-sage'
-                  : 'bg-terracotta-soft text-terracotta'
-              }`}
-            >
-              {committeeEvents.length > 0 ? '2027 Lineup Live' : '2027 Lineup Updating'}
-            </span>
-          </div>
+          <div
+            className={
+              committee.bannerUrl
+                ? 'lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-8'
+                : undefined
+            }
+          >
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-parchment-elevated px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
+                  <RealmIcon className="h-3.5 w-3.5 text-navy" aria-hidden="true" />
+                  {committee.department}
+                </span>
+                <span
+                  className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${
+                    committeeEvents.length > 0
+                      ? 'bg-sage-soft text-sage'
+                      : 'bg-terracotta-soft text-terracotta'
+                  }`}
+                >
+                  {committeeEvents.length > 0 ? '2027 Lineup Live' : '2027 Lineup Updating'}
+                </span>
+              </div>
 
-          <h1 className="mt-4 font-display text-3xl font-extrabold text-navy sm:text-4xl">
-            {renderMultilingualText(committee.name)}
-          </h1>
-          <p className="mt-1 font-script text-xl italic font-semibold text-terracotta">
-            {renderMultilingualText(committee.tagline)}
-          </p>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy-ink/90">
-            {committee.description}
-          </p>
+              <h1 className="mt-4 font-display text-3xl font-extrabold text-navy sm:text-4xl">
+                {renderMultilingualText(committee.name)}
+              </h1>
+              <p className="mt-1 font-script text-xl italic font-semibold text-terracotta">
+                {renderMultilingualText(committee.tagline)}
+              </p>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy-ink/90">
+                {committee.description}
+              </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-gold/30 pt-5 text-sm">
-            {leadTelHref && (
-              <a
-                href={leadTelHref}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-4 py-2 font-semibold text-parchment-elevated hover:bg-navy-hover"
-              >
-                <Phone className="h-4 w-4" aria-hidden="true" />
-                Lead: {committee.leadName} ({committee.leadPhone})
-              </a>
+              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-gold/30 pt-5 text-sm">
+                {leadTelHref && (
+                  <a
+                    href={leadTelHref}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-4 py-2 font-semibold text-parchment-elevated hover:bg-navy-hover"
+                  >
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    Lead: {committee.leadName} ({committee.leadPhone})
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={handleCopyMicroSite}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold/60 bg-parchment-elevated px-4 py-2 text-xs font-semibold text-navy transition-colors hover:bg-parchment-subtle"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-4 w-4 text-sage" aria-hidden="true" />
+                      Link Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4 text-gold-text" aria-hidden="true" />
+                      Copy Micro-Site Link
+                    </>
+                  )}
+                </button>
+                {committee.instagramHandle && (
+                  <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-parchment-hairline bg-parchment-elevated/80 px-3.5 py-2 text-xs font-medium text-navy/85">
+                    <AtSign className="h-4 w-4 text-gold-text" aria-hidden="true" />
+                    {committee.instagramHandle}
+                  </span>
+                )}
+                <span className="sr-only" aria-live="polite">
+                  {copied ? 'Committee micro-site link copied to clipboard.' : ''}
+                </span>
+              </div>
+            </div>
+
+            {committee.bannerUrl && (
+              <div className="mt-6 overflow-hidden rounded-2xl border border-gold/45 bg-parchment/90 p-1.5 shadow-parchment lg:mt-0">
+                <img
+                  src={`${import.meta.env.BASE_URL}${committee.bannerUrl}`}
+                  alt={`${committee.name} official forum banner`}
+                  decoding="async"
+                  className="block h-auto w-full rounded-xl"
+                />
+              </div>
             )}
-            <button
-              type="button"
-              onClick={handleCopyMicroSite}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold/60 bg-parchment-elevated px-4 py-2 text-xs font-semibold text-navy transition-colors hover:bg-parchment-subtle"
-            >
-              {copied ? (
-                <>
-                  <Check className="h-4 w-4 text-sage" aria-hidden="true" />
-                  Link Copied
-                </>
-              ) : (
-                <>
-                  <Copy className="h-4 w-4 text-gold-text" aria-hidden="true" />
-                  Copy Micro-Site Link
-                </>
-              )}
-            </button>
-            {committee.instagramHandle && (
-              <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-parchment-hairline bg-parchment-elevated/80 px-3.5 py-2 text-xs font-medium text-navy/85">
-                <AtSign className="h-4 w-4 text-gold-text" aria-hidden="true" />
-                {committee.instagramHandle}
-              </span>
-            )}
-            <span className="sr-only" aria-live="polite">
-              {copied ? 'Committee micro-site link copied to clipboard.' : ''}
-            </span>
           </div>
         </section>
 

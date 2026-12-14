@@ -6,14 +6,15 @@
     "shortName": "Bits 'N' Bytes",
     "department": "Department of IT, CS, Data Science & AI",
     "tagline": "Code, Esports & Digital Craft",
-    "description": "The flagship tech & esports forum hosting rapid web engineering challenges and competitive mobile gaming arenas.",
-    "status": "coming_soon",
+    "description": "The flagship tech & design forum hosting rapid web engineering challenges and creative Canva visual design duels.",
+    "status": "live",
     "featuredRealm": true,
     "realmOrder": 1,
     "accentHex": "#1E2448",
     "leadName": "Stavan Wadekar",
     "leadPhone": "8692948825",
-    "instagramHandle": "@modelcollege.official"
+    "instagramHandle": "@modelcollege.official",
+    "bannerUrl": "posters/committee-bnb.webp"
   },
   {
     "id": "cultural",
@@ -32,22 +33,6 @@
     "instagramHandle": "@modelcollege.official"
   },
   {
-    "id": "dlle",
-    "slug": "dlle",
-    "name": "DLLE Extension Cell",
-    "shortName": "DLLE",
-    "department": "Dept. of Lifelong Learning & Extension",
-    "tagline": "Civic Theatre, Nukkad Natak & Social Impact",
-    "description": "Empowering student changemakers through street theatre, civic awareness showcases, and community leadership challenges for 2027.",
-    "status": "coming_soon",
-    "featuredRealm": true,
-    "realmOrder": 3,
-    "accentHex": "#8A5A1E",
-    "leadName": "DLLE Student Desk",
-    "leadPhone": "02512470001",
-    "instagramHandle": "@modelcollege.official"
-  },
-  {
     "id": "microbiology",
     "slug": "microbiology",
     "name": "Microbiology Forum",
@@ -57,11 +42,12 @@
     "description": "Celebrating the unseen universe through printed macrophotography and multi-round analytical deduction challenges.",
     "status": "live",
     "featuredRealm": true,
-    "realmOrder": 4,
+    "realmOrder": 3,
     "accentHex": "#4B6A44",
     "leadName": "Vinay Vaidya",
     "leadPhone": "9136447889",
-    "instagramHandle": "@modelcollege.official"
+    "instagramHandle": "@modelcollege.official",
+    "bannerUrl": "posters/committee-microbiology.webp"
   },
   {
     "id": "green-club",
@@ -73,7 +59,7 @@
     "description": "Testing ecological strategy, sustainable city planning, and fast-paced environmental trivia.",
     "status": "live",
     "featuredRealm": true,
-    "realmOrder": 5,
+    "realmOrder": 4,
     "accentHex": "#4B6A44",
     "leadName": "Ritesh Panchal",
     "leadPhone": "9220164276",
@@ -89,7 +75,7 @@
     "description": "Merging brand strategy, ad-jingle improvisation, and heritage-inspired boardroom games.",
     "status": "live",
     "featuredRealm": true,
-    "realmOrder": 6,
+    "realmOrder": 5,
     "accentHex": "#B68135",
     "leadName": "Astik Jha",
     "leadPhone": "9321612324",
@@ -107,20 +93,6 @@
     "accentHex": "#8A5A1E",
     "leadName": "Atharva Kulkarni",
     "leadPhone": "9967201329",
-    "instagramHandle": "@modelcollege.official"
-  },
-  {
-    "id": "connexion",
-    "slug": "connexion",
-    "name": "Connexion",
-    "shortName": "Connexion",
-    "department": "Department of Business Communication",
-    "tagline": "Communication, Pop Culture & Corporate Sprint",
-    "description": "Fusing corporate triathlon problem-solving with nostalgic pop-culture storytelling challenges.",
-    "status": "coming_soon",
-    "accentHex": "#1E2448",
-    "leadName": "Smilee Bhatt",
-    "leadPhone": "9326611868",
     "instagramHandle": "@modelcollege.official"
   },
   {
@@ -149,7 +121,8 @@
     "accentHex": "#1E2448",
     "leadName": "Srushti Angane",
     "leadPhone": "7304097174",
-    "instagramHandle": "@modelcollege.official"
+    "instagramHandle": "@modelcollege.official",
+    "bannerUrl": "posters/committee-legal.webp"
   },
   {
     "id": "marathi",
@@ -177,7 +150,8 @@
     "accentHex": "#9E4726",
     "leadName": "Harsh Patil",
     "leadPhone": "8779661044",
-    "instagramHandle": "@modelcollege.official"
+    "instagramHandle": "@modelcollege.official",
+    "bannerUrl": "posters/committee-mass-media.webp"
   },
   {
     "id": "maths",
@@ -191,7 +165,8 @@
     "accentHex": "#1E2448",
     "leadName": "Shresth Tiwari",
     "leadPhone": "9561928010",
-    "instagramHandle": "@modelcollege.official"
+    "instagramHandle": "@modelcollege.official",
+    "bannerUrl": "posters/committee-maths.webp"
   },
   {
     "id": "wdc",
@@ -205,7 +180,8 @@
     "accentHex": "#9E4726",
     "leadName": "Prinshika Jha",
     "leadPhone": "8169234833",
-    "instagramHandle": "@modelcollege.official"
+    "instagramHandle": "@modelcollege.official",
+    "bannerUrl": "posters/committee-wdc.webp"
   },
   {
     "id": "mind-labs",
@@ -219,6 +195,7 @@
     "accentHex": "#3B4A8B",
     "leadName": "Dr. Surabhi Gupta",
     "leadPhone": "9975599173",
-    "instagramHandle": "@modelcollege.official"
+    "instagramHandle": "@modelcollege.official",
+    "bannerUrl": "posters/committee-mind-labs.webp"
   }
 ]

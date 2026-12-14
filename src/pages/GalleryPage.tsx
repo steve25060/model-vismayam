@@ -322,7 +322,7 @@ const SHOWCASE_PLATES = [
     src: `${ART_BASE}/committees-campus.webp`,
     title: '2027 Campus Courtyard Panorama',
     caption:
-      'Custom watercolor tableau illustrating all 15 Model Vismayam committee realms across the MIDC Phase II campus quad.',
+      'Custom watercolor tableau illustrating Model Vismayam committee realms across the MIDC Phase II campus quad.',
     width: 1376,
     height: 768,
   },

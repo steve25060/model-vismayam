@@ -593,20 +593,56 @@ export function Committees3DShowcase({
                         </span>
                       </div>
 
-                      {/* Committee Heading & Narrative */}
+                      {/* Full-Width Official Committee Poster (when available) + Intro + One-Line Summary */}
                       <div style={{ transitionDelay: '45ms' }} className="realm-stagger">
-                        <Link
-                          to={`/committees/${c.slug}`}
-                          className="group mt-2 inline-flex min-h-[44px] flex-col justify-center py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                        >
-                          <CardHeadingTag className="font-display text-xl font-extrabold text-navy transition-colors group-hover:text-gold-text sm:text-2xl lg:text-3xl">
-                            {renderMultilingualText(c.name)}
-                          </CardHeadingTag>
-                        </Link>
-                        <p className="mt-1 font-script text-base italic font-semibold text-terracotta sm:text-lg">
-                          {renderMultilingualText(c.tagline)}
-                        </p>
-                        <p className="mt-2 text-sm leading-relaxed text-navy-ink/90">{c.description}</p>
+                        {c.bannerUrl ? (
+                          <>
+                            <Link
+                              to={`/committees/${c.slug}`}
+                              aria-label={`Open ${c.name} forum page`}
+                              className="mt-3 block overflow-hidden rounded-2xl border border-gold/45 bg-parchment/90 p-1.5 shadow-parchment transition-transform duration-200 hover:-translate-y-0.5"
+                            >
+                              <img
+                                src={`${import.meta.env.BASE_URL}${c.bannerUrl}`}
+                                alt={`${c.name} official forum banner`}
+                                width={1280}
+                                height={720}
+                                className="block aspect-video h-auto w-full rounded-xl object-cover"
+                              />
+                            </Link>
+                            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                              <Link
+                                to={`/committees/${c.slug}`}
+                                className="group inline-flex min-h-[44px] items-center py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                              >
+                                <CardHeadingTag className="font-display text-xl font-extrabold text-navy transition-colors group-hover:text-gold-text sm:text-2xl">
+                                  {renderMultilingualText(c.name)}
+                                </CardHeadingTag>
+                              </Link>
+                              <p className="font-script text-base italic font-semibold text-terracotta sm:text-lg">
+                                {renderMultilingualText(c.tagline)}
+                              </p>
+                            </div>
+                            <p className="mt-0.5 line-clamp-1 text-sm text-navy-ink/90" title={c.description}>
+                              {c.description}
+                            </p>
+                          </>
+                        ) : (
+                          <>
+                            <Link
+                              to={`/committees/${c.slug}`}
+                              className="group mt-2 inline-flex min-h-[44px] flex-col justify-center py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                            >
+                              <CardHeadingTag className="font-display text-xl font-extrabold text-navy transition-colors group-hover:text-gold-text sm:text-2xl lg:text-3xl">
+                                {renderMultilingualText(c.name)}
+                              </CardHeadingTag>
+                            </Link>
+                            <p className="mt-1 font-script text-base italic font-semibold text-terracotta sm:text-lg">
+                              {renderMultilingualText(c.tagline)}
+                            </p>
+                            <p className="mt-2 text-sm leading-relaxed text-navy-ink/90">{c.description}</p>
+                          </>
+                        )}
                       </div>
 
                       {/* Connected Competitions Spine inside this Committee Node (Staggered Cascade) */}

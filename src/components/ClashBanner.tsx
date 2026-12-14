@@ -71,11 +71,11 @@ export function ClashBanner({ clashes, savedCount, scheduledCount = 0 }: ClashBa
                   <Link className="underline hover:text-terracotta" to={`/events/${pair.a.slug}`}>
                     {pair.a.title}
                   </Link>{' '}
-                  ({formatTime12h(pair.a.startTime)}–{formatTime12h(pair.a.endTime)}) overlaps{' '}
+                  ({formatTime12h(pair.a.startTime)}) overlaps{' '}
                   <Link className="underline hover:text-terracotta" to={`/events/${pair.b.slug}`}>
                     {pair.b.title}
                   </Link>{' '}
-                  ({formatTime12h(pair.b.startTime)}–{formatTime12h(pair.b.endTime)})
+                  ({formatTime12h(pair.b.startTime)})
                 </span>
                 <span className="rounded-full bg-terracotta px-2 py-0.5 text-xs font-bold text-parchment-elevated tabular-nums">
                   {pair.a.day ?? 'TBA'} · {pair.overlapMinutes} min clash

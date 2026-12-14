@@ -47,10 +47,16 @@ export function buildIcsCalendar(events: FestEvent[]): string {
     const dtStart = toIcsDateTime(evt.day, evt.startTime);
     const dtEnd = toIcsDateTime(evt.day, evt.endTime);
     const feeText = evt.feeLabel ?? (evt.fee !== null ? `₹${evt.fee}` : 'Fee TBA');
+    const phones = evt.coordinatorPhone
+      .split(',')
+      .map((p) => p.trim())
+      .filter(Boolean)
+      .map((p) => `+91 ${p}`)
+      .join(', ');
     const description = [
       evt.subtitle || evt.description,
       `Format: ${evt.format} (${evt.teamSize}) · Entry Fee: ${feeText}`,
-      `Coordinator: ${evt.coordinatorName} (+91 ${evt.coordinatorPhone})`,
+      `Coordinator: ${evt.coordinatorName}${phones ? ` (${phones})` : ''}`,
       `Details: ${OFFICIAL_BRANDING.socials.website}/events/${evt.slug}`,
     ].join('\n');
 

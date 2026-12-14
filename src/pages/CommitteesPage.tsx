@@ -8,7 +8,7 @@ export function CommitteesPage() {
   return (
     <PageReveal>
       <main id="main-content" tabIndex={-1} className="w-full">
-        {/* Quick-Jump Directory Strip across all 15 Committees */}
+        {/* Quick-Jump Directory Strip across all participating Committees */}
         <nav
           aria-label="Jump to committee realm"
           className="mx-auto max-w-6xl px-4 pt-6 sm:px-6"
@@ -35,7 +35,7 @@ export function CommitteesPage() {
           </div>
         </nav>
 
-        {/* Interactive Scroll-Drawn Serpentine Snake Showcase across all 15 Committees */}
+        {/* Interactive Scroll-Drawn Serpentine Snake Showcase across all participating Committees */}
         <Committees3DShowcase
           committees={committees}
           eyebrow={`${committees.length} Departments & Student Forums`}

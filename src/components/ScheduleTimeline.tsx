@@ -13,7 +13,6 @@ import {
   Flame,
   Gamepad2,
   Leaf,
-  MapPin,
   Microscope,
   Music,
   Plus,
@@ -63,7 +62,6 @@ function getEventCategory(committeeId: string): Exclude<TimelineCategory, 'All'>
       return 'Cultural';
     case 'commerce':
     case 'accounting':
-    case 'connexion':
     case 'economics':
       return 'Commerce & Biz';
     case 'legal':
@@ -107,7 +105,6 @@ function StopIcon({ event }: { event: { committeeId: string; slug: string } }) {
   if (
     event.committeeId === 'commerce' ||
     event.committeeId === 'accounting' ||
-    event.committeeId === 'connexion' ||
     event.committeeId === 'economics'
   ) {
     return <TrendingUp className="h-5 w-5 text-gold-text" aria-hidden="true" />;
@@ -142,6 +139,23 @@ const INAUGURATION_STOP: TimelineStopItem = {
   description:
     'The ceremonial lamp is lit and Model Vismayam 2027 — वलय officially begins. Be seated early as opening addresses set the tone across all realms.',
 };
+
+function getScheduleBannerPositionClass(slug: string): string {
+  switch (slug) {
+    case 'drishyyam':
+      return 'object-[center_14%]';
+    case 'multiverse-mania':
+      return 'object-[center_28%]';
+    case 'clay-carnival':
+    case 'the-justice-league':
+      return 'object-[center_38%]';
+    case 'wings-and-wonders':
+    case 'mind-spark':
+      return 'object-[center_44%]';
+    default:
+      return 'object-center';
+  }
+}
 
 interface ScheduleTimelineProps {
   compactHeading?: boolean;
@@ -458,43 +472,56 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                   aria-expanded={isOpen}
                   aria-controls={`stop-body-${stop.id}`}
                   onClick={() => toggleOpen(stop.id)}
-                  className="v-sh w-full text-left"
+                  className="block w-full text-left"
                 >
-                  <span className="v-ic">
-                    <StopIcon event={evt ?? { committeeId: 'ceremony', slug: stop.id }} />
-                  </span>
+                  {evt?.posterUrl && (
+                    <span className="mb-3 block w-full overflow-hidden rounded-xl border border-gold/45 bg-parchment/90 p-0.5 shadow-sm">
+                      <img
+                        src={`${import.meta.env.BASE_URL}${evt.posterUrl}`}
+                        alt=""
+                        aria-hidden="true"
+                        className={`block h-28 w-full rounded-[10px] object-cover sm:h-36 ${getScheduleBannerPositionClass(evt.slug)}`}
+                      />
+                    </span>
+                  )}
 
-                  <span className="block min-w-0 flex-1">
-                    <span className="block font-mono text-xs font-semibold text-gold-text tabular-nums">
-                      {stop.startTime && stop.endTime
-                        ? `${formatTime12h(stop.startTime)} – ${formatTime12h(stop.endTime)}`
-                        : evt?.roundsCount
-                          ? `Schedule TBA · ${evt.roundsCount} Round${evt.roundsCount > 1 ? 's' : ''}`
-                          : 'Schedule TBA'}
+                  <span className="v-sh w-full">
+                    <span className="v-ic">
+                      <StopIcon event={evt ?? { committeeId: 'ceremony', slug: stop.id }} />
                     </span>
-                    <span className="mt-0.5 block font-display text-sm font-bold leading-snug text-navy sm:text-base">
-                      {renderMultilingualText(stop.title)}
-                    </span>
-                    <span className="mt-0.5 block text-xs font-semibold text-gold-text min-[900px]:hidden">
-                      {renderMultilingualText(stop.committeeName)}
-                    </span>
-                  </span>
 
-                  <span className="flex shrink-0 items-center gap-2">
-                    {hasClash && (
-                      <span
-                        title="Timing clash with another saved event"
-                        className="inline-flex items-center gap-1 rounded-full bg-terracotta px-2.5 py-0.5 text-xs font-bold uppercase text-parchment-elevated"
-                      >
-                        <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-                        Clash
+                    <span className="block min-w-0 flex-1">
+                      <span className="block font-mono text-xs font-semibold text-gold-text tabular-nums">
+                        {stop.startTime
+                          ? formatTime12h(stop.startTime)
+                          : evt?.roundsCount
+                            ? `Time TBA · ${evt.roundsCount} Round${evt.roundsCount > 1 ? 's' : ''}`
+                            : 'Time TBA'}
                       </span>
-                    )}
-                    <span className="v-pill hidden min-[900px]:inline-flex">
-                      {renderMultilingualText(stop.committeeName)}
+                      <span className="mt-0.5 block font-display text-sm font-bold leading-snug text-navy sm:text-base">
+                        {renderMultilingualText(stop.title)}
+                      </span>
+                      <span className="mt-0.5 block text-xs font-semibold text-gold-text min-[900px]:hidden">
+                        {renderMultilingualText(stop.committeeName)}
+                      </span>
                     </span>
-                    <span className="v-chev" aria-hidden="true">
-                      <Plus className="h-4 w-4" />
+
+                    <span className="flex shrink-0 items-center gap-2">
+                      {hasClash && (
+                        <span
+                          title="Timing clash with another saved event"
+                          className="inline-flex items-center gap-1 rounded-full bg-terracotta px-2.5 py-0.5 text-xs font-bold uppercase text-parchment-elevated"
+                        >
+                          <AlertTriangle className="h-3 w-3" aria-hidden="true" />
+                          Clash
+                        </span>
+                      )}
+                      <span className="v-pill hidden min-[900px]:inline-flex">
+                        {renderMultilingualText(stop.committeeName)}
+                      </span>
+                      <span className="v-chev" aria-hidden="true">
+                        <Plus className="h-4 w-4" />
+                      </span>
                     </span>
                   </span>
                 </button>
@@ -508,18 +535,14 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                 {renderMultilingualText(stop.description)}
               </p>
 
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-navy-ink/85">
-                <span className="inline-flex items-center gap-1 font-medium">
-                  <MapPin className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
-                  {stop.venue ?? 'Campus Venue TBA'}
-                </span>
-                {evt && (
+              {evt && (
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-navy-ink/85">
                   <span className="inline-flex items-center gap-1 font-medium">
                     <Users className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
                     {evt.teamSize} · {evt.feeLabel ?? (evt.fee !== null ? `₹${evt.fee}` : 'Fee TBA')}
                   </span>
-                )}
-              </div>
+                </div>
+              )}
 
               {evt && (
                 <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-parchment-hairline/80 pt-3">

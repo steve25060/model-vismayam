@@ -7,7 +7,6 @@ import {
   BookmarkPlus,
   Clock,
   FileWarning,
-  MapPin,
   Users,
 } from 'lucide-react';
 import { getCommitteeById } from '../data/festData';
@@ -67,6 +66,22 @@ export function EventCard({
           </div>
         </div>
 
+        {event.posterUrl && (
+          <Link
+            to={`/events/${event.slug}`}
+            aria-label={`Open ${event.title} competition page`}
+            className="mt-3 block overflow-hidden rounded-2xl border border-gold/45 bg-parchment/90 p-1 shadow-parchment transition-transform duration-200 hover:-translate-y-0.5"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}${event.posterUrl}`}
+              alt={`${event.title} official event poster`}
+              width={1280}
+              height={720}
+              className="block aspect-video h-auto w-full rounded-xl object-cover"
+            />
+          </Link>
+        )}
+
         <HeadingTag className="mt-2 font-display text-lg font-bold leading-snug text-navy">
           <Link
             to={`/events/${event.slug}`}
@@ -81,7 +96,12 @@ export function EventCard({
           </p>
         )}
 
-        <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-navy-ink/90">
+        <p
+          className={`mt-2 text-sm leading-relaxed text-navy-ink/90 ${
+            event.posterUrl ? 'line-clamp-1' : 'line-clamp-2'
+          }`}
+          title={event.description}
+        >
           {renderMultilingualText(event.description)}
         </p>
 
@@ -95,10 +115,6 @@ export function EventCard({
           <div className="flex items-center gap-1.5">
             <Users className="h-3.5 w-3.5 shrink-0 text-gold-text" aria-hidden="true" />
             <span>{event.teamSize}</span>
-          </div>
-          <div className="col-span-2 flex items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-gold-text" aria-hidden="true" />
-            <span className="truncate">{event.venue ?? 'Campus Venue TBA'}</span>
           </div>
         </dl>
 

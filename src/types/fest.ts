@@ -26,8 +26,6 @@ export interface FestEvent {
   whatsappUrl?: string;
   coordinatorName: string;
   coordinatorPhone: string;
-  teacherHeadName?: string;
-  teacherHeadPhone?: string;
   posterUrl?: string;
   subtitle?: string;
   rounds?: string[];
@@ -52,4 +50,5 @@ export interface Committee {
   leadName: string;
   leadPhone: string;
   instagramHandle: string;
+  bannerUrl?: string;
 }

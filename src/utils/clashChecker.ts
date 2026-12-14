@@ -26,15 +26,18 @@ export function formatTime12h(hhmm?: string): string {
   return `${displayHour}:${mStr} ${period}`;
 }
 
+export function formatEventDate(day?: 'Day 1' | 'Day 2'): string {
+  if (day === 'Day 1') return '22 Jan 2027';
+  if (day === 'Day 2') return '23 Jan 2027';
+  return 'Dates TBA';
+}
+
 export function formatEventSlot(event: Pick<FestEvent, 'day' | 'startTime' | 'endTime'>): string {
-  if (event.day && event.startTime && event.endTime) {
-    return `${event.day} · ${formatTime12h(event.startTime)} – ${formatTime12h(event.endTime)}`;
-  }
   if (event.day && event.startTime) {
-    return `${event.day} · ${formatTime12h(event.startTime)}`;
+    return `${formatEventDate(event.day)} · ${formatTime12h(event.startTime)}`;
   }
   if (event.day) {
-    return `${event.day} · Timings TBA`;
+    return `${formatEventDate(event.day)} · Time TBA`;
   }
   return 'Schedule TBA';
 }

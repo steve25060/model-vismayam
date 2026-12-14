@@ -386,12 +386,12 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Bottom All-15 Committees Campus Quad Illustration */}
+        {/* Bottom Committees Campus Quad Illustration */}
         <div className="relative z-20 mx-auto mt-2 max-w-[1440px] overflow-hidden px-2 pb-6 sm:px-6 sm:pb-10">
           <img
             data-campus-strip
             src={`${ART_BASE}/committees-campus.webp`}
-            alt="Illustrated Model Vismayam 2027 campus courtyard showcasing all 15 participating committees from Bits 'N' Bytes to Women Development Cell"
+            alt="Illustrated Model Vismayam 2027 campus courtyard showcasing participating committees and academic forums"
             width={1376}
             height={768}
             loading="lazy"
