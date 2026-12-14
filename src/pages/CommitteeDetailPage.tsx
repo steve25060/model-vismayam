@@ -104,19 +104,10 @@ export function CommitteeDetailPage() {
             }
           >
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-parchment-elevated px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
                   <RealmIcon className="h-3.5 w-3.5 text-navy" aria-hidden="true" />
                   {committee.department}
-                </span>
-                <span
-                  className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${
-                    committeeEvents.length > 0
-                      ? 'bg-sage-soft text-sage'
-                      : 'bg-terracotta-soft text-terracotta'
-                  }`}
-                >
-                  {committeeEvents.length > 0 ? '2027 Lineup Live' : '2027 Lineup Updating'}
                 </span>
               </div>
 

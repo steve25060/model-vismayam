@@ -579,18 +579,6 @@ export function Committees3DShowcase({
                           </span>
                           Realm {String(idx + 1).padStart(2, '0')} · {c.department}
                         </span>
-                        <span
-                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider ${
-                            committeeEvents.length > 0
-                              ? 'bg-sage-soft text-sage'
-                              : 'bg-terracotta-soft text-terracotta'
-                          }`}
-                        >
-                          {committeeEvents.length > 0 && (
-                            <span className="h-1.5 w-1.5 rounded-full bg-sage motion-safe:animate-pulse" />
-                          )}
-                          {committeeEvents.length > 0 ? 'Live' : 'Lineup Soon'}
-                        </span>
                       </div>
 
                       {/* Full-Width Official Committee Poster (when available) + Title & Tagline */}
