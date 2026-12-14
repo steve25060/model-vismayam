@@ -269,37 +269,19 @@ export function HomePage() {
           </div>
         </motion.div>
 
-        {/* Hero CTAs */}
+        {/* Hero Scroll Cue */}
         <div
           data-hero-title
-          className="relative z-20 flex w-full max-w-2xl flex-col items-center gap-2 text-center sm:gap-3"
+          className="relative z-20 flex w-full max-w-2xl flex-col items-center text-center"
         >
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.58, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
-            className="flex w-full flex-col items-center gap-2 sm:gap-3"
+            transition={{ duration: 0.52, delay: 0.44, ease: [0.22, 1, 0.36, 1] }}
+            className="inline-flex items-center gap-2 rounded-full border border-gold/55 bg-parchment-elevated/90 px-4 py-2 text-[11px] font-semibold text-navy shadow-sm sm:text-xs [@media(max-height:500px)]:hidden"
           >
-            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-              <Link
-                to="/events"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-xs font-semibold text-parchment-elevated shadow-parchment transition-all hover:-translate-y-0.5 hover:bg-navy-hover active:scale-95 sm:px-6 sm:py-3 sm:text-sm"
-              >
-                Explore {events.length}+ Competitions
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                to="/schedule"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold bg-parchment-elevated px-4 py-2.5 text-xs font-semibold text-navy transition-all hover:-translate-y-0.5 hover:bg-parchment-subtle active:scale-95 sm:px-5 sm:py-3 sm:text-sm"
-              >
-                <CalendarCheck2 className="h-4 w-4 text-gold-text" aria-hidden="true" />
-                My Schedule &amp; Clash Check
-              </Link>
-            </div>
-            <p className="text-[11px] font-medium text-navy/80 sm:text-xs [@media(max-height:500px)]:hidden">
-              Scroll to explore the festival · {OFFICIAL_BRANDING.dates.day1Label} &amp; Day 2
-            </p>
-          </motion.div>
+            Scroll to explore the festival · {OFFICIAL_BRANDING.dates.day1Label} &amp; Day 2
+          </motion.p>
         </div>
         </section>
       </div>
