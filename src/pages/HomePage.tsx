@@ -6,12 +6,15 @@ import {
   CalendarCheck2,
   Compass,
   MapPin,
+  Sparkles,
 } from 'lucide-react';
 import { initHomeTimeline } from '../animations/homeTimeline';
 import { useLenis } from '../animations/useLenis';
+import { BotanicalBorder } from '../components/BotanicalBorder';
 import { VismayamWordmark } from '../components/BrandLogo';
 import { Committees3DShowcase } from '../components/Committees3DShowcase';
 import { FallingLeavesCanvas } from '../components/FallingLeavesCanvas';
+import { FolioCornerSparks, IMPERIAL_FOLIO_BACKGROUND } from '../components/FolioDecor';
 import { GoldenDustCanvas } from '../components/GoldenDustCanvas';
 import { ScheduleTimeline } from '../components/ScheduleTimeline';
 import { committees, events } from '../data/festData';
@@ -119,18 +122,12 @@ export function HomePage() {
       >
         <section
           data-chapter="portal"
-          className="relative flex min-h-[calc(100svh-64px)] max-h-[840px] flex-col items-center justify-center gap-3 overflow-hidden px-3 py-3 sm:gap-4 sm:px-6 sm:py-5 lg:h-[calc(100svh-68px)] lg:min-h-[580px] lg:justify-between lg:py-5 [@media(max-width:1023px)_and_(min-height:501px)]:sticky [@media(max-width:1023px)_and_(min-height:501px)]:top-[60px] [@media(max-height:520px)]:min-h-0 [@media(max-height:520px)]:max-h-none [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:py-2.5 motion-reduce:static"
+          className="relative flex min-h-[calc(100svh-64px)] max-h-[840px] flex-col items-center justify-center gap-3 overflow-hidden px-7 py-8 sm:gap-4 sm:px-10 sm:py-9 lg:h-[calc(100svh-68px)] lg:min-h-[600px] lg:justify-between lg:px-14 lg:py-10 [@media(max-width:1023px)_and_(min-height:501px)]:sticky [@media(max-width:1023px)_and_(min-height:501px)]:top-[60px] [@media(max-height:520px)]:min-h-0 [@media(max-height:520px)]:max-h-none [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:py-4 motion-reduce:static"
         >
         {/* Seamless canvas rendered once by AppShell — avoid duplicate blend seams */}
 
-        {/* Hand-drawn Botanical Vines Frame */}
-        <img
-          data-hero-vines
-          src={`${ART_BASE}/vines-frame.webp`}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-30 sm:opacity-95"
-        />
+        {/* Hand-Drawn Botanical & Celestial Stationery Frame */}
+        <BotanicalBorder variant="hero" />
 
         {/* Gentle Hero Golden Dust Motes & Continuous Falling Botanical Leaves */}
         <GoldenDustCanvas />
@@ -310,27 +307,39 @@ export function HomePage() {
       {/* INTO THE REALM (Layered Parallax + 15-Committee Campus Plate) */}
       <section
         data-chapter="realm"
-        className="relative z-10 overflow-x-clip bg-transparent pt-10 sm:pt-14"
+        className="relative z-10 overflow-x-clip border-t border-parchment-hairline/70 bg-gradient-to-b from-[#C4995E]/45 via-[#CDA46B]/30 to-transparent pt-10 sm:pt-14"
       >
-        <div className="mx-auto max-w-7xl px-4 pb-8 pt-2 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 pb-8 pt-2 sm:px-6">
           <div
             data-realm-copy
             data-mobile-reveal
-            className="mx-auto max-w-3xl text-center"
+            style={{ background: IMPERIAL_FOLIO_BACKGROUND }}
+            className="relative mx-auto overflow-hidden rounded-3xl border border-gold/65 px-5 py-8 text-center shadow-medallion sm:px-10 sm:py-10"
           >
+            <FolioCornerSparks />
+
             <span
               data-canva-rise
-              className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-parchment-elevated px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text"
+              className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-parchment-elevated px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text"
             >
               <Compass className="h-3.5 w-3.5" aria-hidden="true" />
               About Model Vismayam
             </span>
+
             <h2
               data-canva-rise
               className="mt-4 font-display text-2xl font-bold text-navy sm:text-4xl"
             >
               A Legacy of Wonder Since 1989
             </h2>
+
+            {/* Ornamental Celestial Rule */}
+            <div data-canva-rise aria-hidden="true" className="mx-auto mt-3 flex max-w-xs items-center justify-center gap-3 text-gold-text/75">
+              <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gold/70" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-terracotta" />
+              <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold/70" />
+            </div>
+
             <p
               data-canva-rise
               className="mx-auto mt-4 max-w-prose text-base leading-relaxed text-navy/90"
@@ -358,13 +367,20 @@ export function HomePage() {
               distinctive competitions—each shaping an independent realm of skill,
               teamwork, and merit.
             </p>
-            <div data-canva-rise className="mt-5 flex justify-center">
+
+            <div data-canva-rise className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
                 to="/gallery"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold/60 bg-parchment-elevated px-4 py-2 text-xs font-semibold text-navy shadow-sm transition-colors hover:border-gold-text hover:bg-parchment-subtle"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-xs font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover sm:text-sm"
               >
                 Explore Legacy &amp; Visual Archive
-                <ArrowRight className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 text-gold-soft" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/rules"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold bg-parchment-elevated px-4 py-2.5 text-xs font-semibold text-navy shadow-sm transition-colors hover:border-gold-text hover:bg-parchment-subtle sm:text-sm"
+              >
+                Official Rules &amp; Awards
               </Link>
             </div>
           </div>

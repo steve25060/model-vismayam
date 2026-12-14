@@ -1,6 +1,7 @@
 import { Component, lazy, Suspense, useEffect, type ErrorInfo, type ReactNode } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
+import { BotanicalBorder } from './components/BotanicalBorder';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { ADMIN_CREDIT } from './config/admin';
@@ -148,6 +149,7 @@ function AppShell() {
         Skip to main content
       </a>
       <RouteMetaAndScroll />
+      {pathname !== '/' && <BotanicalBorder variant="ambient" />}
       <div hidden aria-hidden="true" data-admin-credit={ADMIN_CREDIT}>
         {ADMIN_CREDIT}
       </div>

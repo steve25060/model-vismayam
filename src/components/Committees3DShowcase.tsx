@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, Calendar, Sparkles } from 'lucide-react';
+import { FolioCornerSparks, IMPERIAL_FOLIO_BACKGROUND } from './FolioDecor';
 import { getCommitteeBackdrop, getCommitteeVisual } from '../data/committeeVisuals';
 import { getEventsByCommittee } from '../data/festData';
 import { renderMultilingualText } from '../lib/textFormat';
@@ -361,40 +362,49 @@ export function Committees3DShowcase({
       data-chapter="six-realms"
       data-story-mode={storyMode ? 'true' : 'false'}
       className={`relative z-10 overflow-x-clip border-t border-parchment-hairline/70 py-12 text-navy sm:py-16 lg:py-20 ${
-        transparentBg ? 'bg-transparent' : 'bg-transparent'
+        transparentBg
+          ? 'bg-gradient-to-b from-[#C4995E]/35 via-[#D0A76E]/18 to-transparent'
+          : 'bg-transparent'
       }`}
     >
 
-      {/* Section Header */}
+      {/* Section Header in Imperial-Gold Folio Box */}
       <div
         ref={headerRef}
         data-in="true"
-        className="realm-header relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-end sm:px-6"
+        className="realm-header relative z-20 mx-auto w-full max-w-6xl px-4 sm:px-6"
       >
-        <div className="min-w-0">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-parchment-elevated px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            {eyebrow}
-          </span>
-          <HeadingTag className="mt-2 font-display text-2xl font-bold leading-tight text-navy sm:text-3xl xl:text-4xl">
-            {heading}
-          </HeadingTag>
-          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-navy/80">
-            {description}
-          </p>
-        </div>
+        <div
+          style={{ background: IMPERIAL_FOLIO_BACKGROUND }}
+          className="relative flex flex-col justify-between gap-5 overflow-hidden rounded-3xl border border-gold/65 px-5 pb-6 pt-10 shadow-medallion sm:flex-row sm:items-end sm:px-8 sm:pb-8 sm:pt-10"
+        >
+          <FolioCornerSparks />
 
-        {ctaLabel && ctaTo && (
-          <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
-            <Link
-              to={ctaTo}
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl bg-navy px-4 py-2 text-xs font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover sm:text-sm"
-            >
-              {ctaLabel}
-              <ArrowRight className="h-4 w-4 text-gold-soft" aria-hidden="true" />
-            </Link>
+          <div className="relative z-10 min-w-0">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-parchment-elevated px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              {eyebrow}
+            </span>
+            <HeadingTag className="mt-3 font-display text-2xl font-bold leading-tight text-navy sm:text-3xl xl:text-4xl">
+              {heading}
+            </HeadingTag>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-navy/85">
+              {description}
+            </p>
           </div>
-        )}
+
+          {ctaLabel && ctaTo && (
+            <div className="relative z-10 flex flex-wrap items-center gap-2.5 sm:justify-end">
+              <Link
+                to={ctaTo}
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl bg-navy px-4 py-2 text-xs font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover sm:text-sm"
+              >
+                {ctaLabel}
+                <ArrowRight className="h-4 w-4 text-gold-soft" aria-hidden="true" />
+              </Link>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Story Mode Sticky Skip Action */}
