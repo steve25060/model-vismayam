@@ -61,12 +61,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://steve25060.github.io/model-vismayam/committees/dlle</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://steve25060.github.io/model-vismayam/committees/microbiology</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -86,12 +80,6 @@
   </url>
   <url>
     <loc>https://steve25060.github.io/model-vismayam/committees/accounting-forum</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://steve25060.github.io/model-vismayam/committees/connexion</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -248,6 +236,18 @@
   </url>
   <url>
     <loc>https://steve25060.github.io/model-vismayam/events/meme-onomics</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://steve25060.github.io/model-vismayam/events/web-devicon</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://steve25060.github.io/model-vismayam/events/canvas-clash</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
