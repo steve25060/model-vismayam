@@ -129,16 +129,13 @@ interface VismayamWordmarkProps {
 
 /**
  * Official two-tone poster lettering for "MODEL VISMAYAM 2027":
- * Antique gold-bronze for MODEL, the V crest initial, and 2027;
- * Imperial navy for ISMAYAM.
+ * Antique gold-bronze for MODEL and 2027; Imperial navy for VISMAYAM.
  */
 export function VismayamWordmark({ className = '' }: VismayamWordmarkProps) {
   return (
     <span className={className} aria-label="MODEL VISMAYAM 2027">
       <span className="text-gold-text">MODEL</span>{' '}
-      <span className="text-navy">
-        <span className="text-gold-text">V</span>ISMAYAM
-      </span>{' '}
+      <span className="text-navy">VISMAYAM</span>{' '}
       <span className="text-gold-text">2027</span>
     </span>
   );

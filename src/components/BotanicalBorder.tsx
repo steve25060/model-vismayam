@@ -269,7 +269,7 @@ export function BotanicalBorder({ variant = 'hero' }: BotanicalBorderProps) {
       className={
         heroMode
           ? 'pointer-events-none absolute inset-1 z-10 overflow-hidden sm:inset-2.5'
-          : 'pointer-events-none fixed inset-2 top-[68px] z-[2] hidden overflow-hidden xl:block'
+          : 'pointer-events-none fixed inset-2 top-[68px] z-[2] hidden overflow-hidden min-[1440px]:block'
       }
     >
       {/* Continuous Fine Double Stationery Perimeter Rules */}

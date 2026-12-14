@@ -202,7 +202,7 @@ export function ContactPage() {
                 src={OFFICIAL_BRANDING.address.mapsEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="relative z-10 h-full w-full border-0"
+                className="relative z-10 h-full w-full border-0 sepia-[0.22] contrast-[0.96] brightness-[0.95]"
               />
             </div>
           </StaggerReveal>

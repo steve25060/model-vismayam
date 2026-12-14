@@ -8,9 +8,9 @@ export default {
           DEFAULT: '#E0C08D',
           card: '#E5C48C',
           sand: '#DFBE8B',
-          elevated: '#E9CF9B',
+          elevated: '#F2DEB2',
           subtle: '#DABA84',
-          hairline: '#B38D59',
+          hairline: '#966F3B',
         },
         navy: {
           DEFAULT: '#1E2448',
