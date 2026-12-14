@@ -590,7 +590,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
       {/* Header */}
       <div className="mb-6">
         <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-gold-text">
-          Event Timeline · 22nd &amp; 23rd Jan 2027 (Provisional) · Now Viewing {activeScrollDay}
+          Event Timeline · 22nd &amp; 23rd Jan 2027 · Now Viewing {activeScrollDay}
         </span>
         {compactHeading ? (
           <h2 className="mt-2 font-display text-3xl font-extrabold text-navy sm:text-4xl">

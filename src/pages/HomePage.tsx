@@ -280,7 +280,7 @@ export function HomePage() {
             transition={{ duration: 0.52, delay: 0.44, ease: [0.22, 1, 0.36, 1] }}
             className="inline-flex items-center gap-2 rounded-full border border-gold/55 bg-parchment-elevated/90 px-4 py-2 text-[11px] font-semibold text-navy shadow-sm sm:text-xs [@media(max-height:500px)]:hidden"
           >
-            Scroll to explore the festival · {OFFICIAL_BRANDING.dates.day1Label} &amp; Day 2
+            Scroll to explore the festival · 22nd &amp; 23rd January 2027
           </motion.p>
         </div>
         </section>

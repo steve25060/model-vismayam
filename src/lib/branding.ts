@@ -8,8 +8,8 @@ export const OFFICIAL_BRANDING = {
   themeDevanagari: 'वलय',
   themeTagline: 'The World Beyond Imagination',
   dates: {
-    day1Label: 'Day 1 · 22nd January 2027 (Provisional)',
-    day2Label: 'Day 2 · 23rd January 2027 (Provisional)',
+    day1Label: 'Day 1 · 22nd January 2027',
+    day2Label: 'Day 2 · 23rd January 2027',
     inauguration: '08:30 AM · Main Auditorium',
     targetIso: '2027-01-22T08:30:00+05:30',
   },
