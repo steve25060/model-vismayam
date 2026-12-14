@@ -5,6 +5,7 @@ import { EventCard } from '../components/EventCard';
 import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
 import { committees, events } from '../data/festData';
 import { useSavedSchedule } from '../hooks/useSavedSchedule';
+import { toMinutes } from '../utils/clashChecker';
 
 const VALID_COMMITTEE_IDS = new Set(committees.map((c) => c.id));
 
@@ -84,7 +85,7 @@ export function EventsPage() {
       if (presubOnly && !evt.preSub) return false;
 
       if (needle) {
-        const hay = `${evt.title} ${evt.subtitle ?? ''} ${evt.description} ${evt.venue ?? ''} ${evt.coordinatorName}`.toLowerCase();
+        const hay = `${evt.title} ${evt.subtitle ?? ''} ${evt.description} ${evt.coordinatorName}`.toLowerCase();
         if (!hay.includes(needle)) return false;
       }
       return true;
@@ -99,7 +100,15 @@ export function EventsPage() {
     if (sortBy === 'fee-desc') {
       return [...list].sort((a, b) => (b.fee ?? -1) - (a.fee ?? -1));
     }
-    return list;
+    const dayRank = (d?: string) => (d === 'Day 1' ? 1 : d === 'Day 2' ? 2 : 3);
+    return [...list].sort((a, b) => {
+      const dayDiff = dayRank(a.day) - dayRank(b.day);
+      if (dayDiff !== 0) return dayDiff;
+      const aMin = a.startTime ? toMinutes(a.startTime) : Number.MAX_SAFE_INTEGER;
+      const bMin = b.startTime ? toMinutes(b.startTime) : Number.MAX_SAFE_INTEGER;
+      if (aMin !== bMin) return aMin - bMin;
+      return a.title.localeCompare(b.title, 'en', { sensitivity: 'base' });
+    });
   }, [committeeFilter, dayFilter, formatFilter, presubOnly, searchInput, sortBy]);
 
   const hasActiveFilters =
@@ -200,7 +209,7 @@ export function EventsPage() {
                 onChange={(e) => updateParam('sort', e.target.value === 'default' ? '' : e.target.value)}
                 className="min-h-[44px] flex-1 rounded-xl border border-parchment-hairline bg-parchment-elevated px-3 py-2 text-xs font-semibold text-navy focus:border-gold focus:outline-none md:flex-none"
               >
-                <option value="default">Sort: Featured</option>
+                <option value="default">Sort: Date &amp; Time</option>
                 <option value="az">Sort: A–Z</option>
                 <option value="fee-asc">Fee: Low to High</option>
                 <option value="fee-desc">Fee: High to Low</option>
