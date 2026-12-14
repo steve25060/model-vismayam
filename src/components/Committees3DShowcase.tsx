@@ -593,7 +593,7 @@ export function Committees3DShowcase({
                         </span>
                       </div>
 
-                      {/* Full-Width Official Committee Poster (when available) + Intro + One-Line Summary */}
+                      {/* Full-Width Official Committee Poster (when available) + Title & Tagline */}
                       <div style={{ transitionDelay: '45ms' }} className="realm-stagger">
                         {c.bannerUrl ? (
                           <>
@@ -623,9 +623,6 @@ export function Committees3DShowcase({
                                 {renderMultilingualText(c.tagline)}
                               </p>
                             </div>
-                            <p className="mt-0.5 line-clamp-1 text-sm text-navy-ink/90" title={c.description}>
-                              {c.description}
-                            </p>
                           </>
                         ) : (
                           <>
@@ -640,7 +637,6 @@ export function Committees3DShowcase({
                             <p className="mt-1 font-script text-base italic font-semibold text-terracotta sm:text-lg">
                               {renderMultilingualText(c.tagline)}
                             </p>
-                            <p className="mt-2 text-sm leading-relaxed text-navy-ink/90">{c.description}</p>
                           </>
                         )}
                       </div>

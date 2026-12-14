@@ -140,23 +140,6 @@ const INAUGURATION_STOP: TimelineStopItem = {
     'The ceremonial lamp is lit and Model Vismayam 2027 — वलय officially begins. Be seated early as opening addresses set the tone across all realms.',
 };
 
-function getScheduleBannerPositionClass(slug: string): string {
-  switch (slug) {
-    case 'drishyyam':
-      return 'object-[center_14%]';
-    case 'multiverse-mania':
-      return 'object-[center_28%]';
-    case 'clay-carnival':
-    case 'the-justice-league':
-      return 'object-[center_38%]';
-    case 'wings-and-wonders':
-    case 'mind-spark':
-      return 'object-[center_44%]';
-    default:
-      return 'object-center';
-  }
-}
-
 interface ScheduleTimelineProps {
   compactHeading?: boolean;
 }
@@ -480,7 +463,9 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                         src={`${import.meta.env.BASE_URL}${evt.posterUrl}`}
                         alt=""
                         aria-hidden="true"
-                        className={`block h-28 w-full rounded-[10px] object-cover sm:h-36 ${getScheduleBannerPositionClass(evt.slug)}`}
+                        width={1280}
+                        height={720}
+                        className="block aspect-video h-auto w-full rounded-[10px] object-cover"
                       />
                     </span>
                   )}
