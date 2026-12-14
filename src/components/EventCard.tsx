@@ -134,6 +134,11 @@ export function EventCard({
           <span className="font-display text-base font-bold text-navy tabular-nums">
             {event.feeLabel ?? (event.fee !== null ? `₹${event.fee}` : 'Fee TBA')}
           </span>
+          {event.fee !== 0 && (
+            <span className="block text-[11px] font-medium leading-tight text-gold-text">
+              Collected on event day
+            </span>
+          )}
         </div>
 
         <div className="flex items-center gap-2">

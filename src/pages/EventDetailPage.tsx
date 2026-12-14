@@ -135,6 +135,10 @@ export function EventDetailPage() {
             q: 'Can timings be adjusted if I register for another overlapping event?',
             a: 'No. Organizers cannot adjust schedules on event day. Check your personal timetable on the /schedule Clash Checker before registering.',
           },
+          {
+            q: 'How and when is the entry fee collected?',
+            a: 'Registrations are submitted online via the Google Form, and the entry fee is collected in person on the day of the event at check-in.',
+          },
         ];
 
   const totalRounds = event.rounds?.length ?? event.roundsCount ?? 1;
@@ -298,6 +302,11 @@ export function EventDetailPage() {
               </dt>
               <dd className="mt-1 font-display text-xl font-extrabold text-navy tabular-nums">
                 {event.feeLabel ?? (event.fee !== null ? `₹${event.fee}` : 'TBA')}
+                {event.fee !== 0 && (
+                  <span className="block font-sans text-xs font-medium text-navy/80">
+                    Collected on event day
+                  </span>
+                )}
                 {event.prizePool && (
                   <span className="block font-sans text-xs font-medium text-sage">
                     {event.prizePool}
@@ -341,12 +350,12 @@ export function EventDetailPage() {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-navy px-6 py-3 text-sm font-semibold text-parchment-elevated hover:bg-navy-hover"
               >
-                Register Now
+                Register via Google Form
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
             ) : (
               <span className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-gold/55 bg-parchment-sand px-5 py-3 text-sm font-semibold text-gold-text">
-                Registration Link Opening Soon
+                Google Form Opening Soon
               </span>
             )}
 

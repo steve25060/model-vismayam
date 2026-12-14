@@ -53,30 +53,30 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-registration-open',
     category: 'Registration & Fees',
-    question: 'When will registration forms and TBA fees open for 2027 events?',
+    question: 'How do registrations and fee collection work for 2027 events?',
     answer:
-      'As each committee finalizes room capacities and Google Forms for 2027, individual Register Now links and exact entry fees go live directly on the event page. Bookmark competitions in My Schedule in the meantime so you can check back in one tap.',
+      'All event registrations are submitted online through each competition’s official Google Form (links are added on the event pages as each committee opens them). No fee is collected online—entry fees for every event are collected in person on the day of the event at check-in.',
   },
   {
     id: 'faq-fee-unit',
     category: 'Registration & Fees',
     question: 'Are listed team entry fees charged per participant or per team?',
     answer:
-      'Where noted (such as ₹50 per team or ₹100 per team), the fee covers the full registered squad. In solo events, the listed fee applies per individual entry. Check the Entry Fee box on each competition page before paying.',
+      'Where noted (such as ₹50 per team or ₹100 per team), the fee covers the full registered squad. In solo events, the listed fee applies per individual entry. Check the Entry Fee box on each competition page so your team brings the exact amount on event day.',
   },
   {
     id: 'faq-refunds-clash',
     category: 'Registration & Fees',
     question: 'Can organizers adjust my event timing or refund fees if two slots overlap?',
     answer:
-      'No. Under official Model Vismayam rules, organizers cannot modify round schedules on fest day for overlapping registrations. Always verify your saved shortlist using the Clash Checker before completing payment.',
+      'No. Under official Model Vismayam rules, organizers cannot modify round schedules on fest day for overlapping registrations, and fees paid on event day are non-refundable. Always verify your saved shortlist using the Clash Checker before submitting your Google Form.',
   },
   {
     id: 'faq-schedule-builder',
     category: 'Schedule & Planner',
     question: 'How do I use the My Schedule & Clash Check builder?',
     answer:
-      'Open the Events or Schedule page, expand any event (+), and tap Save. Your browser stores your shortlist locally, flags any overlapping Day 1 or Day 2 windows once timings are published, sums known entry fees, and lets you export an offline .ics calendar file.',
+      'Open the Events or Schedule page, expand any event (+), and tap Save. Your browser stores your shortlist locally, flags any overlapping Day 1 or Day 2 slots, totals your event-day entry fees, and lets you export an offline .ics calendar file.',
   },
   {
     id: 'faq-ics-download',
