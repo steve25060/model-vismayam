@@ -566,40 +566,42 @@ export function Committees3DShowcase({
                   {/* Serpentine Committee Card with GPU-composited Pan + Fade-In/Fade-Away & Spotlight */}
                   <article
                     style={{ background: getCommitteeBackdrop(c.id) }}
-                    className="realm-card relative overflow-hidden rounded-3xl border border-gold/35 p-5 shadow-sm transform-gpu sm:p-6"
+                    className="realm-card relative overflow-hidden rounded-3xl border border-gold/45 shadow-sm transform-gpu"
                   >
-                    <div className="relative z-10">
-                      {/* Full-Width Official Committee Poster (when available) + Title & Tagline */}
+                    {/* Edge-to-Edge Full-Bleed Top-Half Committee Banner */}
+                    {c.bannerUrl && (
+                      <Link
+                        to={`/committees/${c.slug}`}
+                        aria-label={`Open ${c.name} forum page`}
+                        className="group/banner relative block h-56 w-full overflow-hidden border-b border-gold/45 bg-navy/10 sm:h-64"
+                      >
+                        <img
+                          src={`${import.meta.env.BASE_URL}${c.bannerUrl}`}
+                          alt={`${c.name} official forum banner`}
+                          width={1280}
+                          height={720}
+                          className="block h-full w-full object-cover object-center transition-transform duration-300 group-hover/banner:scale-[1.03]"
+                        />
+                      </Link>
+                    )}
+
+                    <div className="relative z-10 p-5 sm:p-6">
+                      {/* Title & Tagline */}
                       <div style={{ transitionDelay: '45ms' }} className="realm-stagger">
                         {c.bannerUrl ? (
-                          <>
+                          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                             <Link
                               to={`/committees/${c.slug}`}
-                              aria-label={`Open ${c.name} forum page`}
-                              className="block overflow-hidden rounded-2xl border border-gold/45 bg-parchment/90 p-1.5 shadow-parchment transition-transform duration-200 hover:-translate-y-0.5"
+                              className="group inline-flex min-h-[44px] items-center py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                             >
-                              <img
-                                src={`${import.meta.env.BASE_URL}${c.bannerUrl}`}
-                                alt={`${c.name} official forum banner`}
-                                width={1280}
-                                height={720}
-                                className="block aspect-video h-auto w-full rounded-xl object-cover"
-                              />
+                              <CardHeadingTag className="font-display text-xl font-extrabold text-navy transition-colors group-hover:text-gold-text sm:text-2xl">
+                                {renderMultilingualText(c.name)}
+                              </CardHeadingTag>
                             </Link>
-                            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                              <Link
-                                to={`/committees/${c.slug}`}
-                                className="group inline-flex min-h-[44px] items-center py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                              >
-                                <CardHeadingTag className="font-display text-xl font-extrabold text-navy transition-colors group-hover:text-gold-text sm:text-2xl">
-                                  {renderMultilingualText(c.name)}
-                                </CardHeadingTag>
-                              </Link>
-                              <p className="font-script text-base italic font-semibold text-terracotta sm:text-lg">
-                                {renderMultilingualText(c.tagline)}
-                              </p>
-                            </div>
-                          </>
+                            <p className="font-script text-base italic font-semibold text-terracotta sm:text-lg">
+                              {renderMultilingualText(c.tagline)}
+                            </p>
+                          </div>
                         ) : (
                           <>
                             <Link
