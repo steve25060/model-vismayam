@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, Calendar, Sparkles } from 'lucide-react';
 import { FolioCornerSparks, IMPERIAL_FOLIO_BACKGROUND } from './FolioDecor';
-import { getCommitteeBackdrop, getCommitteeVisual } from '../data/committeeVisuals';
+import { getCommitteeBackdrop } from '../data/committeeVisuals';
 import { getEventsByCommittee } from '../data/festData';
 import { renderMultilingualText } from '../lib/textFormat';
 import type { Committee, FestEvent } from '../types/fest';
@@ -512,8 +512,6 @@ export function Committees3DShowcase({
           {committees.map((c, idx) => {
             const isLeft = idx % 2 === 0;
             const committeeEvents = eventsByCommittee[c.id] ?? [];
-            const visual = getCommitteeVisual(c.id);
-            const RealmIcon = visual.icon;
 
             return (
               <div
@@ -571,16 +569,6 @@ export function Committees3DShowcase({
                     className="realm-card relative overflow-hidden rounded-3xl border border-gold/35 p-5 shadow-sm transform-gpu sm:p-6"
                   >
                     <div className="relative z-10">
-                      {/* Top Metadata Bar */}
-                      <div className="realm-stagger flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-gold-text tabular-nums">
-                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-gold/45 bg-parchment-elevated text-navy shadow-sm">
-                            <RealmIcon className="h-4 w-4" aria-hidden="true" />
-                          </span>
-                          Realm {String(idx + 1).padStart(2, '0')} · {c.department}
-                        </span>
-                      </div>
-
                       {/* Full-Width Official Committee Poster (when available) + Title & Tagline */}
                       <div style={{ transitionDelay: '45ms' }} className="realm-stagger">
                         {c.bannerUrl ? (
@@ -588,7 +576,7 @@ export function Committees3DShowcase({
                             <Link
                               to={`/committees/${c.slug}`}
                               aria-label={`Open ${c.name} forum page`}
-                              className="mt-3 block overflow-hidden rounded-2xl border border-gold/45 bg-parchment/90 p-1.5 shadow-parchment transition-transform duration-200 hover:-translate-y-0.5"
+                              className="block overflow-hidden rounded-2xl border border-gold/45 bg-parchment/90 p-1.5 shadow-parchment transition-transform duration-200 hover:-translate-y-0.5"
                             >
                               <img
                                 src={`${import.meta.env.BASE_URL}${c.bannerUrl}`}
@@ -616,7 +604,7 @@ export function Committees3DShowcase({
                           <>
                             <Link
                               to={`/committees/${c.slug}`}
-                              className="group mt-2 inline-flex min-h-[44px] flex-col justify-center py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                              className="group inline-flex min-h-[44px] flex-col justify-center py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                             >
                               <CardHeadingTag className="font-display text-xl font-extrabold text-navy transition-colors group-hover:text-gold-text sm:text-2xl lg:text-3xl">
                                 {renderMultilingualText(c.name)}
