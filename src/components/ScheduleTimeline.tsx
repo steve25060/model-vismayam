@@ -472,7 +472,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                   className="block w-full text-left"
                 >
                   {evt?.posterUrl && (
-                    <span className="mb-3 block aspect-[4/1] w-full overflow-hidden rounded-xl border border-gold/45 bg-parchment/90 shadow-sm">
+                    <span className="mb-2 block aspect-[4/1] w-full overflow-hidden rounded-lg border border-gold/45 bg-parchment/90 shadow-sm">
                       <img
                         src={`${import.meta.env.BASE_URL}${evt.posterUrl}`}
                         alt=""
@@ -498,7 +498,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                             ? `Time TBA · ${evt.roundsCount} Round${evt.roundsCount > 1 ? 's' : ''}`
                             : 'Time TBA'}
                       </span>
-                      <span className="mt-0.5 block font-display text-sm font-bold leading-snug text-navy sm:text-base">
+                      <span className="mt-0.5 block font-display text-[13px] font-bold leading-snug text-navy sm:text-sm">
                         {renderMultilingualText(stop.title)}
                       </span>
                       <span className="mt-0.5 block text-xs font-semibold text-gold-text min-[900px]:hidden">
