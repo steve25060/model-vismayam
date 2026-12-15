@@ -378,7 +378,7 @@
     "subtitle": "Interactive Legal Awareness, Case Analysis & Role-Play",
     "committeeId": "legal",
     "format": "Team",
-    "teamSize": "Team",
+    "teamSize": "3 members per team",
     "fee": 50,
     "feeLabel": "₹50 per team",
     "roundsCount": 3,
@@ -475,9 +475,9 @@
     "subtitle": "Where Advertising Meets Entertainment · 3 Rounds",
     "committeeId": "commerce",
     "format": "Team",
-    "teamSize": "Team",
+    "teamSize": "2 members per team",
     "fee": 50,
-    "feeLabel": "₹50",
+    "feeLabel": "₹50 per team",
     "roundsCount": 3,
     "rounds": [
       "Round 1: Bol Brand Bol",
@@ -487,7 +487,8 @@
     "preSub": false,
     "description": "ADVENGERS is a competitive advertising event where teams test their brand knowledge, jingle recall, and creative pitchcraft across three rounds.",
     "rules": [
-      "Team competition hosted by the Commerce Association spanning 3 rounds.",
+      "Team event with 2 members per team hosted by the Commerce Association spanning 3 rounds.",
+      "Both participants must fill only one registration form using a unique team name.",
       "Round-specific challenges covering brand recall, ad jingles, and creative pitches will be briefed before each round."
     ],
     "coordinatorName": "Atharva Kulkarni",
@@ -573,24 +574,31 @@
     "committeeId": "bnb",
     "day": "Day 1",
     "format": "Solo",
-    "teamSize": "TBA (Details on Reg Form)",
-    "fee": null,
-    "roundsCount": 1,
+    "teamSize": "Individual",
+    "fee": 50,
+    "roundsCount": 2,
     "rounds": [
-      "Round 1: On-Site Web Development Challenge"
+      "Stage 1: Initial Website Build (45 mins)",
+      "Stage 2: Additional Requirements Implementation (45 mins)"
     ],
     "preSub": false,
     "description": "Showcase your front-end craft, layout responsiveness, and clean coding under fest-day pressure in Bits 'N' Bytes' Day 1 web development challenge.",
     "rules": [
-      "Hosted on Day 1 by Bits 'N' Bytes.",
-      "Complete format, team size, allowed frameworks, and judging guidelines are detailed on the registration form and briefed before start."
+      "Individual technical event (total 1 hour 30 minutes, divided into two stages of 45 minutes each); theme and initial requirements are disclosed on the spot.",
+      "After the first 45 minutes, additional website requirements will be disclosed to implement within the remaining 45 minutes.",
+      "Only HTML, CSS, and JavaScript are permitted, using Notepad as the sole text editor.",
+      "Only web-browser access to ChatGPT, Gemini, Claude, and DeepSeek AI is permitted; downloading or installing additional AI apps or software is not allowed.",
+      "Create separate HTML, CSS, and JavaScript files inside a single project folder, zip the folder, and upload it via the provided Google Form before the deadline.",
+      "Websites demonstrating innovation, good design, creativity, and successful execution within the time limit receive higher preference; any rule violation leads to immediate disqualification.",
+      "Join the WhatsApp group after filling the registration form; judges' decision will be final."
     ],
     "registrationUrl": "https://forms.gle/BTByg3z19YdfiQpf6",
     "coordinatorName": "Pankaj Malik, Omkar Jadhav",
     "coordinatorPhone": "8928480098, 9967667999",
     "posterUrl": "posters/event-web-devicon.webp",
     "startTime": "10:00",
-    "endTime": "13:00"
+    "endTime": "13:00",
+    "feeLabel": "₹50"
   },
   {
     "id": "evt-21",
@@ -600,8 +608,8 @@
     "committeeId": "bnb",
     "day": "Day 2",
     "format": "Solo",
-    "teamSize": "TBA (Details on Reg Form)",
-    "fee": null,
+    "teamSize": "Individual",
+    "fee": 50,
     "roundsCount": 1,
     "rounds": [
       "Round 1: Creative Canva Design Showdown"
@@ -609,15 +617,19 @@
     "preSub": false,
     "description": "Turn creative prompts into compelling visual designs in Bits 'N' Bytes' Day 2 Canva-based design showdown.",
     "rules": [
-      "Hosted on Day 2 by Bits 'N' Bytes.",
-      "Theme prompts, time limits, and Canva design rules are detailed on the registration form and briefed before the round begins."
+      "Individual semi-technical event; the design must be created entirely using Canva (a basic Canva account is required).",
+      "AI-generated content, pre-designed Canva templates as the main design, and downloaded or ready-made poster designs from the internet are strictly prohibited.",
+      "Participants may use Canva's elements, fonts, shapes, graphics, and other available design resources.",
+      "All designs must be original, created within the allotted event time, clearly reflect the given theme/topic, and be suitable for a college-level event; copying another participant's design is strictly prohibited.",
+      "Join the WhatsApp group after filling the registration form; further rules will be shared at the venue and judges' decision will be final."
     ],
     "registrationUrl": "https://forms.gle/xS5wtZ2NWKcaj5486",
     "coordinatorName": "Atharva Patil, Pritam Vishwakarma",
     "coordinatorPhone": "8080287545, 8779303400",
     "posterUrl": "posters/event-canvas-clash.webp",
     "startTime": "10:00",
-    "endTime": "13:00"
+    "endTime": "13:00",
+    "feeLabel": "₹50"
   },
   {
     "id": "evt-22",
@@ -626,8 +638,8 @@
     "subtitle": "3-Round Snakes & Ladders Finance Showdown",
     "committeeId": "commerce",
     "format": "Team",
-    "teamSize": "Team",
-    "fee": null,
+    "teamSize": "2 members per team",
+    "fee": 50,
     "roundsCount": 3,
     "rounds": [
       "Round 1: Finance Express (FastTrack to Finland)",
@@ -637,7 +649,8 @@
     "preSub": false,
     "description": "A Snakes & Ladders inspired finance challenge by the Commerce Association spanning Finance Express, Finstant, and Money Heist.",
     "rules": [
-      "3-round finance competition hosted by the Commerce Association.",
+      "3-round team finance competition (2 members per team) hosted by the Commerce Association.",
+      "Both participants must fill only one registration form using a unique team name.",
       "Rounds cover Finance Express (FastTrack to Finland), Finstant, and Money Heist (बता पैसे का पता); detailed round rules will be briefed before each stage."
     ],
     "coordinatorName": "Umesh Nandrale",
@@ -646,6 +659,7 @@
     "posterUrl": "posters/event-dicey-finance.webp",
     "day": "Day 1",
     "startTime": "11:30",
-    "endTime": "14:30"
+    "endTime": "14:30",
+    "feeLabel": "₹50 per team"
   }
 ]
