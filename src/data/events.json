@@ -641,6 +641,9 @@
     "coordinatorName": "Umesh Nandrale",
     "coordinatorPhone": "8591071807",
     "registrationUrl": "https://forms.gle/WEKYAJsMkWy4dFNC6",
-    "posterUrl": "posters/event-dicey-finance.webp"
+    "posterUrl": "posters/event-dicey-finance.webp",
+    "day": "Day 1",
+    "startTime": "11:30",
+    "endTime": "14:30"
   }
 ]
