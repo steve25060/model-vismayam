@@ -598,7 +598,7 @@ export function Committees3DShowcase({
                                 {renderMultilingualText(c.name)}
                               </CardHeadingTag>
                             </Link>
-                            <p className="font-script text-sm italic font-semibold leading-snug text-terracotta sm:text-base">
+                            <p className="font-script text-sm italic font-medium leading-snug text-terracotta sm:text-base">
                               {renderMultilingualText(c.tagline)}
                             </p>
                           </div>
@@ -612,7 +612,7 @@ export function Committees3DShowcase({
                                 {renderMultilingualText(c.name)}
                               </CardHeadingTag>
                             </Link>
-                            <p className="mt-1 font-script text-base italic font-semibold text-terracotta sm:text-lg">
+                            <p className="mt-1 font-script text-base italic font-medium text-terracotta sm:text-lg">
                               {renderMultilingualText(c.tagline)}
                             </p>
                           </>
