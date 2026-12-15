@@ -341,7 +341,7 @@ export function HomePage() {
               className="mx-auto mt-3 max-w-prose text-sm leading-relaxed text-navy/85 sm:text-base"
             >
               Guided by the 2027 theme{' '}
-              <em className="font-script text-lg font-semibold text-gold-text">
+              <em className="font-script text-lg font-medium text-gold-text">
                 {OFFICIAL_BRANDING.themeEnglish}{' '}
                 <span className="font-devanagari-clean not-italic text-terracotta">
                   {OFFICIAL_BRANDING.themeDevanagari}

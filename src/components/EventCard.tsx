@@ -131,7 +131,7 @@ export function EventCard({
           <span className="block text-xs font-semibold uppercase tracking-wider text-navy/80">
             Entry Fee
           </span>
-          <span className="font-display text-base font-bold text-navy tabular-nums">
+          <span className="font-sans text-base font-bold text-navy tabular-nums">
             {event.feeLabel ?? (event.fee !== null ? `₹${event.fee}` : 'Fee TBA')}
           </span>
           {event.fee !== 0 && (

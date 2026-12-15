@@ -18,7 +18,7 @@ export function Footer() {
                     {OFFICIAL_BRANDING.themeDevanagari}
                   </span>
                 </p>
-                <p className="mt-0.5 font-script text-sm italic font-semibold text-gold-text sm:text-lg">
+                <p className="mt-0.5 font-script text-sm italic font-medium text-gold-text sm:text-lg">
                   {OFFICIAL_BRANDING.themeEnglish} — {OFFICIAL_BRANDING.themeTagline}
                 </p>
               </div>
