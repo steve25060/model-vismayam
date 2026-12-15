@@ -140,6 +140,20 @@ const INAUGURATION_STOP: TimelineStopItem = {
     'The ceremonial lamp is lit and Model Vismayam 2027 — वलय officially begins. Be seated early as opening addresses set the tone across all realms.',
 };
 
+const SCHEDULE_BANNER_FOCAL_Y: Record<string, string> = {
+  'evt-01': '50% 22%',
+  'evt-02': '50% 36%',
+  'evt-07': '50% 0%',
+  'evt-08': '50% 24%',
+  'evt-11': '50% 57%',
+  'evt-14': '50% 31%',
+  'evt-15': '50% 72%',
+  'evt-16': '50% 46%',
+  'evt-18': '50% 46%',
+  'evt-20': '50% 52%',
+  'evt-21': '50% 48%',
+};
+
 interface ScheduleTimelineProps {
   compactHeading?: boolean;
 }
@@ -458,14 +472,15 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                   className="block w-full text-left"
                 >
                   {evt?.posterUrl && (
-                    <span className="mb-3 block w-full overflow-hidden rounded-xl border border-gold/45 bg-parchment/90 p-0.5 shadow-sm">
+                    <span className="mb-3 block aspect-[4/1] w-full overflow-hidden rounded-xl border border-gold/45 bg-parchment/90 shadow-sm">
                       <img
                         src={`${import.meta.env.BASE_URL}${evt.posterUrl}`}
                         alt=""
                         aria-hidden="true"
                         width={1280}
-                        height={720}
-                        className="block aspect-video h-auto w-full rounded-[10px] object-cover"
+                        height={320}
+                        style={{ objectPosition: SCHEDULE_BANNER_FOCAL_Y[evt.id] ?? '50% 50%' }}
+                        className="block h-full w-full object-cover"
                       />
                     </span>
                   )}
