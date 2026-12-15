@@ -72,9 +72,9 @@
   align-items: center;
   min-height: 44px;
   white-space: nowrap;
-  background: #E5C48C;
+  background: #ECD3A3;
   color: #1E2448;
-  border: 1px solid #966F3B;
+  border: 1px solid #825B28;
   border-radius: 9999px;
   padding: 9px 15px;
   font-size: 0.72rem;
@@ -91,7 +91,7 @@
 
 .v-chip.on {
   background: #1E2448;
-  color: #F2DEB2;
+  color: #F6E7C6;
   border-color: #1E2448;
 }
 
@@ -110,7 +110,7 @@
   bottom: 0;
   width: 3px;
   margin-left: -1.5px;
-  background: #966F3B;
+  background: #825B28;
   border-radius: 3px;
   overflow: hidden;
 }
@@ -156,7 +156,7 @@
   width: 16px;
   height: 16px;
   border-radius: 9999px;
-  background: #E5C48C;
+  background: #ECD3A3;
   border: 2px solid #59350A;
   z-index: 2;
   transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
@@ -180,7 +180,7 @@
   right: 0;
   width: 38px;
   height: 2px;
-  background: #966F3B;
+  background: #825B28;
   transition: background 0.35s ease;
 }
 
@@ -200,8 +200,8 @@
 .v-card {
   position: relative;
   cursor: pointer;
-  background: #E5C48C;
-  border: 1px solid #966F3B;
+  background: #ECD3A3;
+  border: 1px solid #825B28;
   border-radius: 14px;
   padding: 10px 12px;
   box-shadow: 0 10px 26px -14px rgba(30, 36, 72, 0.16);
@@ -209,7 +209,7 @@
 }
 
 .v-card.open {
-  background: #F2DEB2;
+  background: #F6E7C6;
   border-color: #B68135;
 }
 
@@ -235,7 +235,7 @@
   place-items: center;
   border-radius: 10px;
   background: #DFBE8B;
-  border: 1px solid #966F3B;
+  border: 1px solid #825B28;
   flex: 0 0 auto;
   transition: transform 0.35s ease;
 }
@@ -247,7 +247,7 @@
 }
 
 .v-pill {
-  border: 1px solid #966F3B;
+  border: 1px solid #825B28;
   background: #DFBE8B;
   color: #59350A;
   border-radius: 9999px;
@@ -382,7 +382,7 @@
 
 .realm-dot {
   border-color: rgba(182, 129, 53, 0.55);
-  background-color: #F2DEB2;
+  background-color: #F6E7C6;
   color: rgba(30, 36, 72, 0.75);
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
