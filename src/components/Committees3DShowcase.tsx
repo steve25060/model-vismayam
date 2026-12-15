@@ -573,7 +573,7 @@ export function Committees3DShowcase({
                       <Link
                         to={`/committees/${c.slug}`}
                         aria-label={`Open ${c.name} forum page`}
-                        className="group/banner relative block h-56 w-full overflow-hidden border-b border-gold/45 bg-navy/10 sm:h-64"
+                        className="group/banner relative block aspect-video w-full overflow-hidden border-b border-gold/45 bg-navy/10"
                       >
                         <img
                           src={`${import.meta.env.BASE_URL}${c.bannerUrl}`}
