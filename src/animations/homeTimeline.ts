@@ -8,8 +8,8 @@ export function initHomeTimeline(root: HTMLElement): () => void {
   const ctx = gsap.context(() => {
     const mm = gsap.matchMedia();
 
-    // Desktop (>= 1024px with fine mouse pointer): Pinned 3D awakening portal + parallax + spotlight depth
-    mm.add('(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+    // Desktop/Laptop (>= 1024px): Pinned 3D awakening portal + parallax + spotlight depth
+    mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
       const portalEl = root.querySelector<HTMLElement>('[data-chapter="portal"]');
       let detachPortalPointer: (() => void) | undefined;
 
@@ -17,7 +17,7 @@ export function initHomeTimeline(root: HTMLElement): () => void {
         const portal3d = portalEl.querySelector<HTMLElement>('[data-portal-3d]');
         const portalCore = portalEl.querySelector<HTMLElement>('[data-valay-core]');
 
-        if (portal3d) {
+        if (portal3d && window.matchMedia('(pointer: fine)').matches) {
           gsap.set(portal3d, { transformPerspective: 1000 });
           const rotX = gsap.quickTo(portal3d, 'rotationX', { duration: 0.45, ease: 'power3.out' });
           const rotY = gsap.quickTo(portal3d, 'rotationY', { duration: 0.45, ease: 'power3.out' });
@@ -56,7 +56,7 @@ export function initHomeTimeline(root: HTMLElement): () => void {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: portalEl,
-            start: 'top 64px',
+            start: 'top 68px',
             end: '+=62%',
             pin: true,
             scrub: 0.65,

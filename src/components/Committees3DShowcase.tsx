@@ -31,6 +31,7 @@ interface SnakeGeometry {
   nodeLens: number[];
   cardBounds: { top: number; bottom: number }[];
   pathLookup: { x: number; y: number }[];
+  isCompact: boolean;
 }
 
 function clamp(v: number, min: number, max: number): number {
@@ -151,7 +152,7 @@ export function Committees3DShowcase({
 
       const trackRect = canvasEl.getBoundingClientRect();
       const focusY = vh * 0.62 - trackRect.top;
-      const { milestones, totalLen, nodeLens, cardBounds, pathLookup } = geo;
+      const { milestones, totalLen, nodeLens, cardBounds, pathLookup, isCompact } = geo;
 
       let drawLen = 0;
       if (milestones.length >= 2) {
@@ -186,7 +187,10 @@ export function Committees3DShowcase({
           const bx = pathLookup[i0].x + (pathLookup[i1].x - pathLookup[i0].x) * frac;
           const by = pathLookup[i0].y + (pathLookup[i1].y - pathLookup[i0].y) * frac;
           const spinDeg = (drawLen * 0.45) % 360;
-          headEl.setAttribute('transform', `translate(${bx.toFixed(1)}, ${by.toFixed(1)})`);
+          headEl.setAttribute(
+            'transform',
+            `translate(${bx.toFixed(1)}, ${by.toFixed(1)})${isCompact ? ' scale(0.58)' : ''}`,
+          );
           headRingEl?.setAttribute('transform', `rotate(${spinDeg.toFixed(1)})`);
           headEl.style.opacity = '1';
         } else {
@@ -311,6 +315,7 @@ export function Committees3DShowcase({
         nodeLens,
         cardBounds: pts.map(({ top, bottom }) => ({ top, bottom })),
         pathLookup,
+        isCompact: (window.innerWidth || 1024) < 640,
       };
       updateStrokeAtScroll();
     };
@@ -471,10 +476,13 @@ export function Committees3DShowcase({
                 <stop offset="60%" stopColor="#F2C96B" />
                 <stop offset="100%" stopColor="#D9A443" />
               </radialGradient>
+              <clipPath id={`valay-ring-clip-${uid}`}>
+                <circle cx="0" cy="0" r="32" />
+              </clipPath>
             </defs>
             <g ref={headRef} style={{ opacity: 0 }}>
               <circle r="34" fill="rgba(244, 196, 106, 0.34)" />
-              <g ref={headRingRef}>
+              <g ref={headRingRef} clipPath={`url(#valay-ring-clip-${uid})`}>
                 <image
                   href={`${import.meta.env.BASE_URL}art/valay-outer-ring.webp`}
                   x="-32"
