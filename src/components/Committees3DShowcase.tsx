@@ -647,7 +647,7 @@ export function Committees3DShowcase({
                                   to={`/events/${evt.slug}`}
                                   className="group/evt flex min-h-[36px] items-center justify-between gap-2 rounded-xl px-2 py-1 text-sm font-semibold text-navy transition-colors hover:bg-parchment-subtle"
                                 >
-                                  <span className="min-w-0 truncate group-hover/evt:text-gold-text">
+                                  <span className="min-w-0 leading-snug group-hover/evt:text-gold-text">
                                     {renderMultilingualText(evt.title)}
                                   </span>
                                   <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-medium text-navy/80 tabular-nums">
