@@ -543,7 +543,7 @@ export function Committees3DShowcase({
                     dotRefs.current[idx] = el;
                   }}
                   aria-hidden="true"
-                  className={`realm-dot pointer-events-none absolute top-1/2 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border-2 font-mono text-xs font-extrabold tabular-nums sm:h-10 sm:w-10 ${
+                  className={`realm-dot pointer-events-none absolute top-1/2 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border-2 font-mono text-xs font-bold tabular-nums sm:h-10 sm:w-10 ${
                     isLeft
                       ? 'left-[18px] md:left-[26px]'
                       : 'right-[18px] md:right-[26px]'
