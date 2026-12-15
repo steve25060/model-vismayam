@@ -129,7 +129,7 @@ export function initHomeTimeline(root: HTMLElement): () => void {
                 trigger: '[data-realm-copy]',
                 start: 'top 86%',
                 end: 'bottom 12%',
-                toggleActions: 'play reverse play reverse',
+                toggleActions: 'play none none none',
               },
             },
           );
@@ -148,7 +148,7 @@ export function initHomeTimeline(root: HTMLElement): () => void {
               trigger: '[data-campus-strip]',
               start: 'top 90%',
               end: 'bottom 10%',
-              toggleActions: 'play reverse play reverse',
+              toggleActions: 'play none none none',
             },
           },
         );
@@ -186,7 +186,7 @@ export function initHomeTimeline(root: HTMLElement): () => void {
               trigger: countdownDeck,
               start: 'top 88%',
               end: 'bottom 10%',
-              toggleActions: 'play reverse play reverse',
+              toggleActions: 'play none none none',
             },
           },
         );
@@ -207,7 +207,7 @@ export function initHomeTimeline(root: HTMLElement): () => void {
               trigger: block,
               start: 'top 90%',
               end: 'bottom 6%',
-              toggleActions: 'play reverse play reverse',
+              toggleActions: 'play none none none',
             },
           },
         );

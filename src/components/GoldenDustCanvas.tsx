@@ -10,7 +10,9 @@ interface Mote {
   phase: number;
 }
 
-export function GoldenDustCanvas({ variant = 'hero' }: { variant?: 'hero' | 'ambient' }) {
+const FRAME_INTERVAL_MS = 32; // ~30fps cap to preserve mobile headroom alongside leaves & GSAP
+
+export function GoldenDustCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -22,23 +24,23 @@ export function GoldenDustCanvas({ variant = 'hero' }: { variant?: 'hero' | 'amb
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const isAmbient = variant === 'ambient';
     let rafId = 0;
+    let lastFrameTime = 0;
     let width = canvas.offsetWidth;
     let height = canvas.offsetHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, width >= 768 ? 2 : 1.5);
+    let dpr = width >= 768 ? Math.min(window.devicePixelRatio || 1, 2) : 1;
     canvas.width = Math.max(1, Math.floor(width * dpr));
     canvas.height = Math.max(1, Math.floor(height * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const moteCount = isAmbient ? (width >= 768 ? 22 : 11) : width >= 768 ? 38 : 20;
+    const moteCount = width >= 768 ? 38 : 20;
     const motes: Mote[] = Array.from({ length: moteCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: isAmbient ? 1.0 + Math.random() * 1.8 : 1.1 + Math.random() * 2.1,
+      r: 1.1 + Math.random() * 2.1,
       vx: (Math.random() - 0.5) * 0.24,
       vy: -0.14 - Math.random() * 0.3,
-      alpha: isAmbient ? 0.14 + Math.random() * 0.24 : 0.22 + Math.random() * 0.45,
+      alpha: 0.22 + Math.random() * 0.45,
       phase: Math.random() * Math.PI * 2,
     }));
 
@@ -46,7 +48,7 @@ export function GoldenDustCanvas({ variant = 'hero' }: { variant?: 'hero' | 'amb
       if (!canvas) return;
       width = canvas.offsetWidth;
       height = canvas.offsetHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, width >= 768 ? 2 : 1.5);
+      dpr = width >= 768 ? Math.min(window.devicePixelRatio || 1, 2) : 1;
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -59,10 +61,18 @@ export function GoldenDustCanvas({ variant = 'hero' }: { variant?: 'hero' | 'amb
       rafId = 0;
       if (document.hidden || !isInView) return;
 
+      if (lastFrameTime && time - lastFrameTime < FRAME_INTERVAL_MS) {
+        rafId = window.requestAnimationFrame(render);
+        return;
+      }
+
+      const dtScale = lastFrameTime ? Math.min((time - lastFrameTime) / 16.67, 3) : 1;
+      lastFrameTime = time;
+
       ctx.clearRect(0, 0, width, height);
       for (const m of motes) {
-        m.x += m.vx + Math.sin(time * 0.001 + m.phase) * 0.12;
-        m.y += m.vy;
+        m.x += (m.vx + Math.sin(time * 0.001 + m.phase) * 0.12) * dtScale;
+        m.y += m.vy * dtScale;
         if (m.y < -8) {
           m.y = height + 8;
           m.x = Math.random() * width;
@@ -82,7 +92,10 @@ export function GoldenDustCanvas({ variant = 'hero' }: { variant?: 'hero' | 'amb
 
     const syncPlayback = () => {
       if (!document.hidden && isInView) {
-        if (!rafId) rafId = window.requestAnimationFrame(render);
+        if (!rafId) {
+          lastFrameTime = 0;
+          rafId = window.requestAnimationFrame(render);
+        }
       } else if (rafId) {
         window.cancelAnimationFrame(rafId);
         rafId = 0;
@@ -106,17 +119,13 @@ export function GoldenDustCanvas({ variant = 'hero' }: { variant?: 'hero' | 'amb
       document.removeEventListener('visibilitychange', syncPlayback);
       window.removeEventListener('resize', onResize);
     };
-  }, [variant]);
+  }, []);
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className={
-        variant === 'ambient'
-          ? 'pointer-events-none fixed inset-0 z-[1] h-full w-full'
-          : 'pointer-events-none absolute inset-0 h-full w-full'
-      }
+      className="pointer-events-none absolute inset-0 h-full w-full"
     />
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
   Award,
@@ -746,19 +747,29 @@ export function GalleryPage() {
         </section>
 
         {/* Accessible Photo Lightbox */}
-        {activePhoto && lightboxIndex !== null && (
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={activePhoto.title}
-            onClick={closeLightbox}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-navy-ink/95 p-4 backdrop-blur-sm"
-          >
-            <div
-              ref={dialogRef}
-              onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-gold/40 bg-navy p-4 text-parchment-elevated shadow-2xl sm:p-6"
+        <AnimatePresence>
+          {activePhoto && lightboxIndex !== null && (
+            <motion.div
+              key="gallery-lightbox"
+              role="dialog"
+              aria-modal="true"
+              aria-label={activePhoto.title}
+              onClick={closeLightbox}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="fixed inset-0 z-50 flex items-center justify-center bg-navy-ink/95 p-4 backdrop-blur-sm"
             >
+              <motion.div
+                ref={dialogRef}
+                onClick={(e) => e.stopPropagation()}
+                initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 8 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-gold/40 bg-navy p-4 text-parchment-elevated shadow-2xl sm:p-6"
+              >
               <div className="flex items-center justify-between gap-3 pb-3">
                 <div className="min-w-0">
                   <span className="font-mono text-xs font-bold uppercase tracking-wider text-gold-soft tabular-nums">
@@ -781,13 +792,20 @@ export function GalleryPage() {
               </div>
 
               <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-2xl bg-navy-ink/75 p-2">
-                <img
-                  src={activePhoto.src}
-                  alt={`${activePhoto.title} — ${activePhoto.caption}`}
-                  width={activePhoto.width}
-                  height={activePhoto.height}
-                  className="max-h-[65vh] w-auto rounded-xl object-contain"
-                />
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.img
+                    key={activePhoto.id}
+                    src={activePhoto.src}
+                    alt={`${activePhoto.title} — ${activePhoto.caption}`}
+                    width={activePhoto.width}
+                    height={activePhoto.height}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.15, ease: 'easeOut' }}
+                    className="max-h-[65vh] w-auto rounded-xl object-contain"
+                  />
+                </AnimatePresence>
               </div>
 
               <div className="mt-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
@@ -820,9 +838,10 @@ export function GalleryPage() {
                   </button>
                 </div>
               </div>
-            </div>
-          </div>
-        )}
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </main>
     </PageReveal>
   );

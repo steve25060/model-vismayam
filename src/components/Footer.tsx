@@ -66,7 +66,7 @@ export function Footer() {
               <ul className="mt-2 space-y-0.5 text-sm">
                 <li>
                   <Link
-                    className="inline-flex min-h-[44px] items-center py-1 hover:text-gold-text"
+                    className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
                     to="/events"
                   >
                     All Competitions
@@ -74,7 +74,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    className="inline-flex min-h-[44px] items-center py-1 hover:text-gold-text"
+                    className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
                     to="/committees"
                   >
                     Committees
@@ -82,7 +82,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    className="inline-flex min-h-[44px] items-center py-1 hover:text-gold-text"
+                    className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
                     to="/schedule"
                   >
                     My Schedule &amp; Clash Check
@@ -90,7 +90,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    className="inline-flex min-h-[44px] items-center py-1 hover:text-gold-text"
+                    className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
                     to="/gallery"
                   >
                     Legacy &amp; Gallery
@@ -106,7 +106,7 @@ export function Footer() {
               <ul className="mt-2 space-y-0.5 text-sm">
                 <li>
                   <Link
-                    className="inline-flex min-h-[44px] items-center py-1 hover:text-gold-text"
+                    className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
                     to="/rules"
                   >
                     Official Rules
@@ -114,7 +114,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    className="inline-flex min-h-[44px] items-center py-1 hover:text-gold-text"
+                    className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
                     to="/faq"
                   >
                     Participant FAQs
@@ -122,7 +122,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    className="inline-flex min-h-[44px] items-center py-1 hover:text-gold-text"
+                    className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
                     to="/contact"
                   >
                     Campus &amp; Core Council
@@ -141,7 +141,7 @@ export function Footer() {
                     href={OFFICIAL_BRANDING.socials.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center py-1 hover:text-gold-text"
+                    className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
                   >
                     Instagram ({OFFICIAL_BRANDING.socials.handle})
                   </a>
@@ -151,7 +151,7 @@ export function Footer() {
                     href={OFFICIAL_BRANDING.socials.facebook}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center py-1 hover:text-gold-text"
+                    className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
                   >
                     Facebook
                   </a>
@@ -167,7 +167,7 @@ export function Footer() {
           </p>
           <a
             href={`${import.meta.env.BASE_URL}sitemap.xml`}
-            className="inline-flex min-h-[44px] items-center font-medium text-gold-text hover:text-navy"
+            className="inline-flex min-h-[44px] items-center font-medium text-gold-text transition-colors hover:text-navy"
           >
             XML Sitemap
           </a>

@@ -279,10 +279,20 @@ export function FaqPage() {
 
                   <div
                     id={`faq-panel-${item.id}`}
-                    hidden={!isOpen}
-                    className="border-t border-parchment-hairline/70 px-5 pb-5 pt-3.5 text-sm leading-relaxed text-navy-ink/90"
+                    aria-hidden={!isOpen}
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
                   >
-                    {item.answer}
+                    <div className="overflow-hidden">
+                      <div
+                        className={`border-t border-parchment-hairline/70 px-5 pb-5 pt-3.5 text-sm leading-relaxed text-navy-ink/90 ${
+                          isOpen ? 'visible' : 'invisible'
+                        }`}
+                      >
+                        {item.answer}
+                      </div>
+                    </div>
                   </div>
                 </article>
               );
