@@ -300,7 +300,7 @@ export function EventDetailPage() {
               <dt className="text-xs font-semibold uppercase tracking-wider text-gold-text">
                 Entry Fee
               </dt>
-              <dd className="mt-1 font-display text-xl font-extrabold text-navy tabular-nums">
+              <dd className="mt-1 font-sans text-xl font-bold text-navy tabular-nums">
                 {event.feeLabel ?? (event.fee !== null ? `₹${event.fee}` : 'TBA')}
                 {event.fee !== 0 && (
                   <span className="block font-sans text-xs font-medium text-navy/80">
