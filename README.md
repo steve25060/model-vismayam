@@ -44,5 +44,6 @@ Deploy via **Cloudflare Pages** (Git integration or Direct Upload) or **Cloudfla
 - **Production URL:** `https://model-vismayam.pages.dev` (project name `model-vismayam`)
 - **SPA deep-link routing:** `public/_redirects` (`/* /index.html 200`) and `wrangler.jsonc` (`"pages_build_output_dir": "./dist"`)
 - **Edge caching & security headers:** `public/_headers`
+- **Auto-deploy (GitHub Actions):** [.github/workflows/deploy-cloudflare.yml](.github/workflows/deploy-cloudflare.yml) deploys `dist` to `model-vismayam` on every push to `main` (requires `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` GitHub repository secrets)
 - **Canonical / OG / Sitemap URL (optional):** Set `VITE_SITE_ORIGIN` in Cloudflare build environment variables if attaching a custom domain; defaults to `CF_PAGES_URL` or `https://model-vismayam.pages.dev/`
 - **Custom domain:** Point `CNAME` `vismayam.model-college.edu.in` → `<project>.pages.dev` (or add the custom domain in Cloudflare Workers & Pages)
