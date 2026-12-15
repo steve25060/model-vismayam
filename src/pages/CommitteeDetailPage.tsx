@@ -213,7 +213,7 @@ export function CommitteeDetailPage() {
               <span className="block font-mono text-[11px] font-bold uppercase tracking-wider text-gold-text">
                 Previous Realm
               </span>
-              <span className="block truncate font-display text-sm font-bold text-navy">
+              <span className="block font-display text-sm font-bold leading-snug text-navy">
                 {renderMultilingualText(prevCommittee.name)}
               </span>
             </div>
@@ -227,7 +227,7 @@ export function CommitteeDetailPage() {
               <span className="block font-mono text-[11px] font-bold uppercase tracking-wider text-gold-text">
                 Next Realm
               </span>
-              <span className="block truncate font-display text-sm font-bold text-navy">
+              <span className="block font-display text-sm font-bold leading-snug text-navy">
                 {renderMultilingualText(nextCommittee.name)}
               </span>
             </div>
