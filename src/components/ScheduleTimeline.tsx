@@ -149,9 +149,11 @@ const SCHEDULE_BANNER_FOCAL_Y: Record<string, string> = {
   'evt-14': '50% 31%',
   'evt-15': '50% 72%',
   'evt-16': '50% 46%',
+  'evt-17': '50% 15%',
   'evt-18': '50% 46%',
   'evt-20': '50% 52%',
   'evt-21': '50% 48%',
+  'evt-22': '50% 26%',
 };
 
 interface ScheduleTimelineProps {

@@ -71,15 +71,16 @@
     "name": "Commerce Association",
     "shortName": "Commerce",
     "department": "Faculty of Commerce",
-    "tagline": "Advertising, Brand Recall & Jingles",
-    "description": "Celebrating brand knowledge, ad-jingle recall, and competitive advertising creativity across campus.",
+    "tagline": "Finance, Advertising & Brand Strategy",
+    "description": "Celebrating finance literacy, brand recall, ad-jingle mastery, and competitive advertising creativity across campus.",
     "status": "live",
     "featuredRealm": true,
     "realmOrder": 5,
     "accentHex": "#B68135",
     "leadName": "Astik Jha",
     "leadPhone": "9321612324",
-    "instagramHandle": "@modelcollege.official"
+    "instagramHandle": "@modelcollege.official",
+    "bannerUrl": "posters/committee-commerce.webp"
   },
   {
     "id": "accounting",

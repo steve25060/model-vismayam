@@ -470,7 +470,7 @@
     "id": "evt-17",
     "slug": "advengers",
     "title": "ADVENGERS",
-    "subtitle": "3-Round Brand Strategy & Advertising Showdown",
+    "subtitle": "Where Advertising Meets Entertainment · 3 Rounds",
     "committeeId": "commerce",
     "format": "Team",
     "teamSize": "Team",
@@ -478,9 +478,9 @@
     "feeLabel": "₹50",
     "roundsCount": 3,
     "rounds": [
-      "Round 1",
-      "Round 2",
-      "Round 3"
+      "Round 1: Bol Brand Bol",
+      "Round 2: Jingle Junction",
+      "Round 3: Reelfluence"
     ],
     "preSub": false,
     "description": "ADVENGERS is a competitive advertising event where teams test their brand knowledge, jingle recall, and creative pitchcraft across three rounds.",
@@ -488,11 +488,13 @@
       "Team competition hosted by the Commerce Association spanning 3 rounds.",
       "Round-specific challenges covering brand recall, ad jingles, and creative pitches will be briefed before each round."
     ],
-    "coordinatorName": "Astik Jha",
-    "coordinatorPhone": "9321612324",
+    "coordinatorName": "Atharva Kulkarni",
+    "coordinatorPhone": "9967201329",
     "day": "Day 2",
     "startTime": "09:00",
-    "endTime": "12:00"
+    "endTime": "12:00",
+    "registrationUrl": "https://forms.gle/K6qRxn8E9ipFPuNU7",
+    "posterUrl": "posters/event-advengers.webp"
   },
   {
     "id": "evt-18",
@@ -614,5 +616,31 @@
     "posterUrl": "posters/event-canvas-clash.webp",
     "startTime": "10:00",
     "endTime": "13:00"
+  },
+  {
+    "id": "evt-22",
+    "slug": "dicey-finance",
+    "title": "DICEY FINANCE — धन से fun",
+    "subtitle": "3-Round Snakes & Ladders Finance Showdown",
+    "committeeId": "commerce",
+    "format": "Team",
+    "teamSize": "Team",
+    "fee": null,
+    "roundsCount": 3,
+    "rounds": [
+      "Round 1: Finance Express (FastTrack to Finland)",
+      "Round 2: Finstant (money follows my brother)",
+      "Round 3: Money Heist (बता पैसे का पता)"
+    ],
+    "preSub": false,
+    "description": "A Snakes & Ladders inspired finance challenge by the Commerce Association spanning Finance Express, Finstant, and Money Heist.",
+    "rules": [
+      "3-round finance competition hosted by the Commerce Association.",
+      "Rounds cover Finance Express (FastTrack to Finland), Finstant, and Money Heist (बता पैसे का पता); detailed round rules will be briefed before each stage."
+    ],
+    "coordinatorName": "Umesh Nandrale",
+    "coordinatorPhone": "8591071807",
+    "registrationUrl": "https://forms.gle/WEKYAJsMkWy4dFNC6",
+    "posterUrl": "posters/event-dicey-finance.webp"
   }
 ]
