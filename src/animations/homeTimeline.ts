@@ -79,8 +79,9 @@ export function initHomeTimeline(root: HTMLElement): () => void {
           .to(
             '[data-valay-ring]',
             {
-              rotate: 180,
-              scale: 1.7,
+              rotate: 150,
+              scale: 1.55,
+              force3D: true,
               transformOrigin: '50% 50%',
               ease: 'none',
               duration: 1,
@@ -92,6 +93,7 @@ export function initHomeTimeline(root: HTMLElement): () => void {
             {
               scale: 1.14,
               opacity: 0.15,
+              force3D: true,
               ease: 'power1.in',
               duration: 1,
             },
@@ -226,8 +228,8 @@ export function initHomeTimeline(root: HTMLElement): () => void {
           scrollTrigger: {
             trigger: portalTrack,
             start: 'top 59px',
-            end: isTallMobile ? 'bottom 88%' : 'bottom top',
-            scrub: 0.25,
+            end: isTallMobile ? 'bottom 82%' : 'bottom top',
+            scrub: true,
             invalidateOnRefresh: true,
           },
         });
@@ -236,18 +238,20 @@ export function initHomeTimeline(root: HTMLElement): () => void {
           .to(
             '[data-hero-title]',
             {
-              y: -44,
+              y: -36,
               opacity: 0,
-              ease: 'power2.out',
-              duration: 0.36,
+              force3D: true,
+              ease: 'power1.out',
+              duration: 0.42,
             },
             0,
           )
           .to(
             '[data-valay-ring]',
             {
-              rotate: 180,
-              scale: isTallMobile ? 1.95 : 1.18,
+              rotate: 120,
+              scale: isTallMobile ? 1.55 : 1.15,
+              force3D: true,
               transformOrigin: '50% 50%',
               ease: 'none',
               duration: 1,
@@ -257,10 +261,11 @@ export function initHomeTimeline(root: HTMLElement): () => void {
           .to(
             '[data-valay-core]',
             {
-              scale: isTallMobile ? 1.28 : 1.05,
-              opacity: isTallMobile ? 0 : 0.75,
+              scale: isTallMobile ? 1.18 : 1.04,
+              opacity: isTallMobile ? 0.08 : 0.75,
+              force3D: true,
               transformOrigin: '50% 50%',
-              ease: 'power2.in',
+              ease: 'power1.in',
               duration: 0.9,
             },
             0,
@@ -268,8 +273,9 @@ export function initHomeTimeline(root: HTMLElement): () => void {
           .to(
             '[data-hero-vines]',
             {
-              scale: 1.1,
-              opacity: isTallMobile ? 0.35 : 0.65,
+              scale: 1.06,
+              opacity: isTallMobile ? 0.4 : 0.65,
+              force3D: true,
               ease: 'none',
               duration: 1,
             },

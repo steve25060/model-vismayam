@@ -118,7 +118,7 @@ export function HomePage() {
       {/* HERO — THE AWAKENING PORTAL (Sticky Scroll Dive on Mobile & Pinned 3D Portal on Desktop) */}
       <div
         data-portal-track
-        className="relative z-20 [@media(max-width:1023px)_and_(min-height:501px)]:h-[124svh] motion-reduce:h-auto"
+        className="relative z-20 [@media(max-width:1023px)_and_(min-height:501px)]:h-[138svh] motion-reduce:h-auto"
       >
         <section
           data-chapter="portal"
@@ -129,9 +129,8 @@ export function HomePage() {
         {/* Hand-Drawn Botanical & Celestial Stationery Frame */}
         <BotanicalBorder variant="hero" />
 
-        {/* Gentle Hero Golden Dust Motes & Continuous Falling Botanical Leaves */}
+        {/* Gentle Hero Golden Dust Motes */}
         <GoldenDustCanvas />
-        <FallingLeavesCanvas />
 
         {/* Top Official College Accreditation Copy (Canva staggered Rise + Pop sequence) */}
         <div data-hero-title className="relative z-20 mx-auto w-full max-w-4xl px-2 text-center sm:px-4">
@@ -229,33 +228,36 @@ export function HomePage() {
         >
           <div
             data-portal-3d
-            style={{ transformStyle: 'preserve-3d' }}
-            className="relative flex h-full w-full items-center justify-center will-change-transform"
+            className="relative flex h-full w-full items-center justify-center will-change-transform lg:[transform-style:preserve-3d]"
           >
             {/* Soft Radiant Vellum-Gold Aura */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-[14%] rounded-full motion-safe:animate-[pulse_4.5s_ease-in-out_infinite]"
+              className="pointer-events-none absolute -inset-[14%] rounded-full"
               style={{
                 background:
                   'radial-gradient(circle, rgba(248, 236, 211, 0.58) 0%, rgba(239, 224, 192, 0.26) 44%, transparent 72%)',
               }}
             />
 
-            <div data-valay-ring className="pointer-events-none absolute inset-0 h-full w-full">
+            <div
+              data-valay-ring
+              className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
+            >
               <img
                 src={`${ART_BASE}/valay-outer-ring.webp`}
                 alt="Ornate golden Valay ring motif"
                 width={1200}
                 height={1200}
-                className="h-full w-full rounded-full object-contain [filter:sepia(0.18)_saturate(1.26)_contrast(1.06)] drop-shadow-[0_14px_26px_rgba(30,36,72,0.3)] motion-safe:animate-[spin_56s_linear_infinite]"
+                decoding="async"
+                className="h-full w-full rounded-full object-contain shadow-[0_12px_24px_rgba(30,36,72,0.24)] will-change-transform motion-safe:animate-[spin_56s_linear_infinite]"
               />
             </div>
 
             {/* Orbital Navy & Brass Groove uniting the Outer Ring & Inner Seal */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute h-[64.5%] w-[64.5%] rounded-full border border-dashed border-navy/55 bg-[#EFE0C0]/55 ring-1 ring-gold/45 motion-safe:animate-[spin_42s_linear_infinite_reverse]"
+              className="pointer-events-none absolute h-[64.5%] w-[64.5%] rounded-full border border-dashed border-navy/55 bg-[#EFE0C0]/55 ring-1 ring-gold/45 will-change-transform motion-safe:animate-[spin_42s_linear_infinite_reverse]"
             />
 
             <img
@@ -264,7 +266,8 @@ export function HomePage() {
               alt="Vismayam वलय — The World Beyond Imagination"
               width={800}
               height={800}
-              className="pointer-events-none relative h-[59%] w-[59%] rounded-full object-contain ring-2 ring-navy/75 [filter:sepia(0.12)_saturate(1.16)_contrast(1.04)] shadow-[0_0_26px_rgba(182,129,53,0.42),0_12px_28px_rgba(30,36,72,0.28)]"
+              decoding="async"
+              className="pointer-events-none relative h-[59%] w-[59%] rounded-full object-contain ring-2 ring-navy/75 shadow-[0_0_22px_rgba(182,129,53,0.36),0_10px_22px_rgba(30,36,72,0.24)] will-change-transform"
             />
           </div>
         </motion.div>

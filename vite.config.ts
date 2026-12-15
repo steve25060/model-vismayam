@@ -134,7 +134,7 @@ export default defineConfig({
     react(),
     spaAndSeoFilesPlugin(base),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt',
       includeAssets: ['favicon.svg', 'og-cover.jpg', 'art/*.webp'],
       manifest: {
         name: 'Model Vismayam 2027 — Vismayam वलय',
@@ -161,6 +161,8 @@ export default defineConfig({
         navigateFallback: `${base}index.html`,
         navigateFallbackDenylist: [/sitemap\.xml$/, /robots\.txt$/, /\.admin$/],
         cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
       },
     }),
   ],

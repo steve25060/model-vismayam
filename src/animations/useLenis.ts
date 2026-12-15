@@ -1,15 +1,7 @@
-import { useEffect } from 'react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
 /**
- * Keeps native OS / trackpad scroll responsiveness at 1:1 zero latency
- * while syncing GSAP ScrollTrigger on window scroll events.
+ * Native OS / touch scroll runs at 1:1 zero latency and GSAP ScrollTrigger
+ * already manages its own scroll/RAF synchronization internally.
  */
-export function useLenis(active = true) {
-  useEffect(() => {
-    if (!active) return;
-    const onScroll = () => ScrollTrigger.update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [active]);
+export function useLenis(_active = true) {
+  // Intentionally a no-op to avoid redundant synchronous ScrollTrigger.update() calls on every scroll tick
 }
