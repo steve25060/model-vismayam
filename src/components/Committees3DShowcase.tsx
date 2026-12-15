@@ -585,20 +585,20 @@ export function Committees3DShowcase({
                       </Link>
                     )}
 
-                    <div className="relative z-10 p-5 sm:p-6">
+                    <div className="relative z-10 p-3.5 sm:p-5">
                       {/* Title & Tagline */}
                       <div style={{ transitionDelay: '45ms' }} className="realm-stagger">
                         {c.bannerUrl ? (
                           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                             <Link
                               to={`/committees/${c.slug}`}
-                              className="group inline-flex min-h-[44px] items-center py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                              className="group inline-flex items-center py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                             >
-                              <CardHeadingTag className="font-display text-xl font-extrabold text-navy transition-colors group-hover:text-gold-text sm:text-2xl">
+                              <CardHeadingTag className="font-display text-lg font-extrabold leading-tight text-navy transition-colors group-hover:text-gold-text sm:text-2xl">
                                 {renderMultilingualText(c.name)}
                               </CardHeadingTag>
                             </Link>
-                            <p className="font-script text-base italic font-semibold text-terracotta sm:text-lg">
+                            <p className="font-script text-sm italic font-semibold leading-snug text-terracotta sm:text-base">
                               {renderMultilingualText(c.tagline)}
                             </p>
                           </div>
@@ -620,15 +620,15 @@ export function Committees3DShowcase({
                       </div>
 
                       {/* Connected Competitions Spine inside this Committee Node (Staggered Cascade) */}
-                      <div className="mt-4 rounded-2xl border border-gold/35 bg-parchment-elevated/92 p-3.5">
-                        <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-gold-text">
+                      <div className="mt-2.5 rounded-2xl border border-gold/35 bg-parchment-elevated/92 p-2.5 sm:p-3">
+                        <p className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-gold-text">
                           {committeeEvents.length > 0
                             ? `Connected Competitions (${committeeEvents.length})`
                             : 'Upcoming 2027 Lineup'}
                         </p>
 
                         {committeeEvents.length > 0 ? (
-                          <ul className="mt-2 space-y-1.5 border-l-2 border-gold/45 pl-3">
+                          <ul className="mt-1.5 space-y-0.5 border-l-2 border-gold/45 pl-3">
                             {committeeEvents.map((evt, eIdx) => (
                               <li
                                 key={evt.id}
@@ -645,7 +645,7 @@ export function Committees3DShowcase({
                                 />
                                 <Link
                                   to={`/events/${evt.slug}`}
-                                  className="group/evt flex min-h-[44px] items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-sm font-semibold text-navy transition-colors hover:bg-parchment-subtle"
+                                  className="group/evt flex min-h-[36px] items-center justify-between gap-2 rounded-xl px-2 py-1 text-sm font-semibold text-navy transition-colors hover:bg-parchment-subtle"
                                 >
                                   <span className="min-w-0 truncate group-hover/evt:text-gold-text">
                                     {renderMultilingualText(evt.title)}
@@ -672,11 +672,11 @@ export function Committees3DShowcase({
                       {/* Card Footer */}
                       <div
                         style={{ transitionDelay: '100ms' }}
-                        className="realm-stagger mt-4 flex flex-wrap items-center justify-end gap-3 border-t border-gold/25 pt-3 text-xs"
+                        className="realm-stagger mt-2.5 flex flex-wrap items-center justify-end gap-3 border-t border-gold/25 pt-2.5 text-xs"
                       >
                         <Link
                           to={`/committees/${c.slug}`}
-                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-navy px-4 py-2 font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover"
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-navy px-3.5 py-1.5 font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover"
                         >
                           Explore Realm
                           <ArrowRight className="h-3.5 w-3.5 text-gold-soft" aria-hidden="true" />
