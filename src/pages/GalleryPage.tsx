@@ -752,7 +752,7 @@ export function GalleryPage() {
             aria-modal="true"
             aria-label={activePhoto.title}
             onClick={closeLightbox}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-navy-ink/95 p-4 backdrop-blur-sm"
           >
             <div
               ref={dialogRef}
@@ -780,7 +780,7 @@ export function GalleryPage() {
                 </button>
               </div>
 
-              <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-2xl bg-slate-950/70 p-2">
+              <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-2xl bg-navy-ink/75 p-2">
                 <img
                   src={activePhoto.src}
                   alt={`${activePhoto.title} — ${activePhoto.caption}`}
@@ -792,8 +792,8 @@ export function GalleryPage() {
 
               <div className="mt-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                 <div className="min-w-0">
-                  <p className="text-sm leading-relaxed text-slate-200">{activePhoto.caption}</p>
-                  <p className="mt-1 hidden font-mono text-[11px] text-slate-400 sm:block">
+                  <p className="text-sm leading-relaxed text-parchment-elevated/90">{activePhoto.caption}</p>
+                  <p className="mt-1 hidden font-mono text-[11px] text-gold-soft/80 sm:block">
                     Use ← / → arrows to navigate · Esc to close
                   </p>
                 </div>
