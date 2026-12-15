@@ -41,7 +41,8 @@ Deploy via **Cloudflare Pages** (Git integration or Direct Upload) or **Cloudfla
 
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
+- **Production URL:** `https://model-vismayam.pages.dev` (project name `model-vismayam`)
 - **SPA deep-link routing:** `public/_redirects` (`/* /index.html 200`) for Cloudflare Pages & `wrangler.jsonc` (`"not_found_handling": "single-page-application"`) for Cloudflare Workers Static Assets
 - **Edge caching & security headers:** `public/_headers`
-- **Canonical / OG / Sitemap URL (optional):** Set `VITE_SITE_ORIGIN` (e.g., `https://vismayam.model-college.edu.in`) in Cloudflare build environment variables; otherwise falls back to `CF_PAGES_URL` or `https://vismayam.model-college.edu.in/`
+- **Canonical / OG / Sitemap URL (optional):** Set `VITE_SITE_ORIGIN` in Cloudflare build environment variables if attaching a custom domain; defaults to `CF_PAGES_URL` or `https://model-vismayam.pages.dev/`
 - **Custom domain:** Point `CNAME` `vismayam.model-college.edu.in` → `<project>.pages.dev` (or add the custom domain in Cloudflare Workers & Pages)

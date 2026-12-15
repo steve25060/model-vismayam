@@ -17,7 +17,7 @@ function escapeXml(value: string): string {
 
 function resolveSiteOrigin(): string {
   const envOrigin = process.env.VITE_SITE_ORIGIN?.trim() || process.env.CF_PAGES_URL?.trim();
-  const rawOrigin = envOrigin || 'https://vismayam.model-college.edu.in/';
+  const rawOrigin = envOrigin || 'https://model-vismayam.pages.dev/';
   return rawOrigin.endsWith('/') ? rawOrigin : `${rawOrigin}/`;
 }
 
