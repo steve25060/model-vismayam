@@ -141,6 +141,7 @@ const INAUGURATION_STOP: TimelineStopItem = {
 };
 
 const SCHEDULE_BANNER_FOCAL_Y: Record<string, string> = {
+  'evt-09': '50% 35%',
   'evt-01': '50% 22%',
   'evt-02': '50% 36%',
   'evt-07': '50% 0%',
