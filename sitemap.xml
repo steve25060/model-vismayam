@@ -127,6 +127,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://steve25060.github.io/model-vismayam/committees/connexion</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://steve25060.github.io/model-vismayam/events/multiverse-mania</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -254,6 +260,18 @@
   </url>
   <url>
     <loc>https://steve25060.github.io/model-vismayam/events/dicey-finance</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://steve25060.github.io/model-vismayam/events/filmy-fusion</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://steve25060.github.io/model-vismayam/events/twist-and-tale</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
