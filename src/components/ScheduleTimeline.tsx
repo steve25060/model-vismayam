@@ -809,14 +809,14 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
           {day1Stops.length > 0 && (
             <div ref={day1MarkerRef} className="scroll-mt-24">
               <div className="relative z-10 mb-6 flex justify-start pl-10 min-[900px]:justify-center min-[900px]:pl-0">
-                <div className="inline-flex items-center gap-2.5 rounded-full border-2 border-navy/75 bg-parchment-card px-5 py-2 shadow-parchment">
-                  <span className="h-2.5 w-2.5 rounded-full bg-navy" aria-hidden="true" />
+                <div className="inline-flex items-center gap-2.5 rounded-full border-2 border-terracotta bg-terracotta-soft px-5 py-2 shadow-parchment">
+                  <span className="h-2.5 w-2.5 rounded-full bg-terracotta" aria-hidden="true" />
                   {compactHeading ? (
-                    <h3 className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-navy sm:text-sm">
+                    <h3 className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-terracotta sm:text-sm">
                       {OFFICIAL_BRANDING.dates.day1Label}
                     </h3>
                   ) : (
-                    <h2 className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-navy sm:text-sm">
+                    <h2 className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-terracotta sm:text-sm">
                       {OFFICIAL_BRANDING.dates.day1Label}
                     </h2>
                   )}
