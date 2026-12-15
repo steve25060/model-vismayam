@@ -199,5 +199,19 @@
     "leadPhone": "9975599173",
     "instagramHandle": "@modelcollege.official",
     "bannerUrl": "posters/committee-mind-labs.webp"
+  },
+  {
+    "id": "connexion",
+    "slug": "connexion",
+    "name": "CONNEXION",
+    "shortName": "CONNEXION",
+    "department": "Department of Business Communication",
+    "tagline": "Storytelling, Media & Creative Communication",
+    "description": "Showcasing expressive communication, cinematic flair, and imaginative storytelling hosted by the Department of Business Communication.",
+    "status": "live",
+    "accentHex": "#9E4726",
+    "leadName": "TBA",
+    "leadPhone": "",
+    "instagramHandle": "@modelcollege.official"
   }
 ]

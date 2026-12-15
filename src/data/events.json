@@ -661,5 +661,47 @@
     "startTime": "11:30",
     "endTime": "14:30",
     "feeLabel": "₹50 per team"
+  },
+  {
+    "id": "evt-23",
+    "slug": "filmy-fusion",
+    "title": "Filmy Fusion",
+    "subtitle": "Business Communication & Cinema Challenge",
+    "committeeId": "connexion",
+    "day": "Day 1",
+    "startTime": "09:00",
+    "endTime": "12:00",
+    "format": "Team",
+    "teamSize": "TBA",
+    "fee": null,
+    "preSub": false,
+    "description": "A cinema-inspired communication and creativity showcase hosted by CONNEXION (Department of Business Communication).",
+    "rules": [
+      "Hosted on Day 1 by CONNEXION (Department of Business Communication).",
+      "Detailed round format, team size, entry fee, and rules will be updated shortly."
+    ],
+    "coordinatorName": "TBA",
+    "coordinatorPhone": ""
+  },
+  {
+    "id": "evt-24",
+    "slug": "twist-and-tale",
+    "title": "Twist and Tale",
+    "subtitle": "Creative Storytelling & Communication Challenge",
+    "committeeId": "connexion",
+    "day": "Day 2",
+    "startTime": "10:00",
+    "endTime": "13:00",
+    "format": "Solo",
+    "teamSize": "TBA",
+    "fee": null,
+    "preSub": false,
+    "description": "An imaginative storytelling and communication challenge with unexpected twists hosted by CONNEXION (Department of Business Communication).",
+    "rules": [
+      "Hosted on Day 2 by CONNEXION (Department of Business Communication).",
+      "Detailed round format, team size, entry fee, and rules will be updated shortly."
+    ],
+    "coordinatorName": "TBA",
+    "coordinatorPhone": ""
   }
 ]
