@@ -15,17 +15,13 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
-function resolveSiteOrigin(baseUrl: string): string {
-  const envOrigin = process.env.VITE_SITE_ORIGIN?.trim();
-  const rawOrigin =
-    envOrigin ||
-    (baseUrl === '/model-vismayam/'
-      ? 'https://steve25060.github.io/model-vismayam/'
-      : 'https://vismayam.model-college.edu.in/');
+function resolveSiteOrigin(): string {
+  const envOrigin = process.env.VITE_SITE_ORIGIN?.trim() || process.env.CF_PAGES_URL?.trim();
+  const rawOrigin = envOrigin || 'https://vismayam.model-college.edu.in/';
   return rawOrigin.endsWith('/') ? rawOrigin : `${rawOrigin}/`;
 }
 
-function spaAndSeoFilesPlugin(baseUrl: string): Plugin {
+function spaAndSeoFilesPlugin(): Plugin {
   let outDir = 'dist';
   let projectRoot = process.cwd();
   return {
@@ -35,26 +31,14 @@ function spaAndSeoFilesPlugin(baseUrl: string): Plugin {
       projectRoot = resolved.root;
     },
     transformIndexHtml(html) {
-      const siteOrigin = resolveSiteOrigin(baseUrl);
+      const siteOrigin = resolveSiteOrigin();
       return html.replace(
         /(<meta\s+property="og:image"\s+content=")[^"]+("\s*\/>)/,
         `$1${siteOrigin}og-cover.jpg$2`,
       );
     },
     closeBundle() {
-      const indexHtml = path.join(outDir, 'index.html');
-      const isGhPages = baseUrl === '/model-vismayam/';
-      if (fs.existsSync(indexHtml)) {
-        if (isGhPages) {
-          fs.copyFileSync(indexHtml, path.join(outDir, '404.html'));
-          fs.writeFileSync(path.join(outDir, '.nojekyll'), '');
-        } else {
-          // Cloudflare Pages uses _redirects (200) for SPA deep links and must not have 404.html
-          fs.writeFileSync(path.join(outDir, '_redirects'), '/* /index.html 200\n', 'utf8');
-        }
-      }
-
-      const siteOrigin = resolveSiteOrigin(baseUrl);
+      const siteOrigin = resolveSiteOrigin();
 
       const committeesPath = path.join(projectRoot, 'src/data/committees.json');
       const eventsPath = path.join(projectRoot, 'src/data/events.json');
@@ -132,7 +116,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
-    spaAndSeoFilesPlugin(base),
+    spaAndSeoFilesPlugin(),
     VitePWA({
       registerType: 'prompt',
       includeAssets: ['favicon.svg', 'og-cover.jpg', 'art/*.webp'],
@@ -159,7 +143,15 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,svg,webp,jpg,json}'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
-        navigateFallbackDenylist: [/sitemap\.xml$/, /robots\.txt$/, /\.admin$/],
+        navigateFallbackDenylist: [
+          /^\/sitemap\.xml$/,
+          /^\/robots\.txt$/,
+          /^\/humans\.txt$/,
+          /^\/_redirects$/,
+          /^\/_headers$/,
+          /^\/cdn-cgi\//,
+          /\.admin$/,
+        ],
         cleanupOutdatedCaches: true,
         skipWaiting: true,
         clientsClaim: true,

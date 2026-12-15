@@ -35,9 +35,13 @@ npx tsc -b
 npm run build
 ```
 
-## Cloudflare Pages Deployment
+## Cloudflare Deployment
 
-- Build command: `npm run build`
-- Output directory: `dist`
-- SPA routing fallback: `public/_redirects` (`/* /index.html 200`)
-- Subdomain: Point `CNAME` `vismayam.model-college.edu.in` → `<project>.pages.dev`
+Deploy via **Cloudflare Pages** (Git integration or Direct Upload) or **Cloudflare Workers Static Assets** (`npx wrangler deploy`):
+
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
+- **SPA deep-link routing:** `public/_redirects` (`/* /index.html 200`) for Cloudflare Pages & `wrangler.jsonc` (`"not_found_handling": "single-page-application"`) for Cloudflare Workers Static Assets
+- **Edge caching & security headers:** `public/_headers`
+- **Canonical / OG / Sitemap URL (optional):** Set `VITE_SITE_ORIGIN` (e.g., `https://vismayam.model-college.edu.in`) in Cloudflare build environment variables; otherwise falls back to `CF_PAGES_URL` or `https://vismayam.model-college.edu.in/`
+- **Custom domain:** Point `CNAME` `vismayam.model-college.edu.in` → `<project>.pages.dev` (or add the custom domain in Cloudflare Workers & Pages)
