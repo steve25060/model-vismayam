@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, AtSign, Check, Clock, Copy, Phone } from 'lucide-react';
+import { ArrowLeft, ArrowRight, AtSign, Check, Clock, Copy } from 'lucide-react';
 import { EventCard } from '../components/EventCard';
 import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
 import { getCommitteeBackdrop, getCommitteeVisual } from '../data/committeeVisuals';
 import { committees, getCommitteeBySlug, getEventsByCommittee } from '../data/festData';
 import { useSavedSchedule } from '../hooks/useSavedSchedule';
 import { renderMultilingualText } from '../lib/textFormat';
-import { toTelHref } from '../utils/clashChecker';
 
 export function CommitteeDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -49,7 +48,6 @@ export function CommitteeDetailPage() {
     committeeIndex < committees.length - 1 ? committees[committeeIndex + 1] : committees[0];
 
   const committeeEvents = getEventsByCommittee(committee.id);
-  const leadTelHref = committee.leadPhone ? toTelHref(committee.leadPhone) : '';
   const RealmIcon = getCommitteeVisual(committee.id).icon;
 
   const handleCopyMicroSite = async () => {
@@ -122,15 +120,6 @@ export function CommitteeDetailPage() {
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-gold/30 pt-5 text-sm">
-                {leadTelHref && (
-                  <a
-                    href={leadTelHref}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-4 py-2 font-semibold text-parchment-elevated hover:bg-navy-hover"
-                  >
-                    <Phone className="h-4 w-4" aria-hidden="true" />
-                    Lead: {committee.leadName} ({committee.leadPhone})
-                  </a>
-                )}
                 <button
                   type="button"
                   onClick={handleCopyMicroSite}
