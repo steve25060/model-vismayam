@@ -501,7 +501,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                             ? `Time TBA · ${evt.roundsCount} Round${evt.roundsCount > 1 ? 's' : ''}`
                             : 'Time TBA'}
                       </span>
-                      <span className="mt-0.5 block font-display text-[13px] font-bold leading-snug text-navy sm:text-sm">
+                      <span className="mt-0.5 block font-sans text-[13px] font-bold leading-snug text-navy sm:text-sm">
                         {renderMultilingualText(stop.title)}
                       </span>
                       <span className="mt-0.5 block text-xs font-semibold text-gold-text min-[900px]:hidden">
