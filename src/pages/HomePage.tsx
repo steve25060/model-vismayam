@@ -198,7 +198,7 @@ export function HomePage() {
                   <circle cx="3" cy="7" r="1.4" fill="currentColor" />
                 </svg>
                 <span className="font-display text-[clamp(0.58rem,2.45vw,0.9rem)] font-bold uppercase tracking-[0.14em] text-navy sm:tracking-[0.22em]">
-                  An Inter Collegiate Fest
+                  An Inter-Collegiate Fest
                 </span>
                 <svg
                   aria-hidden="true"
@@ -425,9 +425,9 @@ export function HomePage() {
                   Plan Your Two Days Without a Single Clash
                 </h2>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-navy/85">
-                  Explore the live alternating timeline below, tap any stop to inspect rules &amp; venue, verify Day 1 &amp; Day 2 overlaps, and download an offline{' '}
+                  Explore the alternating timeline below, tap any stop to inspect event details &amp; rules, verify Day 1 &amp; Day 2 overlaps, and download an offline{' '}
                   <code className="rounded border border-gold/30 bg-parchment px-1.5 py-0.5 font-mono text-xs font-semibold text-navy">.ics</code>{' '}
-                  calendar file for auditorium &amp; lab check-ins.
+                  calendar file for fest-day check-ins.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link

@@ -83,7 +83,7 @@ const FAQ_ITEMS: FaqItem[] = [
     category: 'Schedule & Planner',
     question: 'Why does the .ics export button activate only after timings are confirmed?',
     answer:
-      'Calendar (.ics) invites require confirmed festival dates, start times, and end times. As soon as a committee locks its Day 1 or Day 2 slot, saved events automatically become exportable for Google Calendar, Apple Calendar, and Outlook.',
+      'Calendar (.ics) invites require confirmed festival dates and timings. As soon as a committee locks its Day 1 or Day 2 slot, saved events automatically become exportable for Google Calendar, Apple Calendar, and Outlook.',
   },
   {
     id: 'faq-materials-props',
@@ -102,16 +102,16 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-campus-reach',
     category: 'Campus & Conduct',
-    question: 'Where is the venue located and how do teams reach it from Dombivli Station?',
+    question: 'Where is the festival venue located?',
     answer:
-      `All on-campus events are held at ${OFFICIAL_BRANDING.address.line1}, ${OFFICIAL_BRANDING.address.line2}. Auto-rickshaws and KDMT buses run frequently from Dombivli (East) Railway Station (~10–15 minutes to MIDC Phase II Residential Area).`,
+      `All on-campus competitions are held at ${OFFICIAL_BRANDING.address.line1}, ${OFFICIAL_BRANDING.address.line2}.`,
   },
   {
     id: 'faq-updates',
     category: 'Campus & Conduct',
-    question: 'Where are room updates, reporting alerts, and rule clarifications shared?',
+    question: 'Where are reporting alerts and rule clarifications shared?',
     answer:
-      'Room updates, reporting alerts, and clarifications are shared by your organizing committee after registration. You can reach any competition coordinator or student committee lead directly via the phone numbers on the competition page and under Contact & Core Council.',
+      'Reporting alerts and clarifications are shared by your organizing committee. You can reach any competition coordinator or student committee lead directly via the phone numbers listed on the competition page and under Contact & Core Council.',
   },
 ];
 
@@ -308,8 +308,8 @@ export function FaqPage() {
           >
             <ShieldCheck className="h-5 w-5 shrink-0 text-terracotta" aria-hidden="true" />
             <div>
-              <p className="font-display text-sm font-bold text-navy">Official Rules &amp; Awards</p>
-              <p className="text-xs text-navy/75">Mandatory campus &amp; prize guidelines</p>
+              <p className="font-display text-sm font-bold text-navy">General Rules</p>
+              <p className="text-xs text-navy/75">Mandatory campus &amp; competition guidelines</p>
             </div>
           </Link>
           <Link

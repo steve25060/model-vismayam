@@ -4,12 +4,11 @@ import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
 
 const GENERAL_RULES = [
   'Registration is valid only after uploading a valid current Academic Year College ID Card or Fee Receipt.',
-  'Participants must register via the official registration link provided on each competition page and join the corresponding WhatsApp group for enrolment confirmation.',
-  'All further updates, room changes, and reporting alerts will be communicated through the official WhatsApp group.',
+  'Participants must register via the official Google Form link provided on each competition page (unless marked on-the-spot registration) and pay the entry fee in person on the event day at check-in.',
+  'All further schedule updates and reporting instructions will be communicated by the respective organizing committee.',
   'Participants registering for more than one event must verify event timings carefully to avoid schedule clashes.',
   'The organizers are NOT responsible for any timing adjustment requests on the event day.',
   'Any misbehavior or misconduct on campus shall lead to immediate disqualification.',
-  'Participants must strictly adhere to any pre-submission deadlines (such as audio tracks, stage cues, or digital entries) announced by the respective committee.',
   'For IT/CS events, participants must follow lab software protocols and ensure device/network readiness wherever required.',
   "All competitions are conducted within KSD's Model College (Empowered Autonomous) premises at Dombivli East.",
   "The Judges' decision will be final and binding across every competition.",

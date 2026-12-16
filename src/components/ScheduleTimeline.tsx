@@ -34,7 +34,7 @@ import { downloadScheduleIcs } from '../utils/icsExport';
 type TimelineCategory =
   | 'All'
   | 'Ceremony'
-  | 'Tech & Esports'
+  | 'Tech & Logic'
   | 'Cultural'
   | 'Commerce & Biz'
   | 'Lit & Legal'
@@ -43,7 +43,7 @@ type TimelineCategory =
 const CATEGORY_CHIPS: TimelineCategory[] = [
   'All',
   'Ceremony',
-  'Tech & Esports',
+  'Tech & Logic',
   'Cultural',
   'Commerce & Biz',
   'Lit & Legal',
@@ -56,7 +56,7 @@ function getEventCategory(committeeId: string): Exclude<TimelineCategory, 'All'>
       return 'Ceremony';
     case 'bnb':
     case 'maths':
-      return 'Tech & Esports';
+      return 'Tech & Logic';
     case 'cultural':
     case 'wdc':
       return 'Cultural';
@@ -543,7 +543,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                   <span className="inline-flex items-center gap-1 font-medium">
                     <Users className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
                     {evt.teamSize} · {evt.feeLabel ?? (evt.fee !== null ? `₹${evt.fee}` : 'Fee TBA')}
-                    {evt.fee !== 0 ? ' (Amount will be collected on event day)' : ''}
+                    {evt.fee !== null && evt.fee !== 0 ? ' (Amount will be collected on event day)' : ''}
                   </span>
                 </div>
               )}
@@ -785,7 +785,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
           )}
           <p className="mx-auto mt-1.5 max-w-md text-sm text-navy/75">
             {viewMode === 'saved'
-              ? 'View All Days, tap any stop to expand it, and click Save to build your clash-free itinerary.'
+              ? 'Switch back to Full Schedule, tap any stop to expand it, and click Save to build your clash-free itinerary.'
               : 'Reset the category filter to All to view both Day 1 and Day 2 schedules.'}
           </p>
           <button

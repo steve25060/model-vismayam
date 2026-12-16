@@ -25,7 +25,7 @@ export const OFFICIAL_BRANDING = {
     instagram: 'https://www.instagram.com/modelcollege.official',
     facebook: 'https://www.facebook.com/modelcollege.official',
     handle: '@modelcollege.official',
-    website: 'https://vismayam.model-college.edu.in',
+    website: 'https://model-vismayam.pages.dev',
     email: 'vismayam@model-college.edu.in',
   },
   collegePortal: {

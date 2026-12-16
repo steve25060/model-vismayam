@@ -8,6 +8,7 @@ import {
   Feather,
   Flame,
   Leaf,
+  Mic,
   Microscope,
   Music,
   Scale,
@@ -37,6 +38,7 @@ export const COMMITTEE_VISUALS: Record<string, CommitteeVisual> = {
   maths: { icon: Sigma, pigmentA: '#1E2448', pigmentB: '#C88D32', angle: 126 },
   'mind-labs': { icon: Brain, pigmentA: '#3B4A8B', pigmentB: '#2E6F73', angle: 133 },
   wdc: { icon: Flame, pigmentA: '#752B11', pigmentB: '#6B3458', angle: 150 },
+  connexion: { icon: Mic, pigmentA: '#9E4726', pigmentB: '#2B3875', angle: 137 },
 };
 
 const FALLBACK_VISUAL: CommitteeVisual = {

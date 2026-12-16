@@ -279,7 +279,7 @@ export function EventsPage() {
               No Matching Competitions Found
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-navy/80">
-              Try clearing one of your active filters or switching between Day 1 and Day 2.
+              Try clearing one of your active filters or resetting all filters to view every competition.
             </p>
             <button
               type="button"

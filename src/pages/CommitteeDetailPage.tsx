@@ -6,6 +6,7 @@ import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
 import { getCommitteeBackdrop, getCommitteeVisual } from '../data/committeeVisuals';
 import { committees, getCommitteeBySlug, getEventsByCommittee } from '../data/festData';
 import { useSavedSchedule } from '../hooks/useSavedSchedule';
+import { OFFICIAL_BRANDING } from '../lib/branding';
 import { renderMultilingualText } from '../lib/textFormat';
 
 export function CommitteeDetailPage() {
@@ -64,8 +65,12 @@ export function CommitteeDetailPage() {
       document.body.appendChild(temp);
       try {
         temp.select();
-        document.execCommand('copy');
-        setCopiedSlug(currentSlug);
+        const copiedOk = document.execCommand('copy');
+        if (copiedOk) {
+          setCopiedSlug(currentSlug);
+        }
+      } catch {
+        // Fallback when clipboard commands are blocked
       } finally {
         temp.remove();
       }
@@ -138,10 +143,15 @@ export function CommitteeDetailPage() {
                   )}
                 </button>
                 {committee.instagramHandle && (
-                  <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-parchment-hairline bg-parchment-elevated/80 px-3.5 py-2 text-xs font-medium text-navy/85">
+                  <a
+                    href={OFFICIAL_BRANDING.socials.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-parchment-hairline bg-parchment-elevated/80 px-3.5 py-2 text-xs font-medium text-navy/85 transition-colors hover:border-gold hover:text-navy"
+                  >
                     <AtSign className="h-4 w-4 text-gold-text" aria-hidden="true" />
                     {committee.instagramHandle}
-                  </span>
+                  </a>
                 )}
                 <span className="sr-only" aria-live="polite">
                   {copied ? 'Committee micro-site link copied to clipboard.' : ''}

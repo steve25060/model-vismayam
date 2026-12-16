@@ -132,7 +132,7 @@ export function EventDetailPage() {
           },
           {
             q: 'Can timings be adjusted if I register for another overlapping event?',
-            a: 'No. Organizers cannot adjust schedules on event day. Check your personal timetable on the /schedule Clash Checker before registering.',
+            a: 'No. Organizers cannot adjust schedules on event day. Check your personal timetable on the Schedule & Clash Checker page before registering.',
           },
           {
             q: 'How and when is the entry fee collected?',
@@ -294,7 +294,7 @@ export function EventDetailPage() {
               </dt>
               <dd className="mt-1 font-sans text-xl font-bold text-navy tabular-nums">
                 {event.feeLabel ?? (event.fee !== null ? `₹${event.fee}` : 'TBA')}
-                {event.fee !== 0 && (
+                {event.fee !== null && event.fee !== 0 && (
                   <span className="block font-sans text-xs font-medium text-navy/80">
                     Amount will be collected on event day
                   </span>
@@ -333,7 +333,7 @@ export function EventDetailPage() {
           <div className="mt-6 flex flex-wrap gap-3">
             {event.onSpotEntry ? (
               <span className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-sage px-5 py-3 text-sm font-semibold text-parchment-elevated">
-                On-the-Spot Venue Registration (No Form Needed)
+                On-the-Spot Registration Available
               </span>
             ) : event.registrationUrl ? (
               <a
@@ -471,7 +471,10 @@ export function EventDetailPage() {
                 Official Rules &amp; Guidelines
               </h2>
               <ol className="mt-4 space-y-2.5 text-sm leading-relaxed text-navy/90">
-                {event.rules.map((rule, idx) => (
+                {(event.rules.length > 0
+                  ? event.rules
+                  : ['Official competition guidelines will be briefed by the organizing committee at check-in.']
+                ).map((rule, idx) => (
                   <li
                     key={`${idx}-${rule.slice(0, 24)}`}
                     className="flex items-start gap-3 rounded-xl border border-parchment-hairline/70 bg-parchment p-3.5"
@@ -505,7 +508,7 @@ export function EventDetailPage() {
                   </>
                 ) : (
                   <>
-                    Reporting is <strong>30 minutes prior</strong> to the scheduled round. Exact timings and room allocations for this{' '}
+                    Reporting is <strong>30 minutes prior</strong> to the scheduled round. Exact timings for this{' '}
                     <strong>{totalRounds}-round</strong> event will be published shortly.
                   </>
                 )}
@@ -566,9 +569,13 @@ export function EventDetailPage() {
                   <p className="mt-1 font-display text-xl font-bold text-navy">
                     {renderMultilingualText(event.coordinatorName)}
                   </p>
-                  {coordinatorPhones.length > 0 && (
+                  {coordinatorPhones.length > 0 ? (
                     <p className="mt-0.5 text-sm text-navy/80 tabular-nums">
                       {coordinatorPhones.map((ph) => `+91 ${ph}`).join(' · ')}
+                    </p>
+                  ) : (
+                    <p className="mt-0.5 text-sm text-navy/75">
+                      Coordinator contact details will be updated shortly.
                     </p>
                   )}
                 </div>

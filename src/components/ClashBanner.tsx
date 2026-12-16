@@ -29,7 +29,7 @@ export function ClashBanner({ clashes, savedCount, scheduledCount = 0 }: ClashBa
                 <code className="rounded border border-sage/35 bg-parchment-elevated px-1.5 py-0.5 font-mono text-xs font-semibold text-navy">
                   .ics
                 </code>{' '}
-                calendar below for offline timings inside the auditorium.
+                calendar below for quick offline access to your fest-day timings.
               </>
             ) : (
               <>
