@@ -192,7 +192,7 @@ export function ContactPage() {
                   tabIndex={-1}
                   className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold bg-parchment-elevated px-4 py-2 text-xs font-semibold text-navy hover:bg-parchment-subtle"
                 >
-                  Open External Google Map
+                  Open External Google Maps
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
@@ -245,7 +245,7 @@ export function ContactPage() {
                       href={`https://wa.me/${member.telHref.replace(/^tel:\+?/, '')}?text=${encodeURIComponent(`Hi ${member.name}, I have a query about Model Vismayam 2027 (Model College, Dombivli).`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Message ${member.name}, ${member.post} on WhatsApp`}
+                      aria-label={`Message ${member.name}, ${member.post}, on WhatsApp`}
                       className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-sage px-3.5 py-2.5 text-xs font-semibold text-parchment-elevated transition-colors hover:bg-sage/90"
                     >
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -253,7 +253,7 @@ export function ContactPage() {
                     </a>
                     <a
                       href={member.telHref}
-                      aria-label={`Call ${member.name}, ${member.post} at ${member.phoneDisplay}`}
+                      aria-label={`Call ${member.name}, ${member.post}, at ${member.phoneDisplay}`}
                       className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-navy px-3.5 py-2.5 font-mono text-xs font-semibold text-parchment-elevated tabular-nums transition-transform hover:-translate-y-0.5 hover:bg-navy-hover"
                     >
                       <Phone className="h-4 w-4 text-gold-soft" aria-hidden="true" />

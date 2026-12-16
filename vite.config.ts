@@ -228,7 +228,7 @@ function spaAndSeoFilesPlugin(): Plugin {
           changefreq: 'weekly',
           title: `Legacy & Visual Archive · ${BASE_TITLE}`,
           description:
-            'Highlights, official posters, and visual legacy from Model Vismayam at KSD Model College (Empowered Autonomous), Dombivli East.',
+            "Highlights, official posters, and visual legacy from Model Vismayam at KSD's Model College (Empowered Autonomous), Dombivli East.",
         },
         {
           path: 'contact',

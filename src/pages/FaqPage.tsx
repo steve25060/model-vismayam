@@ -48,7 +48,7 @@ const FAQ_ITEMS: FaqItem[] = [
     category: 'Eligibility & Check-In',
     question: 'How early should participants report before their slot starts?',
     answer:
-      'Participants must report at least 30 minutes prior to their scheduled round start time for attendance, briefing, and team/sheet allotment. Late arrivals risk slot forfeiture as per judges’ and coordinators’ discretion.',
+      'Participants must report at least 30 minutes prior to their scheduled round start time for attendance, briefing, and team/sheet allotment. Late arrivals risk slot forfeiture at the judges’ and coordinators’ discretion.',
   },
   {
     id: 'faq-registration-open',
