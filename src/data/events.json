@@ -15,10 +15,13 @@
       "Round 2: Final Showdown"
     ],
     "preSub": false,
-    "description": "An individual two-round quiz competition inspired by the Avengers multiverse.",
+    "description": "An individual two-round Marvel quiz competition inspired by the Avengers multiverse.",
     "rules": [
-      "This is a 2-round individual quiz competition.",
-      "Detailed round-wise rules and tie-breaker guidelines will be briefed by the Mass Media Forum coordinators prior to commencement."
+      "Individual competition; participants must report to the venue on time and follow the organisers' instructions.",
+      "Participants must maintain silence and respect everyone; cheating, shouting answers, disturbing others, or taking outside help is strictly prohibited.",
+      "Mobile phones, smartwatches, and other electronic devices are not allowed during the competition.",
+      "Marks will be awarded according to the announced scoring system; highest scores win, and a tie-breaker will be conducted in case of a tie.",
+      "Marking schemes, negative marking (if any), time limits, and qualification criteria will be announced before each round; the organisers' and judges' decisions will be final."
     ],
     "coordinatorName": "Laushik Chavan",
     "coordinatorPhone": "9404565212",
@@ -40,13 +43,16 @@
     "feeLabel": "₹20",
     "roundsCount": 1,
     "rounds": [
-      "Round 1: Anime Drawing Showcase"
+      "Round 1: 2-Hour On-the-Spot Anime Drawing Showcase"
     ],
     "preSub": false,
     "description": "An individual drawing competition centered on anime illustration and visual storytelling.",
     "rules": [
-      "Single-round individual anime drawing competition.",
-      "Artwork guidelines and judging criteria will be shared at check-in by the Mass Media Forum coordinators."
+      "Materials: Every participant must bring their own A4-size drawing paper and stationery, including pencils, erasers, sharpeners, colours, sketch pens, etc.",
+      "Original Drawing Only: Participants are strictly prohibited from bringing printed pictures, hard copies, screenshots, or replicas of anime drawings for reference.",
+      "On-the-Spot Drawing: All drawings must be created entirely at the competition venue within the given time limit.",
+      "Time Limit: Participants must complete and submit their artwork within the allotted two hours.",
+      "The judges' decision will be final and binding."
     ],
     "coordinatorName": "Ronak Dalvi",
     "coordinatorPhone": "937277662",
@@ -562,6 +568,8 @@
     ],
     "coordinatorName": "Daksh Mehta",
     "coordinatorPhone": "8691839110",
+    "registrationUrl": "https://forms.gle/5Wwot8g1Ma22nKq26",
+    "posterUrl": "posters/event-meme-onomics.webp",
     "day": "Day 2",
     "startTime": "10:15",
     "endTime": "11:15"
@@ -671,14 +679,21 @@
     "day": "Day 1",
     "startTime": "09:00",
     "endTime": "12:00",
-    "format": "Team",
-    "teamSize": "TBA",
-    "fee": null,
+    "format": "Solo",
+    "teamSize": "Individual",
+    "fee": 30,
+    "feeLabel": "₹30",
+    "roundsCount": 3,
+    "rounds": [
+      "Round 1: To be announced at the event",
+      "Round 2: To be announced at the event",
+      "Round 3: To be announced at the event"
+    ],
     "preSub": false,
-    "description": "A cinema-inspired communication and creativity showcase hosted by CONNEXION (Department of Business Communication).",
+    "description": "A movie-based individual competition wrapped with twists and turns, hosted by CONNEXION (Department of Business Communication).",
     "rules": [
-      "Hosted on Day 1 by CONNEXION (Department of Business Communication).",
-      "Detailed round format, team size, entry fee, and rules will be updated shortly."
+      "Individual 3-round event hosted on Day 1 by CONNEXION (Department of Business Communication).",
+      "Specific round formats and rules will be announced at the event."
     ],
     "coordinatorName": "TBA",
     "coordinatorPhone": ""
@@ -693,13 +708,19 @@
     "startTime": "10:00",
     "endTime": "13:00",
     "format": "Solo",
-    "teamSize": "TBA",
-    "fee": null,
+    "teamSize": "Individual",
+    "fee": 30,
+    "feeLabel": "₹30",
+    "roundsCount": 2,
+    "rounds": [
+      "Round 1: To be announced at the event",
+      "Round 2: To be announced at the event"
+    ],
     "preSub": false,
-    "description": "An imaginative storytelling and communication challenge with unexpected twists hosted by CONNEXION (Department of Business Communication).",
+    "description": "An imagination-based individual competition where every round brings an unexpected turn, hosted by CONNEXION (Department of Business Communication).",
     "rules": [
-      "Hosted on Day 2 by CONNEXION (Department of Business Communication).",
-      "Detailed round format, team size, entry fee, and rules will be updated shortly."
+      "Individual 2-round event hosted on Day 2 by CONNEXION (Department of Business Communication).",
+      "Specific round formats and rules will be announced at the event."
     ],
     "coordinatorName": "TBA",
     "coordinatorPhone": ""
