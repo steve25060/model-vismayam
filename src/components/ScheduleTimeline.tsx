@@ -63,6 +63,7 @@ function getEventCategory(committeeId: string): Exclude<TimelineCategory, 'All'>
     case 'commerce':
     case 'accounting':
     case 'economics':
+    case 'connexion':
       return 'Commerce & Biz';
     case 'legal':
     case 'marathi':
@@ -425,12 +426,14 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
       scrollTimerRef.current = window.setTimeout(() => {
         scrollTimerRef.current = null;
         const el = targetDay === 'Day 1' ? day1MarkerRef.current : day2MarkerRef.current;
-        el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el?.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
       }, 80);
       return;
     }
     const el = targetDay === 'Day 1' ? day1MarkerRef.current : day2MarkerRef.current;
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el?.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
   };
 
   const renderStop = (stop: TimelineStopItem, idx: number) => {
@@ -482,6 +485,8 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                         aria-hidden="true"
                         width={1280}
                         height={320}
+                        loading="lazy"
+                        decoding="async"
                         style={{ objectPosition: SCHEDULE_BANNER_FOCAL_Y[evt.id] ?? '50% 50%' }}
                         className="block h-full w-full object-cover"
                       />
@@ -510,7 +515,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                     </span>
 
                     <span className="flex shrink-0 items-center gap-2">
-                      {hasClash && (
+                      {hasClash ? (
                         <span
                           title="Timing clash with another saved event"
                           className="inline-flex items-center gap-1 rounded-full bg-terracotta px-2.5 py-0.5 text-xs font-bold uppercase text-parchment-elevated"
@@ -518,7 +523,15 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                           <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                           Clash
                         </span>
-                      )}
+                      ) : saved ? (
+                        <span
+                          title="Saved in your schedule"
+                          className="inline-flex items-center gap-1 rounded-full border border-sage/35 bg-sage-soft px-2 py-0.5 text-xs font-semibold text-sage"
+                        >
+                          <BookmarkCheck className="h-3 w-3" aria-hidden="true" />
+                          Saved
+                        </span>
+                      ) : null}
                       <span className="v-pill hidden min-[900px]:inline-flex">
                         {renderMultilingualText(stop.committeeName)}
                       </span>
@@ -568,6 +581,8 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
 
                   <button
                     type="button"
+                    aria-pressed={saved}
+                    aria-label={saved ? `Remove ${evt.title} from My Schedule` : `Save ${evt.title} to My Schedule`}
                     onClick={() => toggleEvent(evt.id)}
                     className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
                       saved
@@ -590,6 +605,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
 
                   <Link
                     to={`/events/${evt.slug}`}
+                    aria-label={`View full details for ${evt.title}`}
                     className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-parchment-hairline bg-parchment-elevated px-3 py-2 text-xs font-semibold text-gold-text hover:border-gold hover:text-navy"
                   >
                     Details
@@ -715,9 +731,10 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
 
         {/* Day Jump / View Switch + Category Chips */}
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="inline-flex w-fit shrink-0 flex-wrap rounded-2xl border border-parchment-hairline bg-parchment-sand p-1 sm:rounded-full">
+          <div role="group" aria-label="Schedule day view" className="inline-flex w-fit shrink-0 flex-wrap rounded-2xl border border-parchment-hairline bg-parchment-sand p-1 sm:rounded-full">
             <button
               type="button"
+              aria-pressed={viewMode === 'all' && activeScrollDay === 'Day 1'}
               onClick={() => scrollToDay('Day 1')}
               className={`min-h-[44px] whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
                 viewMode === 'all' && activeScrollDay === 'Day 1'
@@ -729,6 +746,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
             </button>
             <button
               type="button"
+              aria-pressed={viewMode === 'all' && activeScrollDay === 'Day 2'}
               onClick={() => scrollToDay('Day 2')}
               className={`min-h-[44px] whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
                 viewMode === 'all' && activeScrollDay === 'Day 2'
@@ -740,6 +758,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
             </button>
             <button
               type="button"
+              aria-pressed={viewMode === 'saved'}
               onClick={() => setViewMode(viewMode === 'saved' ? 'all' : 'saved')}
               className={`min-h-[44px] whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
                 viewMode === 'saved'
@@ -751,11 +770,12 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
             </button>
           </div>
 
-          <div className="v-chips flex gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0">
+          <div role="group" aria-label="Filter schedule by category" className="v-chips flex gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0">
             {CATEGORY_CHIPS.map((cat) => (
               <button
                 key={cat}
                 type="button"
+                aria-pressed={categoryFilter === cat}
                 onClick={() => setCategoryFilter(cat)}
                 className={`v-chip ${categoryFilter === cat ? 'on' : ''}`}
               >

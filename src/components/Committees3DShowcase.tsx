@@ -329,9 +329,17 @@ export function Committees3DShowcase({
       });
     };
 
-    const ro = new ResizeObserver(() => {
-      buildGeometry();
-    });
+    let disposed = false;
+    let resizeRafId = 0;
+    const scheduleGeometry = () => {
+      if (disposed || resizeRafId) return;
+      resizeRafId = window.requestAnimationFrame(() => {
+        resizeRafId = 0;
+        if (!disposed) buildGeometry();
+      });
+    };
+
+    const ro = new ResizeObserver(scheduleGeometry);
     ro.observe(canvasEl);
     for (const el of cardRefs.current) {
       if (el) ro.observe(el);
@@ -339,17 +347,19 @@ export function Committees3DShowcase({
 
     buildGeometry();
     if (document.fonts?.ready) {
-      document.fonts.ready.then(() => buildGeometry()).catch(() => {});
+      document.fonts.ready.then(() => scheduleGeometry()).catch(() => {});
     }
 
     window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
-    window.addEventListener('resize', buildGeometry, { passive: true });
+    window.addEventListener('resize', scheduleGeometry, { passive: true });
 
     return () => {
+      disposed = true;
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (resizeRafId) window.cancelAnimationFrame(resizeRafId);
       ro.disconnect();
       window.removeEventListener('scroll', scheduleScrollUpdate);
-      window.removeEventListener('resize', buildGeometry);
+      window.removeEventListener('resize', scheduleGeometry);
     };
   }, [committees, committeesKey, reducedMotion, storyMode]);
 
@@ -358,7 +368,10 @@ export function Committees3DShowcase({
 
   const skipToNextSection = () => {
     const next = sectionRef.current?.nextElementSibling as HTMLElement | null;
-    next?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    if (!next) return;
+    next.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    if (!next.hasAttribute('tabindex')) next.setAttribute('tabindex', '-1');
+    next.focus({ preventScroll: true });
   };
 
   return (
@@ -414,11 +427,11 @@ export function Committees3DShowcase({
 
       {/* Story Mode Sticky Skip Action */}
       {storyMode && committees.length > 0 && (
-        <div className="pointer-events-none sticky top-[74px] z-30 mx-auto mt-6 flex max-w-6xl justify-end px-3 sm:px-6">
+        <div className="pointer-events-none sticky top-[74px] z-40 mx-auto mt-6 flex max-w-6xl justify-end px-3 sm:px-6">
           <button
             type="button"
             onClick={skipToNextSection}
-            className="pointer-events-auto inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-gold/55 bg-parchment-elevated/95 px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-navy shadow-parchment backdrop-blur-sm transition-colors hover:border-gold hover:bg-parchment-subtle"
+            className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-gold/55 bg-parchment-elevated/95 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-navy shadow-parchment backdrop-blur-sm transition-colors hover:border-gold hover:bg-parchment-subtle"
           >
             Skip to Schedule
             <ArrowDown className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
@@ -588,7 +601,9 @@ export function Committees3DShowcase({
                           alt={`${c.name} official forum banner`}
                           width={1280}
                           height={720}
-                          className="block h-full w-full object-cover object-center transition-transform duration-300 group-hover/banner:scale-[1.03]"
+                          loading="lazy"
+                          decoding="async"
+                          className="block h-full w-full object-cover object-center transition-transform duration-300 motion-safe:group-hover/banner:scale-[1.03]"
                         />
                       </Link>
                     )}
@@ -619,7 +634,7 @@ export function Committees3DShowcase({
                             </div>
                             <Link
                               to={`/committees/${c.slug}`}
-                              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-navy px-2.5 py-1 text-[11px] font-semibold text-parchment-elevated shadow-sm hover:bg-navy-hover sm:hidden"
+                              className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-lg bg-navy px-3 py-2 text-xs font-semibold text-parchment-elevated shadow-sm hover:bg-navy-hover sm:hidden"
                             >
                               Explore
                               <ArrowRight className="h-3 w-3 text-gold-soft" aria-hidden="true" />
@@ -690,8 +705,8 @@ export function Committees3DShowcase({
                                   to={`/events/${evt.slug}`}
                                   className={
                                     c.bannerUrl
-                                      ? 'group/evt flex min-h-[21px] min-w-0 items-center justify-between gap-1.5 rounded-md px-1 py-0.5 text-[11px] font-semibold leading-tight text-navy transition-colors hover:bg-parchment-subtle sm:min-h-[32px] sm:gap-2 sm:rounded-xl sm:px-2 sm:py-1 sm:text-sm'
-                                      : 'group/evt flex min-h-[36px] items-center justify-between gap-2 rounded-xl px-2 py-1 text-sm font-semibold text-navy transition-colors hover:bg-parchment-subtle'
+                                      ? 'group/evt flex min-h-[44px] min-w-0 items-center justify-between gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold leading-tight text-navy transition-colors hover:bg-parchment-subtle sm:gap-2 sm:rounded-xl sm:px-2.5 sm:text-sm'
+                                      : 'group/evt flex min-h-[44px] items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-sm font-semibold text-navy transition-colors hover:bg-parchment-subtle'
                                   }
                                 >
                                   <span
@@ -731,11 +746,7 @@ export function Committees3DShowcase({
                       >
                         <Link
                           to={`/committees/${c.slug}`}
-                          className={`inline-flex items-center gap-1.5 bg-navy font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover ${
-                            c.bannerUrl
-                              ? 'min-h-[36px] rounded-xl px-3.5 py-1.5 text-xs'
-                              : 'min-h-[38px] rounded-xl px-3.5 py-1.5'
-                          }`}
+                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-navy px-4 py-2 text-xs font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover" 
                         >
                           Explore Realm
                           <ArrowRight className="h-3.5 w-3.5 text-gold-soft" aria-hidden="true" />
