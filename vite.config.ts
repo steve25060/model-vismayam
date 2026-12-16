@@ -334,7 +334,7 @@ Sitemap: ${siteOrigin}sitemap.xml
                 : "KSD's Model College (Empowered Autonomous), Dombivli East",
               address: {
                 '@type': 'PostalAddress',
-                streetAddress: 'Plot No. P-27, MIDC Residential Area, Phase II, Near Regency Estate',
+                streetAddress: 'Plot P-32, MIDC Residential Area, Khambalpada',
                 addressLocality: 'Dombivli East',
                 addressRegion: 'Maharashtra',
                 postalCode: '421203',
@@ -449,15 +449,15 @@ export default defineConfig({
         runtimeCaching: [
           {
             urlPattern: /\/(?:art|posters|gallery)\/.*\.(?:webp|png|jpg|jpeg)$/i,
-            handler: 'CacheFirst',
+            handler: 'StaleWhileRevalidate',
             options: {
-              cacheName: 'vismayam-media-v1',
+              cacheName: 'vismayam-media-v2',
               cacheableResponse: {
                 statuses: [0, 200],
               },
               expiration: {
                 maxEntries: 80,
-                maxAgeSeconds: 60 * 60 * 24 * 30,
+                maxAgeSeconds: 60 * 60 * 24 * 7,
                 purgeOnQuotaError: true,
               },
             },
