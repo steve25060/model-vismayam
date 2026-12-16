@@ -4,7 +4,7 @@ const DEVANAGARI_RUN_RE = /([\u0900-\u097F][\u0900-\u097F\s\u0964\u0965—\-!]*)
 
 /**
  * Splits mixed Latin/Devanagari strings cleanly so Devanagari glyphs always render
- * with Noto Serif Devanagari and natural ligature spacing inside Cinzel/Cormorant/Inter.
+ * with Noto Serif Devanagari, explicit lang attribute, and natural ligature spacing.
  */
 export function renderMultilingualText(text: string): ReactNode {
   if (!/[\u0900-\u097F]/.test(text)) {
@@ -15,7 +15,7 @@ export function renderMultilingualText(text: string): ReactNode {
     if (!part) return null;
     if (/[\u0900-\u097F]/.test(part)) {
       return (
-        <span key={idx} className="font-devanagari-clean">
+        <span key={idx} lang="mr" className="font-devanagari-clean">
           {part}
         </span>
       );

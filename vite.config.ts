@@ -16,8 +16,10 @@ function escapeXml(value: string): string {
 }
 
 function resolveSiteOrigin(): string {
-  const envOrigin = process.env.VITE_SITE_ORIGIN?.trim() || process.env.CF_PAGES_URL?.trim();
-  const rawOrigin = envOrigin || 'https://model-vismayam.pages.dev/';
+  const envOrigin = process.env.VITE_SITE_ORIGIN?.trim();
+  const isProdBranch = process.env.CF_PAGES_BRANCH === 'main';
+  const cfOrigin = isProdBranch ? process.env.CF_PAGES_URL?.trim() : undefined;
+  const rawOrigin = envOrigin || cfOrigin || 'https://model-vismayam.pages.dev/';
   return rawOrigin.endsWith('/') ? rawOrigin : `${rawOrigin}/`;
 }
 
@@ -32,10 +34,23 @@ function spaAndSeoFilesPlugin(): Plugin {
     },
     transformIndexHtml(html) {
       const siteOrigin = resolveSiteOrigin();
-      return html.replace(
-        /(<meta\s+property="og:image"\s+content=")[^"]+("\s*\/>)/,
-        `$1${siteOrigin}og-cover.jpg$2`,
-      );
+      return html
+        .replace(
+          /(<meta\s+property="og:image"\s+content=")[^"]+("\s*\/>)/,
+          `$1${siteOrigin}og-cover.jpg$2`,
+        )
+        .replace(
+          /(<meta\s+name="twitter:image"\s+content=")[^"]+("\s*\/>)/,
+          `$1${siteOrigin}og-cover.jpg$2`,
+        )
+        .replace(
+          /(<meta\s+property="og:url"\s+content=")[^"]+("\s*\/>)/,
+          `$1${siteOrigin}$2`,
+        )
+        .replace(
+          /(<link\s+rel="canonical"\s+href=")[^"]+("\s*\/>)/,
+          `$1${siteOrigin}$2`,
+        );
     },
     closeBundle() {
       const siteOrigin = resolveSiteOrigin();
@@ -107,21 +122,19 @@ Sitemap: ${siteOrigin}sitemap.xml
 export default defineConfig({
   base,
   server: {
-    host: true,
     port: 5173,
   },
   preview: {
-    host: true,
     port: 4173,
   },
   plugins: [
     react(),
     spaAndSeoFilesPlugin(),
     VitePWA({
-      registerType: 'prompt',
-      includeAssets: ['favicon.svg', 'og-cover.jpg', 'art/*.webp'],
+      registerType: 'autoUpdate',
+      includeAssets: ['favicon.svg', 'art/valay-inner-core.webp', 'art/valay-outer-ring.webp'],
       manifest: {
-        name: 'Model Vismayam 2027 — Vismayam वलय',
+        name: 'Model Vismayam 2027 — वलय',
         short_name: 'Vismayam 2027',
         description:
           "The World Beyond Imagination — Annual Inter-Collegiate Fest of KSD's Model College (Empowered Autonomous), Dombivli East.",
@@ -140,8 +153,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,svg,webp,jpg,json}'],
-        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+        globPatterns: ['**/*.{js,css,html,ico,svg}'],
+        globIgnores: ['**/og-cover.jpg', '**/posters/**', '**/gallery/**', '**/art/vines-frame.webp'],
+        maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
         navigateFallbackDenylist: [
           /^\/sitemap\.xml$/,
@@ -153,8 +167,41 @@ export default defineConfig({
           /\.admin$/,
         ],
         cleanupOutdatedCaches: true,
-        skipWaiting: true,
-        clientsClaim: true,
+        runtimeCaching: [
+          {
+            urlPattern: /\/(?:art|posters|gallery)\/.*\.(?:webp|png|jpg|jpeg)$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'vismayam-media-v1',
+              expiration: {
+                maxEntries: 80,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+            },
+          },
+          {
+            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'google-fonts-stylesheets',
+              expiration: {
+                maxEntries: 10,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+            },
+          },
+          {
+            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'google-fonts-webfonts',
+              expiration: {
+                maxEntries: 30,
+                maxAgeSeconds: 60 * 60 * 24 * 365,
+              },
+            },
+          },
+        ],
       },
     }),
   ],

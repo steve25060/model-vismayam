@@ -1,11 +1,23 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import { events } from '../data/festData';
 import type { FestEvent } from '../types/fest';
-import { findScheduleClashes, getClashingEventIds } from '../utils/clashChecker';
+import { findScheduleClashes } from '../utils/clashChecker';
 
 const STORAGE_KEY = 'vismayam_2027_saved_schedule';
 const EMPTY_IDS: string[] = [];
 const VALID_EVENT_IDS = new Set(events.map((e) => e.id));
+
+function normalizeIds(raw: unknown[]): string[] {
+  const seen = new Set<string>();
+  const clean: string[] = [];
+  for (const item of raw) {
+    if (typeof item === 'string' && VALID_EVENT_IDS.has(item) && !seen.has(item)) {
+      seen.add(item);
+      clean.push(item);
+    }
+  }
+  return clean;
+}
 
 function readSavedIds(): string[] {
   if (typeof window === 'undefined') return EMPTY_IDS;
@@ -14,7 +26,7 @@ function readSavedIds(): string[] {
     if (!raw) return EMPTY_IDS;
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return EMPTY_IDS;
-    return parsed.filter((item): item is string => typeof item === 'string' && VALID_EVENT_IDS.has(item));
+    return normalizeIds(parsed);
   } catch {
     return EMPTY_IDS;
   }
@@ -86,6 +98,7 @@ export function useSavedSchedule() {
   const savedIds = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const toggleEvent = useCallback((eventId: string) => {
+    if (!VALID_EVENT_IDS.has(eventId)) return;
     const exists = currentIds.includes(eventId);
     const next = exists ? currentIds.filter((id) => id !== eventId) : [...currentIds, eventId];
     commitSavedIds(next);
@@ -96,8 +109,7 @@ export function useSavedSchedule() {
   }, []);
 
   const restoreSchedule = useCallback((ids: string[]) => {
-    const clean = ids.filter((id) => VALID_EVENT_IDS.has(id));
-    commitSavedIds(clean);
+    commitSavedIds(normalizeIds(ids));
   }, []);
 
   const isSaved = useCallback((eventId: string) => savedIds.includes(eventId), [savedIds]);
@@ -108,7 +120,14 @@ export function useSavedSchedule() {
   }, [savedIds]);
 
   const clashes = useMemo(() => findScheduleClashes(savedEvents), [savedEvents]);
-  const clashingIds = useMemo(() => getClashingEventIds(savedEvents), [savedEvents]);
+  const clashingIds = useMemo(() => {
+    const ids = new Set<string>();
+    for (const pair of clashes) {
+      ids.add(pair.a.id);
+      ids.add(pair.b.id);
+    }
+    return ids;
+  }, [clashes]);
   const totalFee = useMemo(
     () => savedEvents.reduce((sum, evt) => sum + (evt.fee ?? 0), 0),
     [savedEvents],

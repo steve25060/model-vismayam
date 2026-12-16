@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, type ErrorInfo, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { BotanicalBorder } from './components/BotanicalBorder';
@@ -41,7 +41,17 @@ const NotFoundPage = lazy(() =>
 
 const BASE_TITLE = "Model Vismayam 2027 — वलय | KSD's Model College";
 
-function resolveRouteTitle(pathname: string): string {
+function normalizeSlug(raw: string): string {
+  const trimmed = raw.replace(/\/+$/, '');
+  try {
+    return decodeURIComponent(trimmed);
+  } catch {
+    return trimmed;
+  }
+}
+
+function resolveRouteTitle(rawPathname: string): string {
+  const pathname = rawPathname.length > 1 ? rawPathname.replace(/\/+$/, '') : rawPathname;
   if (pathname === '/') return BASE_TITLE;
   if (pathname === '/events') return `All Competitions · ${BASE_TITLE}`;
   if (pathname === '/committees') return `Committees & Realms · ${BASE_TITLE}`;
@@ -53,11 +63,11 @@ function resolveRouteTitle(pathname: string): string {
   }
   if (pathname === '/contact') return `Campus Directions & Contact · ${BASE_TITLE}`;
   if (pathname.startsWith('/events/')) {
-    const evt = getEventBySlug(pathname.replace('/events/', ''));
+    const evt = getEventBySlug(normalizeSlug(pathname.slice('/events/'.length)));
     return evt ? `${evt.title} · ${BASE_TITLE}` : `Competition Not Found · ${BASE_TITLE}`;
   }
   if (pathname.startsWith('/committees/')) {
-    const comm = getCommitteeBySlug(pathname.replace('/committees/', ''));
+    const comm = getCommitteeBySlug(normalizeSlug(pathname.slice('/committees/'.length)));
     return comm ? `${comm.name} · ${BASE_TITLE}` : `Committee Not Found · ${BASE_TITLE}`;
   }
   return `Page Not Found · ${BASE_TITLE}`;
@@ -65,18 +75,38 @@ function resolveRouteTitle(pathname: string): string {
 
 function RouteMetaAndScroll() {
   const { pathname } = useLocation();
+  const isFirstRender = useRef(true);
+  const [announcement, setAnnouncement] = useState('');
+
   useEffect(() => {
-    document.title = resolveRouteTitle(pathname);
+    const nextTitle = resolveRouteTitle(pathname);
+    document.title = nextTitle;
     window.scrollTo(0, 0);
+
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+
+    setAnnouncement(`Navigated to ${nextTitle}`);
+    const main = document.getElementById('main-content');
+    if (main) {
+      main.focus({ preventScroll: true });
+    }
   }, [pathname]);
-  return null;
+
+  return (
+    <div className="sr-only" aria-live="polite" aria-atomic="true">
+      {announcement}
+    </div>
+  );
 }
 
 class RouteErrorBoundary extends Component<
-  { children: ReactNode },
+  { children: ReactNode; resetKey: string },
   { hasError: boolean }
 > {
-  constructor(props: { children: ReactNode }) {
+  constructor(props: { children: ReactNode; resetKey: string }) {
     super(props);
     this.state = { hasError: false };
   }
@@ -85,8 +115,16 @@ class RouteErrorBoundary extends Component<
     return { hasError: true };
   }
 
-  componentDidCatch(_error: Error, _info: ErrorInfo) {
-    // Error handled visually by fallback UI
+  componentDidUpdate(prevProps: { resetKey: string }) {
+    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({ hasError: false });
+    }
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    if (import.meta.env.DEV) {
+      console.error('[RouteErrorBoundary]', error, info.componentStack);
+    }
   }
 
   render() {
@@ -138,6 +176,7 @@ function AppShell() {
         <img
           src={`${import.meta.env.BASE_URL}art/hero-parchment.webp`}
           alt=""
+          decoding="async"
           className="h-full w-full object-cover opacity-[0.16]"
         />
       </div>
@@ -155,7 +194,7 @@ function AppShell() {
       </div>
       <Navbar />
       <div className="relative z-10 flex flex-1 flex-col">
-        <RouteErrorBoundary key={pathname}>
+        <RouteErrorBoundary resetKey={pathname}>
           <Suspense fallback={<RouteFallback />}>
             <Routes>
               <Route path="/" element={<HomePage />} />
@@ -184,11 +223,12 @@ function RouteFallback() {
     <div
       id="main-content"
       tabIndex={-1}
-      className="mx-auto flex min-h-[60vh] w-full max-w-7xl items-center justify-center px-4"
+      role="status"
       aria-live="polite"
-      aria-label="Loading page content"
+      className="mx-auto flex min-h-[60vh] w-full max-w-7xl items-center justify-center px-4"
     >
-      <div className="h-10 w-10 animate-spin rounded-full border-2 border-gold border-t-navy" />
+      <div className="h-10 w-10 animate-spin rounded-full border-2 border-gold border-t-navy motion-reduce:animate-none" />
+      <span className="sr-only">Loading page content</span>
     </div>
   );
 }

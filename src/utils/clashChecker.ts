@@ -6,24 +6,35 @@ export interface ClashPair {
   overlapMinutes: number;
 }
 
+const VALID_HHMM_RE = /^([01]?\d|2[0-3]):([0-5]\d)$/;
+
 export function hasScheduledSlot(
   event: Pick<FestEvent, 'day' | 'startTime' | 'endTime'>,
 ): event is { day: 'Day 1' | 'Day 2'; startTime: string; endTime: string } {
-  return Boolean(event.day && event.startTime && event.endTime);
+  return Boolean(
+    event.day &&
+      event.startTime &&
+      event.endTime &&
+      VALID_HHMM_RE.test(event.startTime.trim()) &&
+      VALID_HHMM_RE.test(event.endTime.trim()),
+  );
 }
 
 export function toMinutes(hhmm: string): number {
-  const [hours, minutes] = hhmm.split(':').map(Number);
-  return (hours || 0) * 60 + (minutes || 0);
+  const match = VALID_HHMM_RE.exec(hhmm.trim());
+  if (!match) return -1;
+  return Number(match[1]) * 60 + Number(match[2]);
 }
 
 export function formatTime12h(hhmm?: string): string {
-  if (!hhmm || !hhmm.includes(':')) return 'TBA';
-  const [hStr, mStr] = hhmm.split(':');
-  const h = Number(hStr);
+  if (!hhmm) return 'TBA';
+  const match = VALID_HHMM_RE.exec(hhmm.trim());
+  if (!match) return 'TBA';
+  const h = Number(match[1]);
+  const m = match[2];
   const period = h >= 12 ? 'PM' : 'AM';
   const displayHour = h % 12 === 0 ? 12 : h % 12;
-  return `${displayHour}:${mStr} ${period}`;
+  return `${displayHour}:${m} ${period}`;
 }
 
 export function formatEventDate(day?: 'Day 1' | 'Day 2'): string {
@@ -34,7 +45,14 @@ export function formatEventDate(day?: 'Day 1' | 'Day 2'): string {
 
 export function formatEventSlot(event: Pick<FestEvent, 'day' | 'startTime' | 'endTime'>): string {
   if (event.day && event.startTime) {
-    return `${formatEventDate(event.day)} · ${formatTime12h(event.startTime)}`;
+    const start = formatTime12h(event.startTime);
+    if (event.endTime) {
+      const end = formatTime12h(event.endTime);
+      if (start !== 'TBA' && end !== 'TBA') {
+        return `${formatEventDate(event.day)} · ${start}–${end}`;
+      }
+    }
+    return `${formatEventDate(event.day)} · ${start}`;
   }
   if (event.day) {
     return `${formatEventDate(event.day)} · Time TBA`;
@@ -72,7 +90,8 @@ export function findScheduleClashes(savedEvents: FestEvent[]): ClashPair[] {
 }
 
 export function toTelHref(phone: string): string {
-  const digits = phone.replace(/[^\d]/g, '').replace(/^0+/, '');
+  const firstSegment = phone.split(/[,/·|]/)[0] ?? '';
+  const digits = firstSegment.replace(/[^\d]/g, '').replace(/^0+/, '');
   if (!digits) return '';
   // Strip +91/91 country code on 12-digit numbers, or an accidental 0251 STD prefix before a 10-digit Indian mobile
   let localDigits = digits;
@@ -81,6 +100,7 @@ export function toTelHref(phone: string): string {
   } else if (localDigits.length === 13 && localDigits.startsWith('251') && /^[6-9]\d{9}$/.test(localDigits.slice(3))) {
     localDigits = localDigits.slice(3);
   }
+  if (localDigits.length !== 10) return '';
   return `tel:+91${localDigits}`;
 }
 

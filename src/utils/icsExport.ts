@@ -7,6 +7,8 @@ const DAY_DATES: Record<'Day 1' | 'Day 2', string> = {
   'Day 2': '20270123',
 };
 
+const utf8Encoder = new TextEncoder();
+
 function escapeIcsText(value: string): string {
   return value
     .replace(/\\/g, '\\\\')
@@ -15,8 +17,46 @@ function escapeIcsText(value: string): string {
     .replace(/\r?\n/g, '\\n');
 }
 
+/**
+ * RFC 5545 Section 3.1: Content lines MUST NOT be longer than 75 octets
+ * (excluding CRLF). Multi-byte UTF-8 sequences must never be split mid-codepoint.
+ */
+function foldIcsLine(line: string): string {
+  if (utf8Encoder.encode(line).length <= 75) return line;
+  const chunks: string[] = [];
+  let current = '';
+  let currentBytes = 0;
+  let limit = 75;
+
+  for (const char of line) {
+    const charBytes = utf8Encoder.encode(char).length;
+    if (currentBytes + charBytes > limit && current.length > 0) {
+      chunks.push(current);
+      current = ` ${char}`;
+      currentBytes = 1 + charBytes;
+      limit = 75;
+    } else {
+      current += char;
+      currentBytes += charBytes;
+    }
+  }
+  if (current.length > 0) chunks.push(current);
+  return chunks.join('\r\n');
+}
+
+function formatCoordinatorPhone(raw: string): string {
+  const cleaned = raw.trim();
+  if (!cleaned) return '';
+  if (cleaned.startsWith('+')) return cleaned;
+  const digits = cleaned.replace(/[^\d]/g, '').replace(/^0+/, '');
+  if (digits.length === 12 && digits.startsWith('91')) {
+    return `+91 ${digits.slice(2)}`;
+  }
+  return `+91 ${cleaned}`;
+}
+
 function toIcsDateTime(day: 'Day 1' | 'Day 2', hhmm: string): string {
-  const [h, m] = hhmm.split(':');
+  const [h = '00', m = '00'] = hhmm.split(':');
   return `${DAY_DATES[day]}T${h.padStart(2, '0')}${m.padStart(2, '0')}00`;
 }
 
@@ -49,9 +89,8 @@ export function buildIcsCalendar(events: FestEvent[]): string {
     const feeText = evt.feeLabel ?? (evt.fee !== null ? `₹${evt.fee}` : 'Fee TBA');
     const phones = evt.coordinatorPhone
       .split(',')
-      .map((p) => p.trim())
+      .map(formatCoordinatorPhone)
       .filter(Boolean)
-      .map((p) => `+91 ${p}`)
       .join(', ');
     const description = [
       evt.subtitle || evt.description,
@@ -62,7 +101,7 @@ export function buildIcsCalendar(events: FestEvent[]): string {
 
     lines.push(
       'BEGIN:VEVENT',
-      `UID:${evt.id}-${evt.slug}@vismayam2027.model-college.edu.in`,
+      `UID:${evt.id}@vismayam2027.model-college.edu.in`,
       `DTSTAMP:${stamp}`,
       `DTSTART;TZID=Asia/Kolkata:${dtStart}`,
       `DTEND;TZID=Asia/Kolkata:${dtEnd}`,
@@ -75,7 +114,7 @@ export function buildIcsCalendar(events: FestEvent[]): string {
   }
 
   lines.push('END:VCALENDAR');
-  return `${lines.join('\r\n')}\r\n`;
+  return `${lines.map(foldIcsLine).join('\r\n')}\r\n`;
 }
 
 export function downloadScheduleIcs(events: FestEvent[], filename = 'model-vismayam-2027-schedule.ics'): void {
@@ -90,5 +129,7 @@ export function downloadScheduleIcs(events: FestEvent[], filename = 'model-visma
   document.body.appendChild(link);
   link.click();
   link.remove();
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 10_000);
 }
