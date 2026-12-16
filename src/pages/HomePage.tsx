@@ -368,10 +368,12 @@ export function HomePage() {
             >
               Proudly hosted by{' '}
               <strong>{OFFICIAL_BRANDING.trustAndCollege}</strong>, Model Vismayam
-              unites performing arts, logic and mathematics relays, legal role-play,
-              Marathi advertising, mystery deduction, campus treasure hunts, sculpture,
-              collage craft, and pop-culture challenges into one vibrant inter-collegiate
-              celebration.
+              brings together web engineering and visual design, finance and economic
+              satire, advertising and Marathi brandcraft, dance, vocals, mono-acting,
+              and creative storytelling alongside mathematics relays, cognitive mind
+              games, legal case role-play, murder-mystery deduction, eco treasure
+              hunts, anime art, clay sculpture, collage craft, and pop-culture
+              showdowns.
             </p>
             <p
               data-canva-rise
@@ -385,9 +387,10 @@ export function HomePage() {
                 </span>{' '}
                 — {OFFICIAL_BRANDING.themeTagline}
               </em>
-              , {committees.length} student-led committees curate {events.length}{' '}
-              distinctive competitions—each shaping an independent realm of skill,
-              teamwork, and merit.
+              , {committees.length} student-led committees and academic forums curate{' '}
+              {events.length} inter-collegiate competitions across 22–23 January
+              2027—uniting technology, commerce, sciences, law, media, and the
+              performing arts into one celebrated arena of skill, teamwork, and merit.
             </p>
 
             <div data-canva-rise className="mt-6 flex flex-wrap items-center justify-center gap-3">
