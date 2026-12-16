@@ -680,7 +680,7 @@ export function Committees3DShowcase({
                           </ul>
                         ) : (
                           <p className="mt-1.5 text-xs text-navy/80">
-                            2027 event lineup, rules &amp; registrations updating shortly on this committee page.
+                            2027 event lineup, rules &amp; registrations will be updated shortly on this committee page.
                           </p>
                         )}
                       </div>

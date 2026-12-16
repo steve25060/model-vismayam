@@ -87,7 +87,7 @@ const OFFICIAL_ARCHIVE_PHOTOS: ArchivePhoto[] = [
     height: 700,
     category: 'Inauguration',
     title: 'Ceremonial Samai Lamp Lighting',
-    caption: 'Management dignitaries and Principal inaugurating the festival with traditional brass lamp lighting.',
+    caption: 'Management dignitaries and the Principal inaugurating the festival with traditional brass lamp lighting.',
   },
   {
     id: 'ph_1484',
@@ -176,7 +176,7 @@ const OFFICIAL_ARCHIVE_PHOTOS: ArchivePhoto[] = [
     width: 700,
     height: 700,
     category: 'Stage & Cultural',
-    title: 'Judges Panel & Stage Briefing',
+    title: "Judges' Panel & Stage Briefing",
     caption: 'Finalists presenting before the jury panel in the main auditorium.',
   },
   {
