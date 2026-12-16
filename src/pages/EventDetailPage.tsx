@@ -59,9 +59,12 @@ export function EventDetailPage() {
 
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const copyTimerRef = useRef<number | null>(null);
+  const isMountedRef = useRef(true);
 
   useEffect(() => {
+    isMountedRef.current = true;
     return () => {
+      isMountedRef.current = false;
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
       }
@@ -92,12 +95,13 @@ export function EventDetailPage() {
   const potentialClashes = savedEvents.filter((other) => eventsOverlap(event, other));
 
   const scheduleResetCopyStatus = (delayMs: number) => {
+    if (!isMountedRef.current) return;
     if (copyTimerRef.current !== null) {
       window.clearTimeout(copyTimerRef.current);
     }
     copyTimerRef.current = window.setTimeout(() => {
       copyTimerRef.current = null;
-      setCopyStatus('idle');
+      if (isMountedRef.current) setCopyStatus('idle');
     }, delayMs);
   };
 
@@ -159,11 +163,10 @@ export function EventDetailPage() {
     .map((p) => p.trim())
     .filter(Boolean);
   const feeSplit = getFeeSplitInfo(event);
-  const currentUrl = typeof window !== 'undefined' ? window.location.href : undefined;
   const squadPitchHref = toSquadPitchWhatsAppHref(
     event,
     committee?.shortName,
-    currentUrl,
+    undefined,
     feeSplit.kind === 'flexible' ? activeSquadSize : feeSplit.fixedSize,
   );
 
@@ -339,19 +342,19 @@ export function EventDetailPage() {
                   </span>
                 )}
                 {event.fee !== null && feeSplit.kind === 'flexible' && feeSplit.options && (
-                  <div className="mt-1.5 flex flex-wrap items-center gap-1.5 font-sans">
-                    <span className="text-xs font-semibold text-sage">
+                  <div className="mt-2 flex flex-wrap items-center gap-2 font-sans">
+                    <span aria-live="polite" className="text-xs font-semibold text-sage">
                       {formatPerPersonFee(event.fee, activeSquadSize)}
                     </span>
-                    <span className="text-[11px] font-medium text-navy/70">split by:</span>
-                    <div role="group" aria-label="Split entry fee by squad size" className="inline-flex gap-1">
+                    <span className="text-xs font-medium text-navy/85">split by:</span>
+                    <div role="group" aria-label="Split entry fee by squad size" className="inline-flex flex-wrap gap-2">
                       {feeSplit.options.map((size) => (
                         <button
                           key={size}
                           type="button"
                           aria-pressed={activeSquadSize === size}
                           onClick={() => setSquadSize(size)}
-                          className={`min-h-[28px] min-w-[28px] rounded-md border px-2 text-xs font-bold transition-colors ${
+                          className={`min-h-[44px] min-w-[44px] rounded-lg border px-3 text-xs font-bold transition-colors ${
                             activeSquadSize === size
                               ? 'border-navy bg-navy text-parchment-elevated'
                               : 'border-parchment-hairline bg-parchment-elevated text-navy hover:border-gold'

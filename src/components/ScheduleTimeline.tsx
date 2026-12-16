@@ -169,8 +169,6 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
   const [activeScrollDay, setActiveScrollDay] = useState<'Day 1' | 'Day 2'>('Day 1');
   const [categoryFilter, setCategoryFilter] = useState<TimelineCategory>('All');
   const [openStopIds, setOpenStopIds] = useState<Record<string, boolean>>({});
-  const [visibleMap, setVisibleMap] = useState<Record<string, boolean>>({});
-  const [litIds, setLitIds] = useState<Record<string, boolean>>({});
   const [confirmClear, setConfirmClear] = useState(false);
 
   const flowRef = useRef<HTMLDivElement | null>(null);
@@ -241,50 +239,23 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
     };
   }, [categoryFilter, savedEvents, viewMode]);
 
-  // Animate reveal + glowing spine fill, lit nodes, and active Day 1 / Day 2 tracking on scroll
+  // Animate reveal + glowing spine fill, lit nodes, and active Day 1 / Day 2 tracking imperatively (zero scroll re-renders)
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
       const rafReduced = window.requestAnimationFrame(() => {
-        const allShown: Record<string, boolean> = {};
-        allStops.forEach((s) => {
-          allShown[s.id] = true;
-        });
-        setVisibleMap(allShown);
-        setLitIds(allShown);
+        for (const s of allStops) {
+          const el = stopRefs.current[s.id];
+          if (el) {
+            el.classList.add('show', 'lit');
+          }
+        }
         if (spineFillRef.current) {
           spineFillRef.current.style.transform = 'scaleY(1)';
         }
       });
       return () => window.cancelAnimationFrame(rafReduced);
     }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        setVisibleMap((prev) => {
-          let changed = false;
-          const next = { ...prev };
-          entries.forEach((entry) => {
-            const id = entry.target.getAttribute('data-stop-id');
-            if (!id) return;
-            const vh = window.innerHeight || 800;
-            const r = entry.boundingClientRect;
-            const inBand = entry.isIntersecting || (r.bottom > -vh * 0.04 && r.top < vh * 1.04);
-            if (Boolean(next[id]) !== inBand) {
-              next[id] = inBand;
-              changed = true;
-            }
-          });
-          return changed ? next : prev;
-        });
-      },
-      { threshold: 0.02, rootMargin: '6% 0px -6% 0px' },
-    );
-
-    allStops.forEach((s) => {
-      const el = stopRefs.current[s.id];
-      if (el) observer.observe(el);
-    });
 
     let flowTop = 0;
     let flowHeight = 1;
@@ -316,6 +287,8 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
     };
 
     let rafId = 0;
+    let resizeRafId = 0;
+
     const updateSpine = () => {
       rafId = 0;
       const scrollY = window.scrollY;
@@ -325,41 +298,21 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
       const passed = triggerY - flowViewportTop;
       const ratio = Math.max(0.06, Math.min(1, passed / flowHeight));
 
-      // Update spine GPU transform directly without re-rendering timeline cards or triggering reflows
       if (spineFillRef.current) {
         spineFillRef.current.style.transform = `scaleY(${ratio.toFixed(4)})`;
       }
 
-      const nextLit: Record<string, boolean> = {};
-      const nextVisible: Record<string, boolean> = {};
       for (const b of stopBounds) {
+        const el = stopRefs.current[b.id];
+        if (!el) continue;
         const top = b.top - scrollY;
         const bottom = b.bottom - scrollY;
-        if (bottom > -vh * 0.04 && top < vh * 1.04) {
-          nextVisible[b.id] = true;
-        }
-        if (top + 28 <= triggerY) {
-          nextLit[b.id] = true;
-        }
+        const isOpenCard = el.querySelector('.v-card.open') !== null;
+        const inBand = isOpenCard || (bottom > -vh * 0.04 && top < vh * 1.04);
+        const isLit = top + 28 <= triggerY;
+        el.classList.toggle('show', inBand);
+        el.classList.toggle('lit', isLit);
       }
-
-      setVisibleMap((prev) => {
-        const prevKeys = Object.keys(prev).filter((k) => prev[k]);
-        const nextKeys = Object.keys(nextVisible);
-        if (prevKeys.length === nextKeys.length && nextKeys.every((k) => prev[k])) {
-          return prev;
-        }
-        return nextVisible;
-      });
-
-      setLitIds((prev) => {
-        const prevKeys = Object.keys(prev);
-        const nextKeys = Object.keys(nextLit);
-        if (prevKeys.length === nextKeys.length && nextKeys.every((k) => prev[k])) {
-          return prev;
-        }
-        return nextLit;
-      });
 
       let nextDay: 'Day 1' | 'Day 2' = 'Day 1';
       if (day2Top !== null) {
@@ -375,9 +328,13 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
       rafId = window.requestAnimationFrame(updateSpine);
     };
 
-    const onResize = () => {
-      measureLayout();
-      scheduleUpdate();
+    const scheduleRemeasure = () => {
+      if (resizeRafId) return;
+      resizeRafId = window.requestAnimationFrame(() => {
+        resizeRafId = 0;
+        measureLayout();
+        scheduleUpdate();
+      });
     };
 
     measureLayout();
@@ -385,28 +342,26 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
 
     const resizeObserver =
       typeof ResizeObserver !== 'undefined' && flowRef.current
-        ? new ResizeObserver(() => {
-            measureLayout();
-            scheduleUpdate();
-          })
+        ? new ResizeObserver(scheduleRemeasure)
         : null;
     if (resizeObserver && flowRef.current) {
       resizeObserver.observe(flowRef.current);
     }
 
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', onResize, { passive: true });
+    window.addEventListener('resize', scheduleRemeasure, { passive: true });
 
     return () => {
-      observer.disconnect();
       resizeObserver?.disconnect();
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (resizeRafId) window.cancelAnimationFrame(resizeRafId);
       window.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', onResize);
+      window.removeEventListener('resize', scheduleRemeasure);
     };
   }, [allStops, day1Stops.length, day2Stops.length]);
 
   const toggleOpen = (id: string) => {
+    stopRefs.current[id]?.classList.add('show');
     setOpenStopIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
@@ -441,8 +396,6 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
   const renderStop = (stop: TimelineStopItem, idx: number) => {
     const sideClass = idx % 2 === 0 ? 'l' : 'r';
     const isOpen = Boolean(openStopIds[stop.id]);
-    const isShown = Boolean(visibleMap[stop.id]) || isOpen;
-    const isLit = Boolean(litIds[stop.id]);
     const evt = stop.event;
     const saved = evt ? isSaved(evt.id) : false;
     const hasClash = evt ? saved && clashingIds.has(evt.id) : false;
@@ -455,7 +408,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
         }}
         data-stop-id={stop.id}
         style={{ '--d': `${(idx % 4) * 55}ms` } as React.CSSProperties}
-        className={`v-stop ${sideClass} ${isShown ? 'show' : ''} ${isLit ? 'lit' : ''}`}
+        className={`v-stop ${sideClass}`}
       >
         <i className="v-node" aria-hidden="true" />
 
@@ -477,7 +430,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                   aria-expanded={isOpen}
                   aria-controls={`stop-body-${stop.id}`}
                   onClick={() => toggleOpen(stop.id)}
-                  className="block w-full text-left"
+                  className="block min-h-[44px] w-full text-left"
                 >
                   {evt?.posterUrl && (
                     <span className="mb-2 block aspect-[4/1] w-full overflow-hidden rounded-lg border border-gold/45 bg-parchment/90 shadow-sm">
@@ -651,7 +604,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
               <span className="block font-mono text-xs font-bold uppercase tracking-widest text-gold-text">
                 Status
               </span>
-              <span className="text-sm font-bold text-navy">
+              <span className="text-sm font-bold text-navy" aria-live="polite">
                 {savedEvents.length === 0
                   ? 'Expand any stop (+), then tap Save to build your itinerary'
                   : `${savedEvents.length} Saved · ${
@@ -704,7 +657,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
               <button
                 type="button"
                 onClick={() => setConfirmClear(true)}
-                className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-terracotta/40 bg-terracotta-soft px-3.5 py-2 text-xs font-semibold text-terracotta hover:bg-terracotta/15"
+                className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-terracotta/40 bg-terracotta-soft px-3.5 py-2 text-xs font-semibold text-terracotta hover:bg-[#E8BEB0]"
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                 Clear
@@ -744,7 +697,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
 
         {/* Day Jump / View Switch + Category Chips */}
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div role="group" aria-label="Schedule day view" className="inline-flex w-fit shrink-0 flex-wrap rounded-2xl border border-parchment-hairline bg-parchment-sand p-1 sm:rounded-full">
+          <div role="group" aria-label="Schedule day view" className="grid w-full shrink-0 grid-cols-3 rounded-2xl border border-parchment-hairline bg-parchment-sand p-1 sm:inline-flex sm:w-fit sm:rounded-full">
             <button
               type="button"
               aria-pressed={viewMode === 'all' && activeScrollDay === 'Day 1'}

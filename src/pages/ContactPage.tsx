@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy, ExternalLink, GraduationCap, Mail, MapPin, Phone, UserCheck } from 'lucide-react';
+import { Check, Copy, ExternalLink, GraduationCap, Mail, MapPin, MessageCircle, Phone, UserCheck } from 'lucide-react';
 import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
 import { OFFICIAL_BRANDING } from '../lib/branding';
 import { toTelHref } from '../utils/clashChecker';
@@ -102,6 +102,11 @@ export function ContactPage() {
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-terracotta" aria-hidden="true" />
                 <span>{OFFICIAL_BRANDING.address.line2}</span>
               </p>
+              <p className="mt-2 rounded-xl border border-gold/35 bg-parchment px-3 py-2 text-xs leading-relaxed text-navy/85">
+                <strong className="text-navy">By Train (Central Line):</strong> Alight at{' '}
+                <strong>Dombivli East</strong>, then take a shared or metered auto-rickshaw toward{' '}
+                <strong>MIDC Phase II / Regency Estate</strong> (~12–15 mins from station).
+              </p>
 
               <div className="mt-4 space-y-2 border-t border-parchment-hairline pt-4 text-sm text-navy/85">
                 <p className="flex items-center gap-2">
@@ -195,7 +200,8 @@ export function ContactPage() {
                 title="Map of KSD's Model College, Dombivli East"
                 src={OFFICIAL_BRANDING.address.mapsEmbedUrl}
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                referrerPolicy="strict-origin-when-cross-origin"
+                sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                 className="relative z-10 h-full w-full border-0 sepia-[0.22] contrast-[0.96] brightness-[0.95]"
               />
             </div>
@@ -234,11 +240,21 @@ export function ContactPage() {
                     </p>
                   </div>
 
-                  <div className="mt-5 border-t border-parchment-hairline pt-4">
+                  <div className="mt-5 flex flex-wrap gap-2 border-t border-parchment-hairline pt-4">
+                    <a
+                      href={`https://wa.me/${member.telHref.replace(/^tel:\+?/, '')}?text=${encodeURIComponent(`Hi ${member.name}, I have a query about Model Vismayam 2027 (Model College, Dombivli).`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Message ${member.name}, ${member.post} on WhatsApp`}
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-sage px-3.5 py-2.5 text-xs font-semibold text-parchment-elevated transition-colors hover:bg-sage/90"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      WhatsApp
+                    </a>
                     <a
                       href={member.telHref}
                       aria-label={`Call ${member.name}, ${member.post} at ${member.phoneDisplay}`}
-                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-navy px-4 py-2.5 font-mono text-sm font-semibold text-parchment-elevated tabular-nums transition-transform hover:-translate-y-0.5 hover:bg-navy-hover"
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-navy px-3.5 py-2.5 font-mono text-xs font-semibold text-parchment-elevated tabular-nums transition-transform hover:-translate-y-0.5 hover:bg-navy-hover"
                     >
                       <Phone className="h-4 w-4 text-gold-soft" aria-hidden="true" />
                       {member.phoneDisplay}

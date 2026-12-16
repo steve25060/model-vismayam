@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Compass, FilterX, Search, X } from 'lucide-react';
 import { EventCard } from '../components/EventCard';
@@ -25,18 +25,19 @@ export function EventsPage() {
   const sortBy =
     rawSort === 'az' || rawSort === 'fee-asc' || rawSort === 'fee-desc' ? rawSort : 'default';
 
+  const [prevUrlQuery, setPrevUrlQuery] = useState(urlQuery);
   const [searchInput, setSearchInput] = useState(urlQuery);
   const [hasFiltered, setHasFiltered] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
-  const lastPushedQueryRef = useRef(urlQuery);
+  const closeQuiz = useCallback(() => setQuizOpen(false), []);
 
-  // Sync local searchInput cleanly when URL changes externally (e.g. Back/Forward or Nav link)
-  useEffect(() => {
-    if (urlQuery !== lastPushedQueryRef.current) {
-      lastPushedQueryRef.current = urlQuery;
+  // Reconcile local searchInput during render when URL changes externally (e.g. Back/Forward)
+  if (urlQuery !== prevUrlQuery) {
+    setPrevUrlQuery(urlQuery);
+    if (urlQuery !== searchInput.trim()) {
       setSearchInput(urlQuery);
     }
-  }, [urlQuery]);
+  }
 
   const updateParam = (key: string, value: string) => {
     setHasFiltered(true);
@@ -58,10 +59,8 @@ export function EventsPage() {
           const next = new URLSearchParams(prev);
           if (!trimmed) {
             next.delete('q');
-            lastPushedQueryRef.current = '';
           } else {
             next.set('q', trimmed);
-            lastPushedQueryRef.current = trimmed;
           }
           return next;
         },
@@ -73,7 +72,6 @@ export function EventsPage() {
 
   const resetFilters = () => {
     setHasFiltered(true);
-    lastPushedQueryRef.current = '';
     setSearchInput('');
     setSearchParams({}, { replace: true });
   };
@@ -134,7 +132,7 @@ export function EventsPage() {
 
   return (
     <PageReveal>
-      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
         <div className="flex flex-col justify-between gap-4 border-b border-parchment-hairline pb-6 sm:flex-row sm:items-end">
           <div>
             <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
@@ -150,7 +148,7 @@ export function EventsPage() {
           <button
             type="button"
             onClick={() => setQuizOpen(true)}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-xl border border-terracotta/55 bg-terracotta-soft px-4 py-2.5 text-xs font-semibold text-terracotta shadow-sm transition-colors hover:border-terracotta hover:bg-terracotta/15 sm:self-auto sm:text-sm"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-xl border border-terracotta/55 bg-terracotta-soft px-4 py-2.5 text-xs font-semibold text-terracotta shadow-sm transition-colors hover:border-terracotta hover:bg-[#E8BEB0] sm:self-auto sm:text-sm"
           >
             <Compass className="h-4 w-4" aria-hidden="true" />
             Not sure? 15s Find My Realm Quiz
@@ -189,7 +187,6 @@ export function EventsPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    lastPushedQueryRef.current = '';
                     setSearchInput('');
                     updateParam('q', '');
                   }}
@@ -241,7 +238,7 @@ export function EventsPage() {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-terracotta/40 bg-terracotta-soft px-3.5 py-2 text-xs font-semibold text-terracotta hover:bg-terracotta/15"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-terracotta/40 bg-terracotta-soft px-3.5 py-2 text-xs font-semibold text-terracotta hover:bg-[#E8BEB0]"
                 >
                   <FilterX className="h-4 w-4" aria-hidden="true" />
                   Reset
@@ -330,7 +327,7 @@ export function EventsPage() {
             ))}
           </div>
         )}
-        <RealmQuizModal open={quizOpen} onClose={() => setQuizOpen(false)} />
+        {quizOpen && <RealmQuizModal open onClose={closeQuiz} />}
       </main>
     </PageReveal>
   );

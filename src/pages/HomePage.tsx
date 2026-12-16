@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
@@ -8,7 +8,6 @@ import {
   MapPin,
   Sparkles,
 } from 'lucide-react';
-import { initHomeTimeline } from '../animations/homeTimeline';
 import { BotanicalBorder } from '../components/BotanicalBorder';
 import { VismayamWordmark } from '../components/BrandLogo';
 import { Committees3DShowcase } from '../components/Committees3DShowcase';
@@ -98,12 +97,25 @@ function FestCountdown() {
 export function HomePage() {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [quizOpen, setQuizOpen] = useState(false);
+  const closeQuiz = useCallback(() => setQuizOpen(false), []);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    const cleanup = initHomeTimeline(root);
-    return cleanup;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let cancelled = false;
+    let cleanup: (() => void) | undefined;
+
+    void import('../animations/homeTimeline').then(({ initHomeTimeline }) => {
+      if (cancelled) return;
+      cleanup = initHomeTimeline(root);
+    });
+
+    return () => {
+      cancelled = true;
+      cleanup?.();
+    };
   }, []);
 
   return (
@@ -114,11 +126,11 @@ export function HomePage() {
       {/* HERO — THE AWAKENING PORTAL (Sticky Scroll Dive on Mobile & Pinned 3D Portal on Desktop) */}
       <div
         data-portal-track
-        className="relative z-20 [@media(max-width:1023px)_and_(min-height:501px)]:h-[138svh] motion-reduce:h-auto"
+        className="relative z-20"
       >
         <section
           data-chapter="portal"
-          className="relative flex min-h-[calc(100svh-64px)] max-h-[840px] flex-col items-center justify-center gap-3 overflow-hidden px-7 py-8 sm:gap-4 sm:px-10 sm:py-9 lg:h-[calc(100svh-68px)] lg:min-h-[600px] lg:justify-between lg:px-14 lg:py-10 [@media(max-width:1023px)_and_(min-height:501px)]:sticky [@media(max-width:1023px)_and_(min-height:501px)]:top-[68px] [@media(max-height:520px)]:min-h-0 [@media(max-height:520px)]:max-h-none [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:py-4 motion-reduce:static"
+          className="relative flex min-h-[calc(100svh-64px)] flex-col items-center justify-center gap-3 overflow-hidden px-7 py-8 sm:gap-4 sm:px-10 sm:py-9 lg:h-[calc(100svh-68px)] lg:max-h-[840px] lg:min-h-[600px] lg:justify-between lg:px-14 lg:py-10 [@media(max-height:520px)]:min-h-0 [@media(max-height:520px)]:max-h-none [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:py-4"
         >
         {/* Seamless canvas rendered once by AppShell — avoid duplicate blend seams */}
 
@@ -152,7 +164,7 @@ export function HomePage() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-1 flex flex-col items-center space-y-[1px] font-sans text-[clamp(0.54rem,2.35vw,0.78rem)] font-semibold uppercase leading-[1.3] tracking-[0.03em] text-navy-ink sm:mt-1.5 sm:tracking-[0.06em] [@media(max-height:500px)]:hidden"
+              className="mt-1 flex flex-col items-center space-y-[1px] font-sans text-[clamp(0.54rem,2.35vw,0.78rem)] font-semibold uppercase leading-[1.3] tracking-[0.03em] text-navy-ink sm:mt-1.5 sm:tracking-[0.06em]"
             >
               <p className="whitespace-nowrap">Affiliated to the University of Mumbai,</p>
               <p className="whitespace-nowrap">
@@ -270,10 +282,7 @@ export function HomePage() {
         </motion.div>
 
         {/* Hero Action Bar & Dates */}
-        <div
-          data-hero-title
-          className="relative z-20 flex w-full max-w-2xl flex-col items-center gap-2 text-center [@media(max-height:500px)]:hidden"
-        >
+        <div className="relative z-20 flex w-full max-w-2xl flex-col items-center gap-2 text-center">
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             <Link
               to="/events"
@@ -292,7 +301,7 @@ export function HomePage() {
             <button
               type="button"
               onClick={() => setQuizOpen(true)}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-terracotta/55 bg-terracotta-soft px-4 py-2 text-xs font-semibold text-terracotta shadow-sm transition-colors hover:border-terracotta hover:bg-terracotta/15 sm:text-sm"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-terracotta/55 bg-terracotta-soft px-4 py-2 text-xs font-semibold text-terracotta shadow-sm transition-colors hover:border-terracotta hover:bg-[#E8BEB0] sm:text-sm"
             >
               <Compass className="h-4 w-4" aria-hidden="true" />
               <span>Find My Realm (15s Quiz)</span>
@@ -523,7 +532,7 @@ export function HomePage() {
           </div>
         </div>
       </section>
-      <RealmQuizModal open={quizOpen} onClose={() => setQuizOpen(false)} />
+      {quizOpen && <RealmQuizModal open onClose={closeQuiz} />}
     </main>
   );
 }
