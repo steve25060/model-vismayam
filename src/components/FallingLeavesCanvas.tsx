@@ -88,17 +88,17 @@ export function FallingLeavesCanvas({ variant = 'hero' }: { variant?: 'hero' | '
     const isAmbient = variant === 'ambient';
     let width = canvas.offsetWidth;
     let height = canvas.offsetHeight;
-    let dpr = isAmbient ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.max(1, Math.floor(width * dpr));
     canvas.height = Math.max(1, Math.floor(height * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const spawnLeaf = (randomY: boolean): LeafParticle => {
       const palette = LEAF_PALETTE[Math.floor(Math.random() * LEAF_PALETTE.length)];
-      // Ambient biases ~74% into outer page gutters so center cards stay completely uncluttered
+      // Ambient keeps ~60% of leaves in outer gutters while still drifting visibly across the canvas
       const edgeBias = Math.random();
-      const edgeThreshold = isAmbient ? 0.37 : 0.28;
-      const edgeWidth = isAmbient ? 0.2 : 0.24;
+      const edgeThreshold = isAmbient ? 0.3 : 0.25;
+      const edgeWidth = isAmbient ? 0.24 : 0.26;
       let startX = Math.random() * width;
       if (edgeBias < edgeThreshold) {
         startX = Math.random() * (width * edgeWidth);
@@ -109,24 +109,24 @@ export function FallingLeavesCanvas({ variant = 'hero' }: { variant?: 'hero' | '
       return {
         x: startX,
         y: randomY ? Math.random() * height : -18 - Math.random() * 60,
-        vx: (Math.random() - 0.5) * (isAmbient ? 10 : 14),
-        vy: isAmbient ? 18 + Math.random() * 18 : 24 + Math.random() * 26,
-        size: isAmbient ? 5.5 + Math.random() * 4.5 : 6.5 + Math.random() * 5.5,
+        vx: (Math.random() - 0.5) * (isAmbient ? 12 : 14),
+        vy: isAmbient ? 22 + Math.random() * 20 : 24 + Math.random() * 26,
+        size: isAmbient ? 6.2 + Math.random() * 5.2 : 6.8 + Math.random() * 5.5,
         rotation: Math.random() * Math.PI * 2,
-        vr: (Math.random() - 0.5) * 0.85,
-        swayAmp: isAmbient ? 10 + Math.random() * 14 : 14 + Math.random() * 20,
+        vr: (Math.random() - 0.5) * 0.9,
+        swayAmp: isAmbient ? 12 + Math.random() * 16 : 14 + Math.random() * 20,
         swayFreq: 0.75 + Math.random() * 0.8,
         tiltPhase: Math.random() * Math.PI * 2,
         tiltSpeed: 1.1 + Math.random() * 1.4,
         phase: Math.random() * Math.PI * 2,
-        alpha: isAmbient ? 0.36 + Math.random() * 0.24 : 0.58 + Math.random() * 0.3,
+        alpha: isAmbient ? 0.48 + Math.random() * 0.28 : 0.58 + Math.random() * 0.3,
         shape: (Math.floor(Math.random() * 3) as 0 | 1 | 2),
         fill: palette.fill,
         stroke: palette.stroke,
       };
     };
 
-    const count = isAmbient ? (width >= 768 ? 16 : 8) : width >= 768 ? 28 : 14;
+    const count = isAmbient ? (width >= 768 ? 38 : 20) : width >= 768 ? 48 : 24;
     const leaves: LeafParticle[] = Array.from({ length: count }, () => spawnLeaf(true));
 
     let rectLeft = 0;
@@ -143,7 +143,7 @@ export function FallingLeavesCanvas({ variant = 'hero' }: { variant?: 'hero' | '
       if (!canvas) return;
       width = canvas.offsetWidth;
       height = canvas.offsetHeight;
-      dpr = isAmbient ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
