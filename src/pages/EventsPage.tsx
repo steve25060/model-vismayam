@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Compass, FilterX, Search, X } from 'lucide-react';
+import { FilterX, Search, X } from 'lucide-react';
 import { EventCard } from '../components/EventCard';
-import { RealmQuizModal } from '../components/RealmQuizModal';
 import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
 import { committees, events } from '../data/festData';
 import { useSavedSchedule } from '../hooks/useSavedSchedule';
@@ -28,8 +27,6 @@ export function EventsPage() {
   const [prevUrlQuery, setPrevUrlQuery] = useState(urlQuery);
   const [searchInput, setSearchInput] = useState(urlQuery);
   const [hasFiltered, setHasFiltered] = useState(false);
-  const [quizOpen, setQuizOpen] = useState(false);
-  const closeQuiz = useCallback(() => setQuizOpen(false), []);
 
   // Reconcile local searchInput during render when URL changes externally (e.g. Back/Forward)
   if (urlQuery !== prevUrlQuery) {
@@ -145,14 +142,6 @@ export function EventsPage() {
               Filter by committee, festival day, or Solo/Team format. Every filter updates the shareable URL.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => setQuizOpen(true)}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-xl border border-terracotta/55 bg-terracotta-soft px-4 py-2.5 text-xs font-semibold text-terracotta shadow-sm transition-colors hover:border-terracotta hover:bg-[#E8BEB0] sm:self-auto sm:text-sm"
-          >
-            <Compass className="h-4 w-4" aria-hidden="true" />
-            Not sure? 15s Find My Realm Quiz
-          </button>
         </div>
 
         {/* Filter Bar */}
@@ -187,7 +176,7 @@ export function EventsPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    setSearchInput('');
+                                    setSearchInput('');
                     updateParam('q', '');
                   }}
                   aria-label="Clear search query"
@@ -327,7 +316,6 @@ export function EventsPage() {
             ))}
           </div>
         )}
-        {quizOpen && <RealmQuizModal open onClose={closeQuiz} />}
       </main>
     </PageReveal>
   );

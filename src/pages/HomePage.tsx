@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
@@ -15,7 +15,6 @@ import { Committees3DShowcase } from '../components/Committees3DShowcase';
 import { FallingLeavesCanvas } from '../components/FallingLeavesCanvas';
 import { FolioCornerSparks, IMPERIAL_FOLIO_BACKGROUND } from '../components/FolioDecor';
 import { GoldenDustCanvas } from '../components/GoldenDustCanvas';
-import { RealmQuizModal } from '../components/RealmQuizModal';
 import { ScheduleTimeline } from '../components/ScheduleTimeline';
 import { committees, events } from '../data/festData';
 import { OFFICIAL_BRANDING } from '../lib/branding';
@@ -97,8 +96,6 @@ function FestCountdown() {
 
 export function HomePage() {
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const [quizOpen, setQuizOpen] = useState(false);
-  const closeQuiz = useCallback(() => setQuizOpen(false), []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -127,11 +124,11 @@ export function HomePage() {
       {/* HERO — THE AWAKENING PORTAL (Sticky Scroll Dive on Mobile & Pinned 3D Portal on Desktop) */}
       <div
         data-portal-track
-        className="relative z-20"
+        className="relative z-20 min-h-[155svh] lg:min-h-0 [@media(max-height:520px)]:min-h-0"
       >
         <section
           data-chapter="portal"
-          className="relative flex min-h-[calc(100svh-64px)] flex-col items-center justify-center gap-3 overflow-hidden px-7 py-8 sm:gap-4 sm:px-10 sm:py-9 lg:h-[calc(100svh-68px)] lg:max-h-[840px] lg:min-h-[600px] lg:justify-between lg:px-14 lg:py-10 [@media(max-height:520px)]:min-h-0 [@media(max-height:520px)]:max-h-none [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:py-4"
+          className="sticky top-16 flex min-h-[calc(100svh-64px)] flex-col items-center justify-center gap-3 overflow-hidden px-7 py-8 sm:gap-4 sm:px-10 sm:py-9 lg:relative lg:top-auto lg:h-[calc(100svh-68px)] lg:max-h-[840px] lg:min-h-[600px] lg:justify-between lg:px-14 lg:py-10 [@media(max-height:520px)]:relative [@media(max-height:520px)]:top-auto [@media(max-height:520px)]:min-h-0 [@media(max-height:520px)]:max-h-none [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:py-4"
         >
         {/* Seamless canvas rendered once by AppShell — avoid duplicate blend seams */}
 
@@ -296,20 +293,19 @@ export function HomePage() {
               <ArrowRight className="h-4 w-4 text-gold-soft" aria-hidden="true" />
             </Link>
             <Link
-              to="/schedule"
+              to="/committees"
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-gold bg-parchment-elevated/95 px-4 py-2 text-xs font-semibold text-navy shadow-sm transition-colors hover:border-gold-text hover:bg-parchment-subtle sm:text-sm"
             >
-              <CalendarCheck2 className="h-4 w-4 text-gold-text" aria-hidden="true" />
-              <span>22–23 Jan 2027 · Schedule</span>
+              <Compass className="h-4 w-4 text-gold-text" aria-hidden="true" />
+              <span>Explore {committees.length} Committees</span>
             </Link>
-            <button
-              type="button"
-              onClick={() => setQuizOpen(true)}
+            <Link
+              to="/schedule"
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-terracotta/55 bg-terracotta-soft px-4 py-2 text-xs font-semibold text-terracotta shadow-sm transition-colors hover:border-terracotta hover:bg-[#E8BEB0] sm:text-sm"
             >
-              <Compass className="h-4 w-4" aria-hidden="true" />
-              <span>Find My Realm (15s Quiz)</span>
-            </button>
+              <CalendarCheck2 className="h-4 w-4" aria-hidden="true" />
+              <span>22–23 Jan 2027 · Schedule</span>
+            </Link>
           </div>
 
           <a
@@ -550,7 +546,6 @@ export function HomePage() {
           </div>
         </div>
       </section>
-      {quizOpen && <RealmQuizModal open onClose={closeQuiz} />}
     </main>
   );
 }

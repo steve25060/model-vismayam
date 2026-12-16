@@ -65,9 +65,9 @@ export function initHomeTimeline(root: HTMLElement): () => void {
           scrollTrigger: {
             trigger: portalEl,
             start: 'top 68px',
-            end: '+=62%',
+            end: '+=85%',
             pin: true,
-            scrub: 0.65,
+            scrub: 0.75,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             refreshPriority: 2,
@@ -87,7 +87,7 @@ export function initHomeTimeline(root: HTMLElement): () => void {
           .to(
             '[data-valay-ring]',
             {
-              rotate: 150,
+              rotate: 180,
               scale: 1.55,
               force3D: true,
               transformOrigin: '50% 50%',
@@ -256,9 +256,9 @@ export function initHomeTimeline(root: HTMLElement): () => void {
         const portalTl = gsap.timeline({
           scrollTrigger: {
             trigger: portalTrack,
-            start: 'top 59px',
-            end: isTallMobile ? 'bottom 82%' : 'bottom top',
-            scrub: true,
+            start: 'top 64px',
+            end: isTallMobile ? 'bottom bottom' : 'bottom top',
+            scrub: 0.45,
             invalidateOnRefresh: true,
           },
         });
@@ -278,8 +278,8 @@ export function initHomeTimeline(root: HTMLElement): () => void {
           .to(
             '[data-valay-ring]',
             {
-              rotate: 120,
-              scale: isTallMobile ? 1.32 : 1.12,
+              rotate: 165,
+              scale: isTallMobile ? 1.35 : 1.12,
               force3D: true,
               transformOrigin: '50% 50%',
               ease: 'none',
