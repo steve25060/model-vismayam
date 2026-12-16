@@ -9,7 +9,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { initHomeTimeline } from '../animations/homeTimeline';
-import { useLenis } from '../animations/useLenis';
 import { BotanicalBorder } from '../components/BotanicalBorder';
 import { VismayamWordmark } from '../components/BrandLogo';
 import { Committees3DShowcase } from '../components/Committees3DShowcase';
@@ -45,24 +44,21 @@ function computeCountdown(targetMs: number): CountdownState {
 }
 
 function FestCountdown() {
-  const [countdown, setCountdown] = useState<CountdownState>({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-    started: false,
-  });
+  const [countdown, setCountdown] = useState<CountdownState>(() =>
+    computeCountdown(new Date(OFFICIAL_BRANDING.dates.targetIso).getTime()),
+  );
 
   useEffect(() => {
     const targetMs = new Date(OFFICIAL_BRANDING.dates.targetIso).getTime();
-    const initialId = window.setTimeout(() => {
-      setCountdown(computeCountdown(targetMs));
-    }, 0);
+    if (Date.now() >= targetMs) return;
     const timer = window.setInterval(() => {
-      setCountdown(computeCountdown(targetMs));
+      const next = computeCountdown(targetMs);
+      setCountdown(next);
+      if (next.started) {
+        window.clearInterval(timer);
+      }
     }, 1000);
     return () => {
-      window.clearTimeout(initialId);
       window.clearInterval(timer);
     };
   }, []);
@@ -101,8 +97,6 @@ function FestCountdown() {
 export function HomePage() {
   const rootRef = useRef<HTMLDivElement | null>(null);
 
-  useLenis(true);
-
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -122,7 +116,7 @@ export function HomePage() {
       >
         <section
           data-chapter="portal"
-          className="relative flex min-h-[calc(100svh-64px)] max-h-[840px] flex-col items-center justify-center gap-3 overflow-hidden px-7 py-8 sm:gap-4 sm:px-10 sm:py-9 lg:h-[calc(100svh-68px)] lg:min-h-[600px] lg:justify-between lg:px-14 lg:py-10 [@media(max-width:1023px)_and_(min-height:501px)]:sticky [@media(max-width:1023px)_and_(min-height:501px)]:top-[60px] [@media(max-height:520px)]:min-h-0 [@media(max-height:520px)]:max-h-none [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:py-4 motion-reduce:static"
+          className="relative flex min-h-[calc(100svh-64px)] max-h-[840px] flex-col items-center justify-center gap-3 overflow-hidden px-7 py-8 sm:gap-4 sm:px-10 sm:py-9 lg:h-[calc(100svh-68px)] lg:min-h-[600px] lg:justify-between lg:px-14 lg:py-10 [@media(max-width:1023px)_and_(min-height:501px)]:sticky [@media(max-width:1023px)_and_(min-height:501px)]:top-[68px] [@media(max-height:520px)]:min-h-0 [@media(max-height:520px)]:max-h-none [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:py-4 motion-reduce:static"
         >
         {/* Seamless canvas rendered once by AppShell — avoid duplicate blend seams */}
 
@@ -173,9 +167,9 @@ export function HomePage() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              initial={{ opacity: 1, scale: 0.98, y: 6 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.52, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-col items-center"
             >
               <h1 className="mt-1.5 whitespace-nowrap font-display text-[clamp(1.36rem,6vw,3.5rem)] font-extrabold leading-[1.06] tracking-[0.02em] sm:mt-2 [@media(max-height:500px)]:text-2xl">
@@ -221,9 +215,9 @@ export function HomePage() {
 
         {/* Centerpiece Valay Portal Medallion (Canva Pop + 3D pointer tilt + ambient spin + scroll dive) */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.84 }}
+          initial={{ opacity: 1, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.82, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-20 my-0.5 flex h-[146px] w-[146px] shrink-0 items-center justify-center min-[360px]:h-[192px] min-[360px]:w-[192px] sm:my-1.5 sm:h-[265px] sm:w-[265px] lg:my-0 lg:h-[min(330px,38vh)] lg:w-[min(330px,38vh)] xl:h-[min(365px,41vh)] xl:w-[min(365px,41vh)] [@media(max-height:500px)]:my-0.5 [@media(max-height:500px)]:h-[110px] [@media(max-height:500px)]:w-[110px]"
         >
           <div
@@ -266,27 +260,34 @@ export function HomePage() {
               alt="Vismayam वलय — The World Beyond Imagination"
               width={800}
               height={800}
+              fetchPriority="high"
               decoding="async"
               className="pointer-events-none relative h-[59%] w-[59%] rounded-full object-contain ring-2 ring-navy/75 shadow-[0_0_22px_rgba(182,129,53,0.36),0_10px_22px_rgba(30,36,72,0.24)] will-change-transform"
             />
           </div>
         </motion.div>
 
-        {/* Hero Scroll Cue */}
+        {/* Hero Action Bar & Dates */}
         <div
           data-hero-title
-          className="relative z-20 flex w-full max-w-2xl flex-col items-center text-center"
+          className="relative z-20 flex w-full max-w-2xl flex-col items-center gap-2 text-center [@media(max-height:500px)]:hidden"
         >
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.52, delay: 0.44, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2 rounded-full border border-gold/75 bg-navy px-4 py-2 text-[11px] font-semibold text-parchment-elevated shadow-sm sm:text-xs [@media(max-height:500px)]:hidden"
-          >
-            <span>Scroll to explore the festival</span>
-            <span className="text-[#E6C374]" aria-hidden="true">·</span>
-            <span className="text-[#F3DDA8]">22nd &amp; 23rd January 2027</span>
-          </motion.p>
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <Link
+              to="/events"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-gold/80 bg-navy px-5 py-2 text-xs font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover sm:text-sm"
+            >
+              <span>Explore All {events.length} Events</span>
+              <ArrowRight className="h-4 w-4 text-gold-soft" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/schedule"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-gold bg-parchment-elevated/95 px-4 py-2 text-xs font-semibold text-navy shadow-sm transition-colors hover:border-gold-text hover:bg-parchment-subtle sm:text-sm"
+            >
+              <CalendarCheck2 className="h-4 w-4 text-gold-text" aria-hidden="true" />
+              <span>22–23 Jan 2027 · Schedule</span>
+            </Link>
+          </div>
         </div>
         </section>
       </div>

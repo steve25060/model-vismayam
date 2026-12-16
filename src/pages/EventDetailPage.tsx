@@ -401,7 +401,7 @@ export function EventDetailPage() {
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   className={`relative min-h-[44px] rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
                     active
-                      ? 'bg-navy text-parchment-elevated'
+                      ? 'text-parchment-elevated'
                       : 'bg-parchment text-navy/85 hover:bg-parchment-subtle hover:text-navy'
                   }`}
                 >
@@ -445,7 +445,7 @@ export function EventDetailPage() {
                   />
                 </div>
               )}
-              <p className="max-w-prose leading-relaxed text-navy/85">{event.description}</p>
+              <p className="max-w-prose leading-relaxed text-navy/85">{renderMultilingualText(event.description)}</p>
               {event.topics && event.topics.length > 0 && (
                 <div className="rounded-2xl border border-parchment-hairline bg-parchment p-5">
                   <h3 className="font-display text-sm font-bold uppercase tracking-wider text-gold-text">
@@ -485,7 +485,7 @@ export function EventDetailPage() {
                     >
                       {idx + 1}
                     </span>
-                    <span>{rule}</span>
+                    <span>{renderMultilingualText(rule)}</span>
                   </li>
                 ))}
               </ol>
@@ -522,7 +522,7 @@ export function EventDetailPage() {
                     <span className="rounded-md bg-gold/20 px-2.5 py-1 font-display text-xs font-bold text-gold-text tabular-nums">
                       Stage {idx + 1}
                     </span>
-                    <span className="text-sm font-semibold text-navy">{round}</span>
+                    <span className="text-sm font-semibold text-navy">{renderMultilingualText(round)}</span>
                   </div>
                 ))}
               </div>
@@ -616,7 +616,7 @@ export function EventDetailPage() {
                 </h2>
                 <Link
                   to="/events"
-                  className="text-sm font-semibold text-gold-text underline-offset-4 hover:text-navy hover:underline"
+                  className="inline-flex min-h-[44px] items-center rounded-lg px-2 text-sm font-semibold text-gold-text underline-offset-4 hover:text-navy hover:underline"
                 >
                   View all {events.length} events
                 </Link>
