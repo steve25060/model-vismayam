@@ -1,11 +1,12 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from 'react';
-import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { BotanicalBorder } from './components/BotanicalBorder';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { ADMIN_CREDIT } from './config/admin';
-import { getCommitteeBySlug, getEventBySlug } from './data/festData';
+import { committees, events, getCommitteeBySlug, getEventBySlug } from './data/festData';
+import { OFFICIAL_BRANDING } from './lib/branding';
 import { HomePage } from './pages/HomePage';
 
 const EventsPage = lazy(() =>
@@ -40,6 +41,16 @@ const NotFoundPage = lazy(() =>
 );
 
 const BASE_TITLE = "Model Vismayam 2027 — वलय | KSD's Model College";
+const DEFAULT_DESC =
+  "Model Vismayam 2027 (वलय — The World Beyond Imagination): Official inter-collegiate fest portal of Keraleeya Samajam (Regd.) Dombivli's Model College (Empowered Autonomous). 22–23 January 2027.";
+const SITE_ORIGIN = OFFICIAL_BRANDING.socials.website.replace(/\/+$/, '');
+
+interface RouteMeta {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  isNotFound: boolean;
+}
 
 function normalizeSlug(raw: string): string {
   const trimmed = raw.replace(/\/+$/, '');
@@ -50,27 +61,122 @@ function normalizeSlug(raw: string): string {
   }
 }
 
-function resolveRouteTitle(rawPathname: string): string {
+function resolveRouteMeta(rawPathname: string): RouteMeta {
   const pathname = rawPathname.length > 1 ? rawPathname.replace(/\/+$/, '') : rawPathname;
-  if (pathname === '/') return BASE_TITLE;
-  if (pathname === '/events') return `All Competitions · ${BASE_TITLE}`;
-  if (pathname === '/committees') return `Committees & Realms · ${BASE_TITLE}`;
-  if (pathname === '/schedule') return `Schedule & Clash Checker · ${BASE_TITLE}`;
-  if (pathname === '/rules') return `General Rules · ${BASE_TITLE}`;
-  if (pathname === '/faq') return `Participant FAQs · ${BASE_TITLE}`;
-  if (pathname === '/gallery' || pathname === '/archive') {
-    return `Legacy & Visual Archive · ${BASE_TITLE}`;
+  if (pathname === '/') {
+    return { title: BASE_TITLE, description: DEFAULT_DESC, canonicalPath: '/', isNotFound: false };
   }
-  if (pathname === '/contact') return `Campus Directions & Contact · ${BASE_TITLE}`;
+  if (pathname === '/events') {
+    return {
+      title: `All Competitions · ${BASE_TITLE}`,
+      description: `Browse all ${events.length} inter-collegiate competitions across ${committees.length} committees at Model Vismayam 2027, KSD's Model College, Dombivli East.`,
+      canonicalPath: '/events',
+      isNotFound: false,
+    };
+  }
+  if (pathname === '/committees') {
+    return {
+      title: `Committees & Realms · ${BASE_TITLE}`,
+      description: `Explore all ${committees.length} student-led committees and academic forums curating Model Vismayam 2027 — वलय at Model College, Dombivli East.`,
+      canonicalPath: '/committees',
+      isNotFound: false,
+    };
+  }
+  if (pathname === '/schedule') {
+    return {
+      title: `Schedule & Clash Checker · ${BASE_TITLE}`,
+      description:
+        'Plan Day 1 (22 Jan 2027) and Day 2 (23 Jan 2027) at Model Vismayam 2027 with live timing clash detection and offline .ics calendar export.',
+      canonicalPath: '/schedule',
+      isNotFound: false,
+    };
+  }
+  if (pathname === '/rules') {
+    return {
+      title: `General Rules · ${BASE_TITLE}`,
+      description:
+        'Official participant eligibility, ID card verification, registration fees, judging rules, and Best College / Best Contingent award criteria for Model Vismayam 2027.',
+      canonicalPath: '/rules',
+      isNotFound: false,
+    };
+  }
+  if (pathname === '/faq') {
+    return {
+      title: `Participant FAQs · ${BASE_TITLE}`,
+      description:
+        'Answers on registration, squad fees, clash checking, college ID requirements, and campus reporting for Model Vismayam 2027.',
+      canonicalPath: '/faq',
+      isNotFound: false,
+    };
+  }
+  if (pathname === '/gallery' || pathname === '/archive') {
+    return {
+      title: `Legacy & Visual Archive · ${BASE_TITLE}`,
+      description:
+        'Highlights, official posters, and visual legacy from Model Vismayam at KSD Model College (Empowered Autonomous), Dombivli East.',
+      canonicalPath: '/gallery',
+      isNotFound: false,
+    };
+  }
+  if (pathname === '/contact') {
+    return {
+      title: `Campus Directions & Contact · ${BASE_TITLE}`,
+      description:
+        "Campus address, Central Line Dombivli East transit directions, map, and Fest Core Council contacts for Model Vismayam 2027 at KSD's Model College.",
+      canonicalPath: '/contact',
+      isNotFound: false,
+    };
+  }
   if (pathname.startsWith('/events/')) {
-    const evt = getEventBySlug(normalizeSlug(pathname.slice('/events/'.length)));
-    return evt ? `${evt.title} · ${BASE_TITLE}` : `Competition Not Found · ${BASE_TITLE}`;
+    const slug = normalizeSlug(pathname.slice('/events/'.length));
+    const evt = getEventBySlug(slug);
+    return evt
+      ? {
+          title: `${evt.title} · ${BASE_TITLE}`,
+          description: evt.description.slice(0, 160),
+          canonicalPath: `/events/${evt.slug}`,
+          isNotFound: false,
+        }
+      : {
+          title: `Competition Not Found · ${BASE_TITLE}`,
+          description: DEFAULT_DESC,
+          canonicalPath: pathname,
+          isNotFound: true,
+        };
   }
   if (pathname.startsWith('/committees/')) {
-    const comm = getCommitteeBySlug(normalizeSlug(pathname.slice('/committees/'.length)));
-    return comm ? `${comm.name} · ${BASE_TITLE}` : `Committee Not Found · ${BASE_TITLE}`;
+    const slug = normalizeSlug(pathname.slice('/committees/'.length));
+    const comm = getCommitteeBySlug(slug);
+    return comm
+      ? {
+          title: `${comm.name} · ${BASE_TITLE}`,
+          description: (comm.description || comm.tagline || DEFAULT_DESC).slice(0, 160),
+          canonicalPath: `/committees/${comm.slug}`,
+          isNotFound: false,
+        }
+      : {
+          title: `Committee Not Found · ${BASE_TITLE}`,
+          description: DEFAULT_DESC,
+          canonicalPath: pathname,
+          isNotFound: true,
+        };
   }
-  return `Page Not Found · ${BASE_TITLE}`;
+  return {
+    title: `Page Not Found · ${BASE_TITLE}`,
+    description: DEFAULT_DESC,
+    canonicalPath: pathname,
+    isNotFound: true,
+  };
+}
+
+function setMetaTag(attrName: 'name' | 'property', attrValue: string, content: string): void {
+  let el = document.head.querySelector(`meta[${attrName}="${attrValue}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
 }
 
 function RouteMetaAndScroll() {
@@ -79,8 +185,33 @@ function RouteMetaAndScroll() {
   const [announcement, setAnnouncement] = useState('');
 
   useEffect(() => {
-    const nextTitle = resolveRouteTitle(pathname);
-    document.title = nextTitle;
+    const meta = resolveRouteMeta(pathname);
+    const canonicalUrl =
+      meta.canonicalPath === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${meta.canonicalPath}`;
+
+    document.title = meta.title;
+    setMetaTag('name', 'description', meta.description);
+    setMetaTag('property', 'og:title', meta.title);
+    setMetaTag('property', 'og:description', meta.description);
+    setMetaTag('property', 'og:url', canonicalUrl);
+    setMetaTag('name', 'twitter:title', meta.title);
+    setMetaTag('name', 'twitter:description', meta.description);
+
+    let canonicalLink = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', canonicalUrl);
+
+    const existingRobots = document.head.querySelector('meta[name="robots"]');
+    if (meta.isNotFound) {
+      setMetaTag('name', 'robots', 'noindex, follow');
+    } else if (existingRobots) {
+      existingRobots.remove();
+    }
+
     window.scrollTo(0, 0);
 
     if (isFirstRender.current) {
@@ -88,7 +219,7 @@ function RouteMetaAndScroll() {
       return;
     }
 
-    setAnnouncement(`Navigated to ${nextTitle}`);
+    setAnnouncement(`Navigated to ${meta.title}`);
     const main = document.getElementById('main-content');
     if (main) {
       main.focus({ preventScroll: true });
@@ -176,6 +307,7 @@ function AppShell() {
         <img
           src={`${import.meta.env.BASE_URL}art/hero-parchment.webp`}
           alt=""
+          fetchPriority="low"
           decoding="async"
           className="h-full w-full object-cover opacity-[0.16]"
         />
@@ -206,7 +338,7 @@ function AppShell() {
               <Route path="/rules" element={<RulesPage />} />
               <Route path="/faq" element={<FaqPage />} />
               <Route path="/gallery" element={<GalleryPage />} />
-              <Route path="/archive" element={<GalleryPage />} />
+              <Route path="/archive" element={<Navigate to="/gallery" replace />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>

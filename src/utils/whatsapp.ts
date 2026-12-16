@@ -1,8 +1,9 @@
+import { OFFICIAL_BRANDING } from '../lib/branding';
 import type { FestEvent } from '../types/fest';
 import { formatEventSlot, formatTime12h, toTelHref } from './clashChecker';
 import { formatPerPersonFee, getFeeSplitInfo } from './feeSplit';
 
-const SITE_BASE_URL = 'https://model-vismayam.pages.dev';
+const SITE_BASE_URL = OFFICIAL_BRANDING.socials.website.replace(/\/+$/, '');
 
 function extractWhatsAppDigits(phone: string): string {
   const telHref = toTelHref(phone);
