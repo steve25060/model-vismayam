@@ -574,18 +574,14 @@ export function Committees3DShowcase({
                   {/* Serpentine Committee Card with GPU-composited Pan + Fade-In/Fade-Away & Spotlight */}
                   <article
                     style={{ background: getCommitteeBackdrop(c.id) }}
-                    className={`realm-card relative overflow-hidden rounded-3xl border border-gold/45 shadow-sm transform-gpu ${
-                      c.bannerUrl
-                        ? 'grid h-[312px] grid-cols-1 grid-rows-[minmax(0,3fr)_minmax(0,2fr)] sm:h-[530px] lg:h-[600px]'
-                        : ''
-                    }`}
+                    className="realm-card relative flex flex-col overflow-hidden rounded-3xl border border-gold/45 shadow-sm transform-gpu"
                   >
-                    {/* Edge-to-Edge 60% Full-Bleed Committee Banner (Cover) */}
+                    {/* Edge-to-Edge Exact 16:9 Committee Banner (Zero Crop across Mobile, Tablet & Desktop) */}
                     {c.bannerUrl && (
                       <Link
                         to={`/committees/${c.slug}`}
                         aria-label={`Open ${c.name} forum page`}
-                        className="group/banner relative block h-full min-h-0 min-w-0 w-full overflow-hidden border-b border-gold/45 bg-navy/10"
+                        className="group/banner relative block aspect-video w-full shrink-0 overflow-hidden border-b border-gold/45 bg-navy/10"
                       >
                         <img
                           src={`${import.meta.env.BASE_URL}${c.bannerUrl}`}
@@ -600,7 +596,7 @@ export function Committees3DShowcase({
                     <div
                       className={`relative z-10 min-w-0 ${
                         c.bannerUrl
-                          ? 'flex min-h-0 flex-col justify-between px-2.5 py-1.5 sm:p-3.5 lg:p-4'
+                          ? 'flex flex-col justify-between px-3 py-2.5 sm:p-4 lg:p-5'
                           : 'p-3.5 sm:p-5'
                       }`}
                     >
