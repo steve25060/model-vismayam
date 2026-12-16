@@ -126,6 +126,17 @@ export function initHomeTimeline(root: HTMLElement): () => void {
               duration: 1,
             },
             0,
+          )
+          .to(
+            '[data-scroll-cue]',
+            {
+              opacity: 0,
+              y: 8,
+              force3D: true,
+              ease: 'power1.out',
+              duration: 0.3,
+            },
+            0,
           );
       }
 
@@ -306,6 +317,17 @@ export function initHomeTimeline(root: HTMLElement): () => void {
               force3D: true,
               ease: 'none',
               duration: 1,
+            },
+            0,
+          )
+          .to(
+            '[data-scroll-cue]',
+            {
+              opacity: 0,
+              y: 8,
+              force3D: true,
+              ease: 'power1.out',
+              duration: 0.28,
             },
             0,
           );

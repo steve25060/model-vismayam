@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import {
   ArrowRight,
   CalendarCheck2,
+  ChevronDown,
   Compass,
   MapPin,
   Sparkles,
@@ -310,14 +311,28 @@ export function HomePage() {
               <span>Find My Realm (15s Quiz)</span>
             </button>
           </div>
+
+          <a
+            href="#about-vismayam"
+            data-scroll-cue
+            aria-label="Scroll down to explore Model Vismayam"
+            className="group mt-3 inline-flex flex-col items-center gap-0.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-navy/75 transition-colors hover:text-navy sm:mt-2 [@media(max-height:520px)]:hidden"
+          >
+            <span>Scroll to explore</span>
+            <ChevronDown
+              className="h-4 w-4 text-gold-text motion-safe:animate-bounce"
+              aria-hidden="true"
+            />
+          </a>
         </div>
         </section>
       </div>
 
       {/* INTO THE REALM (Layered Parallax + 15-Committee Campus Plate) */}
       <section
+        id="about-vismayam"
         data-chapter="realm"
-        className="relative z-10 overflow-x-clip border-t border-parchment-hairline/70 bg-gradient-to-b from-[#C4995E]/45 via-[#CDA46B]/30 to-transparent pt-10 sm:pt-14"
+        className="relative z-10 scroll-mt-16 overflow-x-clip border-t border-parchment-hairline/70 bg-gradient-to-b from-[#C4995E]/45 via-[#CDA46B]/30 to-transparent pt-10 sm:pt-14"
       >
         <div className="mx-auto max-w-6xl px-4 pb-8 pt-2 sm:px-6">
           <div
