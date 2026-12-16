@@ -121,7 +121,7 @@ export function CommitteeDetailPage() {
                 {renderMultilingualText(committee.tagline)}
               </p>
               <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy-ink/90">
-                {committee.description}
+                {renderMultilingualText(committee.description)}
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-gold/30 pt-5 text-sm">
@@ -144,7 +144,11 @@ export function CommitteeDetailPage() {
                 </button>
                 {committee.instagramHandle && (
                   <a
-                    href={OFFICIAL_BRANDING.socials.instagram}
+                    href={
+                      committee.instagramHandle.startsWith('@')
+                        ? `https://www.instagram.com/${committee.instagramHandle.slice(1)}/`
+                        : OFFICIAL_BRANDING.socials.instagram
+                    }
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-parchment-hairline bg-parchment-elevated/80 px-3.5 py-2 text-xs font-medium text-navy/85 transition-colors hover:border-gold hover:text-navy"
@@ -164,8 +168,10 @@ export function CommitteeDetailPage() {
                 <img
                   src={`${import.meta.env.BASE_URL}${committee.bannerUrl}`}
                   alt={`${committee.name} official forum banner`}
+                  width={1280}
+                  height={720}
                   decoding="async"
-                  className="block h-auto w-full rounded-xl"
+                  className="block aspect-video h-auto w-full rounded-xl object-cover"
                 />
               </div>
             )}

@@ -16,9 +16,13 @@ export function EventsPage() {
   const urlQuery = searchParams.get('q') ?? '';
   const rawCommitteeFilter = searchParams.get('committee') ?? 'all';
   const committeeFilter = VALID_COMMITTEE_IDS.has(rawCommitteeFilter) ? rawCommitteeFilter : 'all';
-  const dayFilter = searchParams.get('day') ?? 'all';
-  const formatFilter = searchParams.get('format') ?? 'all';
-  const sortBy = searchParams.get('sort') ?? 'default';
+  const rawDay = searchParams.get('day') ?? 'all';
+  const dayFilter = rawDay === 'Day 1' || rawDay === 'Day 2' ? rawDay : 'all';
+  const rawFormat = searchParams.get('format') ?? 'all';
+  const formatFilter = rawFormat === 'Solo' || rawFormat === 'Team' ? rawFormat : 'all';
+  const rawSort = searchParams.get('sort') ?? 'default';
+  const sortBy =
+    rawSort === 'az' || rawSort === 'fee-asc' || rawSort === 'fee-desc' ? rawSort : 'default';
 
   const [searchInput, setSearchInput] = useState(urlQuery);
   const [hasFiltered, setHasFiltered] = useState(false);
@@ -47,18 +51,23 @@ export function EventsPage() {
     const trimmed = searchInput.trim();
     if (trimmed === urlQuery.trim()) return;
     const id = window.setTimeout(() => {
-      const next = new URLSearchParams(searchParams);
-      if (!trimmed) {
-        next.delete('q');
-        lastPushedQueryRef.current = '';
-      } else {
-        next.set('q', trimmed);
-        lastPushedQueryRef.current = trimmed;
-      }
-      setSearchParams(next, { replace: true });
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (!trimmed) {
+            next.delete('q');
+            lastPushedQueryRef.current = '';
+          } else {
+            next.set('q', trimmed);
+            lastPushedQueryRef.current = trimmed;
+          }
+          return next;
+        },
+        { replace: true },
+      );
     }, 200);
     return () => window.clearTimeout(id);
-  }, [searchInput, searchParams, setSearchParams, urlQuery]);
+  }, [searchInput, setSearchParams, urlQuery]);
 
   const resetFilters = () => {
     setHasFiltered(true);
@@ -80,7 +89,12 @@ export function EventsPage() {
     const list = events.filter((evt) => {
       if (committeeFilter !== 'all' && evt.committeeId !== committeeFilter) return false;
       if (dayFilter !== 'all' && evt.day !== dayFilter) return false;
-      if (formatFilter !== 'all' && evt.format !== formatFilter) return false;
+      if (formatFilter !== 'all') {
+        const allowsSolo = evt.format === 'Solo' || /\bsolo\b/i.test(evt.teamSize);
+        const allowsTeam = evt.format === 'Team' || /\b(duo|team|members)\b/i.test(evt.teamSize);
+        if (formatFilter === 'Solo' && !allowsSolo) return false;
+        if (formatFilter === 'Team' && !allowsTeam) return false;
+      }
 
       if (needle) {
         const hay = `${evt.title} ${evt.subtitle ?? ''} ${evt.description} ${evt.coordinatorName}`.toLowerCase();
@@ -157,7 +171,7 @@ export function EventsPage() {
                 autoComplete="off"
                 enterKeyHint="search"
                 placeholder="Search event or coordinator..."
-                className="min-h-[44px] w-full rounded-xl border border-parchment-hairline bg-parchment-elevated py-2 pl-10 pr-11 text-sm text-navy placeholder:text-navy/60 focus:border-gold focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+                className="min-h-[44px] w-full rounded-xl border border-parchment-hairline bg-parchment-elevated py-2 pl-10 pr-11 text-sm text-navy placeholder:text-navy/75 focus:border-navy [&::-webkit-search-cancel-button]:hidden"
               />
               {searchInput && (
                 <button
@@ -168,7 +182,7 @@ export function EventsPage() {
                     updateParam('q', '');
                   }}
                   aria-label="Clear search query"
-                  className="absolute right-1 top-1/2 inline-flex min-h-[40px] min-w-[40px] -translate-y-1/2 items-center justify-center rounded-lg text-navy/70 hover:bg-parchment-subtle hover:text-navy"
+                  className="absolute right-0.5 top-1/2 inline-flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center rounded-lg text-navy/75 hover:bg-parchment-subtle hover:text-navy"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -184,7 +198,7 @@ export function EventsPage() {
                 name="committee"
                 value={committeeFilter}
                 onChange={(e) => updateParam('committee', e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-parchment-hairline bg-parchment-elevated px-3.5 py-2 text-sm font-medium text-navy focus:border-gold focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-parchment-hairline bg-parchment-elevated px-3.5 py-2 text-sm font-medium text-navy focus:border-navy"
               >
                 <option value="all">All Committees ({committees.length})</option>
                 {committees.map((c) => (
@@ -204,7 +218,7 @@ export function EventsPage() {
                 name="sort"
                 value={sortBy}
                 onChange={(e) => updateParam('sort', e.target.value === 'default' ? '' : e.target.value)}
-                className="min-h-[44px] flex-1 rounded-xl border border-parchment-hairline bg-parchment-elevated px-3 py-2 text-xs font-semibold text-navy focus:border-gold focus:outline-none md:flex-none"
+                className="min-h-[44px] flex-1 rounded-xl border border-parchment-hairline bg-parchment-elevated px-3 py-2 text-xs font-semibold text-navy focus:border-navy md:flex-none"
               >
                 <option value="default">Sort: Date &amp; Time</option>
                 <option value="az">Sort: A–Z</option>

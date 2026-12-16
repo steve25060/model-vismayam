@@ -70,6 +70,8 @@ export function EventCard({
               alt={`${event.title} official event poster`}
               width={1280}
               height={720}
+              loading="lazy"
+              decoding="async"
               className="block aspect-video h-auto w-full rounded-xl object-cover"
             />
           </Link>
@@ -100,14 +102,16 @@ export function EventCard({
 
         <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-parchment-hairline/70 pt-3 text-xs text-navy-ink/90">
           <div className="flex items-center gap-1.5">
+            <dt className="sr-only">Schedule</dt>
             <Clock className="h-3.5 w-3.5 shrink-0 text-gold-text" aria-hidden="true" />
-            <span className="tabular-nums font-medium">
+            <dd className="tabular-nums font-medium">
               {formatEventSlot(event)}
-            </span>
+            </dd>
           </div>
           <div className="flex items-center gap-1.5">
+            <dt className="sr-only">Team Size</dt>
             <Users className="h-3.5 w-3.5 shrink-0 text-gold-text" aria-hidden="true" />
-            <span>{event.teamSize}</span>
+            <dd>{event.teamSize}</dd>
           </div>
         </dl>
 
@@ -119,7 +123,7 @@ export function EventCard({
         )}
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-2 border-t border-parchment-hairline pt-3.5">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-parchment-hairline pt-3.5">
         <div>
           <span className="block text-xs font-semibold uppercase tracking-wider text-navy/80">
             Entry Fee

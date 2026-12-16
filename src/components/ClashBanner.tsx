@@ -29,7 +29,7 @@ export function ClashBanner({ clashes, savedCount, scheduledCount = 0 }: ClashBa
                 <code className="rounded border border-sage/35 bg-parchment-elevated px-1.5 py-0.5 font-mono text-xs font-semibold text-navy">
                   .ics
                 </code>{' '}
-                calendar below for quick offline access to your fest-day timings.
+                calendar using the export button for quick offline access to your fest-day timings.
               </>
             ) : (
               <>
@@ -68,11 +68,11 @@ export function ClashBanner({ clashes, savedCount, scheduledCount = 0 }: ClashBa
                 className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-terracotta/25 bg-parchment-elevated px-3 py-2"
               >
                 <span className="font-medium text-navy">
-                  <Link className="underline hover:text-terracotta" to={`/events/${pair.a.slug}`}>
+                  <Link className="inline-flex min-h-[32px] items-center underline hover:text-terracotta" to={`/events/${pair.a.slug}`}>
                     {pair.a.title}
                   </Link>{' '}
                   ({formatTime12h(pair.a.startTime)}) overlaps{' '}
-                  <Link className="underline hover:text-terracotta" to={`/events/${pair.b.slug}`}>
+                  <Link className="inline-flex min-h-[32px] items-center underline hover:text-terracotta" to={`/events/${pair.b.slug}`}>
                     {pair.b.title}
                   </Link>{' '}
                   ({formatTime12h(pair.b.startTime)})

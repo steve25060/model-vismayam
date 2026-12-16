@@ -97,7 +97,7 @@ const FAQ_ITEMS: FaqItem[] = [
     category: 'Campus & Conduct',
     question: 'Are mobile phones allowed inside competition rounds?',
     answer:
-      'Mobile phone rules vary strictly by round. Photography/video rounds allow phones where stated, whereas events like Clay Carnival, Wings & Wonders, and Legal Clinic’s Act it Out strictly prohibit phones or internet references during active rounds.',
+      'Mobile phone rules vary strictly by round. Photography/video rounds allow phones where stated, whereas events like Clay Carnival, Wings & Wonders, and Legal Clinic’s The Justice League (including its Act It Out round) strictly prohibit phones or internet references during active rounds.',
   },
   {
     id: 'faq-campus-reach',
@@ -175,7 +175,7 @@ export function FaqPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search ID card, fees, .ics calendar, transport, materials..."
-              className="min-h-[44px] w-full rounded-xl border border-parchment-hairline bg-parchment-elevated py-2 pl-10 pr-4 text-sm text-navy placeholder:text-navy/60 focus:border-gold focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-parchment-hairline bg-parchment-elevated py-2 pl-10 pr-4 text-sm text-navy placeholder:text-navy/75 focus:border-navy"
             />
           </div>
 
@@ -219,7 +219,7 @@ export function FaqPage() {
                     setOpenIds(next);
                   }
                 }}
-                className="inline-flex min-h-[36px] items-center rounded-lg border border-parchment-hairline bg-parchment-elevated px-3 py-1 font-mono text-xs font-semibold text-navy transition-colors hover:border-gold hover:bg-parchment-subtle"
+                className="inline-flex min-h-[44px] items-center rounded-lg border border-parchment-hairline bg-parchment-elevated px-3.5 py-2 font-mono text-xs font-semibold text-navy transition-colors hover:border-gold hover:bg-parchment-subtle"
               >
                 {allExpanded ? 'Collapse All' : 'Expand All'}
               </button>

@@ -24,7 +24,7 @@ export function RulesPage() {
               Official Guidelines
             </p>
             <h1 className="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl">
-              GENERAL RULES
+              General Rules
             </h1>
             <p className="mt-2 max-w-2xl text-sm text-navy/80">
               Official inter-collegiate participation guidelines and eligibility rules for Model Vismayam 2027.

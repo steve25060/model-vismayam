@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { CalendarCheck2, Menu, X } from 'lucide-react';
+import { AlertTriangle, CalendarCheck2, Menu, X } from 'lucide-react';
 import { useSavedSchedule } from '../hooks/useSavedSchedule';
 import { BrandLogo } from './BrandLogo';
 import { ScrollProgressBar } from './MotionPrimitives';
@@ -75,13 +75,13 @@ export function Navbar() {
           to="/"
           className="group flex min-h-[44px] min-w-0 items-center gap-2 rounded-lg pr-1 transition-opacity hover:opacity-90 sm:gap-2.5 sm:pr-2"
         >
-          <BrandLogo className="h-9 w-9 shrink-0 drop-shadow-xs transition-transform duration-500 group-hover:rotate-[14deg] group-hover:scale-105 sm:h-10 sm:w-10" />
+          <BrandLogo className="h-9 w-9 shrink-0 drop-shadow-xs transition-transform duration-500 motion-safe:group-hover:rotate-[14deg] motion-safe:group-hover:scale-105 sm:h-10 sm:w-10" />
           <div className="min-w-0 leading-tight">
             <span className="block truncate font-display text-[13px] font-bold tracking-wider text-navy sm:text-base">
               VISMAYAM 2027
             </span>
-            <span className="font-devanagari-clean block whitespace-nowrap text-[11px] font-semibold text-terracotta sm:text-xs">
-              वलय · KSD&apos;s Model College
+            <span className="block truncate text-[11px] font-semibold text-terracotta sm:text-xs">
+              <span lang="mr" className="font-devanagari-clean">वलय</span> · KSD&apos;s Model College
             </span>
           </div>
         </Link>
@@ -107,10 +107,12 @@ export function Navbar() {
                   initial={{ scale: 0.7 }}
                   animate={{ scale: 1 }}
                   transition={{ type: 'spring', stiffness: 450, damping: 20 }}
-                  className={`ml-1.5 inline-flex items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-parchment-elevated ${
+                  title={clashes.length > 0 ? `${clashes.length} schedule clash detected` : `${savedEvents.length} saved events`}
+                  className={`ml-1.5 inline-flex items-center justify-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-parchment-elevated ${
                     clashes.length > 0 ? 'bg-terracotta' : 'bg-gold-text'
                   }`}
                 >
+                  {clashes.length > 0 && <AlertTriangle className="h-3 w-3" aria-hidden="true" />}
                   {savedEvents.length}
                 </motion.span>
               )}
@@ -162,7 +164,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-parchment-hairline bg-parchment-card lg:hidden"
+            className="max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-parchment-hairline bg-parchment-card lg:hidden"
           >
             <div className="grid grid-cols-2 gap-2 px-4 py-3">
               {NAV_LINKS.map((item, idx) => (
@@ -187,10 +189,11 @@ export function Navbar() {
                     <span>{item.label}</span>
                     {item.to === '/schedule' && savedEvents.length > 0 && (
                       <span
-                        className={`rounded-full px-1.5 py-0.5 text-[11px] font-bold text-parchment-elevated tabular-nums ${
+                        className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-bold text-parchment-elevated tabular-nums ${
                           clashes.length > 0 ? 'bg-terracotta' : 'bg-gold-text'
                         }`}
                       >
+                        {clashes.length > 0 && <AlertTriangle className="h-3 w-3" aria-hidden="true" />}
                         {savedEvents.length}
                       </span>
                     )}
