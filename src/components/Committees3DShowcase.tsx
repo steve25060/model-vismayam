@@ -608,83 +608,43 @@ export function Committees3DShowcase({
                       </Link>
                     )}
 
-                    <div
-                      className={`relative z-10 min-w-0 ${
-                        c.bannerUrl
-                          ? 'flex flex-col justify-between px-3 py-2.5 sm:p-4 lg:p-5'
-                          : 'p-3.5 sm:p-5'
-                      }`}
-                    >
-                      {/* Title & Tagline */}
+                    <div className="relative z-10 flex min-w-0 flex-col justify-between px-3 py-2.5 sm:p-4 lg:p-5">
+                      {/* Title & Tagline (Unified layout for both photo and non-photo committees) */}
                       <div style={{ transitionDelay: '45ms' }} className="realm-stagger min-w-0 shrink-0">
-                        {c.bannerUrl ? (
-                          <div className="flex min-w-0 items-center justify-between gap-2 sm:flex-wrap sm:items-baseline sm:gap-x-3 sm:gap-y-0.5">
-                            <div className="min-w-0 flex-1 sm:contents">
-                              <Link
-                                to={`/committees/${c.slug}`}
-                                className="group inline-flex min-w-0 max-w-full items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                              >
-                                <CardHeadingTag className="truncate font-display text-sm font-extrabold leading-tight text-navy transition-colors group-hover:text-gold-text sm:whitespace-normal sm:text-xl lg:text-2xl">
-                                  {renderMultilingualText(c.name)}
-                                </CardHeadingTag>
-                              </Link>
-                              <p className="min-w-0 truncate font-script text-[11px] italic font-medium leading-tight text-terracotta sm:whitespace-normal sm:text-sm lg:text-base">
-                                {renderMultilingualText(c.tagline)}
-                              </p>
-                            </div>
+                        <div className="flex min-w-0 items-center justify-between gap-2 sm:flex-wrap sm:items-baseline sm:gap-x-3 sm:gap-y-0.5">
+                          <div className="min-w-0 flex-1 sm:contents">
                             <Link
                               to={`/committees/${c.slug}`}
-                              className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-lg bg-navy px-3 py-2 text-xs font-semibold text-parchment-elevated shadow-sm hover:bg-navy-hover sm:hidden"
+                              className="group inline-flex min-w-0 max-w-full items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                             >
-                              Explore
-                              <ArrowRight className="h-3 w-3 text-gold-soft" aria-hidden="true" />
-                            </Link>
-                          </div>
-                        ) : (
-                          <>
-                            <Link
-                              to={`/committees/${c.slug}`}
-                              className="group inline-flex min-h-[44px] flex-col justify-center py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                            >
-                              <CardHeadingTag className="font-display text-xl font-extrabold text-navy transition-colors group-hover:text-gold-text sm:text-2xl lg:text-3xl">
+                              <CardHeadingTag className="truncate font-display text-sm font-extrabold leading-tight text-navy transition-colors group-hover:text-gold-text sm:whitespace-normal sm:text-xl lg:text-2xl">
                                 {renderMultilingualText(c.name)}
                               </CardHeadingTag>
                             </Link>
-                            <p className="mt-1 font-script text-base italic font-medium text-terracotta sm:text-lg">
+                            <p className="min-w-0 truncate font-script text-[11px] italic font-medium leading-tight text-terracotta sm:whitespace-normal sm:text-sm lg:text-base">
                               {renderMultilingualText(c.tagline)}
                             </p>
-                          </>
-                        )}
+                          </div>
+                          <Link
+                            to={`/committees/${c.slug}`}
+                            className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-lg bg-navy px-3 py-2 text-xs font-semibold text-parchment-elevated shadow-sm hover:bg-navy-hover sm:hidden"
+                          >
+                            Explore
+                            <ArrowRight className="h-3 w-3 text-gold-soft" aria-hidden="true" />
+                          </Link>
+                        </div>
                       </div>
 
                       {/* Connected Competitions Spine inside this Committee Node (Staggered Cascade) */}
-                      <div
-                        className={
-                          c.bannerUrl
-                            ? 'mt-1 min-h-0 min-w-0 rounded-xl border border-gold/35 bg-parchment-elevated/90 px-2 py-1 sm:mt-2 sm:rounded-2xl sm:px-3 sm:py-2'
-                            : 'mt-2.5 rounded-2xl border border-gold/35 bg-parchment-elevated/90 p-2.5 sm:p-3'
-                        }
-                      >
-                        <p
-                          className={`font-mono font-bold uppercase text-gold-text ${
-                            c.bannerUrl
-                              ? 'text-[9px] leading-tight tracking-[0.07em] sm:text-[11px] sm:tracking-[0.1em]'
-                              : 'text-[11px] tracking-[0.1em]'
-                          }`}
-                        >
+                      <div className="mt-1 min-h-0 min-w-0 rounded-xl border border-gold/35 bg-parchment-elevated/90 px-2 py-1 sm:mt-2 sm:rounded-2xl sm:px-3 sm:py-2">
+                        <p className="font-mono text-[9px] font-bold uppercase leading-tight tracking-[0.07em] text-gold-text sm:text-[11px] sm:tracking-[0.1em]">
                           {committeeEvents.length > 0
                             ? `Connected Competitions (${committeeEvents.length})`
                             : 'Upcoming 2027 Lineup'}
                         </p>
 
                         {committeeEvents.length > 0 ? (
-                          <ul
-                            className={
-                              c.bannerUrl
-                                ? 'mt-0.5 space-y-0.5 border-l-2 border-gold/45 pl-2 sm:mt-1.5 sm:pl-3'
-                                : 'mt-1.5 space-y-0.5 border-l-2 border-gold/45 pl-3'
-                            }
-                          >
+                          <ul className="mt-0.5 space-y-0.5 border-l-2 border-gold/45 pl-2 sm:mt-1.5 sm:pl-3">
                             {committeeEvents.map((evt, eIdx) => (
                               <li
                                 key={evt.id}
@@ -697,25 +657,13 @@ export function Committees3DShowcase({
                               >
                                 <span
                                   aria-hidden="true"
-                                  className={`absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full border border-gold bg-navy ${
-                                    c.bannerUrl ? '-left-[13px] sm:-left-[17px]' : '-left-[17px]'
-                                  }`}
+                                  className="absolute -left-[13px] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full border border-gold bg-navy sm:-left-[17px]"
                                 />
                                 <Link
                                   to={`/events/${evt.slug}`}
-                                  className={
-                                    c.bannerUrl
-                                      ? 'group/evt flex min-h-[44px] min-w-0 items-center justify-between gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold leading-tight text-navy transition-colors hover:bg-parchment-subtle sm:gap-2 sm:rounded-xl sm:px-2.5 sm:text-sm'
-                                      : 'group/evt flex min-h-[44px] items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-sm font-semibold text-navy transition-colors hover:bg-parchment-subtle'
-                                  }
+                                  className="group/evt flex min-h-[44px] min-w-0 items-center justify-between gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold leading-tight text-navy transition-colors hover:bg-parchment-subtle sm:gap-2 sm:rounded-xl sm:px-2.5 sm:text-sm"
                                 >
-                                  <span
-                                    className={
-                                      c.bannerUrl
-                                        ? 'min-w-0 flex-1 truncate leading-snug group-hover/evt:text-gold-text sm:whitespace-normal'
-                                        : 'min-w-0 leading-snug group-hover/evt:text-gold-text'
-                                    }
-                                  >
+                                  <span className="min-w-0 flex-1 truncate leading-snug group-hover/evt:text-gold-text sm:whitespace-normal">
                                     {renderMultilingualText(evt.title)}
                                   </span>
                                   <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] font-medium text-navy/80 tabular-nums sm:gap-1.5 sm:text-xs">
@@ -740,9 +688,7 @@ export function Committees3DShowcase({
                       {/* Card Footer */}
                       <div
                         style={{ transitionDelay: '100ms' }}
-                        className={`realm-stagger min-w-0 shrink-0 flex-wrap items-center justify-end gap-3 border-t border-gold/25 text-xs ${
-                          c.bannerUrl ? 'hidden sm:mt-2 sm:flex sm:pt-2' : 'mt-2.5 flex pt-2.5'
-                        }`}
+                        className="realm-stagger hidden min-w-0 shrink-0 flex-wrap items-center justify-end gap-3 border-t border-gold/25 text-xs sm:mt-2 sm:flex sm:pt-2"
                       >
                         <Link
                           to={`/committees/${c.slug}`}
