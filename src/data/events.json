@@ -65,7 +65,7 @@
   {
     "id": "evt-03",
     "slug": "reporters-perspective",
-    "title": "Reporters Perspective",
+    "title": "Reporter's Perspective",
     "subtitle": "Short-Story Crafting & On-Spot Narration",
     "committeeId": "cultural",
     "format": "Solo",
@@ -219,9 +219,9 @@
     "rules": [
       "Maximum time allocated for the competition shall not exceed 2 hours.",
       "Participants must bring their own clay, modelling tools, and any stationery items required for sculpting.",
-      "Stick strictly to the theme ('Wonders of Nature'); pre-made molds are not permitted.",
+      "Stick strictly to the theme ('Wonders of Nature'); pre-made moulds are not permitted.",
       "The use of mobile phones, internet, or external reference images/materials is strictly prohibited.",
-      "Judgement will be based on Creativity & Interpretation of the theme; the judges' decision will be final."
+      "Judging will be based on creativity and interpretation of the theme; the judges' decision will be final."
     ],
     "coordinatorName": "Vishal Madanlal Bharti",
     "coordinatorPhone": "8850623913",
@@ -282,8 +282,8 @@
     "preSub": false,
     "description": "An outdoor 3-round nature treasure hunt combining botanical discovery, campus clue decoding, and mystery-solving.",
     "rules": [
-      "Round 1 (Prakruti ki khoj): Find all the objects on the given card and show them to volunteers to earn clues for the next round.",
-      "Round 2 (Drishti vyuh): Decode the given clue of an object or location on campus and capture a creative group picture with it.",
+      "Round 1 (Prakruti ki Khoj): Find all the objects on the given card and show them to volunteers to earn clues for the next round.",
+      "Round 2 (Drishti Vyuh): Decode the given clue of an object or location on campus and capture a creative group picture with it.",
       "Round 3 (Rahasya Abhiyan): Uncover the mystery and complete the mission. The first team to complete all rounds wins."
     ],
     "coordinatorName": "Ritesh Panchal",
@@ -391,14 +391,14 @@
     "rounds": [
       "Round 1: Uncover the Truth",
       "Round 2: Think and Resolve",
-      "Round 3: Act it Out — Legal Edition"
+      "Round 3: Act It Out — Legal Edition"
     ],
     "preSub": false,
     "description": "A fun, interactive 3-round event spreading legal awareness through games, real-life scenarios, and role-play—helping participants think clearly, choose wisely, and act legally.",
     "rules": [
-      "Round 1 (Uncover the Truth): Identify the member presenting actual case facts orally within the allotted time (1 final answer per case; 1-minute speaking limit, passed to next team if missed).",
+      "Round 1 (Uncover the Truth): Identify the member presenting actual case facts orally within the allotted time (1 final answer per case; 1-minute speaking limit, passed to the next team if missed).",
       "Round 2 (Think and Resolve): Analyse the given legal scenario, identify issues, and nominate one representative to present a practical, legally sound solution without inappropriate language.",
-      "Round 3 (Act it Out: Legal Edition): Enact a picked legal term using only gestures, facial expressions, and body movements (speaking, mouthing, air-writing, phones, or external aid strictly prohibited)."
+      "Round 3 (Act It Out: Legal Edition): Enact a picked legal term using only gestures, facial expressions, and body movements (speaking, mouthing, air-writing, phones, or external aid strictly prohibited)."
     ],
     "coordinatorName": "Aditya Iyer",
     "coordinatorPhone": "8108024470",
@@ -412,7 +412,7 @@
     "id": "evt-15",
     "slug": "dimag-ka-dangal",
     "title": "DIMAG KA DANGAL",
-    "subtitle": "Dimaag Lagao, Baazi Jeet Jao · 4-Stage Maths & Logic Tournament",
+    "subtitle": "Dimag Lagao, Baazi Jeet Jao · 4-Stage Maths & Logic Tournament",
     "committeeId": "maths",
     "day": "Day 1",
     "format": "Team",
@@ -494,7 +494,7 @@
     "description": "ADVENGERS is a competitive advertising event where teams test their brand knowledge, jingle recall, and creative pitchcraft across three rounds.",
     "rules": [
       "Team event with 2 members per team hosted by the Commerce Association spanning 3 rounds.",
-      "Both participants must fill only one registration form using a unique team name.",
+      "Each team must submit only one registration form using a unique team name.",
       "Round-specific challenges covering brand recall, ad jingles, and creative pitches will be briefed before each round."
     ],
     "coordinatorName": "Atharva Kulkarni",
@@ -508,7 +508,7 @@
   {
     "id": "evt-18",
     "slug": "mind-spark",
-    "title": "MIND SPARK — Think Decode React",
+    "title": "MIND SPARK — Think, Decode, React",
     "subtitle": "3-Round Game-Based Psychology & Cognitive Challenge",
     "committeeId": "mind-labs",
     "format": "Solo",
@@ -559,7 +559,7 @@
     "preSub": false,
     "description": "A 1-hour individual challenge blending economics with original hand-made A3 memes—no mobile phones, no internet, and no copy-paste templates.",
     "rules": [
-      "Individual 1-hour event; A3 paper will be provided by the organizers while participants must bring their own colours, drawing pencils, and stationery.",
+      "Individual 1-hour event; A3 paper will be provided by the organisers while participants must bring their own colours, drawing pencils, and stationery.",
       "All memes must be original hand-made creations; copying from the internet, social media, or pre-made templates results in immediate disqualification.",
       "Entries must strictly align with one official theme: Tariff War, Inflation, AI and Job Loss, or Infrastructure Bottlenecks.",
       "Text may be in English, Hindi, or a regional language (such as Marathi), provided it is clear and easily understood by the judges.",
@@ -651,14 +651,14 @@
     "roundsCount": 3,
     "rounds": [
       "Round 1: Finance Express (FastTrack to Finland)",
-      "Round 2: Finstant (money follows my brother)",
+      "Round 2: Finstant (Money Follows My Brother)",
       "Round 3: Money Heist (बता पैसे का पता)"
     ],
     "preSub": false,
     "description": "A Snakes & Ladders inspired finance challenge by the Commerce Association spanning Finance Express, Finstant, and Money Heist.",
     "rules": [
       "3-round team finance competition (2 members per team) hosted by the Commerce Association.",
-      "Both participants must fill only one registration form using a unique team name.",
+      "Each team must submit only one registration form using a unique team name.",
       "Rounds cover Finance Express (FastTrack to Finland), Finstant, and Money Heist (बता पैसे का पता); detailed round rules will be briefed before each stage."
     ],
     "coordinatorName": "Umesh Nandrale",

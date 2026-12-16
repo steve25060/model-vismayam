@@ -107,7 +107,7 @@ export function Navbar() {
                   initial={{ scale: 0.7 }}
                   animate={{ scale: 1 }}
                   transition={{ type: 'spring', stiffness: 450, damping: 20 }}
-                  title={clashes.length > 0 ? `${clashes.length} schedule clash detected` : `${savedEvents.length} saved events`}
+                  title={clashes.length > 0 ? `${clashes.length} schedule ${clashes.length === 1 ? 'clash' : 'clashes'} detected` : `${savedEvents.length} saved ${savedEvents.length === 1 ? 'event' : 'events'}`}
                   className={`ml-1.5 inline-flex items-center justify-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-parchment-elevated ${
                     clashes.length > 0 ? 'bg-terracotta' : 'bg-gold-text'
                   }`}
