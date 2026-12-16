@@ -40,15 +40,9 @@ export function formatEventDate(day?: 'Day 1' | 'Day 2'): string {
   return 'Dates TBA';
 }
 
-export function formatEventSlot(event: Pick<FestEvent, 'day' | 'startTime' | 'endTime'>): string {
+export function formatEventSlot(event: Pick<FestEvent, 'day' | 'startTime'>): string {
   if (event.day && event.startTime) {
     const start = formatTime12h(event.startTime);
-    if (event.endTime) {
-      const end = formatTime12h(event.endTime);
-      if (start !== 'TBA' && end !== 'TBA') {
-        return `${formatEventDate(event.day)} · ${start}–${end}`;
-      }
-    }
     return `${formatEventDate(event.day)} · ${start}`;
   }
   if (event.day) {

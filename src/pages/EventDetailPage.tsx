@@ -26,7 +26,6 @@ import {
   hasScheduledSlot,
   toTelHref,
 } from '../utils/clashChecker';
-import { formatPerPersonFee, getFeeSplitInfo } from '../utils/feeSplit';
 import { toSquadPitchWhatsAppHref, toWhatsAppCoordinatorHref } from '../utils/whatsapp';
 
 type DetailTab = 'about' | 'rules' | 'timeline' | 'faqs' | 'contact';
@@ -45,17 +44,11 @@ export function EventDetailPage() {
     slug,
     status: 'idle',
   });
-  const [squadSplitState, setSquadSplitState] = useState<{ slug?: string; size: number }>({
-    slug,
-    size: 2,
-  });
   const activeTab = tabState.slug === slug ? tabState.tab : 'about';
   const copyStatus = copyState.slug === slug ? copyState.status : 'idle';
-  const activeSquadSize = squadSplitState.slug === slug ? squadSplitState.size : 2;
   const setActiveTab = (tab: DetailTab) => setTabState({ slug, tab });
   const setCopyStatus = (status: 'idle' | 'copied' | 'blocked') =>
     setCopyState({ slug, status });
-  const setSquadSize = (size: number) => setSquadSplitState({ slug, size });
 
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const copyTimerRef = useRef<number | null>(null);
@@ -162,12 +155,9 @@ export function EventDetailPage() {
     .split(',')
     .map((p) => p.trim())
     .filter(Boolean);
-  const feeSplit = getFeeSplitInfo(event);
   const squadPitchHref = toSquadPitchWhatsAppHref(
     event,
     committee?.shortName,
-    undefined,
-    feeSplit.kind === 'flexible' ? activeSquadSize : feeSplit.fixedSize,
   );
 
   const callableCoordinatorPhones = coordinatorPhones
@@ -336,36 +326,6 @@ export function EventDetailPage() {
               </dt>
               <dd className="mt-1 font-sans text-xl font-bold text-navy tabular-nums">
                 {event.feeLabel ?? (event.fee !== null ? `₹${event.fee}` : 'TBA')}
-                {event.fee !== null && feeSplit.kind === 'fixed' && feeSplit.fixedSize && (
-                  <span className="mt-1 inline-flex items-center rounded-full bg-sage-soft px-2.5 py-0.5 font-sans text-xs font-semibold text-sage">
-                    {formatPerPersonFee(event.fee, feeSplit.fixedSize)} ({feeSplit.fixedSize} per team)
-                  </span>
-                )}
-                {event.fee !== null && feeSplit.kind === 'flexible' && feeSplit.options && (
-                  <div className="mt-2 flex flex-wrap items-center gap-2 font-sans">
-                    <span aria-live="polite" className="text-xs font-semibold text-sage">
-                      {formatPerPersonFee(event.fee, activeSquadSize)}
-                    </span>
-                    <span className="text-xs font-medium text-navy/85">split by:</span>
-                    <div role="group" aria-label="Split entry fee by squad size" className="inline-flex flex-wrap gap-2">
-                      {feeSplit.options.map((size) => (
-                        <button
-                          key={size}
-                          type="button"
-                          aria-pressed={activeSquadSize === size}
-                          onClick={() => setSquadSize(size)}
-                          className={`min-h-[44px] min-w-[44px] rounded-lg border px-3 text-xs font-bold transition-colors ${
-                            activeSquadSize === size
-                              ? 'border-navy bg-navy text-parchment-elevated'
-                              : 'border-parchment-hairline bg-parchment-elevated text-navy hover:border-gold'
-                          }`}
-                        >
-                          {size}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
                 {event.fee !== null && event.fee !== 0 && (
                   <span className="mt-1 block font-sans text-xs font-medium text-navy/80">
                     Amount will be collected on event day

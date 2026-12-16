@@ -1,7 +1,6 @@
 import { OFFICIAL_BRANDING } from '../lib/branding';
 import type { FestEvent } from '../types/fest';
 import { formatEventSlot, formatTime12h, toTelHref } from './clashChecker';
-import { formatPerPersonFee, getFeeSplitInfo } from './feeSplit';
 
 const SITE_BASE_URL = OFFICIAL_BRANDING.socials.website.replace(/\/+$/, '');
 
@@ -27,30 +26,16 @@ export function toSquadPitchWhatsAppHref(
   event: FestEvent,
   committeeName?: string,
   shareUrl?: string,
-  selectedSquadSize?: number,
 ): string {
   const url = shareUrl || `${SITE_BASE_URL}/events/${event.slug}`;
   const slot = formatEventSlot(event);
   const feeBase = event.feeLabel ?? (event.fee !== null ? `₹${event.fee}` : 'Fee TBA');
 
-  let splitNote = '';
-  if (event.fee !== null && event.fee > 0) {
-    const split = getFeeSplitInfo(event);
-    if (split.kind === 'fixed' && split.fixedSize) {
-      splitNote = ` (${formatPerPersonFee(event.fee, split.fixedSize)})`;
-    } else if (split.kind === 'flexible') {
-      const size = selectedSquadSize ?? split.defaultSize ?? 2;
-      if (size > 1) {
-        splitNote = ` (${formatPerPersonFee(event.fee, size)} for ${size})`;
-      }
-    }
-  }
-
   const lines = [
     '✨ *Model Vismayam 2027 — वलय*',
     `🎯 *${event.title}*${committeeName ? ` (${committeeName})` : ''}`,
     `🗓️ ${slot}`,
-    `👥 ${event.teamSize} · Entry: ${feeBase}${splitNote}`,
+    `👥 ${event.teamSize} · Entry: ${feeBase}`,
     '',
     `Who's joining with me? Check rules & register here 👇`,
     url,

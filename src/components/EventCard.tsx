@@ -12,7 +12,6 @@ import { getCommitteeById } from '../data/festData';
 import { renderMultilingualText } from '../lib/textFormat';
 import type { FestEvent } from '../types/fest';
 import { formatEventSlot } from '../utils/clashChecker';
-import { formatPerPersonFee, getFeeSplitInfo } from '../utils/feeSplit';
 
 interface EventCardProps {
   event: FestEvent;
@@ -31,11 +30,6 @@ export function EventCard({
 }: EventCardProps) {
   const committee = getCommitteeById(event.committeeId);
   const HeadingTag = headingLevel;
-  const feeSplit = getFeeSplitInfo(event);
-  const perPersonLabel =
-    event.fee !== null && feeSplit.kind === 'fixed' && feeSplit.fixedSize
-      ? formatPerPersonFee(event.fee, feeSplit.fixedSize)
-      : null;
 
   return (
     <article
@@ -137,11 +131,6 @@ export function EventCard({
           <span className="font-sans text-base font-bold text-navy tabular-nums">
             {event.feeLabel ?? (event.fee !== null ? `₹${event.fee}` : 'Fee TBA')}
           </span>
-          {perPersonLabel && (
-            <span className="ml-1.5 inline-block rounded-full bg-sage-soft px-2 py-0.5 text-[11px] font-semibold text-sage tabular-nums">
-              {perPersonLabel}
-            </span>
-          )}
           {event.fee !== null && event.fee !== 0 && (
             <span className="block text-[11px] font-medium leading-tight text-gold-text">
               Amount will be collected on event day
