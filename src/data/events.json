@@ -538,8 +538,8 @@
     "committeeId": "economics",
     "format": "Solo",
     "teamSize": "Individual",
-    "fee": 30,
-    "feeLabel": "₹30",
+    "fee": 20,
+    "feeLabel": "₹20",
     "roundsCount": 1,
     "rounds": [
       "Round 1: 1-Hour On-Site Hand-Made A3 Meme Creation"
@@ -562,8 +562,6 @@
     ],
     "coordinatorName": "Daksh Mehta",
     "coordinatorPhone": "8691839110",
-    "registrationUrl": "https://forms.gle/5Wwot8g1Ma22nKq26",
-    "posterUrl": "posters/event-meme-onomics.webp",
     "day": "Day 2",
     "startTime": "10:15",
     "endTime": "11:15"
