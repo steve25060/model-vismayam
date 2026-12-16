@@ -19,7 +19,6 @@ export function EventsPage() {
   const dayFilter = searchParams.get('day') ?? 'all';
   const formatFilter = searchParams.get('format') ?? 'all';
   const sortBy = searchParams.get('sort') ?? 'default';
-  const presubOnly = searchParams.get('presub') === '1';
 
   const [searchInput, setSearchInput] = useState(urlQuery);
   const [hasFiltered, setHasFiltered] = useState(false);
@@ -82,7 +81,6 @@ export function EventsPage() {
       if (committeeFilter !== 'all' && evt.committeeId !== committeeFilter) return false;
       if (dayFilter !== 'all' && evt.day !== dayFilter) return false;
       if (formatFilter !== 'all' && evt.format !== formatFilter) return false;
-      if (presubOnly && !evt.preSub) return false;
 
       if (needle) {
         const hay = `${evt.title} ${evt.subtitle ?? ''} ${evt.description} ${evt.coordinatorName}`.toLowerCase();
@@ -109,15 +107,14 @@ export function EventsPage() {
       if (aMin !== bMin) return aMin - bMin;
       return a.title.localeCompare(b.title, 'en', { sensitivity: 'base' });
     });
-  }, [committeeFilter, dayFilter, formatFilter, presubOnly, searchInput, sortBy]);
+  }, [committeeFilter, dayFilter, formatFilter, searchInput, sortBy]);
 
   const hasActiveFilters =
     Boolean(searchInput.trim()) ||
     sortBy !== 'default' ||
     committeeFilter !== 'all' ||
     dayFilter !== 'all' ||
-    formatFilter !== 'all' ||
-    presubOnly;
+    formatFilter !== 'all';
 
   return (
     <PageReveal>
@@ -130,7 +127,7 @@ export function EventsPage() {
             All Competitions ({events.length})
           </h1>
           <p className="mt-2 max-w-prose text-sm text-navy/80">
-            Filter by committee, festival day, Solo/Team format, or pre-submission requirements. Every filter updates the shareable URL.
+            Filter by committee, festival day, or Solo/Team format. Every filter updates the shareable URL.
           </p>
         </div>
 
@@ -265,21 +262,6 @@ export function EventsPage() {
                 {fmt === 'all' ? 'Solo & Team' : fmt}
               </button>
             ))}
-
-            <span className="mx-1 hidden h-4 w-px bg-parchment-hairline sm:inline-block" aria-hidden="true" />
-
-            <button
-              type="button"
-              onClick={() => updateParam('presub', presubOnly ? '0' : '1')}
-              aria-pressed={presubOnly}
-              className={`min-h-[44px] rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
-                presubOnly
-                  ? 'border-terracotta bg-terracotta text-parchment-elevated'
-                  : 'border-parchment-hairline bg-parchment-elevated text-navy hover:border-terracotta/50'
-              }`}
-            >
-              Pre-Submission Required
-            </button>
           </div>
         </section>
 

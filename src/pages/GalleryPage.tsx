@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import {
-  ArrowRight,
-  Award,
   Camera,
   ChevronLeft,
   ChevronRight,
@@ -11,15 +8,12 @@ import {
   History,
   Mail,
   Phone,
-  Sparkles,
   X,
   ZoomIn,
 } from 'lucide-react';
 import { PageReveal } from '../components/MotionPrimitives';
-import { committees, events } from '../data/festData';
 import { OFFICIAL_BRANDING } from '../lib/branding';
 
-const ART_BASE = `${import.meta.env.BASE_URL}art`;
 const GALLERY_BASE = `${import.meta.env.BASE_URL}gallery`;
 
 type GalleryCategory =
@@ -38,12 +32,6 @@ interface ArchivePhoto {
   category: Exclude<GalleryCategory, 'All'>;
   title: string;
   caption: string;
-}
-
-interface HeritageMilestone {
-  era: string;
-  title: string;
-  detail: string;
 }
 
 const ARCHIVE_CATEGORIES: GalleryCategory[] = [
@@ -292,70 +280,6 @@ const OFFICIAL_ARCHIVE_PHOTOS: ArchivePhoto[] = [
   },
 ];
 
-const HERITAGE_MILESTONES: HeritageMilestone[] = [
-  {
-    era: 'Est. 1989',
-    title: "Keraleeya Samajam (Regd.) Dombivli's Model College Founded",
-    detail:
-      'Founded in 1989 in Dombivli East with the motto "From Darkness to Light", nurturing multi-faculty student forums across Commerce, Science, IT, Arts, and civic extension.',
-  },
-  {
-    era: 'Academic Distinction',
-    title: "Empowered Autonomous & NAAC Grade 'A'",
-    detail:
-      "Permanently affiliated to the University of Mumbai, recognized under UGC 2(f) & 12(B), granted Empowered Autonomous status, and Re-Accredited with Grade 'A' by NAAC.",
-  },
-  {
-    era: '2024–25 Honour',
-    title: "Awarded 'Best College (Urban Category)' by University of Mumbai",
-    detail:
-      'Honoured across the University of Mumbai for institutional excellence, student governance, sports honours, and vibrant inter-collegiate culture.',
-  },
-  {
-    era: '2027 Edition',
-    title: 'Vismayam वलय — The World Beyond Imagination',
-    detail: `${committees.length} student-led committees unite across performing arts, Marathi literature, logic relays, law, eco-trails, design craft, and pop culture.`,
-  },
-];
-
-const SHOWCASE_PLATES = [
-  {
-    src: `${ART_BASE}/committees-campus.webp`,
-    title: '2027 Campus Courtyard Panorama',
-    caption:
-      'Custom watercolor tableau illustrating Model Vismayam committee realms across the MIDC Phase II campus quad.',
-    width: 1376,
-    height: 768,
-  },
-  {
-    src: `${import.meta.env.BASE_URL}og-cover.jpg`,
-    title: 'Model Vismayam 2027 Official Crest & Key Art',
-    caption:
-      'Vismayam वलय official festival identity combining imperial navy, burnished bronze-gold, terracotta, and illuminated parchment.',
-    width: 1200,
-    height: 630,
-  },
-];
-
-const RECAP_2027_VAULTS = [
-  {
-    slot: 'Stage & Performing Arts',
-    highlights: 'Nrityaverse X Duet Dhamaka · Vocal Vista · Manch Maya · Reporters Perspective',
-  },
-  {
-    slot: 'Craft, Commerce & Pop Arena',
-    highlights: 'Wings & Wonders · Clay Carnival · बोलका ब्रांड (Bolka Brand) · ADVENGERS · Meme-onomics · Multiverse Mania · PROJECT ANIME',
-  },
-  {
-    slot: 'Logic, Mind, Law & Eco Trails',
-    highlights: 'Dimag Ka Dangal · Bhool Bhulaiyaa 4.0 · MIND SPARK · Drishyyam · The Justice League · Chakravyuh',
-  },
-  {
-    slot: 'Valedictory & Closing Honours',
-    highlights: 'Auditorium prize distribution, rolling trophies & official 2027 photo album drop',
-  },
-];
-
 export function GalleryPage() {
   const [selectedCategory, setSelectedCategory] = useState<GalleryCategory>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -599,150 +523,6 @@ export function GalleryPage() {
                 </figcaption>
               </figure>
             ))}
-          </div>
-        </section>
-
-        {/* 2027 Key Artwork & Campus Panorama */}
-        <section
-          aria-label="2027 festival artwork and campus showcase"
-          className="mt-12 border-t border-parchment-hairline pt-10"
-        >
-          <div>
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-gold-text">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              2027 Visual Identity
-            </span>
-            <h2 className="mt-1.5 font-display text-2xl font-bold text-navy sm:text-3xl">
-              Vismayam वलय Illustrated Plates
-            </h2>
-          </div>
-
-          <div className="mt-6 grid gap-6 lg:grid-cols-2">
-            {SHOWCASE_PLATES.map((plate) => (
-              <figure
-                key={plate.title}
-                className="overflow-hidden rounded-3xl border border-parchment-hairline bg-parchment-card p-4 shadow-parchment sm:p-5"
-              >
-                <div className="aspect-[16/9] w-full overflow-hidden rounded-2xl border border-gold/30 bg-parchment-sand">
-                  <img
-                    src={plate.src}
-                    alt={plate.title}
-                    width={plate.width}
-                    height={plate.height}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <figcaption className="mt-4">
-                  <h3 className="font-display text-lg font-bold text-navy">{plate.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-navy/80">{plate.caption}</p>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-
-        {/* Heritage Milestones Timeline */}
-        <section className="mt-12 border-t border-parchment-hairline pt-10">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-gold-text">
-                <Award className="h-3.5 w-3.5" aria-hidden="true" />
-                Institutional Journey
-              </span>
-              <h2 className="mt-1.5 font-display text-2xl font-bold text-navy sm:text-3xl">
-                Milestones Behind Model Vismayam
-              </h2>
-            </div>
-            <Link
-              to="/committees"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold bg-parchment-elevated px-4 py-2 text-xs font-semibold text-navy hover:bg-parchment-subtle"
-            >
-              Explore All {committees.length} Committees
-              <ArrowRight className="h-4 w-4 text-gold-text" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {HERITAGE_MILESTONES.map((item) => (
-              <article
-                key={item.era}
-                className="rounded-2xl border border-parchment-hairline bg-parchment-card p-5 shadow-parchment"
-              >
-                <span className="inline-flex rounded-full border border-gold/45 bg-parchment-sand px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-gold-text">
-                  {item.era}
-                </span>
-                <h3 className="mt-3 font-display text-lg font-bold text-navy">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-navy/85">{item.detail}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* 2027 Fest Recap Vault */}
-        <section className="mt-12 rounded-3xl border border-gold/45 bg-parchment-card p-6 shadow-parchment sm:p-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-terracotta/30 bg-terracotta-soft px-3 py-1 text-xs font-semibold uppercase tracking-wider text-terracotta">
-                <Camera className="h-3.5 w-3.5" aria-hidden="true" />
-                2027 Edition Recap Vault
-              </span>
-              <h2 className="mt-3 font-display text-2xl font-bold text-navy sm:text-3xl">
-                2027 Photo Vault &amp; Stage Highlights
-              </h2>
-              <p className="mt-1.5 max-w-2xl text-sm text-navy/80">
-                Curated stage reels, winner portraits, and campus candids from all {events.length}+ 2027 competitions will publish here right after the festival concludes.
-              </p>
-            </div>
-
-            <a
-              href={OFFICIAL_BRANDING.socials.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-xs font-semibold text-parchment-elevated hover:bg-navy-hover"
-            >
-              <ExternalLink className="h-4 w-4 text-gold-soft" aria-hidden="true" />
-              Follow {OFFICIAL_BRANDING.socials.handle}
-            </a>
-          </div>
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {RECAP_2027_VAULTS.map((vault) => (
-              <div
-                key={vault.slot}
-                className="flex flex-col justify-between rounded-2xl border border-parchment-hairline bg-parchment-elevated/90 p-5"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-gold-text">
-                      2027 Album Slot
-                    </span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-parchment-sand px-2.5 py-0.5 text-[11px] font-semibold text-navy/80">
-                      <Sparkles className="h-3 w-3 text-gold-text" aria-hidden="true" />
-                      Opening Post-Fest
-                    </span>
-                  </div>
-                  <h3 className="mt-2 font-display text-lg font-bold text-navy">{vault.slot}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-navy/80">{vault.highlights}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-3 border-t border-parchment-hairline pt-5">
-            <Link
-              to="/events"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-parchment-elevated hover:bg-navy-hover"
-            >
-              Browse 2027 Competitions
-              <ArrowRight className="h-4 w-4 text-gold-soft" aria-hidden="true" />
-            </Link>
-            <Link
-              to="/faq"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold bg-parchment px-5 py-2.5 text-sm font-semibold text-navy hover:bg-parchment-subtle"
-            >
-              Read Participant FAQs
-            </Link>
           </div>
         </section>
 

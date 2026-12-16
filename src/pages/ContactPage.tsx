@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy, ExternalLink, GraduationCap, Mail, MapPin, Phone, Train, UserCheck } from 'lucide-react';
+import { Check, Copy, ExternalLink, GraduationCap, Mail, MapPin, Phone, UserCheck } from 'lucide-react';
 import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
 import { OFFICIAL_BRANDING } from '../lib/branding';
 import { toTelHref } from '../utils/clashChecker';
@@ -104,12 +104,6 @@ export function ContactPage() {
               </p>
 
               <div className="mt-4 space-y-2 border-t border-parchment-hairline pt-4 text-sm text-navy/85">
-                <p className="flex items-start gap-2">
-                  <Train className="mt-0.5 h-4 w-4 shrink-0 text-gold-text" aria-hidden="true" />
-                  <span>
-                    <strong>Nearest Railhead:</strong> Dombivli Station (Central Railway). Auto-rickshaws and KDMT buses run directly to MIDC Phase II / Model College Gate (~12 mins).
-                  </span>
-                </p>
                 <p className="flex items-center gap-2">
                   <Mail className="h-4 w-4 shrink-0 text-gold-text" aria-hidden="true" />
                   <a

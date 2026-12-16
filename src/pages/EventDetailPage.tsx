@@ -9,7 +9,6 @@ import {
   Check,
   Clock,
   ExternalLink,
-  FileWarning,
   Phone,
   Share2,
   Users,
@@ -246,13 +245,6 @@ export function EventDetailPage() {
             {event.isFlagship && (
               <span className="rounded-full bg-navy px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#F3DDA8]">
                 Flagship Event
-              </span>
-            )}
-            {event.preSub && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-terracotta-soft px-3 py-1 text-xs font-semibold text-terracotta">
-                <FileWarning className="h-3.5 w-3.5" aria-hidden="true" />
-                Pre-Submission Required
-                {event.preSubDeadline ? ` · ${event.preSubDeadline}` : ''}
               </span>
             )}
             {event.onSpotEntry && (

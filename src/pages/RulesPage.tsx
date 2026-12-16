@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Award, CheckCircle2, FileText, Printer, ShieldAlert, Trophy } from 'lucide-react';
+import { CheckCircle2, Printer, ShieldAlert } from 'lucide-react';
 import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
 
 const GENERAL_RULES = [
@@ -22,13 +22,13 @@ export function RulesPage() {
         <div className="flex flex-col justify-between gap-4 border-b border-parchment-hairline pb-6 sm:flex-row sm:items-end">
           <div>
             <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
-              Official Guidelines &amp; Prizes
+              Official Guidelines
             </p>
             <h1 className="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl">
-              General Rules &amp; Awards
+              GENERAL RULES
             </h1>
             <p className="mt-2 max-w-2xl text-sm text-navy/80">
-              Official inter-collegiate participation guidelines, awards, and eligibility rules for Model Vismayam 2027.
+              Official inter-collegiate participation guidelines and eligibility rules for Model Vismayam 2027.
             </p>
           </div>
           <button
@@ -41,43 +41,8 @@ export function RulesPage() {
           </button>
         </div>
 
-        {/* Awards & Prizes */}
-        <section className="mt-8 grid gap-4 sm:grid-cols-3">
-          <StaggerReveal index={0}>
-            <div className="h-full rounded-2xl border border-gold/50 bg-parchment-card p-5 shadow-sm transition-transform hover:-translate-y-1">
-              <Trophy className="h-7 w-7 text-gold-text" aria-hidden="true" />
-              <h2 className="mt-3 font-display text-lg font-bold text-navy">Best College Award</h2>
-              <p className="mt-1 text-sm text-navy/80">
-                Awarded to the visiting college with the highest overall points tally across committees.
-              </p>
-            </div>
-          </StaggerReveal>
-          <StaggerReveal index={1}>
-            <div className="h-full rounded-2xl border border-gold/50 bg-parchment-card p-5 shadow-sm transition-transform hover:-translate-y-1">
-              <Award className="h-7 w-7 text-terracotta" aria-hidden="true" />
-              <h2 className="mt-3 font-display text-lg font-bold text-navy">
-                Cash Prizes &amp; Merit
-              </h2>
-              <p className="mt-1 text-sm text-navy/80">
-                Competition winners receive cash prizes and merit certificates.
-              </p>
-            </div>
-          </StaggerReveal>
-          <StaggerReveal index={2}>
-            <div className="h-full rounded-2xl border border-gold/50 bg-parchment-card p-5 shadow-sm transition-transform hover:-translate-y-1">
-              <FileText className="h-7 w-7 text-sage" aria-hidden="true" />
-              <h2 className="mt-3 font-display text-lg font-bold text-navy">
-                Participant E-Certificates
-              </h2>
-              <p className="mt-1 text-sm text-navy/80">
-                Every registered participant checking in receives an official participation E-Certificate.
-              </p>
-            </div>
-          </StaggerReveal>
-        </section>
-
         {/* General Rules List */}
-        <section className="mt-10 rounded-3xl border border-parchment-hairline bg-parchment-card p-6 shadow-parchment sm:p-8">
+        <section className="mt-8 rounded-3xl border border-parchment-hairline bg-parchment-card p-6 shadow-parchment sm:p-8">
           <div className="flex items-center gap-2.5">
             <ShieldAlert className="h-5 w-5 text-terracotta" aria-hidden="true" />
             <h2 className="font-display text-2xl font-bold text-navy">

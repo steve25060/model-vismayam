@@ -46,7 +46,7 @@ function resolveRouteTitle(pathname: string): string {
   if (pathname === '/events') return `All Competitions · ${BASE_TITLE}`;
   if (pathname === '/committees') return `Committees & Realms · ${BASE_TITLE}`;
   if (pathname === '/schedule') return `Schedule & Clash Checker · ${BASE_TITLE}`;
-  if (pathname === '/rules') return `Official Rules & Awards · ${BASE_TITLE}`;
+  if (pathname === '/rules') return `General Rules · ${BASE_TITLE}`;
   if (pathname === '/faq') return `Participant FAQs · ${BASE_TITLE}`;
   if (pathname === '/gallery' || pathname === '/archive') {
     return `Legacy & Visual Archive · ${BASE_TITLE}`;

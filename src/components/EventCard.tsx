@@ -6,7 +6,6 @@ import {
   BookmarkCheck,
   BookmarkPlus,
   Clock,
-  FileWarning,
   Users,
 } from 'lucide-react';
 import { getCommitteeById } from '../data/festData';
@@ -50,12 +49,6 @@ export function EventCard({
             {event.isFlagship && (
               <span className="rounded-full bg-navy px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-[#F3DDA8]">
                 Flagship
-              </span>
-            )}
-            {event.preSub && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-terracotta/25 bg-terracotta-soft px-2.5 py-0.5 text-xs font-semibold text-terracotta">
-                <FileWarning className="h-3 w-3" aria-hidden="true" />
-                Pre-Sub
               </span>
             )}
             {event.onSpotEntry && (
