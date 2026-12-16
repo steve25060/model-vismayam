@@ -136,7 +136,7 @@ export function EventCard({
           </span>
           {event.fee !== 0 && (
             <span className="block text-[11px] font-medium leading-tight text-gold-text">
-              Collected on event day
+              Amount will be collected on event day
             </span>
           )}
         </div>

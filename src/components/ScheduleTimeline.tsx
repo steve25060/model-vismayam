@@ -543,7 +543,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                   <span className="inline-flex items-center gap-1 font-medium">
                     <Users className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
                     {evt.teamSize} · {evt.feeLabel ?? (evt.fee !== null ? `₹${evt.fee}` : 'Fee TBA')}
-                    {evt.fee !== 0 ? ' (Collected on event day)' : ''}
+                    {evt.fee !== 0 ? ' (Amount will be collected on event day)' : ''}
                   </span>
                 </div>
               )}
@@ -638,9 +638,9 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                   ? 'Expand any stop (+), then tap Save to build your itinerary'
                   : `${savedEvents.length} Saved · ${
                       totalFee > 0
-                        ? `₹${totalFee}${hasTbaFee ? ' (+ TBA fees)' : ''} · Collected on event day`
+                        ? `₹${totalFee}${hasTbaFee ? ' (+ TBA fees)' : ''} · Amount will be collected on event day`
                         : hasTbaFee
-                          ? 'Fees TBA (Collected on event day)'
+                          ? 'Fees TBA (Amount will be collected on event day)'
                           : '₹0 Total Fees'
                     }`}
               </span>

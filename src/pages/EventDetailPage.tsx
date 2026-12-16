@@ -304,7 +304,7 @@ export function EventDetailPage() {
                 {event.feeLabel ?? (event.fee !== null ? `₹${event.fee}` : 'TBA')}
                 {event.fee !== 0 && (
                   <span className="block font-sans text-xs font-medium text-navy/80">
-                    Collected on event day
+                    Amount will be collected on event day
                   </span>
                 )}
                 {event.prizePool && (

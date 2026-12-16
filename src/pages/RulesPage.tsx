@@ -107,7 +107,7 @@ export function RulesPage() {
             <div className="flex items-center gap-3">
               <CheckCircle2 className="h-6 w-6 shrink-0 text-sage" aria-hidden="true" />
               <p className="text-sm font-medium text-navy">
-                Before submitting Google Form registrations for multiple competitions (fees are collected on event day), verify zero overlaps in the Clash Checker.
+                Before submitting Google Form registrations for multiple competitions (amount will be collected on event day), verify zero overlaps in the Clash Checker.
               </p>
             </div>
             <div className="flex flex-wrap gap-2.5">
