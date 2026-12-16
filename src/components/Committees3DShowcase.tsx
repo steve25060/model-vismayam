@@ -661,8 +661,8 @@ export function Committees3DShowcase({
                       <div
                         className={
                           c.bannerUrl
-                            ? 'mt-1 min-h-0 min-w-0 rounded-xl border border-gold/35 bg-parchment-elevated/92 px-2 py-1 sm:mt-2 sm:rounded-2xl sm:px-3 sm:py-2'
-                            : 'mt-2.5 rounded-2xl border border-gold/35 bg-parchment-elevated/92 p-2.5 sm:p-3'
+                            ? 'mt-1 min-h-0 min-w-0 rounded-xl border border-gold/35 bg-parchment-elevated/90 px-2 py-1 sm:mt-2 sm:rounded-2xl sm:px-3 sm:py-2'
+                            : 'mt-2.5 rounded-2xl border border-gold/35 bg-parchment-elevated/90 p-2.5 sm:p-3'
                         }
                       >
                         <p

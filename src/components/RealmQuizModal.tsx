@@ -60,9 +60,9 @@ const VIBE_OPTIONS: {
   },
   {
     id: 'adventure',
-    title: 'Treasure Hunts, Law & Mind Games',
-    subtitle: 'Campus nature clues, legal role-play & cognitive reflex duels',
-    committees: ['green-club', 'legal', 'mind-labs'],
+    title: 'Treasure Hunts, Science, Law & Mind Games',
+    subtitle: 'Campus nature clues, microbiology quests, legal role-play & mind duels',
+    committees: ['green-club', 'legal', 'mind-labs', 'microbiology'],
     boostEventIds: ['evt-10', 'evt-14', 'evt-18'],
   },
 ];
@@ -193,18 +193,41 @@ export function RealmQuizModal({ open, onClose }: RealmQuizModalProps) {
   const [squad, setSquad] = useState<SquadChoice | null>(null);
   const [day, setDay] = useState<DayChoice | null>(null);
 
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const titleRef = useRef<HTMLHeadingElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const { savedEvents, isSaved, toggleEvent } = useSavedSchedule();
 
   useEffect(() => {
     if (!open) return;
+    const prevFocused = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeBtnRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose();
+        onCloseRef.current();
+        return;
+      }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last?.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first?.focus();
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -212,8 +235,14 @@ export function RealmQuizModal({ open, onClose }: RealmQuizModalProps) {
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
+      prevFocused?.focus();
     };
-  }, [open, onClose]);
+  }, [open]);
+
+  useEffect(() => {
+    if (!open || step === 1) return;
+    titleRef.current?.focus();
+  }, [open, step]);
 
   const matches = useMemo(() => {
     if (!vibe || !squad || !day) return [];
@@ -236,12 +265,15 @@ export function RealmQuizModal({ open, onClose }: RealmQuizModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="realm-quiz-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-navy/65 p-3 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-navy/80 p-0 sm:items-center sm:p-6 sm:backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative max-h-[90svh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-gold/65 bg-parchment-elevated p-5 text-navy shadow-medallion sm:p-7">
+      <div
+        ref={dialogRef}
+        className="relative max-h-[90svh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-t-3xl border border-gold/65 bg-parchment-elevated p-5 text-navy shadow-medallion sm:rounded-3xl sm:p-7"
+      >
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-parchment-hairline pb-4">
           <div>
@@ -250,8 +282,10 @@ export function RealmQuizModal({ open, onClose }: RealmQuizModalProps) {
               {step <= 3 ? `15-Sec वलय Quiz · Step ${step} of 3` : 'Your वलय Realm Matches'}
             </span>
             <h2
+              ref={titleRef}
               id="realm-quiz-title"
-              className="mt-2 font-display text-2xl font-extrabold text-navy sm:text-3xl"
+              tabIndex={-1}
+              className="mt-2 font-display text-2xl font-extrabold text-navy focus:outline-none sm:text-3xl"
             >
               {step === 1 && 'What sparks your energy?'}
               {step === 2 && 'How are you competing?'}

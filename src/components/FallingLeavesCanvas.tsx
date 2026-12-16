@@ -77,8 +77,8 @@ export function FallingLeavesCanvas({ variant = 'hero' }: { variant?: 'hero' | '
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    const reducedMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMq.matches) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -88,7 +88,7 @@ export function FallingLeavesCanvas({ variant = 'hero' }: { variant?: 'hero' | '
     const isAmbient = variant === 'ambient';
     let width = canvas.offsetWidth;
     let height = canvas.offsetHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let dpr = width < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.max(1, Math.floor(width * dpr));
     canvas.height = Math.max(1, Math.floor(height * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -143,7 +143,7 @@ export function FallingLeavesCanvas({ variant = 'hero' }: { variant?: 'hero' | '
       if (!canvas) return;
       width = canvas.offsetWidth;
       height = canvas.offsetHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = width < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -272,13 +272,26 @@ export function FallingLeavesCanvas({ variant = 'hero' }: { variant?: 'hero' | '
       { threshold: 0.02 },
     );
     visObserver.observe(canvas);
+    const onReducedChange = (e: MediaQueryListEvent) => {
+      if (e.matches) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        ctx.clearRect(0, 0, width, height);
+      } else {
+        syncPlayback();
+      }
+    };
     document.addEventListener('visibilitychange', syncPlayback);
+    reducedMq.addEventListener('change', onReducedChange);
 
     syncPlayback();
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       visObserver.disconnect();
       document.removeEventListener('visibilitychange', syncPlayback);
+      reducedMq.removeEventListener('change', onReducedChange);
       window.removeEventListener('resize', onResize);
       if (!isAmbient) window.removeEventListener('scroll', updateCachedRect);
       window.removeEventListener('pointermove', onPointerMove);

@@ -28,10 +28,14 @@ export function initHomeTimeline(root: HTMLElement): () => void {
             ? gsap.quickTo(portalCore, 'y', { duration: 0.45, ease: 'power3.out' })
             : null;
 
+          let cachedRect = portalEl.getBoundingClientRect();
+          const refreshRect = () => {
+            cachedRect = portalEl.getBoundingClientRect();
+          };
+
           const onMove = (e: PointerEvent) => {
-            const rect = portalEl.getBoundingClientRect();
-            const nx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
-            const ny = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+            const nx = ((e.clientX - cachedRect.left) / Math.max(1, cachedRect.width) - 0.5) * 2;
+            const ny = ((e.clientY - cachedRect.top) / Math.max(1, cachedRect.height) - 0.5) * 2;
             rotY(nx * 7);
             rotX(-ny * 6);
             coreX?.(nx * 10);
@@ -45,11 +49,15 @@ export function initHomeTimeline(root: HTMLElement): () => void {
             coreY?.(0);
           };
 
+          portalEl.addEventListener('pointerenter', refreshRect, { passive: true });
           portalEl.addEventListener('pointermove', onMove, { passive: true });
           portalEl.addEventListener('pointerleave', onLeave, { passive: true });
+          window.addEventListener('resize', refreshRect, { passive: true });
           detachPortalPointer = () => {
+            portalEl.removeEventListener('pointerenter', refreshRect);
             portalEl.removeEventListener('pointermove', onMove);
             portalEl.removeEventListener('pointerleave', onLeave);
+            window.removeEventListener('resize', refreshRect);
           };
         }
 
@@ -329,9 +337,11 @@ export function initHomeTimeline(root: HTMLElement): () => void {
 
         const syncVisible = (immediate = false) => {
           const vh = window.innerHeight || 800;
-          revealEls.forEach((el) => {
+          const states = revealEls.map((el) => {
             const r = el.getBoundingClientRect();
-            const inView = r.bottom > -vh * 0.08 && r.top < vh * 1.06;
+            return { el, inView: r.bottom > -vh * 0.08 && r.top < vh * 1.06 };
+          });
+          states.forEach(({ el, inView }) => {
             setElState(el, inView ? 'in' : 'out', immediate);
           });
         };
@@ -340,10 +350,10 @@ export function initHomeTimeline(root: HTMLElement): () => void {
 
         const io = new IntersectionObserver(
           (entries) => {
+            const vh = window.innerHeight || 800;
             entries.forEach((entry) => {
               const el = entry.target as HTMLElement;
-              const vh = window.innerHeight || 800;
-              const r = el.getBoundingClientRect();
+              const r = entry.boundingClientRect;
               const inView = entry.isIntersecting || (r.bottom > 0 && r.top < vh);
               setElState(el, inView ? 'in' : 'out');
             });
@@ -353,19 +363,10 @@ export function initHomeTimeline(root: HTMLElement): () => void {
 
         revealEls.forEach((el) => io.observe(el));
 
-        let mobileRaf = 0;
-        const onScrollSync = () => {
-          if (mobileRaf) return;
-          mobileRaf = window.requestAnimationFrame(() => {
-            mobileRaf = 0;
-            syncVisible(false);
-          });
-        };
-        window.addEventListener('scroll', onScrollSync, { passive: true });
         return () => {
-          if (mobileRaf) window.cancelAnimationFrame(mobileRaf);
           io.disconnect();
-          window.removeEventListener('scroll', onScrollSync);
+          gsap.killTweensOf(revealEls);
+          gsap.set(revealEls, { clearProps: 'opacity,transform' });
         };
       }
       return undefined;
