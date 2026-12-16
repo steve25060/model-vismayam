@@ -155,6 +155,7 @@ const SCHEDULE_BANNER_FOCAL_Y: Record<string, string> = {
   'evt-16': '50% 46%',
   'evt-17': '50% 15%',
   'evt-18': '50% 46%',
+  'evt-19': '50% 42%',
   'evt-20': '50% 52%',
   'evt-21': '50% 48%',
   'evt-22': '50% 26%',
