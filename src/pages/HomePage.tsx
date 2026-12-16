@@ -15,6 +15,7 @@ import { Committees3DShowcase } from '../components/Committees3DShowcase';
 import { FallingLeavesCanvas } from '../components/FallingLeavesCanvas';
 import { FolioCornerSparks, IMPERIAL_FOLIO_BACKGROUND } from '../components/FolioDecor';
 import { GoldenDustCanvas } from '../components/GoldenDustCanvas';
+import { RealmQuizModal } from '../components/RealmQuizModal';
 import { ScheduleTimeline } from '../components/ScheduleTimeline';
 import { committees, events } from '../data/festData';
 import { OFFICIAL_BRANDING } from '../lib/branding';
@@ -96,6 +97,7 @@ function FestCountdown() {
 
 export function HomePage() {
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const [quizOpen, setQuizOpen] = useState(false);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -287,6 +289,14 @@ export function HomePage() {
               <CalendarCheck2 className="h-4 w-4 text-gold-text" aria-hidden="true" />
               <span>22–23 Jan 2027 · Schedule</span>
             </Link>
+            <button
+              type="button"
+              onClick={() => setQuizOpen(true)}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-terracotta/55 bg-terracotta-soft px-4 py-2 text-xs font-semibold text-terracotta shadow-sm transition-colors hover:border-terracotta hover:bg-terracotta/15 sm:text-sm"
+            >
+              <Compass className="h-4 w-4" aria-hidden="true" />
+              <span>Find My Realm (15s Quiz)</span>
+            </button>
           </div>
         </div>
         </section>
@@ -513,6 +523,7 @@ export function HomePage() {
           </div>
         </div>
       </section>
+      <RealmQuizModal open={quizOpen} onClose={() => setQuizOpen(false)} />
     </main>
   );
 }

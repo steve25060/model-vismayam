@@ -13,6 +13,7 @@ import {
   Flame,
   Gamepad2,
   Leaf,
+  MessageCircle,
   Microscope,
   Music,
   Plus,
@@ -30,6 +31,7 @@ import { renderMultilingualText } from '../lib/textFormat';
 import type { FestEvent } from '../types/fest';
 import { formatTime12h, hasScheduledSlot, toMinutes } from '../utils/clashChecker';
 import { downloadScheduleIcs } from '../utils/icsExport';
+import { toSavedScheduleWhatsAppHref } from '../utils/whatsapp';
 
 type TimelineCategory =
   | 'All'
@@ -678,6 +680,17 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {savedEvents.length > 0 && (
+              <a
+                href={toSavedScheduleWhatsAppHref(savedEvents, totalFee, hasTbaFee)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-sage px-3.5 py-2 text-xs font-semibold text-parchment-elevated transition-colors hover:bg-sage/90"
+              >
+                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                Share on WhatsApp
+              </a>
+            )}
             <button
               type="button"
               onClick={() => downloadScheduleIcs(savedEvents)}

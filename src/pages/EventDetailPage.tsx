@@ -9,6 +9,7 @@ import {
   Check,
   Clock,
   ExternalLink,
+  MessageCircle,
   Phone,
   Share2,
   Users,
@@ -25,6 +26,8 @@ import {
   hasScheduledSlot,
   toTelHref,
 } from '../utils/clashChecker';
+import { formatPerPersonFee, getFeeSplitInfo } from '../utils/feeSplit';
+import { toSquadPitchWhatsAppHref, toWhatsAppCoordinatorHref } from '../utils/whatsapp';
 
 type DetailTab = 'about' | 'rules' | 'timeline' | 'faqs' | 'contact';
 
@@ -42,11 +45,17 @@ export function EventDetailPage() {
     slug,
     status: 'idle',
   });
+  const [squadSplitState, setSquadSplitState] = useState<{ slug?: string; size: number }>({
+    slug,
+    size: 2,
+  });
   const activeTab = tabState.slug === slug ? tabState.tab : 'about';
   const copyStatus = copyState.slug === slug ? copyState.status : 'idle';
+  const activeSquadSize = squadSplitState.slug === slug ? squadSplitState.size : 2;
   const setActiveTab = (tab: DetailTab) => setTabState({ slug, tab });
   const setCopyStatus = (status: 'idle' | 'copied' | 'blocked') =>
     setCopyState({ slug, status });
+  const setSquadSize = (size: number) => setSquadSplitState({ slug, size });
 
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const copyTimerRef = useRef<number | null>(null);
@@ -149,18 +158,39 @@ export function EventDetailPage() {
     .split(',')
     .map((p) => p.trim())
     .filter(Boolean);
+  const feeSplit = getFeeSplitInfo(event);
+  const currentUrl = typeof window !== 'undefined' ? window.location.href : undefined;
+  const squadPitchHref = toSquadPitchWhatsAppHref(
+    event,
+    committee?.shortName,
+    currentUrl,
+    feeSplit.kind === 'flexible' ? activeSquadSize : feeSplit.fixedSize,
+  );
+
   const callableCoordinatorPhones = coordinatorPhones
-    .map((phone, idx) => ({
-      phone,
-      digits: phone.replace(/[^\d]/g, ''),
-      label:
+    .map((phone, idx) => {
+      const matchedName =
         coordinatorPhones.length > 1 && coordinatorNames.length === coordinatorPhones.length
-          ? `Call ${coordinatorNames[idx]}`
-          : coordinatorPhones.length > 1
-            ? `Call ${phone}`
-            : 'Call Coordinator',
-      href: toTelHref(phone),
-    }))
+          ? coordinatorNames[idx]
+          : coordinatorNames[0] || event.coordinatorName;
+      return {
+        phone,
+        digits: phone.replace(/[^\d]/g, ''),
+        name: matchedName,
+        label:
+          coordinatorPhones.length > 1 && coordinatorNames.length === coordinatorPhones.length
+            ? `Call ${coordinatorNames[idx]}`
+            : coordinatorPhones.length > 1
+              ? `Call ${phone}`
+              : 'Call Coordinator',
+        whatsappLabel:
+          coordinatorPhones.length > 1 && coordinatorNames.length === coordinatorPhones.length
+            ? `WhatsApp ${coordinatorNames[idx]}`
+            : 'WhatsApp Coordinator',
+        href: toTelHref(phone),
+        whatsappHref: toWhatsAppCoordinatorHref(phone, matchedName, event.title),
+      };
+    })
     .filter((entry) => entry.digits.length >= 10 && entry.href);
 
   const tabs: { id: DetailTab; label: string }[] = [
@@ -198,7 +228,16 @@ export function EventDetailPage() {
             Back to All Competitions
           </Link>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={squadPitchHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-sage px-3.5 py-2 text-xs font-semibold text-parchment-elevated hover:bg-sage/90"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              Squad Pitch on WhatsApp
+            </a>
             <button
               type="button"
               onClick={handleCopyShareLink}
@@ -294,8 +333,38 @@ export function EventDetailPage() {
               </dt>
               <dd className="mt-1 font-sans text-xl font-bold text-navy tabular-nums">
                 {event.feeLabel ?? (event.fee !== null ? `₹${event.fee}` : 'TBA')}
+                {event.fee !== null && feeSplit.kind === 'fixed' && feeSplit.fixedSize && (
+                  <span className="mt-1 inline-flex items-center rounded-full bg-sage-soft px-2.5 py-0.5 font-sans text-xs font-semibold text-sage">
+                    {formatPerPersonFee(event.fee, feeSplit.fixedSize)} ({feeSplit.fixedSize} per team)
+                  </span>
+                )}
+                {event.fee !== null && feeSplit.kind === 'flexible' && feeSplit.options && (
+                  <div className="mt-1.5 flex flex-wrap items-center gap-1.5 font-sans">
+                    <span className="text-xs font-semibold text-sage">
+                      {formatPerPersonFee(event.fee, activeSquadSize)}
+                    </span>
+                    <span className="text-[11px] font-medium text-navy/70">split by:</span>
+                    <div role="group" aria-label="Split entry fee by squad size" className="inline-flex gap-1">
+                      {feeSplit.options.map((size) => (
+                        <button
+                          key={size}
+                          type="button"
+                          aria-pressed={activeSquadSize === size}
+                          onClick={() => setSquadSize(size)}
+                          className={`min-h-[28px] min-w-[28px] rounded-md border px-2 text-xs font-bold transition-colors ${
+                            activeSquadSize === size
+                              ? 'border-navy bg-navy text-parchment-elevated'
+                              : 'border-parchment-hairline bg-parchment-elevated text-navy hover:border-gold'
+                          }`}
+                        >
+                          {size}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 {event.fee !== null && event.fee !== 0 && (
-                  <span className="block font-sans text-xs font-medium text-navy/80">
+                  <span className="mt-1 block font-sans text-xs font-medium text-navy/80">
                     Amount will be collected on event day
                   </span>
                 )}
@@ -582,15 +651,28 @@ export function EventDetailPage() {
 
                 <div className="flex flex-wrap gap-2.5">
                   {callableCoordinatorPhones.map((entry) => (
-                    <a
-                      key={entry.phone}
-                      href={entry.href}
-                      aria-label={`Call ${event.coordinatorName} at +91 ${entry.phone}`}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-semibold text-parchment-elevated hover:bg-navy-hover"
-                    >
-                      <Phone className="h-4 w-4" aria-hidden="true" />
-                      {entry.label}
-                    </a>
+                    <div key={entry.phone} className="flex flex-wrap gap-2">
+                      {entry.whatsappHref && (
+                        <a
+                          href={entry.whatsappHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Message ${entry.name} on WhatsApp about ${event.title}`}
+                          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-sage px-4 py-2.5 text-sm font-semibold text-parchment-elevated hover:bg-sage/90"
+                        >
+                          <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                          {entry.whatsappLabel}
+                        </a>
+                      )}
+                      <a
+                        href={entry.href}
+                        aria-label={`Call ${entry.name} at +91 ${entry.phone}`}
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-semibold text-parchment-elevated hover:bg-navy-hover"
+                      >
+                        <Phone className="h-4 w-4" aria-hidden="true" />
+                        {entry.label}
+                      </a>
+                    </div>
                   ))}
                 </div>
               </div>

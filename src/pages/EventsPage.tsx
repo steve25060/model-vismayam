@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { FilterX, Search, X } from 'lucide-react';
+import { Compass, FilterX, Search, X } from 'lucide-react';
 import { EventCard } from '../components/EventCard';
+import { RealmQuizModal } from '../components/RealmQuizModal';
 import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
 import { committees, events } from '../data/festData';
 import { useSavedSchedule } from '../hooks/useSavedSchedule';
@@ -26,6 +27,7 @@ export function EventsPage() {
 
   const [searchInput, setSearchInput] = useState(urlQuery);
   const [hasFiltered, setHasFiltered] = useState(false);
+  const [quizOpen, setQuizOpen] = useState(false);
   const lastPushedQueryRef = useRef(urlQuery);
 
   // Sync local searchInput cleanly when URL changes externally (e.g. Back/Forward or Nav link)
@@ -133,16 +135,26 @@ export function EventsPage() {
   return (
     <PageReveal>
       <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
-        <div className="border-b border-parchment-hairline pb-6">
-          <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
-            Model Vismayam 2027 · Directory
-          </p>
-          <h1 className="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl">
-            All Competitions ({events.length})
-          </h1>
-          <p className="mt-2 max-w-prose text-sm text-navy/80">
-            Filter by committee, festival day, or Solo/Team format. Every filter updates the shareable URL.
-          </p>
+        <div className="flex flex-col justify-between gap-4 border-b border-parchment-hairline pb-6 sm:flex-row sm:items-end">
+          <div>
+            <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
+              Model Vismayam 2027 · Directory
+            </p>
+            <h1 className="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl">
+              All Competitions ({events.length})
+            </h1>
+            <p className="mt-2 max-w-prose text-sm text-navy/80">
+              Filter by committee, festival day, or Solo/Team format. Every filter updates the shareable URL.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setQuizOpen(true)}
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-xl border border-terracotta/55 bg-terracotta-soft px-4 py-2.5 text-xs font-semibold text-terracotta shadow-sm transition-colors hover:border-terracotta hover:bg-terracotta/15 sm:self-auto sm:text-sm"
+          >
+            <Compass className="h-4 w-4" aria-hidden="true" />
+            Not sure? 15s Find My Realm Quiz
+          </button>
         </div>
 
         {/* Filter Bar */}
@@ -318,6 +330,7 @@ export function EventsPage() {
             ))}
           </div>
         )}
+        <RealmQuizModal open={quizOpen} onClose={() => setQuizOpen(false)} />
       </main>
     </PageReveal>
   );
