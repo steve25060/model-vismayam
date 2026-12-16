@@ -38,8 +38,9 @@ export function Footer() {
               </div>
 
               <div className="space-y-0.5 text-xs leading-relaxed text-navy-ink">
+                <p>Affiliated to the University of Mumbai</p>
                 <p>
-                  Affiliated to the University of Mumbai · Re-Accredited with Grade{' '}
+                  Re-Accredited with Grade{' '}
                   <span className="font-bold text-terracotta">&lsquo;A&rsquo;</span> by NAAC
                 </p>
                 <p>
