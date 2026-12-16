@@ -137,7 +137,7 @@ const INAUGURATION_STOP: TimelineStopItem = {
   committeeName: 'Ceremony',
   venue: 'Main Auditorium Stage',
   description:
-    'The ceremonial lamp is lit and Model Vismayam 2027 — वलय officially begins. Be seated early as opening addresses set the tone across all realms.',
+    'The ceremonial lamp is lit and Model Vismayam 2027 — वलय officially begins.',
 };
 
 const SCHEDULE_BANNER_FOCAL_Y: Record<string, string> = {
