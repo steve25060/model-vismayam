@@ -68,14 +68,14 @@ export function Navbar() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 border-b border-parchment-hairline/80 bg-[#D5B380]/95 backdrop-blur-md"
+      className="sticky top-0 z-40 border-b border-parchment-hairline/80 bg-[#D5B380]/[0.98] lg:bg-[#D5B380]/95 lg:backdrop-blur-md"
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-2 sm:gap-4 sm:px-6 sm:py-2.5">
         <Link
           to="/"
           className="group flex min-h-[44px] min-w-0 items-center gap-2 rounded-lg pr-1 transition-opacity hover:opacity-90 sm:gap-2.5 sm:pr-2"
         >
-          <BrandLogo className="h-9 w-9 shrink-0 drop-shadow-xs transition-transform duration-500 motion-safe:group-hover:rotate-[14deg] motion-safe:group-hover:scale-105 sm:h-10 sm:w-10" />
+          <BrandLogo className="h-9 w-9 shrink-0 drop-shadow-sm transition-transform duration-500 motion-safe:group-hover:rotate-[14deg] motion-safe:group-hover:scale-105 sm:h-10 sm:w-10" />
           <div className="min-w-0 leading-tight">
             <span className="block truncate font-display text-[13px] font-bold tracking-wider text-navy sm:text-base">
               VISMAYAM 2027
@@ -150,7 +150,7 @@ export function Navbar() {
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-parchment-hairline bg-parchment-card text-navy transition-transform active:scale-95 hover:bg-parchment-subtle lg:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
         </div>
       </div>

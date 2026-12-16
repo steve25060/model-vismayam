@@ -1,6 +1,6 @@
 import { OFFICIAL_BRANDING } from '../lib/branding';
 import type { FestEvent } from '../types/fest';
-import { hasScheduledSlot } from './clashChecker';
+import { hasScheduledSlot, toTelHref } from './clashChecker';
 
 const DAY_DATES: Record<'Day 1' | 'Day 2', string> = {
   'Day 1': '20270122',
@@ -45,19 +45,15 @@ function foldIcsLine(line: string): string {
 }
 
 function formatCoordinatorPhone(raw: string): string {
-  const cleaned = raw.trim();
-  if (!cleaned) return '';
-  if (cleaned.startsWith('+')) return cleaned;
-  const digits = cleaned.replace(/[^\d]/g, '').replace(/^0+/, '');
-  if (digits.length === 12 && digits.startsWith('91')) {
-    return `+91 ${digits.slice(2)}`;
-  }
-  return `+91 ${cleaned}`;
+  const tel = toTelHref(raw);
+  if (!tel) return '';
+  const digits = tel.replace(/^tel:\+91/, '');
+  return `+91 ${digits}`;
 }
 
 function toIcsDateTime(day: 'Day 1' | 'Day 2', hhmm: string): string {
-  const [h = '00', m = '00'] = hhmm.split(':');
-  return `${DAY_DATES[day]}T${h.padStart(2, '0')}${m.padStart(2, '0')}00`;
+  const [h = '00', m = '00'] = hhmm.trim().split(':');
+  return `${DAY_DATES[day]}T${h.trim().padStart(2, '0')}${m.trim().padStart(2, '0')}00`;
 }
 
 export function buildIcsCalendar(events: FestEvent[]): string {
@@ -88,7 +84,7 @@ export function buildIcsCalendar(events: FestEvent[]): string {
     const dtEnd = toIcsDateTime(evt.day, evt.endTime);
     const feeText = evt.feeLabel ?? (evt.fee !== null ? `₹${evt.fee}` : 'Fee TBA');
     const phones = evt.coordinatorPhone
-      .split(',')
+      .split(/[,/·|]/)
       .map(formatCoordinatorPhone)
       .filter(Boolean)
       .join(', ');

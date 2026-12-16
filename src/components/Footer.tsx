@@ -5,12 +5,12 @@ import { BrandLogo, VismayamWordmark } from './BrandLogo';
 
 export function Footer() {
   return (
-    <footer className="relative z-20 mt-auto border-t border-parchment-hairline/80 bg-[#CFA972]/80 text-navy backdrop-blur-xs">
+    <footer className="relative z-20 mt-auto border-t border-parchment-hairline/80 bg-[#CFA972]/80 text-navy backdrop-blur-sm">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="space-y-4 md:col-span-6">
             <div className="flex items-center gap-3.5">
-              <BrandLogo className="h-10 w-10 shrink-0 drop-shadow-xs sm:h-12 sm:w-12" />
+              <BrandLogo className="h-10 w-10 shrink-0 drop-shadow-sm sm:h-12 sm:w-12" />
               <div className="min-w-0 leading-tight">
                 <p className="whitespace-nowrap font-display text-[15px] font-extrabold tracking-wide min-[390px]:text-base sm:text-xl">
                   <VismayamWordmark /> <span className="text-navy">·</span>{' '}

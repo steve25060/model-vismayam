@@ -11,13 +11,10 @@ const VALID_HHMM_RE = /^([01]?\d|2[0-3]):([0-5]\d)$/;
 export function hasScheduledSlot(
   event: Pick<FestEvent, 'day' | 'startTime' | 'endTime'>,
 ): event is { day: 'Day 1' | 'Day 2'; startTime: string; endTime: string } {
-  return Boolean(
-    event.day &&
-      event.startTime &&
-      event.endTime &&
-      VALID_HHMM_RE.test(event.startTime.trim()) &&
-      VALID_HHMM_RE.test(event.endTime.trim()),
-  );
+  if (!event.day || !event.startTime || !event.endTime) return false;
+  const start = toMinutes(event.startTime);
+  const end = toMinutes(event.endTime);
+  return start >= 0 && end > start;
 }
 
 export function toMinutes(hhmm: string): number {
@@ -74,9 +71,10 @@ export function findScheduleClashes(savedEvents: FestEvent[]): ClashPair[] {
     for (let j = i + 1; j < savedEvents.length; j += 1) {
       const a = savedEvents[i];
       const b = savedEvents[j];
+      if (!a || !b || !hasScheduledSlot(a) || !hasScheduledSlot(b)) continue;
       if (eventsOverlap(a, b)) {
-        const overlapStart = Math.max(toMinutes(a.startTime!), toMinutes(b.startTime!));
-        const overlapEnd = Math.min(toMinutes(a.endTime!), toMinutes(b.endTime!));
+        const overlapStart = Math.max(toMinutes(a.startTime), toMinutes(b.startTime));
+        const overlapEnd = Math.min(toMinutes(a.endTime), toMinutes(b.endTime));
         clashes.push({
           a,
           b,

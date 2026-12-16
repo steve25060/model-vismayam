@@ -15,6 +15,17 @@ export function getFeeSplitInfo(
   }
 
   const sizeText = event.teamSize.trim();
+  const rangeMatch = /(\d+)\s*(?:-|–|to)\s*(\d+)/i.exec(sizeText);
+  if (rangeMatch) {
+    const min = Number(rangeMatch[1]);
+    const max = Number(rangeMatch[2]);
+    if (Number.isFinite(min) && Number.isFinite(max) && min >= 1 && max > min && max <= 10) {
+      const options: number[] = [];
+      for (let n = min; n <= max; n += 1) options.push(n);
+      return { kind: 'flexible', options, defaultSize: Math.max(2, min) };
+    }
+  }
+
   const fixedMatch = /(\d+)\s*(?:members?|participants?|players?)/i.exec(sizeText);
   if (fixedMatch) {
     const size = Number(fixedMatch[1]);
@@ -35,7 +46,7 @@ export function getFeeSplitInfo(
 }
 
 export function formatPerPersonFee(fee: number, size: number): string {
-  if (size <= 1) return `₹${fee} / person`;
+  if (!Number.isFinite(size) || size <= 1) return `₹${fee} / person`;
   if (fee % size === 0) {
     return `₹${fee / size} / person`;
   }
