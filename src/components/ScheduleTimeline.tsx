@@ -608,7 +608,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
     <div id="schedule" className="w-full">
       {/* Header */}
       <div className="mb-6">
-        <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-gold-text">
+        <span className="inline-flex items-center rounded-full border border-gold/65 bg-navy px-3.5 py-1 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F3DDA8] shadow-sm">
           Event Timeline · 22nd &amp; 23rd Jan 2027
         </span>
         {compactHeading ? (
