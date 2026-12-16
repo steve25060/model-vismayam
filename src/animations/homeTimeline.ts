@@ -116,6 +116,16 @@ export function initHomeTimeline(root: HTMLElement): () => void {
               duration: 0.65,
             },
             0,
+          )
+          .to(
+            '[data-hero-actions]',
+            {
+              y: 24,
+              force3D: true,
+              ease: 'none',
+              duration: 1,
+            },
+            0,
           );
       }
 
@@ -258,7 +268,7 @@ export function initHomeTimeline(root: HTMLElement): () => void {
             '[data-valay-ring]',
             {
               rotate: 120,
-              scale: isTallMobile ? 1.55 : 1.15,
+              scale: isTallMobile ? 1.32 : 1.12,
               force3D: true,
               transformOrigin: '50% 50%',
               ease: 'none',
@@ -269,7 +279,7 @@ export function initHomeTimeline(root: HTMLElement): () => void {
           .to(
             '[data-valay-core]',
             {
-              scale: isTallMobile ? 1.18 : 1.04,
+              scale: isTallMobile ? 1.14 : 1.04,
               opacity: isTallMobile ? 0.08 : 0.75,
               force3D: true,
               transformOrigin: '50% 50%',
@@ -283,6 +293,16 @@ export function initHomeTimeline(root: HTMLElement): () => void {
             {
               scale: 1.06,
               opacity: isTallMobile ? 0.4 : 0.65,
+              force3D: true,
+              ease: 'none',
+              duration: 1,
+            },
+            0,
+          )
+          .to(
+            '[data-hero-actions]',
+            {
+              y: isTallMobile ? 42 : 12,
               force3D: true,
               ease: 'none',
               duration: 1,

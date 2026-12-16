@@ -282,7 +282,10 @@ export function HomePage() {
         </motion.div>
 
         {/* Hero Action Bar & Dates */}
-        <div className="relative z-20 flex w-full max-w-2xl flex-col items-center gap-2 text-center">
+        <div
+          data-hero-actions
+          className="relative z-20 mt-5 flex w-full max-w-2xl flex-col items-center gap-2 text-center will-change-transform sm:mt-6 lg:mt-0 [@media(max-height:520px)]:mt-1"
+        >
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             <Link
               to="/events"
