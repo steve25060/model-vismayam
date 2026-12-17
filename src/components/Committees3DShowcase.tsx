@@ -611,17 +611,17 @@ export function Committees3DShowcase({
                     <div className="relative z-10 flex min-w-0 flex-col justify-between px-3 py-2.5 sm:p-4 lg:p-5">
                       {/* Title & Tagline (Unified layout for both photo and non-photo committees) */}
                       <div style={{ transitionDelay: '45ms' }} className="realm-stagger min-w-0 shrink-0">
-                        <div className="flex min-w-0 items-center justify-between gap-2 sm:flex-wrap sm:items-baseline sm:gap-x-3 sm:gap-y-0.5">
+                        <div className="flex min-w-0 items-start justify-between gap-2 sm:flex-wrap sm:items-baseline sm:gap-x-3 sm:gap-y-0.5">
                           <div className="min-w-0 flex-1 sm:contents">
                             <Link
                               to={`/committees/${c.slug}`}
                               className="group inline-flex min-w-0 max-w-full items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                             >
-                              <CardHeadingTag className="truncate font-display text-sm font-extrabold leading-tight text-navy transition-colors group-hover:text-gold-text sm:whitespace-normal sm:text-xl lg:text-2xl">
+                              <CardHeadingTag className="whitespace-normal break-words font-display text-sm font-extrabold leading-tight text-navy transition-colors group-hover:text-gold-text sm:text-xl lg:text-2xl">
                                 {renderMultilingualText(c.name)}
                               </CardHeadingTag>
                             </Link>
-                            <p className="min-w-0 truncate font-script text-[11px] italic font-medium leading-tight text-terracotta sm:whitespace-normal sm:text-sm lg:text-base">
+                            <p className="mt-0.5 min-w-0 whitespace-normal break-words font-script text-[11px] italic font-medium leading-tight text-terracotta sm:mt-0 sm:text-sm lg:text-base">
                               {renderMultilingualText(c.tagline)}
                             </p>
                           </div>
@@ -636,7 +636,7 @@ export function Committees3DShowcase({
                       </div>
 
                       {/* Connected Competitions Spine inside this Committee Node (Staggered Cascade) */}
-                      <div className="mt-1 min-h-0 min-w-0 rounded-xl border border-gold/35 bg-parchment-elevated/90 px-2 py-1 sm:mt-2 sm:rounded-2xl sm:px-3 sm:py-2">
+                      <div className="mt-1.5 min-h-0 min-w-0 rounded-xl border border-gold/35 bg-parchment-elevated/90 px-2 py-1.5 sm:mt-2 sm:rounded-2xl sm:px-3 sm:py-2">
                         <p className="font-mono text-[9px] font-bold uppercase leading-tight tracking-[0.07em] text-gold-text sm:text-[11px] sm:tracking-[0.1em]">
                           {committeeEvents.length > 0
                             ? `Connected Competitions (${committeeEvents.length})`
@@ -657,16 +657,16 @@ export function Committees3DShowcase({
                               >
                                 <span
                                   aria-hidden="true"
-                                  className="absolute -left-[13px] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full border border-gold bg-navy sm:-left-[17px]"
+                                  className="absolute -left-[13px] top-4 h-2 w-2 rounded-full border border-gold bg-navy sm:-left-[17px] sm:top-1/2 sm:-translate-y-1/2"
                                 />
                                 <Link
                                   to={`/events/${evt.slug}`}
-                                  className="group/evt flex min-h-[44px] min-w-0 items-center justify-between gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold leading-tight text-navy transition-colors hover:bg-parchment-subtle sm:gap-2 sm:rounded-xl sm:px-2.5 sm:text-sm"
+                                  className="group/evt flex min-h-[44px] min-w-0 items-start justify-between gap-2 rounded-lg px-2 py-2 text-xs font-semibold leading-snug text-navy transition-colors hover:bg-parchment-subtle sm:items-center sm:rounded-xl sm:px-2.5 sm:py-1.5 sm:text-sm"
                                 >
-                                  <span className="min-w-0 flex-1 truncate leading-snug group-hover/evt:text-gold-text sm:whitespace-normal">
+                                  <span className="min-w-0 flex-1 whitespace-normal break-words leading-snug group-hover/evt:text-gold-text">
                                     {renderMultilingualText(evt.title)}
                                   </span>
-                                  <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] font-medium text-navy/80 tabular-nums sm:gap-1.5 sm:text-xs">
+                                  <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 font-mono text-[10px] font-medium text-navy/80 tabular-nums sm:mt-0 sm:gap-1.5 sm:text-xs">
                                     <Calendar className="h-3 w-3 text-gold-text sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                                     {evt.day ?? (evt.roundsCount ? `${evt.roundsCount} Round${evt.roundsCount > 1 ? 's' : ''}` : 'TBA')}
                                     <ArrowRight
@@ -692,7 +692,7 @@ export function Committees3DShowcase({
                       >
                         <Link
                           to={`/committees/${c.slug}`}
-                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-navy px-4 py-2 text-xs font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover" 
+                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-navy px-4 py-2 text-xs font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover"
                         >
                           Explore Realm
                           <ArrowRight className="h-3.5 w-3.5 text-gold-soft" aria-hidden="true" />
