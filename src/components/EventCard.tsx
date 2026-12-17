@@ -18,6 +18,7 @@ interface EventCardProps {
   isSaved: boolean;
   hasClash?: boolean;
   headingLevel?: 'h2' | 'h3';
+  priority?: boolean;
   onToggleSave: (eventId: string) => void;
 }
 
@@ -26,6 +27,7 @@ export function EventCard({
   isSaved,
   hasClash = false,
   headingLevel = 'h3',
+  priority = false,
   onToggleSave,
 }: EventCardProps) {
   const committee = getCommitteeById(event.committeeId);
@@ -70,7 +72,8 @@ export function EventCard({
               alt={`${event.title} official event poster`}
               width={1280}
               height={720}
-              loading="lazy"
+              loading={priority ? 'eager' : 'lazy'}
+              fetchPriority={priority ? 'high' : 'auto'}
               decoding="async"
               className="block aspect-video h-auto w-full rounded-xl object-cover"
             />

@@ -88,7 +88,7 @@ export function initHomeTimeline(root: HTMLElement): () => void {
             '[data-valay-ring]',
             {
               rotate: 180,
-              scale: 1.55,
+              scale: 1.28,
               force3D: true,
               transformOrigin: '50% 50%',
               ease: 'none',
@@ -120,10 +120,11 @@ export function initHomeTimeline(root: HTMLElement): () => void {
           .to(
             '[data-hero-actions]',
             {
-              y: 24,
+              y: 40,
+              opacity: 0.15,
               force3D: true,
-              ease: 'none',
-              duration: 1,
+              ease: 'power1.out',
+              duration: 0.85,
             },
             0,
           )

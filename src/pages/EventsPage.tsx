@@ -303,12 +303,13 @@ export function EventsPage() {
             </button>
           </div>
         ) : (
-          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filteredEvents.map((evt, idx) => (
               <StaggerReveal key={evt.id} index={idx} immediate={hasFiltered || hasActiveFilters}>
                 <EventCard
                   event={evt}
                   headingLevel="h2"
+                  priority={idx < 3}
                   isSaved={isSaved(evt.id)}
                   hasClash={clashingIds.has(evt.id)}
                   onToggleSave={toggleEvent}
