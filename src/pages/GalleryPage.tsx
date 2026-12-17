@@ -422,12 +422,15 @@ export function GalleryPage() {
 
             {/* Official College Crest Card from model-college.edu.in */}
             <div className="flex flex-col gap-3 rounded-2xl border border-gold/45 bg-parchment-elevated p-4 shadow-parchment sm:max-w-sm">
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-gold/30 bg-parchment-card px-3 py-2">
+              <div className="flex items-center justify-center rounded-xl border border-gold/30 bg-parchment-card px-3 py-2">
                 <img
-                  src={`${GALLERY_BASE}/model-college-emblem.png`}
+                  src={`${GALLERY_BASE}/model-college-emblem.webp`}
                   alt="Keraleeya Samajam Dombivli's Model College (Empowered Autonomous) Official Emblem"
                   width={527}
                   height={120}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   className="h-11 w-auto object-contain"
                 />
               </div>
@@ -531,6 +534,8 @@ export function GalleryPage() {
                     width={photo.width}
                     height={photo.height}
                     loading={idx < 3 ? 'eager' : 'lazy'}
+                    fetchPriority={idx < 3 ? 'high' : 'auto'}
+                    decoding="async"
                     className="h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                   <span className="pointer-events-none absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-navy/85 text-parchment-elevated opacity-90 shadow-sm transition-opacity group-hover:opacity-100">

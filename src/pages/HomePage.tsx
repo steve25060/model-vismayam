@@ -235,7 +235,7 @@ export function HomePage() {
         >
           <div
             data-portal-3d
-            className="relative flex h-full w-full items-center justify-center will-change-transform lg:[transform-style:preserve-3d]"
+            className="relative flex h-full w-full items-center justify-center"
           >
             {/* Soft Radiant Vellum-Gold Aura */}
             <div
@@ -256,6 +256,8 @@ export function HomePage() {
                 alt="Ornate golden Valay ring motif"
                 width={1200}
                 height={1200}
+                loading="eager"
+                fetchPriority="high"
                 decoding="async"
                 className="h-full w-full rounded-full object-contain motion-safe:animate-[spin_56s_linear_infinite]"
               />
@@ -273,9 +275,10 @@ export function HomePage() {
               alt="Vismayam वलय — The World Beyond Imagination"
               width={800}
               height={800}
+              loading="eager"
               fetchPriority="high"
               decoding="async"
-              className="pointer-events-none relative h-[59%] w-[59%] rounded-full object-contain ring-2 ring-navy/75 shadow-[0_0_22px_rgba(182,129,53,0.36),0_10px_22px_rgba(30,36,72,0.24)] will-change-transform"
+              className="pointer-events-none relative h-[59%] w-[59%] rounded-full object-contain ring-2 ring-navy/75 shadow-[0_0_22px_rgba(182,129,53,0.36),0_10px_22px_rgba(30,36,72,0.24)]"
             />
           </div>
         </motion.div>
@@ -283,7 +286,7 @@ export function HomePage() {
         {/* Hero Action Bar & Dates */}
         <div
           data-hero-actions
-          className="relative z-20 mt-5 flex w-full max-w-2xl flex-col items-center gap-2 text-center will-change-transform sm:mt-6 lg:mt-0 [@media(max-height:520px)]:mt-1"
+          className="relative z-30 mt-5 flex w-full max-w-4xl flex-col items-center gap-2 text-center will-change-transform sm:mt-6 lg:mt-3 [@media(max-height:520px)]:mt-1"
         >
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             <Link
