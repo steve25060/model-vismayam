@@ -67,7 +67,7 @@ export function initHomeTimeline(root: HTMLElement): () => void {
             start: 'top 68px',
             end: '+=85%',
             pin: true,
-            scrub: 0.75,
+            scrub: 0.35,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             refreshPriority: 2,
@@ -258,8 +258,7 @@ export function initHomeTimeline(root: HTMLElement): () => void {
             trigger: portalTrack,
             start: 'top 64px',
             end: isTallMobile ? 'bottom bottom' : 'bottom top',
-            scrub: 0.45,
-            invalidateOnRefresh: true,
+            scrub: true,
           },
         });
 

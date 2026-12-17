@@ -121,8 +121,8 @@ export function FallingLeavesCanvas({ variant = 'hero' }: { variant?: 'hero' | '
         phase: Math.random() * Math.PI * 2,
         alpha: isAmbient ? 0.48 + Math.random() * 0.28 : 0.58 + Math.random() * 0.3,
         shape: (Math.floor(Math.random() * 3) as 0 | 1 | 2),
-        fill: palette.fill,
-        stroke: palette.stroke,
+        fill: palette?.fill ?? '#A97835',
+        stroke: palette?.stroke ?? '#6E4C1E',
       };
     };
 
@@ -213,6 +213,7 @@ export function FallingLeavesCanvas({ variant = 'hero' }: { variant?: 'hero' | '
 
       for (let i = 0; i < leaves.length; i += 1) {
         const leaf = leaves[i];
+        if (!leaf) continue;
         const wind = Math.sin(t * leaf.swayFreq + leaf.phase) * leaf.swayAmp;
 
         let gustX = 0;

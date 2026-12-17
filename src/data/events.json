@@ -70,7 +70,7 @@
     "committeeId": "cultural",
     "format": "Solo",
     "teamSize": "Individual",
-    "fee": null,
+    "fee": 50,
     "roundsCount": 1,
     "rounds": [
       "Round 1: Story Writing & Narration"
@@ -78,15 +78,18 @@
     "preSub": false,
     "description": "Craft a short story and narrate it convincingly before the judges, followed by weaving an impromptu story from an on-the-spot situation.",
     "rules": [
-      "Participants must write a short story and present it in a storytelling format to the judges.",
-      "An on-the-spot situation will also be provided to compose a spontaneous story.",
-      "Final judging parameters and time limits will be decided by the panel of judges."
+      "Writing time limit: 1 hour.",
+      "Presentation time limit: 10 minutes.",
+      "Inappropriate words are not allowed.",
+      "Participants must maintain discipline and decorum throughout the event.",
+      "Participants must report before their scheduled performance."
     ],
-    "coordinatorName": "Madhulika Gupta",
-    "coordinatorPhone": "9833539941",
+    "coordinatorName": "Ishika Singh, Ali Ashar Shaikh, Manthan Ketan Shah",
+    "coordinatorPhone": "9819359450, 8655127921, 7900024701",
     "day": "Day 1",
     "startTime": "10:00",
-    "endTime": "13:00"
+    "endTime": "13:00",
+    "feeLabel": "₹50"
   },
   {
     "id": "evt-04",
@@ -96,7 +99,7 @@
     "committeeId": "cultural",
     "format": "Team",
     "teamSize": "Solo or Duo",
-    "fee": null,
+    "fee": 50,
     "roundsCount": 1,
     "rounds": [
       "Round 1: Stage Dance Performance"
@@ -104,14 +107,19 @@
     "preSub": false,
     "description": "Vibrant stage dance showcase welcoming both solo and duo choreography.",
     "rules": [
-      "Open to Solo and Duo dance entries under the Cultural Committee showcase.",
-      "Final judging parameters and performance rules will be decided by the panel of judges."
+      "Performance time limit: 3–6 minutes.",
+      "Revealing or inappropriate clothing is not allowed.",
+      "Participants must maintain discipline and decorum throughout the event.",
+      "Any damage to college property will not be tolerated.",
+      "Participants must report before their scheduled performance.",
+      "Entry fee: ₹50 for Solo and ₹70 for Duo."
     ],
-    "coordinatorName": "Madhulika Gupta",
-    "coordinatorPhone": "9833539941",
+    "coordinatorName": "Shravani Modse, Gagan Desai, Prabhat Auti",
+    "coordinatorPhone": "9323679927, 8108846764, 8767002983",
     "day": "Day 2",
     "startTime": "11:30",
-    "endTime": "14:30"
+    "endTime": "14:30",
+    "feeLabel": "₹50 (Solo) / ₹70 (Duo)"
   },
   {
     "id": "evt-05",
@@ -121,7 +129,7 @@
     "committeeId": "cultural",
     "format": "Solo",
     "teamSize": "Individual (Accompanist Allowed)",
-    "fee": null,
+    "fee": 50,
     "roundsCount": 1,
     "rounds": [
       "Round 1: Solo Vocal Performance"
@@ -129,14 +137,18 @@
     "preSub": false,
     "description": "Solo vocal performance competition where live instrumental accompaniment is permitted.",
     "rules": [
-      "Solo singing format; live instrumental accompaniment is permitted.",
-      "Final judging parameters and slot durations will be decided by the panel of judges."
+      "Performance time limit: 3–5 minutes.",
+      "Live instrumental accompaniment is allowed.",
+      "If background music is used, the MP3 file must be submitted to the organisers in advance.",
+      "Participants are responsible for arranging their own instrumentalists, if required.",
+      "Participants must report before their scheduled performance."
     ],
-    "coordinatorName": "Madhulika Gupta",
-    "coordinatorPhone": "9833539941",
+    "coordinatorName": "Soparnika Suresh, Sarthak Ravindra Kalamkar, Shaurya Varekar",
+    "coordinatorPhone": "8928562275, 7039296980, 8928737884",
     "day": "Day 1",
     "startTime": "12:00",
-    "endTime": "15:00"
+    "endTime": "15:00",
+    "feeLabel": "₹50"
   },
   {
     "id": "evt-06",
@@ -146,7 +158,7 @@
     "committeeId": "cultural",
     "format": "Solo",
     "teamSize": "Individual",
-    "fee": null,
+    "fee": 50,
     "roundsCount": 1,
     "rounds": [
       "Round 1: Mono-Acting Stage Performance"
@@ -154,15 +166,18 @@
     "preSub": false,
     "description": "Expressive individual mono-acting theatrical showcase.",
     "rules": [
-      "Individual solo acting performance only.",
-      "Do not bring props that could damage college property.",
-      "Maintain decent language and stage decorum throughout the performance."
+      "Performance time limit: 8–12 minutes.",
+      "Revealing or inappropriate clothing is not allowed.",
+      "Participants must ensure their performance does not contain offensive or inappropriate content.",
+      "Any damage to college property will not be tolerated.",
+      "Participants must report before their scheduled performance."
     ],
-    "coordinatorName": "Madhulika Gupta",
-    "coordinatorPhone": "9833539941",
+    "coordinatorName": "Dhanush Tavsalkar, Neel Nandan Datar, Amogh Rajesh Bapat",
+    "coordinatorPhone": "7021386886, 7021778301, 9137759768",
     "day": "Day 2",
     "startTime": "09:30",
-    "endTime": "12:30"
+    "endTime": "12:30",
+    "feeLabel": "₹50"
   },
   {
     "id": "evt-07",
@@ -286,11 +301,13 @@
       "Round 2 (Drishti Vyuh): Decode the given clue of an object or location on campus and capture a creative group picture with it.",
       "Round 3 (Rahasya Abhiyan): Uncover the mystery and complete the mission. The first team to complete all rounds wins."
     ],
-    "coordinatorName": "Ritesh Panchal",
-    "coordinatorPhone": "9220164276",
+    "coordinatorName": "Bhavya Dedhia",
+    "coordinatorPhone": "9082197551",
     "day": "Day 1",
     "startTime": "09:45",
-    "endTime": "10:45"
+    "endTime": "10:45",
+    "posterUrl": "posters/event-chakravyuh-the-green-maze.webp",
+    "registrationUrl": "https://forms.gle/v9YF1DJmGoAFtafNA"
   },
   {
     "id": "evt-11",

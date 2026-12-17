@@ -447,13 +447,10 @@
   transform: translate3d(28px, 12px, 0) scale(0.96);
 }
 
-.realm-row[data-stage='above'] .realm-card {
-  opacity: 0;
-  transform: translate3d(-16px, -12px, 0) scale(0.96);
-}
-
+.realm-row[data-stage='above'] .realm-card,
 .realm-row[data-side='right'][data-stage='above'] .realm-card {
-  transform: translate3d(16px, -12px, 0) scale(0.96);
+  opacity: 0.92;
+  transform: translate3d(0, 0, 0) scale(0.985);
 }
 
 .realm-row[data-stage='in'] .realm-card {
@@ -501,7 +498,9 @@
 }
 
 .realm-row[data-stage='in'] .realm-stagger,
-.realm-row[data-stage='in'] .realm-event-item {
+.realm-row[data-stage='in'] .realm-event-item,
+.realm-row[data-stage='above'] .realm-stagger,
+.realm-row[data-stage='above'] .realm-event-item {
   opacity: 1;
   transform: none;
 }
