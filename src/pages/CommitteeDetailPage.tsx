@@ -7,6 +7,7 @@ import { getCommitteeBackdrop, getCommitteeVisual } from '../data/committeeVisua
 import { committees, getCommitteeBySlug, getEventsByCommittee } from '../data/festData';
 import { useSavedSchedule } from '../hooks/useSavedSchedule';
 import { OFFICIAL_BRANDING } from '../lib/branding';
+import { copyTextToClipboard, toSafeInstagramUrl } from '../utils/safeUrl';
 import { renderMultilingualText } from '../lib/textFormat';
 
 export function CommitteeDetailPage() {
@@ -44,36 +45,21 @@ export function CommitteeDetailPage() {
 
   const committeeIndex = committees.findIndex((c) => c.id === committee.id);
   const prevCommittee =
-    committeeIndex > 0 ? committees[committeeIndex - 1] : committees[committees.length - 1];
+    (committeeIndex > 0 ? committees[committeeIndex - 1] : committees[committees.length - 1]) ??
+    committee;
   const nextCommittee =
-    committeeIndex < committees.length - 1 ? committees[committeeIndex + 1] : committees[0];
+    (committeeIndex < committees.length - 1 ? committees[committeeIndex + 1] : committees[0]) ??
+    committee;
 
   const committeeEvents = getEventsByCommittee(committee.id);
   const RealmIcon = getCommitteeVisual(committee.id).icon;
 
   const handleCopyMicroSite = async () => {
-    const shareUrl = window.location.href;
+    const shareUrl = `${OFFICIAL_BRANDING.socials.website}/committees/${committee.slug}`;
     const currentSlug = slug ?? null;
-    try {
-      await navigator.clipboard.writeText(shareUrl);
+    const ok = await copyTextToClipboard(shareUrl);
+    if (ok) {
       setCopiedSlug(currentSlug);
-    } catch {
-      const temp = document.createElement('textarea');
-      temp.value = shareUrl;
-      temp.style.position = 'fixed';
-      temp.style.opacity = '0';
-      document.body.appendChild(temp);
-      try {
-        temp.select();
-        const copiedOk = document.execCommand('copy');
-        if (copiedOk) {
-          setCopiedSlug(currentSlug);
-        }
-      } catch {
-        // Fallback when clipboard commands are blocked
-      } finally {
-        temp.remove();
-      }
     }
     if (copyTimerRef.current !== null) {
       window.clearTimeout(copyTimerRef.current);
@@ -144,11 +130,10 @@ export function CommitteeDetailPage() {
                 </button>
                 {committee.instagramHandle && (
                   <a
-                    href={
-                      committee.instagramHandle.startsWith('@')
-                        ? `https://www.instagram.com/${committee.instagramHandle.slice(1)}/`
-                        : OFFICIAL_BRANDING.socials.instagram
-                    }
+                    href={toSafeInstagramUrl(
+                      committee.instagramHandle,
+                      OFFICIAL_BRANDING.socials.instagram,
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-parchment-hairline bg-parchment-elevated/80 px-3.5 py-2 text-xs font-medium text-navy/85 transition-colors hover:border-gold hover:text-navy"

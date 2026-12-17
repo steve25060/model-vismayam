@@ -200,7 +200,8 @@ export function ContactPage() {
                 title="Map of KSD's Model College, Dombivli East"
                 src={OFFICIAL_BRANDING.address.mapsEmbedUrl}
                 loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
+                referrerPolicy="no-referrer"
+                allow="geolocation 'none'; camera 'none'; microphone 'none'; payment 'none'"
                 sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                 className="relative z-10 h-full w-full border-0 sepia-[0.22] contrast-[0.96] brightness-[0.95]"
               />

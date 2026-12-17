@@ -18,6 +18,7 @@ import { PageReveal } from '../components/MotionPrimitives';
 import { EventCard } from '../components/EventCard';
 import { events, getCommitteeById, getEventBySlug, getEventsByCommittee } from '../data/festData';
 import { useSavedSchedule } from '../hooks/useSavedSchedule';
+import { OFFICIAL_BRANDING } from '../lib/branding';
 import { renderMultilingualText } from '../lib/textFormat';
 import {
   eventsOverlap,
@@ -26,6 +27,7 @@ import {
   hasScheduledSlot,
   toTelHref,
 } from '../utils/clashChecker';
+import { copyTextToClipboard, toSafeHttpsUrl } from '../utils/safeUrl';
 import { toSquadPitchWhatsAppHref, toWhatsAppCoordinatorHref } from '../utils/whatsapp';
 
 type DetailTab = 'about' | 'rules' | 'timeline' | 'faqs' | 'contact';
@@ -98,34 +100,17 @@ export function EventDetailPage() {
     }, delayMs);
   };
 
+  const safeRegistrationUrl = toSafeHttpsUrl(event.registrationUrl, [
+    'docs.google.com',
+    'forms.gle',
+  ]);
+
   const handleCopyShareLink = async () => {
-    const shareUrl = window.location.href;
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(shareUrl);
-        setCopyStatus('copied');
-        scheduleResetCopyStatus(2600);
-        return;
-      }
-      throw new Error('Clipboard API unavailable');
-    } catch {
-      const temp = document.createElement('textarea');
-      try {
-        temp.value = shareUrl;
-        temp.setAttribute('readonly', '');
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
-        document.body.appendChild(temp);
-        temp.select();
-        const ok = document.execCommand('copy');
-        setCopyStatus(ok ? 'copied' : 'blocked');
-      } catch {
-        setCopyStatus('blocked');
-      } finally {
-        temp.remove();
-      }
-      scheduleResetCopyStatus(3000);
-    }
+    const shareUrl = `${OFFICIAL_BRANDING.socials.website}/events/${event.slug}`;
+    const ok = await copyTextToClipboard(shareUrl);
+    if (!isMountedRef.current) return;
+    setCopyStatus(ok ? 'copied' : 'blocked');
+    scheduleResetCopyStatus(ok ? 2600 : 3000);
   };
 
   const faqs =
@@ -181,7 +166,7 @@ export function EventDetailPage() {
             ? `WhatsApp ${coordinatorNames[idx]}`
             : 'WhatsApp Coordinator',
         href: toTelHref(phone),
-        whatsappHref: toWhatsAppCoordinatorHref(phone, matchedName, event.title),
+        whatsappHref: toWhatsAppCoordinatorHref(phone, matchedName ?? event.coordinatorName, event.title),
       };
     })
     .filter((entry) => entry.digits.length >= 10 && entry.href);
@@ -204,7 +189,7 @@ export function EventDetailPage() {
     if (nextIdx >= 0) {
       e.preventDefault();
       const targetTab = tabs[nextIdx];
-      setActiveTab(targetTab.id);
+      if (targetTab) setActiveTab(targetTab.id);
       tabRefs.current[nextIdx]?.focus();
     }
   };
@@ -367,9 +352,9 @@ export function EventDetailPage() {
               <span className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-sage px-5 py-3 text-sm font-semibold text-parchment-elevated">
                 On-the-Spot Registration Available
               </span>
-            ) : event.registrationUrl ? (
+            ) : safeRegistrationUrl ? (
               <a
-                href={event.registrationUrl}
+                href={safeRegistrationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-navy px-6 py-3 text-sm font-semibold text-parchment-elevated hover:bg-navy-hover"
@@ -598,17 +583,38 @@ export function EventDetailPage() {
                   <p className="text-xs font-semibold uppercase tracking-wider text-gold-text">
                     {`Student Coordinator · ${committee?.shortName ?? 'Event Desk'}`}
                   </p>
-                  <p className="mt-1 font-display text-xl font-bold text-navy">
-                    {renderMultilingualText(event.coordinatorName)}
-                  </p>
-                  {coordinatorPhones.length > 0 ? (
-                    <p className="mt-0.5 text-sm text-navy/80 tabular-nums">
-                      {coordinatorPhones.map((ph) => `+91 ${ph}`).join(' · ')}
-                    </p>
+                  {coordinatorNames.length > 0 &&
+                  coordinatorNames.length === coordinatorPhones.length ? (
+                    <ul className="mt-1.5 space-y-1.5">
+                      {coordinatorNames.map((name, idx) => (
+                        <li
+                          key={`${name}-${coordinatorPhones[idx]}`}
+                          className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"
+                        >
+                          <span className="font-display text-lg font-bold text-navy sm:text-xl">
+                            {renderMultilingualText(name)}
+                          </span>
+                          <span className="text-sm text-navy/80 tabular-nums">
+                            +91 {coordinatorPhones[idx]}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
                   ) : (
-                    <p className="mt-0.5 text-sm text-navy/75">
-                      Coordinator contact details will be updated shortly.
-                    </p>
+                    <>
+                      <p className="mt-1 font-display text-xl font-bold text-navy">
+                        {renderMultilingualText(event.coordinatorName)}
+                      </p>
+                      {coordinatorPhones.length > 0 ? (
+                        <p className="mt-0.5 text-sm text-navy/80 tabular-nums">
+                          {coordinatorPhones.map((ph) => `+91 ${ph}`).join(' · ')}
+                        </p>
+                      ) : (
+                        <p className="mt-0.5 text-sm text-navy/75">
+                          Coordinator contact details will be updated shortly.
+                        </p>
+                      )}
+                    </>
                   )}
                 </div>
 

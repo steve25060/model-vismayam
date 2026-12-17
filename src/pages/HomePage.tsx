@@ -249,7 +249,7 @@ export function HomePage() {
 
             <div
               data-valay-ring
-              className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
+              className="pointer-events-none absolute inset-0 h-full w-full rounded-full shadow-[0_12px_24px_rgba(30,36,72,0.24)] will-change-transform"
             >
               <img
                 src={`${ART_BASE}/valay-outer-ring.webp`}
@@ -257,7 +257,7 @@ export function HomePage() {
                 width={1200}
                 height={1200}
                 decoding="async"
-                className="h-full w-full rounded-full object-contain shadow-[0_12px_24px_rgba(30,36,72,0.24)] will-change-transform motion-safe:animate-[spin_56s_linear_infinite]"
+                className="h-full w-full rounded-full object-contain motion-safe:animate-[spin_56s_linear_infinite]"
               />
             </div>
 
