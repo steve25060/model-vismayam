@@ -57,8 +57,8 @@ export function Committees3DShowcase({
   const dotRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const guidePathRef = useRef<SVGPathElement | null>(null);
   const activePathRef = useRef<SVGPathElement | null>(null);
-  const headRef = useRef<SVGGElement | null>(null);
-  const headRingRef = useRef<SVGGElement | null>(null);
+  const headRef = useRef<HTMLDivElement | null>(null);
+  const headRingRef = useRef<HTMLDivElement | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
   const geometryRef = useRef<SnakeGeometry | null>(null);
 
@@ -112,6 +112,7 @@ export function Committees3DShowcase({
       spotlightIdx: number,
       highest: number,
       allIn = false,
+      trackAboveViewport = false,
     ) => {
       for (let i = 0; i < committees.length; i += 1) {
         const rowEl = rowRefs.current[i];
@@ -120,7 +121,7 @@ export function Committees3DShowcase({
           ? 'in'
           : firstVis !== -1 && i >= firstVis && i <= lastVis
             ? 'in'
-            : firstVis !== -1 && i < firstVis
+            : (firstVis !== -1 && i < firstVis) || (firstVis === -1 && trackAboveViewport)
               ? 'above'
               : 'below';
         const nextSpot = !allIn && nextStage === 'in' && i === spotlightIdx ? 'true' : 'false';
@@ -155,16 +156,18 @@ export function Committees3DShowcase({
       const { milestones, totalLen, nodeLens, cardBounds, pathLookup, isCompact } = geo;
 
       let drawLen = 0;
-      if (milestones.length >= 2) {
-        if (focusY <= milestones[0].y) {
+      const firstMs = milestones[0];
+      const lastMs = milestones[milestones.length - 1];
+      if (firstMs && lastMs && milestones.length >= 2) {
+        if (focusY <= firstMs.y) {
           drawLen = 0;
-        } else if (focusY >= milestones[milestones.length - 1].y) {
+        } else if (focusY >= lastMs.y) {
           drawLen = totalLen;
         } else {
           for (let i = 0; i < milestones.length - 1; i += 1) {
             const a = milestones[i];
             const b = milestones[i + 1];
-            if (focusY >= a.y && focusY <= b.y) {
+            if (a && b && focusY >= a.y && focusY <= b.y) {
               const span = Math.max(1, b.y - a.y);
               const t = clamp((focusY - a.y) / span, 0, 1);
               drawLen = a.len + (b.len - a.len) * t;
@@ -184,14 +187,16 @@ export function Committees3DShowcase({
           const i0 = Math.floor(fIdx);
           const i1 = Math.min(pathLookup.length - 1, i0 + 1);
           const frac = fIdx - i0;
-          const bx = pathLookup[i0].x + (pathLookup[i1].x - pathLookup[i0].x) * frac;
-          const by = pathLookup[i0].y + (pathLookup[i1].y - pathLookup[i0].y) * frac;
+          const p0 = pathLookup[i0];
+          const p1 = pathLookup[i1];
+          if (!p0 || !p1) return;
+          const bx = p0.x + (p1.x - p0.x) * frac;
+          const by = p0.y + (p1.y - p0.y) * frac;
           const spinDeg = (drawLen * 0.45) % 360;
-          headEl.setAttribute(
-            'transform',
-            `translate(${bx.toFixed(1)}, ${by.toFixed(1)})${isCompact ? ' scale(0.58)' : ''}`,
-          );
-          headRingEl?.setAttribute('transform', `rotate(${spinDeg.toFixed(1)})`);
+          headEl.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0) translate(-50%, -50%)${isCompact ? ' scale(0.58)' : ''}`;
+          if (headRingEl) {
+            headRingEl.style.transform = `rotate(${spinDeg.toFixed(1)}deg)`;
+          }
           headEl.style.opacity = '1';
         } else {
           headEl.style.opacity = '0';
@@ -200,7 +205,8 @@ export function Committees3DShowcase({
 
       let highest = 0;
       for (let i = 0; i < nodeLens.length; i += 1) {
-        if (drawLen >= nodeLens[i] - 32) {
+        const nl = nodeLens[i];
+        if (nl !== undefined && drawLen >= nl - 32) {
           highest = i;
         }
       }
@@ -214,6 +220,7 @@ export function Committees3DShowcase({
 
       for (let i = 0; i < cardBounds.length; i += 1) {
         const b = cardBounds[i];
+        if (!b) continue;
         const vTop = trackRect.top + b.top;
         const vBottom = trackRect.top + b.bottom;
         if (vBottom > vh * 0.03 && vTop < vh * 0.94) {
@@ -228,7 +235,7 @@ export function Committees3DShowcase({
         }
       }
 
-      setDomStage(firstVis, lastVis, spotlightIdx, highest, false);
+      setDomStage(firstVis, lastVis, spotlightIdx, highest, false, trackRect.bottom <= vh * 0.03);
     };
 
     const buildGeometry = () => {
@@ -250,21 +257,25 @@ export function Committees3DShowcase({
         });
       }
 
-      if (pts.length === 0) return;
+      const firstPt = pts[0];
+      const lastPt = pts[pts.length - 1];
+      if (!firstPt || !lastPt) return;
 
-      const leadInY = Math.max(4, pts[0].top - 22);
-      const leadOutY = Math.min(trackRect.height - 4, pts[pts.length - 1].bottom + 24);
+      const leadInY = Math.max(4, firstPt.top - 22);
+      const leadOutY = Math.min(trackRect.height - 4, lastPt.bottom + 24);
 
-      let prefixD = `M ${pts[0].cx.toFixed(1)} ${leadInY.toFixed(1)} L ${pts[0].cx.toFixed(1)} ${pts[0].cy.toFixed(1)}`;
-      const nodeLens: number[] = [measureLength(prefixD)];
+      let prefixD = `M ${firstPt.cx.toFixed(1)} ${leadInY.toFixed(1)} L ${firstPt.cx.toFixed(1)} ${firstPt.cy.toFixed(1)}`;
+      const initialLen = measureLength(prefixD);
+      const nodeLens: number[] = [initialLen];
       const milestones: SnakeMilestone[] = [
         { y: leadInY, len: 0 },
-        { y: pts[0].cy, len: nodeLens[0] },
+        { y: firstPt.cy, len: initialLen },
       ];
 
       for (let i = 0; i < pts.length - 1; i += 1) {
         const cur = pts[i];
         const next = pts[i + 1];
+        if (!cur || !next) continue;
         const gapY = (cur.bottom + next.top) / 2;
         const dx = next.cx - cur.cx;
         const sign = dx >= 0 ? 1 : -1;
@@ -289,7 +300,7 @@ export function Committees3DShowcase({
         milestones.push({ y: next.cy, len: lenAtNode });
       }
 
-      const finalD = `${prefixD} L ${pts[pts.length - 1].cx.toFixed(1)} ${leadOutY.toFixed(1)}`;
+      const finalD = `${prefixD} L ${lastPt.cx.toFixed(1)} ${leadOutY.toFixed(1)}`;
       const totalLen = measureLength(finalD);
       milestones.push({ y: leadOutY, len: totalLen });
 
@@ -331,12 +342,18 @@ export function Committees3DShowcase({
 
     let disposed = false;
     let resizeRafId = 0;
+    let resizeDebounceId = 0;
     const scheduleGeometry = () => {
-      if (disposed || resizeRafId) return;
-      resizeRafId = window.requestAnimationFrame(() => {
-        resizeRafId = 0;
-        if (!disposed) buildGeometry();
-      });
+      if (disposed) return;
+      if (resizeDebounceId) window.clearTimeout(resizeDebounceId);
+      resizeDebounceId = window.setTimeout(() => {
+        resizeDebounceId = 0;
+        if (disposed || resizeRafId) return;
+        resizeRafId = window.requestAnimationFrame(() => {
+          resizeRafId = 0;
+          if (!disposed) buildGeometry();
+        });
+      }, 120);
     };
 
     const ro = new ResizeObserver(scheduleGeometry);
@@ -357,6 +374,7 @@ export function Committees3DShowcase({
       disposed = true;
       if (rafId) window.cancelAnimationFrame(rafId);
       if (resizeRafId) window.cancelAnimationFrame(resizeRafId);
+      if (resizeDebounceId) window.clearTimeout(resizeDebounceId);
       ro.disconnect();
       window.removeEventListener('scroll', scheduleScrollUpdate);
       window.removeEventListener('resize', scheduleGeometry);
@@ -478,57 +496,39 @@ export function Committees3DShowcase({
             />
           </svg>
 
-          {/* Dedicated z-30 overlay keeps the continuously spinning Valay ring visible above trail & node badges */}
-          <svg
+          {/* GPU-composited HTML Valay orb (avoids repainting a full-section SVG on every scroll frame) */}
+          <div
+            ref={headRef}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-30 !mt-0 h-full w-full overflow-visible"
+            style={{ opacity: 0 }}
+            className="pointer-events-none absolute left-0 top-0 z-30 !mt-0 flex h-[68px] w-[68px] items-center justify-center rounded-full bg-[#F4C46A]/35 will-change-transform"
           >
-            <defs>
-              <radialGradient id={`valay-core-${uid}`} cx="42%" cy="38%" r="65%">
-                <stop offset="0%" stopColor="#FCE9A6" />
-                <stop offset="60%" stopColor="#F2C96B" />
-                <stop offset="100%" stopColor="#D9A443" />
-              </radialGradient>
-              <clipPath id={`valay-ring-clip-${uid}`}>
-                <circle cx="0" cy="0" r="32" />
-              </clipPath>
-            </defs>
-            <g ref={headRef} style={{ opacity: 0 }}>
-              <circle r="34" fill="rgba(244, 196, 106, 0.34)" />
-              <g ref={headRingRef} clipPath={`url(#valay-ring-clip-${uid})`}>
-                <image
-                  href={`${import.meta.env.BASE_URL}art/valay-outer-ring.webp`}
-                  x="-32"
-                  y="-32"
-                  width="64"
-                  height="64"
-                  preserveAspectRatio="xMidYMid meet"
-                  className={reducedMotion ? undefined : 'valay-ring-spin'}
-                />
-              </g>
-              <circle
-                r="18"
-                fill={`url(#valay-core-${uid})`}
-                stroke="#8A5A1E"
-                strokeWidth="1.2"
+            <div
+              ref={headRingRef}
+              className="absolute inset-[2px] overflow-hidden rounded-full will-change-transform"
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}art/valay-outer-ring.webp`}
+                alt=""
+                width={64}
+                height={64}
+                decoding="async"
+                className={`h-full w-full rounded-full object-contain ${reducedMotion ? '' : 'valay-ring-spin'}`}
               />
-              <text
-                x="0"
-                y="0.5"
-                textAnchor="middle"
-                dominantBaseline="central"
-                fill="#1E2448"
-                fontSize="13"
-                fontWeight="700"
-                style={{
-                  fontFamily: '"Noto Serif Devanagari", serif',
-                  letterSpacing: 'normal',
-                }}
-              >
-                वलय
-              </text>
-            </g>
-          </svg>
+            </div>
+            <span
+              className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#8A5A1E] font-bold text-[#1E2448]"
+              style={{
+                background: 'radial-gradient(circle at 42% 38%, #FCE9A6 0%, #F2C96B 60%, #D9A443 100%)',
+                fontFamily: '"Noto Serif Devanagari", serif',
+                fontSize: '13px',
+                lineHeight: 1,
+                letterSpacing: 'normal',
+              }}
+            >
+              वलय
+            </span>
+          </div>
 
           {committees.map((c, idx) => {
             const isLeft = idx % 2 === 0;

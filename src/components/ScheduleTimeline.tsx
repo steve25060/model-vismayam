@@ -28,6 +28,7 @@ import { events, getCommitteeById } from '../data/festData';
 import { useSavedSchedule } from '../hooks/useSavedSchedule';
 import { OFFICIAL_BRANDING } from '../lib/branding';
 import { renderMultilingualText } from '../lib/textFormat';
+import { toSafeHttpsUrl } from '../utils/safeUrl';
 import type { FestEvent } from '../types/fest';
 import { formatTime12h, hasScheduledSlot, toMinutes } from '../utils/clashChecker';
 import { downloadScheduleIcs } from '../utils/icsExport';
@@ -523,17 +524,20 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                     <span className="inline-flex min-h-[44px] items-center rounded-lg bg-sage-soft px-3 py-2 text-xs font-semibold text-sage">
                       On-the-Spot Entry ({evt.fee !== null ? `₹${evt.fee}` : 'Fee TBA'})
                     </span>
-                  ) : evt.registrationUrl ? (
-                    <a
-                      href={evt.registrationUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-parchment-elevated hover:bg-navy-hover"
-                    >
-                      Register
-                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </a>
-                  ) : null}
+                  ) : (() => {
+                    const safeRegUrl = toSafeHttpsUrl(evt.registrationUrl, ['docs.google.com', 'forms.gle']);
+                    return safeRegUrl ? (
+                      <a
+                        href={safeRegUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-parchment-elevated hover:bg-navy-hover"
+                      >
+                        Register
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    ) : null;
+                  })()}
 
                   <button
                     type="button"

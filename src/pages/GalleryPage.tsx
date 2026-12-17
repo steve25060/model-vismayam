@@ -318,9 +318,6 @@ export function GalleryPage() {
 
   const closeLightbox = () => {
     setLightboxIndex(null);
-    window.requestAnimationFrame(() => {
-      lastTriggerRef.current?.focus();
-    });
   };
 
   useEffect(() => {
@@ -328,14 +325,25 @@ export function GalleryPage() {
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    closeBtnRef.current?.focus();
+
+    // Mark sibling landmark regions inert while modal lightbox is open
+    const inertTargets: HTMLElement[] = [];
+    const headerEl = document.querySelector<HTMLElement>('header');
+    const footerEl = document.querySelector<HTMLElement>('footer');
+    for (const el of [headerEl, footerEl]) {
+      if (el && !el.inert) {
+        el.inert = true;
+        inertTargets.push(el);
+      }
+    }
+
+    const focusRafId = window.requestAnimationFrame(() => {
+      closeBtnRef.current?.focus();
+    });
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setLightboxIndex(null);
-        window.requestAnimationFrame(() => {
-          lastTriggerRef.current?.focus();
-        });
       } else if (e.key === 'ArrowRight') {
         setLightboxIndex((prev) =>
           prev === null ? null : (prev + 1) % filteredPhotos.length,
@@ -348,23 +356,38 @@ export function GalleryPage() {
         const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
           'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
         );
-        if (focusables.length === 0) return;
+        if (focusables.length === 0) {
+          e.preventDefault();
+          return;
+        }
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
+        const active = document.activeElement;
+        const insideDialog = active instanceof Node && dialogRef.current.contains(active);
+        if (!insideDialog) {
           e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
+          (e.shiftKey ? last : first)?.focus();
+        } else if (e.shiftKey && active === first) {
           e.preventDefault();
-          first.focus();
+          last?.focus();
+        } else if (!e.shiftKey && active === last) {
+          e.preventDefault();
+          first?.focus();
         }
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => {
+      window.cancelAnimationFrame(focusRafId);
       document.body.style.overflow = prevOverflow;
+      for (const el of inertTargets) {
+        el.inert = false;
+      }
       window.removeEventListener('keydown', onKeyDown);
+      if (lastTriggerRef.current?.isConnected) {
+        lastTriggerRef.current.focus();
+      }
     };
   }, [isLightboxOpen, filteredPhotos.length]);
 

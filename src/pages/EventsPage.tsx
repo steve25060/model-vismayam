@@ -13,7 +13,7 @@ export function EventsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { isSaved, toggleEvent, clashingIds } = useSavedSchedule();
 
-  const urlQuery = searchParams.get('q') ?? '';
+  const urlQuery = (searchParams.get('q') ?? '').slice(0, 120);
   const rawCommitteeFilter = searchParams.get('committee') ?? 'all';
   const committeeFilter = VALID_COMMITTEE_IDS.has(rawCommitteeFilter) ? rawCommitteeFilter : 'all';
   const rawDay = searchParams.get('day') ?? 'all';
@@ -162,6 +162,7 @@ export function EventsPage() {
                 id="event-search"
                 name="q"
                 type="search"
+                maxLength={120}
                 value={searchInput}
                 onChange={(e) => {
                   setHasFiltered(true);
