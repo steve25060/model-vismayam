@@ -8,6 +8,7 @@
       name="description"
       content="Model Vismayam 2027 (वलय — The World Beyond Imagination), the annual inter-collegiate fest of Keraleeya Samajam (Regd.) Dombivli's Model College (Empowered Autonomous), on 22–23 January 2027."
     />
+    <meta name="application-name" content="Model Vismayam 2027" />
     <meta name="theme-color" content="#D5B380" />
     <meta name="author" content="Stavan Wadekar" />
     <link rel="canonical" href="https://model-vismayam.pages.dev/" />
@@ -37,7 +38,13 @@
     />
     <meta name="twitter:image" content="%BASE_URL%og-cover.jpg" />
 
+    <!-- Favicons & App Icons (Google Search requires square raster multiples of 48px) -->
+    <link rel="icon" href="%BASE_URL%favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="%BASE_URL%favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="%BASE_URL%favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%icon-192.png" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png" />
 
     <!-- Preload ONLY LCP Chapter 1 hero medallion layers -->
     <link rel="preload" as="image" href="%BASE_URL%art/valay-inner-core.webp" fetchpriority="high" />
@@ -49,38 +56,61 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap"
       rel="stylesheet"
+      crossorigin="anonymous"
     />
 
-    <!-- Structured Data (JSON-LD) -->
+    <!-- Structured Data (JSON-LD: WebSite, Organization Logo, and Festival) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Festival",
-        "name": "Model Vismayam 2027 — वलय (The World Beyond Imagination)",
-        "url": "https://model-vismayam.pages.dev/",
-        "image": ["https://model-vismayam.pages.dev/og-cover.jpg"],
-        "startDate": "2027-01-22T09:00:00+05:30",
-        "endDate": "2027-01-23T18:00:00+05:30",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "location": {
-          "@type": "Place",
-          "name": "KSD's Model College (Empowered Autonomous)",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Plot No. P-27, MIDC Residential Area, Phase II, Near Regency Estate",
-            "addressLocality": "Dombivli East",
-            "addressRegion": "Maharashtra",
-            "postalCode": "421203",
-            "addressCountry": "IN"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Model Vismayam 2027",
+            "alternateName": ["Model Vismayam", "Vismayam 2027", "Model Vismayam — वलय"],
+            "url": "https://model-vismayam.pages.dev/"
+          },
+          {
+            "@type": "Organization",
+            "name": "Model Vismayam 2027 — KSD's Model College",
+            "url": "https://model-vismayam.pages.dev/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://model-vismayam.pages.dev/icon-512.png",
+              "width": 512,
+              "height": 512
+            }
+          },
+          {
+            "@type": "Festival",
+            "name": "Model Vismayam 2027 — वलय (The World Beyond Imagination)",
+            "url": "https://model-vismayam.pages.dev/",
+            "image": ["https://model-vismayam.pages.dev/og-cover.jpg"],
+            "startDate": "2027-01-22T09:00:00+05:30",
+            "endDate": "2027-01-23T18:00:00+05:30",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "location": {
+              "@type": "Place",
+              "name": "KSD's Model College (Empowered Autonomous)",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Plot P-32, MIDC Phase II, Residential Area, Khambalpada",
+                "addressLocality": "Dombivli East",
+                "addressRegion": "Maharashtra",
+                "postalCode": "421203",
+                "addressCountry": "IN"
+              }
+            },
+            "organizer": {
+              "@type": "CollegeOrUniversity",
+              "name": "Keraleeya Samajam (Regd.) Dombivli's Model College (Empowered Autonomous)",
+              "url": "https://model-vismayam.pages.dev/",
+              "logo": "https://model-vismayam.pages.dev/icon-512.png"
+            },
+            "description": "Annual inter-collegiate fest featuring 24 competitions across 14 student-led committees in performing arts, tech, logic, commerce, law, literature, and science."
           }
-        },
-        "organizer": {
-          "@type": "CollegeOrUniversity",
-          "name": "Keraleeya Samajam (Regd.) Dombivli's Model College (Empowered Autonomous)",
-          "url": "https://model-vismayam.pages.dev/"
-        },
-        "description": "Annual inter-collegiate fest featuring 24 competitions across 14 student-led committees in performing arts, tech, logic, commerce, law, literature, and science."
+        ]
       }
     </script>
   </head>

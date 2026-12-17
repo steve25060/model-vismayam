@@ -1,6 +1,6 @@
 import { OFFICIAL_BRANDING } from '../lib/branding';
 import type { FestEvent } from '../types/fest';
-import { hasScheduledSlot, toTelHref } from './clashChecker';
+import { hasScheduledSlot } from './clashChecker';
 
 const DAY_DATES: Record<'Day 1' | 'Day 2', string> = {
   'Day 1': '20270122',
@@ -11,10 +11,17 @@ const utf8Encoder = new TextEncoder();
 
 function escapeIcsText(value: string): string {
   return value
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
     .replace(/\\/g, '\\\\')
     .replace(/;/g, '\\;')
     .replace(/,/g, '\\,')
-    .replace(/\r?\n/g, '\\n');
+    .replace(/\r\n|\r|\n/g, '\\n');
+}
+
+function sanitizeIcsUidPart(value: string): string {
+  const clean = value.replace(/[^a-zA-Z0-9._-]/g, '');
+  return clean || 'event';
 }
 
 /**
@@ -42,13 +49,6 @@ function foldIcsLine(line: string): string {
   }
   if (current.length > 0) chunks.push(current);
   return chunks.join('\r\n');
-}
-
-function formatCoordinatorPhone(raw: string): string {
-  const tel = toTelHref(raw);
-  if (!tel) return '';
-  const digits = tel.replace(/^tel:\+91/, '');
-  return `+91 ${digits}`;
 }
 
 function toIcsDateTime(day: 'Day 1' | 'Day 2', hhmm: string): string {
@@ -83,21 +83,16 @@ export function buildIcsCalendar(events: FestEvent[]): string {
     const dtStart = toIcsDateTime(evt.day, evt.startTime);
     const dtEnd = toIcsDateTime(evt.day, evt.endTime);
     const feeText = evt.feeLabel ?? (evt.fee !== null ? `₹${evt.fee}` : 'Fee TBA');
-    const phones = evt.coordinatorPhone
-      .split(/[,/·|]/)
-      .map(formatCoordinatorPhone)
-      .filter(Boolean)
-      .join(', ');
     const description = [
       evt.subtitle || evt.description,
       `Format: ${evt.format} (${evt.teamSize}) · Entry Fee: ${feeText}`,
-      `Coordinator: ${evt.coordinatorName}${phones ? ` (${phones})` : ''}`,
-      `Details: ${OFFICIAL_BRANDING.socials.website}/events/${evt.slug}`,
+      `Coordinator: ${evt.coordinatorName}`,
+      `Details & Contact: ${OFFICIAL_BRANDING.socials.website}/events/${evt.slug}`,
     ].join('\n');
 
     lines.push(
       'BEGIN:VEVENT',
-      `UID:${evt.id}@vismayam2027.model-college.edu.in`,
+      `UID:${sanitizeIcsUidPart(evt.id)}@vismayam2027.model-college.edu.in`,
       `DTSTAMP:${stamp}`,
       `DTSTART;TZID=Asia/Kolkata:${dtStart}`,
       `DTEND;TZID=Asia/Kolkata:${dtEnd}`,

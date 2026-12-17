@@ -4,6 +4,7 @@ import type { FestEvent } from '../types/fest';
 import { findScheduleClashes } from '../utils/clashChecker';
 
 const STORAGE_KEY = 'vismayam_2027_saved_schedule';
+const MAX_STORAGE_BYTES = 4096;
 const EMPTY_IDS: string[] = [];
 const VALID_EVENT_IDS = new Set(events.map((e) => e.id));
 
@@ -23,7 +24,7 @@ function readSavedIds(): string[] {
   if (typeof window === 'undefined') return EMPTY_IDS;
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return EMPTY_IDS;
+    if (!raw || raw.length > MAX_STORAGE_BYTES) return EMPTY_IDS;
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return EMPTY_IDS;
     return normalizeIds(parsed);

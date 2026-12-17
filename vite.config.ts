@@ -6,6 +6,13 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 const base = process.env.VITE_BASE || '/';
 const BASE_TITLE = "Model Vismayam 2027 — वलय | KSD's Model College";
+const DEFAULT_SITE_ORIGIN = 'https://model-vismayam.pages.dev/';
+const ALLOWED_ORIGIN_HOSTS = [
+  'model-vismayam.pages.dev',
+  'model-college.edu.in',
+] as const;
+const ALLOWED_REGISTRATION_HOSTS = ['docs.google.com', 'forms.gle'] as const;
+const SAFE_ROUTE_SEGMENT_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 interface CommitteeJson {
   id: string;
@@ -55,10 +62,46 @@ function escapeHtmlText(value: string): string {
     .replace(/>/g, '&gt;');
 }
 
+function escapeJsonLd(value: unknown): string {
+  return JSON.stringify(value)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
 function resolveSiteOrigin(): string {
-  const envOrigin = process.env.VITE_SITE_ORIGIN?.trim();
-  const rawOrigin = envOrigin || 'https://model-vismayam.pages.dev/';
-  return rawOrigin.endsWith('/') ? rawOrigin : `${rawOrigin}/`;
+  const envOrigin = process.env.VITE_SITE_ORIGIN?.replace(/[\r\n]/g, '').trim();
+  if (!envOrigin) return DEFAULT_SITE_ORIGIN;
+  try {
+    const parsed = new URL(envOrigin);
+    if (parsed.protocol !== 'https:') return DEFAULT_SITE_ORIGIN;
+    const host = parsed.hostname.toLowerCase();
+    const isAllowed = ALLOWED_ORIGIN_HOSTS.some(
+      (allowed) => host === allowed || host.endsWith(`.${allowed}`),
+    );
+    if (!isAllowed) return DEFAULT_SITE_ORIGIN;
+    const normalizedPath = parsed.pathname.endsWith('/') ? parsed.pathname : `${parsed.pathname}/`;
+    return `${parsed.origin}${normalizedPath}`;
+  } catch {
+    return DEFAULT_SITE_ORIGIN;
+  }
+}
+
+function toSafeRegistrationUrl(raw: string | undefined, fallback: string): string {
+  if (!raw) return fallback;
+  try {
+    const parsed = new URL(raw.trim());
+    if (parsed.protocol !== 'https:') return fallback;
+    const host = parsed.hostname.toLowerCase();
+    const isAllowed = ALLOWED_REGISTRATION_HOSTS.some(
+      (allowed) => host === allowed || host.endsWith(`.${allowed}`),
+    );
+    return isAllowed ? parsed.toString() : fallback;
+  } catch {
+    return fallback;
+  }
 }
 
 function buildRouteHtml(
@@ -66,60 +109,81 @@ function buildRouteHtml(
   opts: {
     title: string;
     description: string;
-    canonicalUrl: string;
+    canonicalUrl?: string;
+    robots?: string;
     jsonLd?: Record<string, unknown>;
   },
 ): string {
   const safeTitleText = escapeHtmlText(opts.title);
   const safeTitleAttr = escapeHtmlAttr(opts.title);
   const safeDescAttr = escapeHtmlAttr(opts.description);
-  const safeUrlAttr = escapeHtmlAttr(opts.canonicalUrl);
+  const safeUrlAttr = opts.canonicalUrl ? escapeHtmlAttr(opts.canonicalUrl) : '';
 
   let html = template
-    .replace(/<title>[^<]*<\/title>/, `<title>${safeTitleText}</title>`)
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${safeTitleText}</title>`)
     .replace(
       /(<meta\s+name="description"\s+content=")[^"]+("\s*\/>)/,
-      `$1${safeDescAttr}$2`,
+      (_m, p1: string, p2: string) => `${p1}${safeDescAttr}${p2}`,
     )
     .replace(
       /(<link\s+rel="canonical"\s+href=")[^"]+("\s*\/>)/,
-      `$1${safeUrlAttr}$2`,
+      (_m, p1: string, p2: string) => (safeUrlAttr ? `${p1}${safeUrlAttr}${p2}` : ''),
     )
     .replace(
       /(<meta\s+property="og:title"\s+content=")[^"]+("\s*\/>)/,
-      `$1${safeTitleAttr}$2`,
+      (_m, p1: string, p2: string) => `${p1}${safeTitleAttr}${p2}`,
     )
     .replace(
       /(<meta\s+property="og:description"\s+content=")[^"]+("\s*\/>)/,
-      `$1${safeDescAttr}$2`,
+      (_m, p1: string, p2: string) => `${p1}${safeDescAttr}${p2}`,
     )
     .replace(
       /(<meta\s+property="og:url"\s+content=")[^"]+("\s*\/>)/,
-      `$1${safeUrlAttr}$2`,
+      (_m, p1: string, p2: string) => (safeUrlAttr ? `${p1}${safeUrlAttr}${p2}` : ''),
     )
     .replace(
       /(<meta\s+name="twitter:title"\s+content=")[^"]+("\s*\/>)/,
-      `$1${safeTitleAttr}$2`,
+      (_m, p1: string, p2: string) => `${p1}${safeTitleAttr}${p2}`,
     )
     .replace(
       /(<meta\s+name="twitter:description"\s+content=")[^"]+("\s*\/>)/,
-      `$1${safeDescAttr}$2`,
+      (_m, p1: string, p2: string) => `${p1}${safeDescAttr}${p2}`,
     );
 
-  if (opts.jsonLd) {
-    const serialized = JSON.stringify(opts.jsonLd).replace(/</g, '\\u003c');
+  if (opts.robots) {
+    const safeRobotsAttr = escapeHtmlAttr(opts.robots);
     html = html.replace(
       '</head>',
-      `    <script type="application/ld+json">${serialized}</script>\n  </head>`,
+      () => `    <meta name="robots" content="${safeRobotsAttr}" />\n  </head>`,
+    );
+  }
+
+  if (opts.jsonLd) {
+    const serialized = escapeJsonLd(opts.jsonLd);
+    html = html.replace(
+      '</head>',
+      () => `    <script type="application/ld+json">${serialized}</script>\n  </head>`,
     );
   }
   return html;
 }
 
+function isSafeRoutePath(routePath: string): boolean {
+  const clean = routePath.replace(/^\/+|\/+$/g, '');
+  if (!clean) return false;
+  return clean.split('/').every((segment) => SAFE_ROUTE_SEGMENT_RE.test(segment));
+}
+
 function writeStaticRoutePage(outDir: string, routePath: string, html: string): void {
   const clean = routePath.replace(/^\/+|\/+$/g, '');
-  if (!clean) return;
-  const targetDir = path.join(outDir, clean);
+  if (!isSafeRoutePath(clean)) {
+    throw new Error(`Unsafe static route path rejected: "${routePath}"`);
+  }
+  const resolvedOutDir = path.resolve(outDir);
+  const targetDir = path.resolve(resolvedOutDir, clean);
+  if (!targetDir.startsWith(`${resolvedOutDir}${path.sep}`)) {
+    throw new Error(`Route path escapes output directory: "${routePath}"`);
+  }
   fs.mkdirSync(targetDir, { recursive: true });
   fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
 }
@@ -144,23 +208,26 @@ function spaAndSeoFilesPlugin(): Plugin {
     },
     transformIndexHtml(html) {
       const siteOrigin = resolveSiteOrigin();
+      const safeOriginAttr = escapeHtmlAttr(siteOrigin);
+      const safeOriginJson = escapeJsonLd(siteOrigin).slice(1, -1);
       return html
         .replace(
           /(<meta\s+property="og:image"\s+content=")[^"]+("\s*\/>)/,
-          `$1${siteOrigin}og-cover.jpg$2`,
+          (_m, p1: string, p2: string) => `${p1}${safeOriginAttr}og-cover.jpg${p2}`,
         )
         .replace(
           /(<meta\s+name="twitter:image"\s+content=")[^"]+("\s*\/>)/,
-          `$1${siteOrigin}og-cover.jpg$2`,
+          (_m, p1: string, p2: string) => `${p1}${safeOriginAttr}og-cover.jpg${p2}`,
         )
         .replace(
           /(<meta\s+property="og:url"\s+content=")[^"]+("\s*\/>)/,
-          `$1${siteOrigin}$2`,
+          (_m, p1: string, p2: string) => `${p1}${safeOriginAttr}${p2}`,
         )
         .replace(
           /(<link\s+rel="canonical"\s+href=")[^"]+("\s*\/>)/,
-          `$1${siteOrigin}$2`,
-        );
+          (_m, p1: string, p2: string) => `${p1}${safeOriginAttr}${p2}`,
+        )
+        .replaceAll('https://model-vismayam.pages.dev/', () => safeOriginJson);
     },
     closeBundle() {
       const siteOrigin = resolveSiteOrigin();
@@ -285,6 +352,15 @@ Sitemap: ${siteOrigin}sitemap.xml
       if (fs.existsSync(indexHtmlPath)) {
         const template = fs.readFileSync(indexHtmlPath, 'utf8');
 
+        // Dedicated 404.html so Cloudflare Pages returns genuine HTTP 404 for unknown paths
+        const notFoundHtml = buildRouteHtml(template, {
+          title: `Page Not Found · ${BASE_TITLE}`,
+          description:
+            "The requested page could not be found on Model Vismayam 2027, KSD's Model College, Dombivli East.",
+          robots: 'noindex, follow',
+        });
+        fs.writeFileSync(path.join(outDir, '404.html'), notFoundHtml, 'utf8');
+
         for (const item of staticPaths) {
           if (!item.path) continue;
           const html = buildRouteHtml(template, {
@@ -334,7 +410,7 @@ Sitemap: ${siteOrigin}sitemap.xml
                 : "KSD's Model College (Empowered Autonomous), Dombivli East",
               address: {
                 '@type': 'PostalAddress',
-                streetAddress: 'Plot P-32, MIDC Residential Area, Khambalpada',
+                streetAddress: 'Plot P-32, MIDC Phase II, Residential Area, Khambalpada',
                 addressLocality: 'Dombivli East',
                 addressRegion: 'Maharashtra',
                 postalCode: '421203',
@@ -354,7 +430,7 @@ Sitemap: ${siteOrigin}sitemap.xml
               price: String(evt.fee),
               priceCurrency: 'INR',
               availability: 'https://schema.org/InStock',
-              url: evt.registrationUrl || canonicalUrl,
+              url: toSafeRegistrationUrl(evt.registrationUrl, canonicalUrl),
             };
           }
 
@@ -380,6 +456,7 @@ export default defineConfig({
     port: 4173,
   },
   build: {
+    sourcemap: false,
     rolldownOptions: {
       output: {
         codeSplitting: {
@@ -407,10 +484,17 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: [
+        'favicon.ico',
         'favicon.svg',
+        'favicon-48x48.png',
+        'favicon-96x96.png',
+        'apple-touch-icon.png',
+        'icon-192.png',
+        'icon-512.png',
         'art/hero-parchment.webp',
         'art/valay-inner-core.webp',
         'art/valay-outer-ring.webp',
+        'art/valay-orb-ring.webp',
       ],
       manifest: {
         name: 'Model Vismayam 2027 — वलय',
@@ -424,16 +508,35 @@ export default defineConfig({
         scope: base,
         icons: [
           {
+            src: `${base}icon-192.png`,
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'any',
+          },
+          {
+            src: `${base}icon-512.png`,
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any maskable',
+          },
+          {
             src: `${base}favicon.svg`,
             sizes: 'any',
             type: 'image/svg+xml',
-            purpose: 'any maskable',
+            purpose: 'any',
           },
         ],
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,svg}'],
-        globIgnores: ['**/og-cover.jpg', '**/posters/**', '**/gallery/**', '**/art/vines-frame.webp'],
+        globIgnores: [
+          '**/og-cover.jpg',
+          '**/posters/**',
+          '**/gallery/**',
+          '**/art/vines-frame.webp',
+          '**/404.html',
+          '**/googled0d1e56a0fb6634c.html',
+        ],
         maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
         navigateFallbackDenylist: [
@@ -442,8 +545,11 @@ export default defineConfig({
           /^\/humans\.txt$/,
           /^\/_redirects$/,
           /^\/_headers$/,
+          /^\/404\.html$/,
+          /^\/googled0d1e56a0fb6634c\.html$/,
           /^\/cdn-cgi\//,
           /\.admin$/,
+          /\.(?:webp|png|jpg|jpeg|svg|ico|xml|txt|webmanifest|ics)$/i,
         ],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
@@ -453,7 +559,7 @@ export default defineConfig({
             options: {
               cacheName: 'vismayam-media-v2',
               cacheableResponse: {
-                statuses: [0, 200],
+                statuses: [200],
               },
               expiration: {
                 maxEntries: 80,
@@ -463,30 +569,32 @@ export default defineConfig({
             },
           },
           {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+            urlPattern: /^https:\/\/fonts\.googleapis\.com\/css2?\b/i,
             handler: 'StaleWhileRevalidate',
             options: {
               cacheName: 'google-fonts-stylesheets',
               cacheableResponse: {
-                statuses: [0, 200],
+                statuses: [200],
               },
               expiration: {
                 maxEntries: 10,
                 maxAgeSeconds: 60 * 60 * 24 * 30,
+                purgeOnQuotaError: true,
               },
             },
           },
           {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
+            urlPattern: /^https:\/\/fonts\.gstatic\.com\/s\//i,
             handler: 'CacheFirst',
             options: {
               cacheName: 'google-fonts-webfonts',
               cacheableResponse: {
-                statuses: [0, 200],
+                statuses: [200],
               },
               expiration: {
                 maxEntries: 30,
                 maxAgeSeconds: 60 * 60 * 24 * 365,
+                purgeOnQuotaError: true,
               },
             },
           },
