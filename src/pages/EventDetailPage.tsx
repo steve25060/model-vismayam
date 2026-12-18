@@ -104,6 +104,10 @@ export function EventDetailPage() {
     'docs.google.com',
     'forms.gle',
   ]);
+  const safeWhatsappUrl = toSafeHttpsUrl(event.whatsappUrl, [
+    'chat.whatsapp.com',
+    'wa.me',
+  ]);
 
   const handleCopyShareLink = async () => {
     const shareUrl = `${OFFICIAL_BRANDING.socials.website}/events/${event.slug}`;
@@ -366,6 +370,17 @@ export function EventDetailPage() {
               <span className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-gold/55 bg-parchment-sand px-5 py-3 text-sm font-semibold text-gold-text">
                 Google Form Opening Soon
               </span>
+            )}
+            {safeWhatsappUrl && (
+              <a
+                href={safeWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-sage/60 bg-sage/10 px-5 py-3 text-sm font-semibold text-navy transition-colors hover:bg-sage/20"
+              >
+                <MessageCircle className="h-4 w-4 text-sage" aria-hidden="true" />
+                Join WhatsApp Group
+              </a>
             )}
 
             <button
