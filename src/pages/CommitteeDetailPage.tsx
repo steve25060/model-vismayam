@@ -156,7 +156,7 @@ export function CommitteeDetailPage() {
                   width={1280}
                   height={720}
                   decoding="async"
-                  className="block aspect-video h-auto w-full rounded-xl object-cover"
+                  className="block h-auto w-full rounded-lg"
                 />
               </div>
             )}
