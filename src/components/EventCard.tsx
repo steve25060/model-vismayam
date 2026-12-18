@@ -75,7 +75,7 @@ export function EventCard({
               loading={priority ? 'eager' : 'lazy'}
               fetchPriority={priority ? 'high' : 'auto'}
               decoding="async"
-              className="block aspect-video h-auto w-full rounded-xl object-cover"
+              className="block h-auto w-full rounded-lg"
             />
           </Link>
         )}
