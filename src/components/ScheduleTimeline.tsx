@@ -417,7 +417,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                   className="block min-h-[44px] w-full text-left"
                 >
                   {evt?.posterUrl && (
-                    <span className="mb-2 block w-full overflow-hidden rounded-xl border border-gold/45 bg-parchment/90 p-1 shadow-sm">
+                    <span className="relative mb-2 block aspect-[4/1] w-full overflow-hidden rounded-lg border border-gold/45 bg-navy/90 shadow-sm">
                       <img
                         src={`${import.meta.env.BASE_URL}${evt.posterUrl}`}
                         alt=""
@@ -426,7 +426,17 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                         height={720}
                         loading="lazy"
                         decoding="async"
-                        className="block h-auto w-full rounded-lg"
+                        className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-md"
+                      />
+                      <img
+                        src={`${import.meta.env.BASE_URL}${evt.posterUrl}`}
+                        alt=""
+                        aria-hidden="true"
+                        width={1280}
+                        height={720}
+                        loading="lazy"
+                        decoding="async"
+                        className="relative z-10 mx-auto block h-full w-auto max-w-full object-contain"
                       />
                     </span>
                   )}
