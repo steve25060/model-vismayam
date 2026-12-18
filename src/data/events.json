@@ -693,7 +693,7 @@
     "id": "evt-23",
     "slug": "filmy-fusion",
     "title": "Filmy Fusion",
-    "subtitle": "Business Communication & Cinema Challenge",
+    "subtitle": "Where Cinema Meets Competition!",
     "committeeId": "connexion",
     "day": "Day 1",
     "startTime": "09:00",
@@ -704,24 +704,27 @@
     "feeLabel": "₹30",
     "roundsCount": 3,
     "rounds": [
-      "Round 1: To be announced at the event",
-      "Round 2: To be announced at the event",
-      "Round 3: To be announced at the event"
+      "Round 1: Cine Hunt",
+      "Round 2: Movie Match Up",
+      "Round 3: Bollywood to Hollywood"
     ],
     "preSub": false,
     "description": "A movie-based individual competition wrapped with twists and turns, hosted by CONNEXION (Department of Business Communication).",
     "rules": [
       "Individual 3-round event hosted on Day 1 by CONNEXION (Department of Business Communication).",
-      "Specific round formats and rules will be announced at the event."
+      "Rounds: Cine Hunt (Round 1), Movie Match Up (Round 2), and Bollywood to Hollywood (Round 3); detailed round rules will be briefed before each stage."
     ],
-    "coordinatorName": "TBA",
-    "coordinatorPhone": ""
+    "coordinatorName": "Sayog Santosh Mande",
+    "coordinatorPhone": "7738566089",
+    "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdqfrYsvfRED9-mw7JL9EPoLCf3f4dgmgYWKS0j5LBEf_syYA/viewform?usp=header",
+    "whatsappUrl": "https://chat.whatsapp.com/BE5KtDZfyPi8OvOSyYmphd",
+    "posterUrl": "posters/event-filmy-fusion.webp"
   },
   {
     "id": "evt-24",
     "slug": "twist-and-tale",
     "title": "Twist and Tale",
-    "subtitle": "Creative Storytelling & Communication Challenge",
+    "subtitle": "Where Imagination Takes an Unexpected Turn!",
     "committeeId": "connexion",
     "day": "Day 2",
     "startTime": "10:00",
@@ -732,16 +735,19 @@
     "feeLabel": "₹30",
     "roundsCount": 2,
     "rounds": [
-      "Round 1: To be announced at the event",
-      "Round 2: To be announced at the event"
+      "Round 1: Imagine If...",
+      "Round 2: Pass the Plot"
     ],
     "preSub": false,
     "description": "An imagination-based individual competition where every round brings an unexpected turn, hosted by CONNEXION (Department of Business Communication).",
     "rules": [
       "Individual 2-round event hosted on Day 2 by CONNEXION (Department of Business Communication).",
-      "Specific round formats and rules will be announced at the event."
+      "Rounds: Imagine If... (Round 1) and Pass the Plot (Round 2); detailed round rules will be briefed before each stage."
     ],
-    "coordinatorName": "TBA",
-    "coordinatorPhone": ""
+    "coordinatorName": "Nandini Didwania",
+    "coordinatorPhone": "8879472991",
+    "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLScGy-n8ZbZ56YrB3AlmnUkViwkcXP0WWyd4Omz0tUjm5FPWkQ/viewform?usp=header",
+    "whatsappUrl": "https://chat.whatsapp.com/BilN0J5CD91KbVqGOdmOP4?s=cl&p=a&iam=2",
+    "posterUrl": "posters/event-twist-and-tale.webp"
   }
 ]
