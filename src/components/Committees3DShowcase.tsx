@@ -591,21 +591,23 @@ export function Committees3DShowcase({
                   >
                     {/* Edge-to-Edge Exact 16:9 Committee Banner (Zero Crop across Mobile, Tablet & Desktop) */}
                     {c.bannerUrl && (
-                      <Link
-                        to={`/committees/${c.slug}`}
-                        aria-label={`Open ${c.name} forum page`}
-                        className="group/banner relative block aspect-video w-full shrink-0 overflow-hidden border-b border-gold/45 bg-navy/10"
-                      >
-                        <img
-                          src={`${import.meta.env.BASE_URL}${c.bannerUrl}`}
-                          alt={`${c.name} official forum banner`}
-                          width={1280}
-                          height={720}
-                          loading="lazy"
-                          decoding="async"
-                          className="block h-full w-full object-cover object-center transition-transform duration-300 motion-safe:group-hover/banner:scale-[1.03]"
-                        />
-                      </Link>
+                      <div className="shrink-0 p-2 pb-0 sm:p-2.5 sm:pb-0">
+                        <Link
+                          to={`/committees/${c.slug}`}
+                          aria-label={`Open ${c.name} forum page`}
+                          className="group/banner relative block w-full overflow-hidden rounded-xl border border-gold/45 bg-parchment/90 p-0.5 shadow-sm"
+                        >
+                          <img
+                            src={`${import.meta.env.BASE_URL}${c.bannerUrl}`}
+                            alt={`${c.name} official forum banner`}
+                            width={1280}
+                            height={720}
+                            loading="lazy"
+                            decoding="async"
+                            className="block h-auto w-full rounded-[10px]"
+                          />
+                        </Link>
+                      </div>
                     )}
 
                     <div className="relative z-10 flex min-w-0 flex-col justify-between px-3 py-2.5 sm:p-4 lg:p-5">
