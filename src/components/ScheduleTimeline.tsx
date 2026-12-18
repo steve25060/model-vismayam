@@ -144,6 +144,30 @@ const INAUGURATION_STOP: TimelineStopItem = {
     'The ceremonial lamp is lit and Model Vismayam 2027 — वलय officially begins.',
 };
 
+const SCHEDULE_BANNER_OVERRIDES: Record<string, string> = {
+  'evt-02': 'posters/schedule-project-anime.webp',
+  'evt-17': 'posters/schedule-advengers.webp',
+  'evt-19': 'posters/schedule-meme-onomics.webp',
+  'evt-23': 'posters/schedule-filmy-fusion.webp',
+  'evt-24': 'posters/schedule-twist-and-tale.webp',
+};
+
+const SCHEDULE_BANNER_FOCAL_Y: Record<string, string> = {
+  'evt-01': '50% 22%',
+  'evt-07': '50% 0%',
+  'evt-08': '50% 24%',
+  'evt-09': '50% 35%',
+  'evt-10': '50% 50%',
+  'evt-11': '50% 56%',
+  'evt-14': '50% 31%',
+  'evt-15': '50% 72%',
+  'evt-16': '50% 46%',
+  'evt-18': '50% 48%',
+  'evt-20': '50% 52%',
+  'evt-21': '50% 48%',
+  'evt-22': '50% 26%',
+};
+
 interface ScheduleTimelineProps {
   compactHeading?: boolean;
 }
@@ -417,26 +441,21 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                   className="block min-h-[44px] w-full text-left"
                 >
                   {evt?.posterUrl && (
-                    <span className="relative mb-2 block aspect-[4/1] w-full overflow-hidden rounded-lg border border-gold/45 bg-navy/90 shadow-sm">
+                    <span className="mb-2 block aspect-[4/1] w-full overflow-hidden rounded-lg border border-gold/45 bg-parchment/90 shadow-sm">
                       <img
-                        src={`${import.meta.env.BASE_URL}${evt.posterUrl}`}
+                        src={`${import.meta.env.BASE_URL}${SCHEDULE_BANNER_OVERRIDES[evt.id] ?? evt.posterUrl}`}
                         alt=""
                         aria-hidden="true"
                         width={1280}
-                        height={720}
+                        height={320}
                         loading="lazy"
                         decoding="async"
-                        className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-md"
-                      />
-                      <img
-                        src={`${import.meta.env.BASE_URL}${evt.posterUrl}`}
-                        alt=""
-                        aria-hidden="true"
-                        width={1280}
-                        height={720}
-                        loading="lazy"
-                        decoding="async"
-                        className="relative z-10 mx-auto block h-full w-auto max-w-full object-contain"
+                        style={{
+                          objectPosition: SCHEDULE_BANNER_OVERRIDES[evt.id]
+                            ? '50% 50%'
+                            : (SCHEDULE_BANNER_FOCAL_Y[evt.id] ?? '50% 50%'),
+                        }}
+                        className="block h-full w-full object-cover"
                       />
                     </span>
                   )}
