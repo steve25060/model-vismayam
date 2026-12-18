@@ -433,7 +433,7 @@
     "committeeId": "maths",
     "day": "Day 1",
     "format": "Team",
-    "teamSize": "Team",
+    "teamSize": "4 members per team",
     "fee": 100,
     "feeLabel": "₹100 per team",
     "roundsCount": 4,
@@ -446,6 +446,7 @@
     "preSub": false,
     "description": "Fun maths and logical competition where teams crack codes and strategize across four high-energy rounds.",
     "rules": [
+      "Each team must consist of 4 members.",
       "Round 1 (SudoVerse): A high-speed logic and numbers face-off where the quickest thinker takes the round.",
       "Round 2 (Beat the Battle): A lively music and reflex game where sharp ears and fast hands decide the winner.",
       "Round 3 (Maths Auction): A strategic bidding showdown where teams risk virtual cash to unlock and solve a mystery challenge.",
@@ -466,7 +467,7 @@
     "committeeId": "maths",
     "day": "Day 2",
     "format": "Team",
-    "teamSize": "Team",
+    "teamSize": "4 members per team",
     "fee": 100,
     "feeLabel": "₹100 per team",
     "roundsCount": 4,
@@ -479,6 +480,7 @@
     "preSub": false,
     "description": "Maths-based fun and logical mystery games testing visual observation, strategy, team memory, and escape-room lock cracking.",
     "rules": [
+      "Each team must consist of 4 members.",
       "Round 1 (Crack the Puzzle): A sharp brainteaser battle testing visual observation and out-of-the-box thinking.",
       "Round 2 (X-O Face-Off Challenge): A classic strategy face-off with a twist where completing quick team tasks wins the grid.",
       "Round 3 (Object Relay): A memory and communication challenge testing how well your team passes down details under pressure.",
