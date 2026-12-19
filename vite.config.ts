@@ -410,10 +410,10 @@ Sitemap: ${siteOrigin}sitemap.xml
                 : "KSD's Model College (Empowered Autonomous), Dombivli East",
               address: {
                 '@type': 'PostalAddress',
-                streetAddress: 'Plot P-32, MIDC Phase II, Residential Area, Khambalpada',
+                streetAddress: 'Model College Campus, Khambalpada Road, Kanchangaon, Thakurli',
                 addressLocality: 'Dombivli East',
                 addressRegion: 'Maharashtra',
-                postalCode: '421203',
+                postalCode: '421201',
                 addressCountry: 'IN',
               },
             },
@@ -551,13 +551,16 @@ export default defineConfig({
           /\.admin$/,
           /\.(?:webp|png|jpg|jpeg|svg|ico|xml|txt|webmanifest|ics)$/i,
         ],
+        skipWaiting: true,
+        clientsClaim: true,
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
             urlPattern: /\/(?:art|posters|gallery)\/.*\.(?:webp|png|jpg|jpeg)$/i,
-            handler: 'StaleWhileRevalidate',
+            handler: 'NetworkFirst',
             options: {
-              cacheName: 'vismayam-media-v2',
+              cacheName: 'vismayam-media-v3',
+              networkTimeoutSeconds: 3,
               cacheableResponse: {
                 statuses: [200],
               },

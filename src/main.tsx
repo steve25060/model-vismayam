@@ -4,19 +4,22 @@ import { registerSW } from 'virtual:pwa-register';
 import App from './App';
 import './index.css';
 
-// Clean up legacy 30-day CacheFirst media cache from earlier deploys
+// Clean up legacy media caches from earlier deploys so updated banners load immediately
 if ('caches' in window) {
   void caches.delete('vismayam-media-v1').catch(() => {});
+  void caches.delete('vismayam-media-v2').catch(() => {});
 }
 
 const UPDATE_CHECK_COOLDOWN_MS = 60_000;
-const RELOAD_CIRCUIT_BREAKER_MS = 30_000;
+const RELOAD_CIRCUIT_BREAKER_MS = 15_000;
 const SW_RELOAD_TS_KEY = 'vismayam_sw_last_reload_ts';
 
 let lastUpdateCheck = 0;
 let swListenersController: AbortController | null = null;
+let hasReloadedForUpdate = false;
 
 function safeReloadWithCooldown(): void {
+  if (hasReloadedForUpdate) return;
   const now = Date.now();
   try {
     const lastReload = Number(window.sessionStorage.getItem(SW_RELOAD_TS_KEY) || '0');
@@ -27,10 +30,21 @@ function safeReloadWithCooldown(): void {
   } catch {
     // Proceed if sessionStorage is unavailable in restricted contexts
   }
+  hasReloadedForUpdate = true;
   window.location.reload();
 }
 
-// Check for new deployments when a returning visitor refocuses the tab or reconnects
+// Auto-refresh once when a newly deployed service worker takes control of an existing session
+if ('serviceWorker' in navigator) {
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController) {
+      safeReloadWithCooldown();
+    }
+  });
+}
+
+// Check for new deployments immediately on load and whenever a returning visitor refocuses or reconnects
 registerSW({
   immediate: true,
   onNeedReload() {
@@ -38,6 +52,12 @@ registerSW({
   },
   onRegisteredSW(_swUrl, registration) {
     if (!registration) return;
+
+    // Immediately check for a newer build on initial page load
+    if (navigator.onLine !== false) {
+      lastUpdateCheck = Date.now();
+      void registration.update().catch(() => {});
+    }
 
     swListenersController?.abort();
     swListenersController = new AbortController();
