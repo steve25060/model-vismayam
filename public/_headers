@@ -19,25 +19,25 @@
   ! Cross-Origin-Resource-Policy
   Cross-Origin-Resource-Policy: cross-origin
   ! Cache-Control
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /favicon-*.png
   ! Cross-Origin-Resource-Policy
   Cross-Origin-Resource-Policy: cross-origin
   ! Cache-Control
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /icon-*.png
   ! Cross-Origin-Resource-Policy
   Cross-Origin-Resource-Policy: cross-origin
   ! Cache-Control
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /apple-touch-icon.png
   ! Cross-Origin-Resource-Policy
   Cross-Origin-Resource-Policy: cross-origin
   ! Cache-Control
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /favicon.svg
   ! Cross-Origin-Resource-Policy
@@ -45,29 +45,13 @@
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; sandbox
   ! Cache-Control
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/manifest.webmanifest
-  ! Cache-Control
-  Cache-Control: public, max-age=3600
-
-/sitemap.xml
-  ! Cache-Control
-  Cache-Control: public, max-age=3600
-
-/robots.txt
-  ! Cache-Control
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /assets/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /sw.js
-  ! Cache-Control
-  Cache-Control: no-cache, no-store, must-revalidate
-
-/registerSW.js
   ! Cache-Control
   Cache-Control: no-cache, no-store, must-revalidate
 
@@ -82,7 +66,3 @@
 /gallery/*
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
-
-/workbox-*.js
-  ! Cache-Control
-  Cache-Control: public, max-age=31536000, immutable

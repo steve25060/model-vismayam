@@ -456,6 +456,7 @@ export default defineConfig({
     port: 4173,
   },
   build: {
+    emptyOutDir: true,
     sourcemap: false,
     rolldownOptions: {
       output: {
@@ -482,20 +483,8 @@ export default defineConfig({
     react(),
     spaAndSeoFilesPlugin(),
     VitePWA({
-      registerType: 'autoUpdate',
-      includeAssets: [
-        'favicon.ico',
-        'favicon.svg',
-        'favicon-48x48.png',
-        'favicon-96x96.png',
-        'apple-touch-icon.png',
-        'icon-192.png',
-        'icon-512.png',
-        'art/hero-parchment.webp',
-        'art/valay-inner-core.webp',
-        'art/valay-outer-ring.webp',
-        'art/valay-orb-ring.webp',
-      ],
+      selfDestroying: true,
+      injectRegister: null,
       manifest: {
         name: 'Model Vismayam 2027 — वलय',
         short_name: 'Vismayam 2027',
@@ -524,82 +513,6 @@ export default defineConfig({
             sizes: 'any',
             type: 'image/svg+xml',
             purpose: 'any',
-          },
-        ],
-      },
-      workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,svg}'],
-        globIgnores: [
-          '**/og-cover.jpg',
-          '**/posters/**',
-          '**/gallery/**',
-          '**/art/vines-frame.webp',
-          '**/404.html',
-          '**/googled0d1e56a0fb6634c.html',
-        ],
-        maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
-        navigateFallback: `${base}index.html`,
-        navigateFallbackDenylist: [
-          /^\/sitemap\.xml$/,
-          /^\/robots\.txt$/,
-          /^\/humans\.txt$/,
-          /^\/_redirects$/,
-          /^\/_headers$/,
-          /^\/404\.html$/,
-          /^\/googled0d1e56a0fb6634c\.html$/,
-          /^\/cdn-cgi\//,
-          /\.admin$/,
-          /\.(?:webp|png|jpg|jpeg|svg|ico|xml|txt|webmanifest|ics)$/i,
-        ],
-        skipWaiting: true,
-        clientsClaim: true,
-        cleanupOutdatedCaches: true,
-        runtimeCaching: [
-          {
-            urlPattern: /\/(?:art|posters|gallery)\/.*\.(?:webp|png|jpg|jpeg)$/i,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'vismayam-media-v3',
-              networkTimeoutSeconds: 3,
-              cacheableResponse: {
-                statuses: [200],
-              },
-              expiration: {
-                maxEntries: 80,
-                maxAgeSeconds: 60 * 60 * 24 * 7,
-                purgeOnQuotaError: true,
-              },
-            },
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/css2?\b/i,
-            handler: 'StaleWhileRevalidate',
-            options: {
-              cacheName: 'google-fonts-stylesheets',
-              cacheableResponse: {
-                statuses: [200],
-              },
-              expiration: {
-                maxEntries: 10,
-                maxAgeSeconds: 60 * 60 * 24 * 30,
-                purgeOnQuotaError: true,
-              },
-            },
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\/s\//i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-webfonts',
-              cacheableResponse: {
-                statuses: [200],
-              },
-              expiration: {
-                maxEntries: 30,
-                maxAgeSeconds: 60 * 60 * 24 * 365,
-                purgeOnQuotaError: true,
-              },
-            },
           },
         ],
       },

@@ -1,88 +1,37 @@
 import { Component, StrictMode, type ErrorInfo, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { registerSW } from 'virtual:pwa-register';
 import App from './App';
+import { resetReloadGuard, safeReloadWithCooldown } from './utils/reloadGuard';
 import './index.css';
 
-// Clean up legacy media caches from earlier deploys so updated banners load immediately
-if ('caches' in window) {
-  void caches.delete('vismayam-media-v1').catch(() => {});
-  void caches.delete('vismayam-media-v2').catch(() => {});
-}
-
-const UPDATE_CHECK_COOLDOWN_MS = 60_000;
-const RELOAD_CIRCUIT_BREAKER_MS = 15_000;
-const SW_RELOAD_TS_KEY = 'vismayam_sw_last_reload_ts';
-
-let lastUpdateCheck = 0;
-let swListenersController: AbortController | null = null;
-let hasReloadedForUpdate = false;
-
-function safeReloadWithCooldown(): void {
-  if (hasReloadedForUpdate) return;
-  const now = Date.now();
-  try {
-    const lastReload = Number(window.sessionStorage.getItem(SW_RELOAD_TS_KEY) || '0');
-    if (Number.isFinite(lastReload) && now - lastReload < RELOAD_CIRCUIT_BREAKER_MS) {
-      return;
-    }
-    window.sessionStorage.setItem(SW_RELOAD_TS_KEY, String(now));
-  } catch {
-    // Proceed if sessionStorage is unavailable in restricted contexts
-  }
-  hasReloadedForUpdate = true;
-  window.location.reload();
-}
-
-// Auto-refresh once when a newly deployed service worker takes control of an existing session
+// Proactively retire any legacy Service Workers and purge stale Cache Storage
 if ('serviceWorker' in navigator) {
-  const hadController = Boolean(navigator.serviceWorker.controller);
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (hadController) {
-      safeReloadWithCooldown();
-    }
-  });
+  void navigator.serviceWorker
+    .getRegistrations()
+    .then((registrations) =>
+      Promise.allSettled(registrations.map((registration) => registration.unregister())),
+    )
+    .catch(() => {});
 }
 
-// Check for new deployments immediately on load and whenever a returning visitor refocuses or reconnects
-registerSW({
-  immediate: true,
-  onNeedReload() {
-    safeReloadWithCooldown();
-  },
-  onRegisteredSW(_swUrl, registration) {
-    if (!registration) return;
+if ('caches' in window) {
+  void caches
+    .keys()
+    .then((keys) => Promise.allSettled(keys.map((key) => caches.delete(key))))
+    .catch(() => {});
+}
 
-    // Immediately check for a newer build on initial page load
-    if (navigator.onLine !== false) {
-      lastUpdateCheck = Date.now();
-      void registration.update().catch(() => {});
-    }
+// Recover automatically if an open tab requests a hashed JS/CSS chunk superseded by a newer deploy
+window.addEventListener('vite:preloadError', (event) => {
+  event.preventDefault();
+  safeReloadWithCooldown();
+});
 
-    swListenersController?.abort();
-    swListenersController = new AbortController();
-    const { signal } = swListenersController;
-
-    const checkForUpdate = () => {
-      if (navigator.onLine === false) return;
-      const now = Date.now();
-      if (now - lastUpdateCheck < UPDATE_CHECK_COOLDOWN_MS) return;
-      lastUpdateCheck = now;
-      void registration.update().catch(() => {});
-    };
-
-    document.addEventListener(
-      'visibilitychange',
-      () => {
-        if (document.visibilityState === 'visible') {
-          checkForUpdate();
-        }
-      },
-      { signal },
-    );
-
-    window.addEventListener('online', checkForUpdate, { signal });
-  },
+// Reset in-memory reload guard if browser restores this tab from BFCache
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) {
+    resetReloadGuard();
+  }
 });
 
 class RootErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {

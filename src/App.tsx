@@ -8,6 +8,7 @@ import { ADMIN_CREDIT } from './config/admin';
 import { committees, events, getCommitteeBySlug, getEventBySlug } from './data/festData';
 import { OFFICIAL_BRANDING } from './lib/branding';
 import { HomePage } from './pages/HomePage';
+import { isChunkLoadError, safeReloadWithCooldown } from './utils/reloadGuard';
 
 const EventsPage = lazy(() =>
   import('./pages/EventsPage').then((m) => ({ default: m.EventsPage })),
@@ -253,6 +254,9 @@ class RouteErrorBoundary extends Component<
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
+    if (isChunkLoadError(error)) {
+      safeReloadWithCooldown();
+    }
     if (import.meta.env.DEV) {
       console.error('[RouteErrorBoundary]', error, info.componentStack);
     }

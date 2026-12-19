@@ -19,6 +19,7 @@ import { GoldenDustCanvas } from '../components/GoldenDustCanvas';
 import { ScheduleTimeline } from '../components/ScheduleTimeline';
 import { committees, events } from '../data/festData';
 import { OFFICIAL_BRANDING } from '../lib/branding';
+import { isChunkLoadError, safeReloadWithCooldown } from '../utils/reloadGuard';
 
 const ART_BASE = `${import.meta.env.BASE_URL}art`;
 
@@ -106,10 +107,17 @@ export function HomePage() {
     let cancelled = false;
     let cleanup: (() => void) | undefined;
 
-    void import('../animations/homeTimeline').then(({ initHomeTimeline }) => {
-      if (cancelled) return;
-      cleanup = initHomeTimeline(root);
-    });
+    void import('../animations/homeTimeline')
+      .then(({ initHomeTimeline }) => {
+        if (cancelled) return;
+        cleanup = initHomeTimeline(root);
+      })
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        if (isChunkLoadError(error)) {
+          safeReloadWithCooldown();
+        }
+      });
 
     return () => {
       cancelled = true;
