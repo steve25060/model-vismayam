@@ -466,18 +466,23 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                     </span>
 
                     <span className="block min-w-0 flex-1">
-                      <span className="block font-mono text-xs font-semibold text-gold-text tabular-nums">
-                        {stop.startTime
-                          ? formatTime12h(stop.startTime)
-                          : evt?.roundsCount
-                            ? `Time TBA · ${evt.roundsCount} Round${evt.roundsCount > 1 ? 's' : ''}`
-                            : 'Time TBA'}
+                      <span className="flex min-w-0 items-baseline gap-1.5 text-xs font-semibold text-gold-text">
+                        <span className="shrink-0 font-mono tabular-nums">
+                          {stop.startTime
+                            ? formatTime12h(stop.startTime)
+                            : evt?.roundsCount
+                              ? `Time TBA · ${evt.roundsCount} Round${evt.roundsCount > 1 ? 's' : ''}`
+                              : 'Time TBA'}
+                        </span>
+                        <span aria-hidden="true" className="shrink-0 opacity-60 min-[900px]:hidden">
+                          ·
+                        </span>
+                        <span className="min-w-0 truncate font-sans min-[900px]:hidden">
+                          {renderMultilingualText(stop.committeeName)}
+                        </span>
                       </span>
                       <span className="mt-0.5 block font-sans text-[13px] font-bold leading-snug text-navy sm:text-sm">
                         {renderMultilingualText(stop.title)}
-                      </span>
-                      <span className="mt-0.5 block text-xs font-semibold text-gold-text min-[900px]:hidden">
-                        {renderMultilingualText(stop.committeeName)}
                       </span>
                     </span>
 
