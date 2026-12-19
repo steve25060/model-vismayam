@@ -19,6 +19,7 @@ import { GoldenDustCanvas } from '../components/GoldenDustCanvas';
 import { ScheduleTimeline } from '../components/ScheduleTimeline';
 import { committees, events } from '../data/festData';
 import { OFFICIAL_BRANDING } from '../lib/branding';
+import { initMobileHomeTimeline } from '../animations/mobileHomeTimeline';
 import { isChunkLoadError, safeReloadWithCooldown } from '../utils/reloadGuard';
 
 const ART_BASE = `${import.meta.env.BASE_URL}art`;
@@ -104,23 +105,44 @@ export function HomePage() {
     if (!root) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    let cancelled = false;
+    const desktopQuery = window.matchMedia('(min-width: 1024px)');
+    let activeGeneration = 0;
     let cleanup: (() => void) | undefined;
 
-    void import('../animations/homeTimeline')
-      .then(({ initHomeTimeline }) => {
-        if (cancelled) return;
-        cleanup = initHomeTimeline(root);
-      })
-      .catch((error: unknown) => {
-        if (cancelled) return;
-        if (isChunkLoadError(error)) {
-          safeReloadWithCooldown();
-        }
-      });
+    const setupTimeline = (isDesktop: boolean) => {
+      activeGeneration += 1;
+      const gen = activeGeneration;
+      cleanup?.();
+      cleanup = undefined;
+
+      if (!isDesktop) {
+        cleanup = initMobileHomeTimeline(root);
+        return;
+      }
+
+      void import('../animations/homeTimeline')
+        .then(({ initHomeTimeline }) => {
+          if (gen !== activeGeneration) return;
+          cleanup = initHomeTimeline(root);
+        })
+        .catch((error: unknown) => {
+          if (gen !== activeGeneration) return;
+          if (isChunkLoadError(error)) {
+            safeReloadWithCooldown();
+          }
+        });
+    };
+
+    setupTimeline(desktopQuery.matches);
+
+    const onViewportChange = (event: MediaQueryListEvent) => {
+      setupTimeline(event.matches);
+    };
+    desktopQuery.addEventListener('change', onViewportChange);
 
     return () => {
-      cancelled = true;
+      activeGeneration += 1;
+      desktopQuery.removeEventListener('change', onViewportChange);
       cleanup?.();
     };
   }, []);

@@ -26,8 +26,7 @@ export function safeReloadWithCooldown(): boolean {
     if (
       Number.isFinite(lastReload) &&
       lastReload > 0 &&
-      now >= lastReload &&
-      now - lastReload < RELOAD_COOLDOWN_MS
+      Math.abs(now - lastReload) < RELOAD_COOLDOWN_MS
     ) {
       return false;
     }

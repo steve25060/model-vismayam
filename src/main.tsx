@@ -4,6 +4,20 @@ import App from './App';
 import { resetReloadGuard, safeReloadWithCooldown } from './utils/reloadGuard';
 import './index.css';
 
+// Activate non-render-blocking Google Fonts stylesheet without inline onload (strict CSP safe)
+const googleFontsLink = document.getElementById('google-fonts-css');
+if (googleFontsLink instanceof HTMLLinkElement && googleFontsLink.media !== 'all') {
+  const activateFonts = () => {
+    googleFontsLink.media = 'all';
+  };
+  if (googleFontsLink.sheet) {
+    activateFonts();
+  } else {
+    googleFontsLink.addEventListener('load', activateFonts, { once: true });
+    googleFontsLink.addEventListener('error', activateFonts, { once: true });
+  }
+}
+
 // Proactively retire any legacy Service Workers and purge stale Cache Storage
 if ('serviceWorker' in navigator) {
   void navigator.serviceWorker
@@ -23,8 +37,9 @@ if ('caches' in window) {
 
 // Recover automatically if an open tab requests a hashed JS/CSS chunk superseded by a newer deploy
 window.addEventListener('vite:preloadError', (event) => {
-  event.preventDefault();
-  safeReloadWithCooldown();
+  if (safeReloadWithCooldown()) {
+    event.preventDefault();
+  }
 });
 
 // Reset in-memory reload guard if browser restores this tab from BFCache
