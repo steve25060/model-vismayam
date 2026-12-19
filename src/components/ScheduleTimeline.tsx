@@ -147,7 +147,9 @@ const INAUGURATION_STOP: TimelineStopItem = {
 const SCHEDULE_BANNER_OVERRIDES: Record<string, string> = {
   'evt-02': 'posters/schedule-project-anime.webp',
   'evt-17': 'posters/schedule-advengers.webp',
+  'evt-18': 'posters/schedule-mind-spark.webp',
   'evt-19': 'posters/schedule-meme-onomics.webp',
+  'evt-22': 'posters/schedule-dicey-finance.webp',
   'evt-23': 'posters/schedule-filmy-fusion.webp',
   'evt-24': 'posters/schedule-twist-and-tale.webp',
 };
@@ -155,17 +157,15 @@ const SCHEDULE_BANNER_OVERRIDES: Record<string, string> = {
 const SCHEDULE_BANNER_FOCAL_Y: Record<string, string> = {
   'evt-01': '50% 22%',
   'evt-07': '50% 0%',
-  'evt-08': '50% 24%',
+  'evt-08': '50% 21%',
   'evt-09': '50% 35%',
   'evt-10': '50% 50%',
-  'evt-11': '50% 56%',
-  'evt-14': '50% 31%',
+  'evt-11': '50% 48%',
+  'evt-14': '50% 22%',
   'evt-15': '50% 72%',
   'evt-16': '50% 46%',
-  'evt-18': '50% 48%',
   'evt-20': '50% 52%',
-  'evt-21': '50% 48%',
-  'evt-22': '50% 26%',
+  'evt-21': '50% 44%',
 };
 
 interface ScheduleTimelineProps {
