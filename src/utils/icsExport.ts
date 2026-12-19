@@ -97,7 +97,7 @@ export function buildIcsCalendar(events: FestEvent[]): string {
       `DTSTART;TZID=Asia/Kolkata:${dtStart}`,
       `DTEND;TZID=Asia/Kolkata:${dtEnd}`,
       `SUMMARY:${escapeIcsText(`${evt.title} — Model Vismayam 2027`)}`,
-      `LOCATION:${escapeIcsText("KSD's Model College (Empowered Autonomous), MIDC Phase II, Dombivli East")}`,
+      `LOCATION:${escapeIcsText("KSD's Model College (Empowered Autonomous), Khambalpada, Kanchangaon, Thakurli, Dombivli East - 421201")}`,
       `DESCRIPTION:${escapeIcsText(description)}`,
       'STATUS:CONFIRMED',
       'END:VEVENT',

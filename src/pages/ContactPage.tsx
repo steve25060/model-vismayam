@@ -104,8 +104,8 @@ export function ContactPage() {
               </p>
               <p className="mt-2 rounded-xl border border-gold/35 bg-parchment px-3 py-2 text-xs leading-relaxed text-navy/85">
                 <strong className="text-navy">By Train (Central Line):</strong> Alight at{' '}
-                <strong>Dombivli East</strong>, then take a shared or metered auto-rickshaw toward{' '}
-                <strong>MIDC Phase II / Regency Estate</strong> (~12–15 mins from station).
+                <strong>Thakurli East</strong> (or <strong>Dombivli East</strong>), then take a shared or metered auto-rickshaw toward{' '}
+                <strong>Khambalpada / Kanchangaon (Model College Campus)</strong>.
               </p>
 
               <div className="mt-4 space-y-2 border-t border-parchment-hairline pt-4 text-sm text-navy/85">

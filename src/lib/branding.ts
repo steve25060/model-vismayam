@@ -15,11 +15,11 @@ export const OFFICIAL_BRANDING = {
   },
   address: {
     line1: "Keraleeya Samajam (Regd.) Dombivli's Model College (Empowered Autonomous)",
-    line2: 'Plot P-32, MIDC Phase II, Residential Area, Dombivli (East), Dist. Thane – 421203, Maharashtra',
+    line2: 'Model College Campus, Khambalpada Road, Kanchangaon, Thakurli, Dombivli (East), Dist. Thane – 421201, Maharashtra',
     mapsQueryUrl:
-      'https://www.google.com/maps/search/?api=1&query=Keraleeya+Samajam+Model+College+Plot+P-32+MIDC+Phase+II+Dombivli+East+421203',
+      'https://www.google.com/maps/search/?api=1&query=Keraleeya+Samajam+Model+College+Khambalpada+Road+Kanchangaon+Thakurli+Dombivli+East+421201',
     mapsEmbedUrl:
-      'https://www.google.com/maps?q=Keraleeya+Samajam+Model+College+Plot+P-32+MIDC+Phase+II+Dombivli+East+421203&output=embed',
+      'https://www.google.com/maps?q=Keraleeya+Samajam+Model+College+Khambalpada+Road+Kanchangaon+Thakurli+Dombivli+East+421201&output=embed',
   },
   socials: {
     instagram: 'https://www.instagram.com/modelcollege.official',
