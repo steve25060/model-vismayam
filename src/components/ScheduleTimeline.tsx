@@ -145,6 +145,7 @@ const INAUGURATION_STOP: TimelineStopItem = {
 };
 
 const SCHEDULE_BANNER_OVERRIDES: Record<string, string> = {
+  'ceremony-inauguration': 'posters/schedule-inauguration.webp',
   'evt-02': 'posters/schedule-project-anime.webp',
   'evt-17': 'posters/schedule-advengers.webp',
   'evt-18': 'posters/schedule-mind-spark.webp',
@@ -440,25 +441,35 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                   onClick={() => toggleOpen(stop.id)}
                   className="block min-h-[44px] w-full text-left"
                 >
-                  {evt?.posterUrl && (
-                    <span className="mb-2 block aspect-[4/1] w-full overflow-hidden rounded-lg border border-gold/45 bg-parchment/90 shadow-sm">
-                      <img
-                        src={`${import.meta.env.BASE_URL}${SCHEDULE_BANNER_OVERRIDES[evt.id] ?? evt.posterUrl}`}
-                        alt=""
-                        aria-hidden="true"
-                        width={1280}
-                        height={320}
-                        loading="lazy"
-                        decoding="async"
-                        style={{
-                          objectPosition: SCHEDULE_BANNER_OVERRIDES[evt.id]
-                            ? '50% 50%'
-                            : (SCHEDULE_BANNER_FOCAL_Y[evt.id] ?? '50% 50%'),
-                        }}
-                        className="block h-full w-full object-cover"
-                      />
-                    </span>
-                  )}
+                  {(() => {
+                    const bannerPath =
+                      SCHEDULE_BANNER_OVERRIDES[stop.id] ??
+                      (evt ? (SCHEDULE_BANNER_OVERRIDES[evt.id] ?? evt.posterUrl) : undefined);
+                    if (!bannerPath) return null;
+                    const hasOverride = Boolean(
+                      SCHEDULE_BANNER_OVERRIDES[stop.id] ||
+                        (evt && SCHEDULE_BANNER_OVERRIDES[evt.id]),
+                    );
+                    return (
+                      <span className="mb-2 block aspect-[4/1] w-full overflow-hidden rounded-lg border border-gold/45 bg-parchment/90 shadow-sm">
+                        <img
+                          src={`${import.meta.env.BASE_URL}${bannerPath}`}
+                          alt=""
+                          aria-hidden="true"
+                          width={1280}
+                          height={320}
+                          loading={stop.isCeremony ? 'eager' : 'lazy'}
+                          decoding="async"
+                          style={{
+                            objectPosition: hasOverride
+                              ? '50% 50%'
+                              : (evt ? (SCHEDULE_BANNER_FOCAL_Y[evt.id] ?? '50% 50%') : '50% 50%'),
+                          }}
+                          className="block h-full w-full object-cover"
+                        />
+                      </span>
+                    );
+                  })()}
 
                   <span className="v-sh w-full">
                     <span className="v-ic">
