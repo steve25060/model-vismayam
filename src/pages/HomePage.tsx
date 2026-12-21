@@ -417,12 +417,12 @@ export function HomePage() {
                 {OFFICIAL_BRANDING.themeEnglish}{' '}
                 <span className="font-devanagari-clean not-italic text-terracotta">
                   {OFFICIAL_BRANDING.themeDevanagari}
-                </span>{' '}
-                — {OFFICIAL_BRANDING.themeTagline}
+                </span>
+                : {OFFICIAL_BRANDING.themeTagline}
               </em>
               , {committees.length} student-led committees and academic forums curate{' '}
               {events.length} inter-collegiate competitions across 22–23 January
-              2027—uniting technology, commerce, sciences, law, media, and the
+              2027, uniting technology, commerce, sciences, law, media, and the
               performing arts into one celebrated arena of skill, teamwork, and merit.
             </p>
 
