@@ -187,8 +187,11 @@ function RouteMetaAndScroll() {
 
   useEffect(() => {
     const meta = resolveRouteMeta(pathname);
+    const normalizedCanonicalPath = meta.canonicalPath.replace(/\/+$/, '');
     const canonicalUrl =
-      meta.canonicalPath === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${meta.canonicalPath}`;
+      normalizedCanonicalPath === '' || normalizedCanonicalPath === '/'
+        ? `${SITE_ORIGIN}/`
+        : `${SITE_ORIGIN}${normalizedCanonicalPath}/`;
 
     document.title = meta.title;
     setMetaTag('name', 'description', meta.description);

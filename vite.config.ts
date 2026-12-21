@@ -324,7 +324,7 @@ function spaAndSeoFilesPlugin(): Plugin {
       const urlNodes = [...staticPaths, ...dynamicPaths]
         .map(
           (item) => `  <url>
-    <loc>${escapeXml(`${siteOrigin}${item.path}`)}</loc>
+    <loc>${escapeXml(item.path ? `${siteOrigin}${item.path}/` : siteOrigin)}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>${item.changefreq}</changefreq>
     <priority>${item.priority}</priority>
@@ -366,7 +366,7 @@ Sitemap: ${siteOrigin}sitemap.xml
           const html = buildRouteHtml(template, {
             title: item.title,
             description: item.description,
-            canonicalUrl: `${siteOrigin}${item.path}`,
+            canonicalUrl: `${siteOrigin}${item.path}/`,
           });
           writeStaticRoutePage(outDir, item.path, html);
         }
@@ -380,14 +380,14 @@ Sitemap: ${siteOrigin}sitemap.xml
           const html = buildRouteHtml(template, {
             title: `${comm.name} · ${BASE_TITLE}`,
             description: desc.slice(0, 160),
-            canonicalUrl: `${siteOrigin}${routePath}`,
+            canonicalUrl: `${siteOrigin}${routePath}/`,
           });
           writeStaticRoutePage(outDir, routePath, html);
         }
 
         for (const evt of events) {
           const routePath = `events/${evt.slug}`;
-          const canonicalUrl = `${siteOrigin}${routePath}`;
+          const canonicalUrl = `${siteOrigin}${routePath}/`;
           const comm = committeeMap.get(evt.committeeId);
           const startDate = toIsoDateTime(evt.day, evt.startTime) ?? '2027-01-22';
           const endDate = toIsoDateTime(evt.day, evt.endTime) ?? '2027-01-23';
