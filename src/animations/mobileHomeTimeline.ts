@@ -1,3 +1,5 @@
+import { initRealmInkReveal } from './realmInkReveal';
+
 function clamp01(value: number): number {
   return value < 0 ? 0 : value > 1 ? 1 : value;
 }
@@ -16,6 +18,7 @@ function easeInQuad(t: number): number {
  * without downloading the 44 KB gzipped gsap-vendor chunk on phones.
  */
 export function initMobileHomeTimeline(root: HTMLElement): () => void {
+  const cleanupRealmInk = initRealmInkReveal(root);
   const portalEl = root.querySelector<HTMLElement>('[data-chapter="portal"]');
   const portalTrack = root.querySelector<HTMLElement>('[data-portal-track]') || portalEl;
   const heroTitle = root.querySelector<HTMLElement>('[data-hero-title]');
@@ -170,6 +173,7 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
     window.removeEventListener('scroll', scheduleUpdate);
     window.removeEventListener('resize', scheduleUpdate);
     io?.disconnect();
+    cleanupRealmInk();
 
     animatedScrollEls.forEach((el) => {
       el.style.transform = '';

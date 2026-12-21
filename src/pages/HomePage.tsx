@@ -15,6 +15,7 @@ import { VismayamWordmark } from '../components/BrandLogo';
 import { Committees3DShowcase } from '../components/Committees3DShowcase';
 import { FallingLeavesCanvas } from '../components/FallingLeavesCanvas';
 import { FolioCornerSparks, IMPERIAL_FOLIO_BACKGROUND } from '../components/FolioDecor';
+import { InkWords } from '../components/InkWords';
 import { GoldenDustCanvas } from '../components/GoldenDustCanvas';
 import { ScheduleTimeline } from '../components/ScheduleTimeline';
 import { committees, events } from '../data/festData';
@@ -210,76 +211,69 @@ export function HomePage() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 1, scale: 0.98, y: 6 }}
+              initial={{ opacity: 0, scale: 0.94, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col items-center"
+              transition={{ duration: 0.5, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-2.5 flex items-center justify-center gap-2 sm:mt-3 sm:gap-2.5"
             >
-              <h1 className="mt-1.5 whitespace-nowrap font-display text-[clamp(1.36rem,6vw,3.5rem)] font-extrabold leading-[1.06] tracking-[0.02em] sm:mt-2 [@media(max-height:500px)]:text-2xl">
-                <VismayamWordmark />
-              </h1>
-
-              <div className="mt-0.5 inline-flex items-center justify-center gap-2 whitespace-nowrap sm:mt-1 sm:gap-3">
+              {/* Small Ornamental Golden Left Line */}
+              <div className="flex shrink-0 items-center text-gold-text/80" aria-hidden="true">
                 <svg
-                  aria-hidden="true"
-                  viewBox="0 0 36 12"
-                  className="h-2.5 w-6 shrink-0 text-gold-text/80 sm:h-3 sm:w-8"
+                  viewBox="0 0 110 12"
+                  className="h-2.5 w-8 sm:h-3 sm:w-16"
+                  fill="none"
                 >
-                  <path
-                    d="M2 7 C 9 2, 17 11, 25 5 C 29 2, 33 4, 34 6"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.4"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="3" cy="7" r="1.4" fill="currentColor" />
+                  <path d="M2 6h96" stroke="currentColor" strokeWidth="1.2" />
+                  <path d="M18 3.5l5 2.5-5 2.5" stroke="currentColor" strokeWidth="1" />
+                  <circle cx="102" cy="6" r="2.2" fill="currentColor" />
                 </svg>
-                <span className="font-display text-[clamp(0.58rem,2.45vw,0.9rem)] font-bold uppercase tracking-[0.14em] text-navy sm:tracking-[0.22em]">
-                  An Inter-Collegiate Fest
-                </span>
+              </div>
+              <p className="shrink-0 whitespace-nowrap font-display text-[clamp(0.62rem,2.75vw,0.88rem)] font-bold uppercase tracking-[0.14em] text-terracotta sm:tracking-[0.2em]">
+                Presents
+              </p>
+              <div className="flex shrink-0 items-center text-gold-text/80" aria-hidden="true">
                 <svg
-                  aria-hidden="true"
-                  viewBox="0 0 36 12"
-                  className="h-2.5 w-6 shrink-0 -scale-x-100 text-gold-text/80 sm:h-3 sm:w-8"
+                  viewBox="0 0 110 12"
+                  className="h-2.5 w-8 sm:h-3 sm:w-16"
+                  fill="none"
                 >
-                  <path
-                    d="M2 7 C 9 2, 17 11, 25 5 C 29 2, 33 4, 34 6"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.4"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="3" cy="7" r="1.4" fill="currentColor" />
+                  <circle cx="8" cy="6" r="2.2" fill="currentColor" />
+                  <path d="M12 6h96" stroke="currentColor" strokeWidth="1.2" />
+                  <path d="M92 3.5l-5 2.5 5 2.5" stroke="currentColor" strokeWidth="1" />
                 </svg>
               </div>
             </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, scale: 0.92, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-1 sm:mt-1.5"
+            >
+              <span className="sr-only">Model Vismayam 2027 — वलय: The World Beyond Imagination</span>
+              <VismayamWordmark
+                aria-hidden="true"
+                className="mx-auto h-auto w-[min(64vw,240px)] sm:w-[min(42vw,285px)] lg:w-[min(28vw,310px)] [@media(max-height:500px)]:w-[140px]"
+              />
+            </motion.h1>
           </div>
         </div>
 
-        {/* Centerpiece Valay Portal Medallion (Canva Pop + 3D pointer tilt + ambient spin + scroll dive) */}
-        <motion.div
-          initial={{ opacity: 1, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-20 my-0.5 flex h-[146px] w-[146px] shrink-0 items-center justify-center min-[360px]:h-[192px] min-[360px]:w-[192px] sm:my-1.5 sm:h-[265px] sm:w-[265px] lg:my-0 lg:h-[min(330px,38vh)] lg:w-[min(330px,38vh)] xl:h-[min(365px,41vh)] xl:w-[min(365px,41vh)] [@media(max-height:500px)]:my-0.5 [@media(max-height:500px)]:h-[110px] [@media(max-height:500px)]:w-[110px]"
+        {/* Centerpiece: Layered Valay Medallion Portal (Responsive for Mobile + Desktop) */}
+        <div
+          data-portal-3d
+          className="relative z-10 mx-auto my-2 flex aspect-square w-[min(62vw,290px)] items-center justify-center sm:w-[min(48vw,330px)] lg:my-0 lg:w-[min(37vh,360px)] [@media(max-height:500px)]:w-[116px]"
         >
-          <div
-            data-portal-3d
-            className="relative flex h-full w-full items-center justify-center"
+          {/* Outer Rotating Ring — isolated GPU layer */}
+          <motion.div
+            initial={{ opacity: 0.72, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute inset-0"
           >
-            {/* Soft Radiant Vellum-Gold Aura */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-[14%] rounded-full"
-              style={{
-                background:
-                  'radial-gradient(circle, rgba(248, 236, 211, 0.58) 0%, rgba(239, 224, 192, 0.26) 44%, transparent 72%)',
-              }}
-            />
-
             <div
               data-valay-ring
-              className="pointer-events-none absolute inset-0 h-full w-full rounded-full shadow-[0_12px_24px_rgba(30,36,72,0.24)] will-change-transform"
+              className="h-full w-full will-change-transform transform-gpu"
             >
               <img
                 src={`${ART_BASE}/valay-outer-ring.webp`}
@@ -287,18 +281,20 @@ export function HomePage() {
                 width={1200}
                 height={1200}
                 loading="eager"
-                fetchPriority="high"
                 decoding="async"
-                className="h-full w-full rounded-full object-contain motion-safe:animate-[spin_56s_linear_infinite]"
+                fetchPriority="high"
+                className="h-full w-full object-contain drop-shadow-[0_14px_24px_rgba(24,52,70,0.22)] motion-safe:animate-[spin_64s_linear_infinite]"
               />
             </div>
+          </motion.div>
 
-            {/* Orbital Navy & Brass Groove uniting the Outer Ring & Inner Seal */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute h-[64.5%] w-[64.5%] rounded-full border border-dashed border-navy/55 bg-[#EFE0C0]/55 ring-1 ring-gold/45 will-change-transform motion-safe:animate-[spin_42s_linear_infinite_reverse]"
-            />
-
+          {/* Inner Crisp Brand Core — immediate LCP paint at opacity 1 */}
+          <motion.div
+            initial={{ scale: 0.95 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 h-[55%] w-[55%]"
+          >
             <img
               data-valay-core
               src={`${ART_BASE}/valay-inner-core.webp`}
@@ -306,47 +302,45 @@ export function HomePage() {
               width={800}
               height={800}
               loading="eager"
-              fetchPriority="high"
               decoding="async"
-              className="pointer-events-none relative h-[59%] w-[59%] rounded-full object-contain ring-2 ring-navy/75 shadow-[0_0_22px_rgba(182,129,53,0.36),0_10px_22px_rgba(30,36,72,0.24)]"
+              fetchPriority="high"
+              className="h-full w-full object-contain will-change-transform transform-gpu"
             />
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
-        {/* Hero Action Bar & Dates */}
+        {/* Bottom Metadata & Primary Actions */}
         <div
           data-hero-actions
-          className="relative z-30 mt-5 flex w-full max-w-4xl flex-col items-center gap-2 text-center will-change-transform sm:mt-6 lg:mt-3 [@media(max-height:520px)]:mt-1"
+          className="relative z-20 mx-auto flex w-full max-w-4xl flex-col items-center gap-3 pb-1 text-center"
         >
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <p className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-parchment-elevated px-4 py-1 text-xs font-bold uppercase tracking-wider text-navy shadow-sm sm:px-5 sm:py-1.5 sm:text-sm">
+            <span>{OFFICIAL_BRANDING.dates.day1Label}</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-terracotta" aria-hidden="true" />
+            <span>{OFFICIAL_BRANDING.dates.day2Label}</span>
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <Link
               to="/events"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-gold/80 bg-navy px-5 py-2 text-xs font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover sm:text-sm"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-xs font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover sm:px-6 sm:text-sm"
             >
-              <Trophy className="h-4 w-4 text-gold-soft" aria-hidden="true" />
-              <span>Explore All {events.length} Events</span>
-            </Link>
-            <Link
-              to="/committees"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-gold bg-parchment-elevated/95 px-4 py-2 text-xs font-semibold text-navy shadow-sm transition-colors hover:border-gold-text hover:bg-parchment-subtle sm:text-sm"
-            >
-              <Compass className="h-4 w-4 text-gold-text" aria-hidden="true" />
-              <span>Explore {committees.length} Committees</span>
+              Explore All Events
+              <ArrowRight className="h-4 w-4 text-gold-soft" aria-hidden="true" />
             </Link>
             <Link
               to="/schedule"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-terracotta/55 bg-terracotta-soft px-4 py-2 text-xs font-semibold text-terracotta shadow-sm transition-colors hover:border-terracotta hover:bg-[#E8BEB0] sm:text-sm"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold bg-parchment-elevated px-4 py-2.5 text-xs font-semibold text-navy shadow-sm transition-colors hover:border-gold-text hover:bg-parchment-subtle sm:px-5 sm:text-sm"
             >
-              <CalendarCheck2 className="h-4 w-4" aria-hidden="true" />
-              <span>22–23 Jan 2027 · Schedule</span>
+              <CalendarCheck2 className="h-4 w-4 text-gold-text" aria-hidden="true" />
+              Plan My Schedule
             </Link>
           </div>
 
           <a
-            href="#about-vismayam"
             data-scroll-cue
-            aria-label="Scroll down to explore Model Vismayam"
-            className="group mt-3 inline-flex flex-col items-center gap-0.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-navy/75 transition-colors hover:text-navy sm:mt-2 [@media(max-height:520px)]:hidden"
+            href="#about-vismayam"
+            className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-navy/80 transition-colors hover:text-navy"
           >
             <span>Scroll to explore</span>
             <ChevronDown
@@ -367,14 +361,13 @@ export function HomePage() {
         <div className="mx-auto max-w-6xl px-4 pb-8 pt-2 sm:px-6">
           <div
             data-realm-copy
-            data-mobile-reveal
             style={{ background: IMPERIAL_FOLIO_BACKGROUND }}
             className="relative mx-auto overflow-hidden rounded-3xl border border-gold/65 px-5 py-8 text-center shadow-medallion sm:px-10 sm:py-10"
           >
             <FolioCornerSparks />
 
             <span
-              data-canva-rise
+              data-realm-badge
               className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-parchment-elevated px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text"
             >
               <Compass className="h-3.5 w-3.5" aria-hidden="true" />
@@ -382,51 +375,49 @@ export function HomePage() {
             </span>
 
             <h2
-              data-canva-rise
+              data-realm-heading
               className="mt-4 font-display text-2xl font-bold text-navy sm:text-4xl"
             >
               A Legacy of Wonder Since 1989
             </h2>
 
             {/* Ornamental Celestial Rule */}
-            <div data-canva-rise aria-hidden="true" className="mx-auto mt-3 flex max-w-xs items-center justify-center gap-3 text-gold-text/75">
-              <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gold/70" />
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-terracotta" />
-              <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold/70" />
+            <div aria-hidden="true" className="mx-auto mt-3 flex max-w-xs items-center justify-center gap-3 text-gold-text/75">
+              <span data-ink-rule-line className="h-px flex-1 origin-right bg-gradient-to-r from-transparent to-gold/70" />
+              <span data-ink-spark className="inline-flex shrink-0">
+                <Sparkles className="h-3.5 w-3.5 text-terracotta" />
+              </span>
+              <span data-ink-rule-line className="h-px flex-1 origin-left bg-gradient-to-l from-transparent to-gold/70" />
             </div>
 
             <p
-              data-canva-rise
+              data-ink-paragraph
               className="mx-auto mt-4 max-w-prose text-base leading-relaxed text-navy/90"
             >
-              Proudly hosted by{' '}
-              <strong>{OFFICIAL_BRANDING.trustAndCollege}</strong>, Model Vismayam
-              brings together web engineering and visual design, finance and economic
-              satire, advertising and Marathi brandcraft, dance, vocals, mono-acting,
-              and creative storytelling alongside mathematics relays, cognitive mind
-              games, legal case role-play, murder-mystery deduction, eco treasure
-              hunts, anime art, clay sculpture, collage craft, and pop-culture
-              showdowns.
+              <InkWords text="Proudly hosted by " />
+              <strong>
+                <InkWords text={OFFICIAL_BRANDING.trustAndCollege} />
+              </strong>
+              <InkWords text=", Model Vismayam brings together web engineering and visual design, finance and economic satire, advertising and Marathi brandcraft, dance, vocals, mono-acting, and creative storytelling alongside mathematics relays, cognitive mind games, legal case role-play, murder-mystery deduction, eco treasure hunts, anime art, clay sculpture, collage craft, and pop-culture showdowns." />
             </p>
             <p
-              data-canva-rise
+              data-ink-paragraph
               className="mx-auto mt-3 max-w-prose text-sm leading-relaxed text-navy/85 sm:text-base"
             >
-              Guided by the 2027 theme{' '}
+              <InkWords text="Guided by the 2027 theme " />
               <em className="font-script text-lg font-medium text-gold-text">
-                {OFFICIAL_BRANDING.themeEnglish}{' '}
+                <InkWords text={`${OFFICIAL_BRANDING.themeEnglish} `} />
                 <span className="font-devanagari-clean not-italic text-terracotta">
-                  {OFFICIAL_BRANDING.themeDevanagari}
-                </span>{' '}
-                — {OFFICIAL_BRANDING.themeTagline}
+                  <InkWords text={OFFICIAL_BRANDING.themeDevanagari} />
+                </span>
+                <InkWords text={` — ${OFFICIAL_BRANDING.themeTagline}`} />
               </em>
-              , {committees.length} student-led committees and academic forums curate{' '}
-              {events.length} inter-collegiate competitions across 22–23 January
-              2027—uniting technology, commerce, sciences, law, media, and the
-              performing arts into one celebrated arena of skill, teamwork, and merit.
+              <InkWords
+                text={`, ${committees.length} student-led committees and academic forums curate ${events.length} inter-collegiate competitions across 22–23 January 2027—uniting technology, commerce, sciences, law, media, and the performing arts into one celebrated arena of skill, teamwork, and merit.`}
+              />
             </p>
 
-            <div data-canva-rise className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <div data-realm-actions className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
                 to="/gallery"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-xs font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover sm:text-sm"
@@ -471,114 +462,94 @@ export function HomePage() {
         storyMode
       />
 
-      {/* FEST COUNTDOWN & INTERACTIVE TIMELINE */}
-      <section
-        data-chapter="pulse"
-        className="relative z-10 border-t border-parchment-hairline/70 bg-transparent py-14 lg:py-20"
-      >
-        <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6">
-          <div
-            data-countdown-deck
-            data-reveal-block
-            data-mobile-reveal
-            style={{
-              background:
-                'radial-gradient(ellipse 75% 65% at 12% 18%, rgba(214, 160, 75, 0.2), transparent 62%), radial-gradient(ellipse 70% 65% at 92% 84%, rgba(158, 71, 38, 0.14), transparent 65%), #ECD3A3',
-            }}
-            className="rounded-3xl border border-gold/55 p-6 text-navy shadow-parchment ring-1 ring-gold/20 sm:p-10"
-          >
-            <div className="grid items-center gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-parchment px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
-                  Fest Countdown &amp; Planner
-                </span>
-                <h2 className="mt-4 font-display text-2xl font-bold text-navy sm:text-4xl">
-                  Plan Your Two Days Without a Single Clash
-                </h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-navy/85">
-                  Explore the alternating timeline below, tap any stop to inspect event details &amp; rules, verify Day 1 &amp; Day 2 overlaps, and download an offline{' '}
-                  <code className="rounded border border-gold/30 bg-parchment px-1.5 py-0.5 font-mono text-xs font-semibold text-navy">.ics</code>{' '}
-                  calendar file for fest-day check-ins.
-                </p>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Link
-                    to="/schedule"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover"
-                  >
-                    <CalendarCheck2 className="h-4 w-4 text-gold-soft" aria-hidden="true" />
-                    Full Schedule Page
-                  </Link>
-                  <Link
-                    to="/events"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold bg-parchment px-5 py-2.5 text-sm font-semibold text-navy transition-colors hover:border-gold-text hover:bg-parchment-subtle"
-                  >
-                    Browse All {events.length} Events
-                    <ArrowRight className="h-4 w-4 text-gold-text" aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
-
-              <FestCountdown />
-            </div>
+      {/* INTERACTIVE VERTICAL FESTIVAL TIMELINE */}
+      <section className="relative z-10 border-t border-parchment-hairline/70 py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div data-reveal-block data-mobile-reveal className="text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-parchment-elevated px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
+              <CalendarCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Two Days · One Journey
+            </span>
+            <h2 className="mt-3 font-display text-2xl font-bold text-navy sm:text-4xl">
+              Festival Schedule Timeline
+            </h2>
+            <p className="mx-auto mt-2 max-w-2xl text-sm text-navy/80 sm:text-base">
+              Trace Day 1 (22 Jan) and Day 2 (23 Jan) in real time, filter by realm, and build your personal clash-free itinerary.
+            </p>
           </div>
-
-          <ScheduleTimeline compactHeading />
+          <div className="mt-8">
+            <ScheduleTimeline />
+          </div>
         </div>
       </section>
 
-      {/* CAMPUS MAP & CONTACTS */}
-      <section
-        data-chapter="footer-realm"
-        className="relative z-10 border-t border-parchment-hairline/70 bg-transparent py-14 lg:py-20"
-      >
+      {/* LIVE FESTIVAL COUNTDOWN & DATES DECK (Moved below Timeline) */}
+      <section className="relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-4 sm:px-6 sm:pb-16">
         <div
+          data-countdown-deck
           data-reveal-block
           data-mobile-reveal
-          className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6"
+          style={{ background: IMPERIAL_FOLIO_BACKGROUND }}
+          className="relative grid gap-6 overflow-hidden rounded-3xl border border-gold/65 p-6 shadow-medallion sm:p-8 lg:grid-cols-12 lg:items-center"
         >
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-parchment-elevated px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
-                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                Campus Venue
+          <FolioCornerSparks />
+          <div className="lg:col-span-7">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-parchment-elevated px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
+              <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+              Official 2027 Edition · {OFFICIAL_BRANDING.dates.day1Label} &amp; {OFFICIAL_BRANDING.dates.day2Label}
+            </span>
+            <h2 className="mt-3 font-display text-2xl font-bold text-navy sm:text-3xl">
+              {events.length} Competitions Across {committees.length} Student Committees
+            </h2>
+            <p className="mt-2 max-w-prose text-sm leading-relaxed text-navy/85 sm:text-base">
+              Save your favorite competitions, auto-detect timing clashes across Day 1 and Day 2, and download your personal calendar (.ics) directly to your device.
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-semibold text-navy sm:text-sm">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-4 w-4 text-terracotta" aria-hidden="true" />
+                Model College Campus, Dombivli (E)
               </span>
-              <h2 className="mt-3 font-display text-2xl font-bold text-navy sm:text-3xl">
-                Campus Directions &amp; Contacts
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-parchment-elevated transition-transform hover:-translate-y-0.5 hover:bg-navy-hover"
-              >
-                <MapPin className="h-4 w-4 text-gold-soft" aria-hidden="true" />
-                Campus Transit &amp; Core Council
-              </Link>
+              <span className="inline-flex items-center gap-1.5">
+                <Trophy className="h-4 w-4 text-gold-text" aria-hidden="true" />
+                Best College &amp; Best Contingent Awards
+              </span>
             </div>
           </div>
 
-          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-parchment-hairline bg-parchment-card p-6 shadow-parchment transition-colors hover:border-gold sm:flex-row sm:items-center">
-            <div className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-terracotta" aria-hidden="true" />
-              <div>
-                <p className="font-display text-base font-bold text-navy">
-                  {OFFICIAL_BRANDING.address.line1}
-                </p>
-                <p className="mt-1 text-sm text-navy/80">
-                  {OFFICIAL_BRANDING.address.line2}
-                </p>
-              </div>
-            </div>
-            <div className="flex shrink-0 flex-wrap gap-3">
-              <a
-                href={OFFICIAL_BRANDING.address.mapsQueryUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-navy px-4 py-2 text-sm font-semibold text-navy transition-colors hover:bg-parchment-subtle"
+          <FestCountdown />
+        </div>
+      </section>
+
+      {/* READY TO COMPETE CTA */}
+      <section className="relative z-10 border-t border-parchment-hairline/70 py-14 sm:py-20">
+        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
+          <div
+            data-reveal-block
+            data-mobile-reveal
+            style={{ background: IMPERIAL_FOLIO_BACKGROUND }}
+            className="relative overflow-hidden rounded-3xl border border-gold/65 px-6 py-10 shadow-medallion sm:px-10 sm:py-12"
+          >
+            <FolioCornerSparks />
+            <h2 className="font-display text-2xl font-bold text-navy sm:text-4xl">
+              Step Beyond Imagination
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-navy/85 sm:text-base">
+              Explore all {events.length} competitions, verify rules and student coordinator contacts, and build your personal festival schedule for 22–23 January 2027.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                to="/events"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-6 py-3 text-sm font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover"
               >
-                Open in Google Maps
-              </a>
+                Browse All Events
+                <ArrowRight className="h-4 w-4 text-gold-soft" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold bg-parchment-elevated px-5 py-3 text-sm font-semibold text-navy shadow-sm transition-colors hover:border-gold-text hover:bg-parchment-subtle"
+              >
+                Campus Directions &amp; Contact
+              </Link>
             </div>
           </div>
         </div>
