@@ -448,10 +448,10 @@ export function HomePage() {
         <div className="relative z-20 mx-auto mt-2 max-w-[1440px] overflow-hidden px-2 pb-6 sm:px-6 sm:pb-10">
           <img
             data-campus-strip
-            src={`${ART_BASE}/committees-campus.webp`}
+            src={`${ART_BASE}/committees-campus.webp?v=2`}
             alt="Illustrated Model Vismayam 2027 campus courtyard showcasing participating committees and academic forums"
-            width={1376}
-            height={768}
+            width={1318}
+            height={736}
             loading="lazy"
             decoding="async"
             className="mx-auto w-full max-w-6xl rounded-3xl object-contain"
