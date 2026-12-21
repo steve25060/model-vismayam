@@ -513,7 +513,7 @@ function publicAssetVersionPlugin(): Plugin {
       return versionPublicAssetRefs(html, hashes);
     },
     transform(code, id) {
-      const cleanId = id.split('?')[0].replace(/\\/g, '/');
+      const cleanId = (id.split('?')[0] ?? id).replace(/\\/g, '/');
       if (!cleanId.includes('/src/') || !/\.(?:[jt]sx?|json)$/.test(cleanId)) {
         return null;
       }
