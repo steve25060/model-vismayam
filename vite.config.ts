@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import react from '@vitejs/plugin-react';
@@ -447,6 +448,81 @@ Sitemap: ${siteOrigin}sitemap.xml
   };
 }
 
+const VERSIONED_PUBLIC_DIRS = ['art', 'posters', 'gallery'] as const;
+const VERSIONED_ASSET_EXT_RE = /\.(?:webp|png|jpe?g|svg)$/i;
+const DIR_ASSET_REF_RE =
+  /(art|posters|gallery)\/([a-zA-Z0-9._-]+\.(?:webp|png|jpe?g|svg))(?:\?v=[a-zA-Z0-9_-]+)?/g;
+const VAR_ASSET_REF_RE =
+  /((?:ART_BASE|GALLERY_BASE)\}\/)([a-zA-Z0-9._-]+\.(?:webp|png|jpe?g|svg))(?:\?v=[a-zA-Z0-9_-]+)?/g;
+
+function buildPublicAssetHashes(publicDir: string): Record<string, string> {
+  const hashes: Record<string, string> = {};
+
+  const walk = (absDir: string, relPrefix: string) => {
+    if (!fs.existsSync(absDir)) return;
+    for (const entry of fs.readdirSync(absDir, { withFileTypes: true })) {
+      const absPath = path.join(absDir, entry.name);
+      const relPath = `${relPrefix}/${entry.name}`;
+      if (entry.isDirectory()) {
+        walk(absPath, relPath);
+      } else if (entry.isFile() && VERSIONED_ASSET_EXT_RE.test(entry.name)) {
+        hashes[relPath] = crypto
+          .createHash('sha256')
+          .update(fs.readFileSync(absPath))
+          .digest('hex')
+          .slice(0, 8);
+      }
+    }
+  };
+
+  for (const dir of VERSIONED_PUBLIC_DIRS) {
+    walk(path.join(publicDir, dir), dir);
+  }
+
+  return hashes;
+}
+
+function versionPublicAssetRefs(source: string, hashes: Record<string, string>): string {
+  const withDirRefs = source.replace(
+    DIR_ASSET_REF_RE,
+    (match, dir: string, file: string) => {
+      const hash = hashes[`${dir}/${file}`];
+      return hash ? `${dir}/${file}?v=${hash}` : match;
+    },
+  );
+  return withDirRefs.replace(
+    VAR_ASSET_REF_RE,
+    (match, prefix: string, file: string) => {
+      const dir = prefix.startsWith('ART_BASE') ? 'art' : 'gallery';
+      const hash = hashes[`${dir}/${file}`];
+      return hash ? `${prefix}${file}?v=${hash}` : match;
+    },
+  );
+}
+
+function publicAssetVersionPlugin(): Plugin {
+  let hashes: Record<string, string> = {};
+
+  return {
+    name: 'public-asset-version',
+    enforce: 'pre',
+    configResolved(resolved) {
+      hashes = buildPublicAssetHashes(resolved.publicDir);
+    },
+    transformIndexHtml(html) {
+      return versionPublicAssetRefs(html, hashes);
+    },
+    transform(code, id) {
+      const cleanId = id.split('?')[0].replace(/\\/g, '/');
+      if (!cleanId.includes('/src/') || !/\.(?:[jt]sx?|json)$/.test(cleanId)) {
+        return null;
+      }
+      const updated = versionPublicAssetRefs(code, hashes);
+      return updated === code ? null : { code: updated, map: null };
+    },
+  };
+}
+
 export default defineConfig({
   base,
   server: {
@@ -481,6 +557,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    publicAssetVersionPlugin(),
     spaAndSeoFilesPlugin(),
     VitePWA({
       selfDestroying: true,
