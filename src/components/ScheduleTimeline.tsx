@@ -147,6 +147,10 @@ const INAUGURATION_STOP: TimelineStopItem = {
 const SCHEDULE_BANNER_OVERRIDES: Record<string, string> = {
   'ceremony-inauguration': 'posters/schedule-inauguration.webp',
   'evt-02': 'posters/schedule-project-anime.webp',
+  'evt-03': 'posters/schedule-reporters-perspective.webp',
+  'evt-04': 'posters/schedule-nrityaverse-duet-dhamaka.webp',
+  'evt-05': 'posters/schedule-vocal-vista.webp',
+  'evt-06': 'posters/schedule-manch-maya.webp',
   'evt-17': 'posters/schedule-advengers.webp',
   'evt-18': 'posters/schedule-mind-spark.webp',
   'evt-19': 'posters/schedule-meme-onomics.webp',
