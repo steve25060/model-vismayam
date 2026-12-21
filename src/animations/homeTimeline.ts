@@ -1,12 +1,10 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { initRealmInkReveal } from './realmInkReveal';
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 export function initHomeTimeline(root: HTMLElement): () => void {
-  const cleanupRealmInk = initRealmInkReveal(root);
   const ctx = gsap.context(() => {
     const mm = gsap.matchMedia();
 
@@ -145,7 +143,27 @@ export function initHomeTimeline(root: HTMLElement): () => void {
 
       const realmEl = root.querySelector<HTMLElement>('[data-chapter="realm"]');
       if (realmEl) {
-        // Scroll-scrubbed word-by-word ink reveal for the legacy card is initialized below.
+        const riseItems = realmEl.querySelectorAll<HTMLElement>('[data-canva-rise]');
+        if (riseItems.length > 0) {
+          gsap.fromTo(
+            riseItems,
+            { y: 22, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.52,
+              stagger: 0.07,
+              force3D: true,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: '[data-realm-copy]',
+                start: 'top 86%',
+                end: 'bottom 12%',
+                toggleActions: 'play none none none',
+              },
+            },
+          );
+        }
 
         gsap.fromTo(
           '[data-campus-strip]',
@@ -239,7 +257,6 @@ export function initHomeTimeline(root: HTMLElement): () => void {
   return () => {
     window.clearTimeout(timerId);
     window.removeEventListener('load', onLoadRefresh);
-    cleanupRealmInk();
     ctx.revert();
   };
 }

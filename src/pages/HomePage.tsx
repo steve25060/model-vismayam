@@ -15,7 +15,6 @@ import { VismayamWordmark } from '../components/BrandLogo';
 import { Committees3DShowcase } from '../components/Committees3DShowcase';
 import { FallingLeavesCanvas } from '../components/FallingLeavesCanvas';
 import { FolioCornerSparks, IMPERIAL_FOLIO_BACKGROUND } from '../components/FolioDecor';
-import { InkWords } from '../components/InkWords';
 import { GoldenDustCanvas } from '../components/GoldenDustCanvas';
 import { ScheduleTimeline } from '../components/ScheduleTimeline';
 import { committees, events } from '../data/festData';
@@ -361,13 +360,14 @@ export function HomePage() {
         <div className="mx-auto max-w-6xl px-4 pb-8 pt-2 sm:px-6">
           <div
             data-realm-copy
+            data-mobile-reveal
             style={{ background: IMPERIAL_FOLIO_BACKGROUND }}
             className="relative mx-auto overflow-hidden rounded-3xl border border-gold/65 px-5 py-8 text-center shadow-medallion sm:px-10 sm:py-10"
           >
             <FolioCornerSparks />
 
             <span
-              data-realm-badge
+              data-canva-rise
               className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-parchment-elevated px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text"
             >
               <Compass className="h-3.5 w-3.5" aria-hidden="true" />
@@ -375,49 +375,51 @@ export function HomePage() {
             </span>
 
             <h2
-              data-realm-heading
+              data-canva-rise
               className="mt-4 font-display text-2xl font-bold text-navy sm:text-4xl"
             >
               A Legacy of Wonder Since 1989
             </h2>
 
             {/* Ornamental Celestial Rule */}
-            <div aria-hidden="true" className="mx-auto mt-3 flex max-w-xs items-center justify-center gap-3 text-gold-text/75">
-              <span data-ink-rule-line className="h-px flex-1 origin-right bg-gradient-to-r from-transparent to-gold/70" />
-              <span data-ink-spark className="inline-flex shrink-0">
-                <Sparkles className="h-3.5 w-3.5 text-terracotta" />
-              </span>
-              <span data-ink-rule-line className="h-px flex-1 origin-left bg-gradient-to-l from-transparent to-gold/70" />
+            <div data-canva-rise aria-hidden="true" className="mx-auto mt-3 flex max-w-xs items-center justify-center gap-3 text-gold-text/75">
+              <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gold/70" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-terracotta" />
+              <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold/70" />
             </div>
 
             <p
-              data-ink-paragraph
+              data-canva-rise
               className="mx-auto mt-4 max-w-prose text-base leading-relaxed text-navy/90"
             >
-              <InkWords text="Proudly hosted by " />
-              <strong>
-                <InkWords text={OFFICIAL_BRANDING.trustAndCollege} />
-              </strong>
-              <InkWords text=", Model Vismayam brings together web engineering and visual design, finance and economic satire, advertising and Marathi brandcraft, dance, vocals, mono-acting, and creative storytelling alongside mathematics relays, cognitive mind games, legal case role-play, murder-mystery deduction, eco treasure hunts, anime art, clay sculpture, collage craft, and pop-culture showdowns." />
+              Proudly hosted by{' '}
+              <strong>{OFFICIAL_BRANDING.trustAndCollege}</strong>, Model Vismayam
+              brings together web engineering and visual design, finance and economic
+              satire, advertising and Marathi brandcraft, dance, vocals, mono-acting,
+              and creative storytelling alongside mathematics relays, cognitive mind
+              games, legal case role-play, murder-mystery deduction, eco treasure
+              hunts, anime art, clay sculpture, collage craft, and pop-culture
+              showdowns.
             </p>
             <p
-              data-ink-paragraph
+              data-canva-rise
               className="mx-auto mt-3 max-w-prose text-sm leading-relaxed text-navy/85 sm:text-base"
             >
-              <InkWords text="Guided by the 2027 theme " />
+              Guided by the 2027 theme{' '}
               <em className="font-script text-lg font-medium text-gold-text">
-                <InkWords text={`${OFFICIAL_BRANDING.themeEnglish} `} />
+                {OFFICIAL_BRANDING.themeEnglish}{' '}
                 <span className="font-devanagari-clean not-italic text-terracotta">
-                  <InkWords text={OFFICIAL_BRANDING.themeDevanagari} />
-                </span>
-                <InkWords text={` — ${OFFICIAL_BRANDING.themeTagline}`} />
+                  {OFFICIAL_BRANDING.themeDevanagari}
+                </span>{' '}
+                — {OFFICIAL_BRANDING.themeTagline}
               </em>
-              <InkWords
-                text={`, ${committees.length} student-led committees and academic forums curate ${events.length} inter-collegiate competitions across 22–23 January 2027—uniting technology, commerce, sciences, law, media, and the performing arts into one celebrated arena of skill, teamwork, and merit.`}
-              />
+              , {committees.length} student-led committees and academic forums curate{' '}
+              {events.length} inter-collegiate competitions across 22–23 January
+              2027—uniting technology, commerce, sciences, law, media, and the
+              performing arts into one celebrated arena of skill, teamwork, and merit.
             </p>
 
-            <div data-realm-actions className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <div data-canva-rise className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
                 to="/gallery"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-xs font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover sm:text-sm"
