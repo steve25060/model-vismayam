@@ -159,7 +159,7 @@ export function HomePage() {
       >
         <section
           data-chapter="portal"
-          className="sticky top-16 flex min-h-[calc(100svh-64px)] flex-col items-center justify-center gap-3 overflow-hidden px-7 py-8 sm:gap-4 sm:px-10 sm:py-9 lg:relative lg:top-auto lg:h-[calc(100svh-68px)] lg:max-h-[840px] lg:min-h-[600px] lg:justify-between lg:px-14 lg:py-10 [@media(max-height:520px)]:relative [@media(max-height:520px)]:top-auto [@media(max-height:520px)]:min-h-0 [@media(max-height:520px)]:max-h-none [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:py-4"
+          className="sticky top-16 flex h-[calc(100dvh-64px)] min-h-[540px] flex-col items-center justify-evenly gap-1.5 overflow-hidden px-7 py-7 sm:h-auto sm:min-h-[calc(100dvh-64px)] sm:justify-center sm:gap-4 sm:px-10 sm:py-9 lg:relative lg:top-auto lg:h-[calc(100svh-68px)] lg:max-h-[840px] lg:min-h-[600px] lg:justify-between lg:px-14 lg:py-10 [@media(max-height:520px)]:relative [@media(max-height:520px)]:top-auto [@media(max-height:520px)]:h-auto [@media(max-height:520px)]:min-h-0 [@media(max-height:520px)]:max-h-none [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:py-4"
         >
         {/* Seamless canvas rendered once by AppShell — avoid duplicate blend seams */}
 
@@ -261,7 +261,7 @@ export function HomePage() {
           initial={{ opacity: 1, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-20 my-0.5 flex h-[146px] w-[146px] shrink-0 items-center justify-center min-[360px]:h-[192px] min-[360px]:w-[192px] sm:my-1.5 sm:h-[265px] sm:w-[265px] lg:my-0 lg:h-[min(330px,38vh)] lg:w-[min(330px,38vh)] xl:h-[min(365px,41vh)] xl:w-[min(365px,41vh)] [@media(max-height:500px)]:my-0.5 [@media(max-height:500px)]:h-[110px] [@media(max-height:500px)]:w-[110px]"
+          className="relative z-20 my-0.5 flex h-[140px] w-[140px] shrink-0 items-center justify-center min-[360px]:h-[172px] min-[360px]:w-[172px] sm:my-1.5 sm:h-[265px] sm:w-[265px] lg:my-0 lg:h-[min(330px,38vh)] lg:w-[min(330px,38vh)] xl:h-[min(365px,41vh)] xl:w-[min(365px,41vh)] [@media(max-height:500px)]:my-0.5 [@media(max-height:500px)]:h-[110px] [@media(max-height:500px)]:w-[110px]"
         >
           <div
             data-portal-3d
@@ -316,9 +316,9 @@ export function HomePage() {
         {/* Hero Action Bar & Dates */}
         <div
           data-hero-actions
-          className="relative z-30 mt-5 flex w-full max-w-4xl flex-col items-center gap-2 text-center will-change-transform sm:mt-6 lg:mt-3 [@media(max-height:520px)]:mt-1"
+          className="relative z-30 mt-1 flex w-full max-w-4xl flex-col items-center gap-1.5 text-center will-change-transform sm:mt-6 sm:gap-2 lg:mt-3 [@media(max-height:520px)]:mt-1"
         >
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
             <Link
               to="/events"
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-gold/80 bg-navy px-5 py-2 text-xs font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover sm:text-sm"
@@ -346,7 +346,7 @@ export function HomePage() {
             href="#about-vismayam"
             data-scroll-cue
             aria-label="Scroll down to explore Model Vismayam"
-            className="group mt-3 inline-flex flex-col items-center gap-0.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-navy/75 transition-colors hover:text-navy sm:mt-2 [@media(max-height:520px)]:hidden"
+            className="group mt-1 inline-flex flex-col items-center gap-0.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-navy/75 transition-colors hover:text-navy sm:mt-2 [@media(max-height:520px)]:hidden"
           >
             <span>Scroll to explore</span>
             <ChevronDown
