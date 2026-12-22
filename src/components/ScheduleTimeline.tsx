@@ -62,6 +62,7 @@ function getEventCategory(committeeId: string): Exclude<TimelineCategory, 'All'>
       return 'Tech & Logic';
     case 'cultural':
     case 'wdc':
+    case 'nss':
       return 'Cultural';
     case 'commerce':
     case 'accounting':
@@ -91,7 +92,7 @@ function StopIcon({ event }: { event: { committeeId: string; slug: string } }) {
   if (event.committeeId === 'bnb' || event.committeeId === 'maths') {
     return <Cpu className="h-5 w-5 text-navy" aria-hidden="true" />;
   }
-  if (event.committeeId === 'cultural' || event.committeeId === 'wdc') {
+  if (event.committeeId === 'cultural' || event.committeeId === 'wdc' || event.committeeId === 'nss') {
     return <Music className="h-5 w-5 text-terracotta" aria-hidden="true" />;
   }
   if (event.committeeId === 'mind-labs') {
@@ -157,6 +158,7 @@ const SCHEDULE_BANNER_OVERRIDES: Record<string, string> = {
   'evt-22': 'posters/schedule-dicey-finance.webp',
   'evt-23': 'posters/schedule-filmy-fusion.webp',
   'evt-24': 'posters/schedule-twist-and-tale.webp',
+  'evt-25': 'posters/schedule-street-play-competition.webp',
 };
 
 const SCHEDULE_BANNER_FOCAL_Y: Record<string, string> = {

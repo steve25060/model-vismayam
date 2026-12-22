@@ -758,22 +758,26 @@
     "title": "Street Play Competition",
     "subtitle": "Act · Express · Inspire — Let Your Voice Be Heard",
     "committeeId": "nss",
+    "day": "Day 2",
     "format": "Team",
-    "teamSize": "Team (Details TBA)",
-    "fee": null,
-    "feeLabel": "TBA",
+    "teamSize": "Up to 10 members per team",
+    "fee": 100,
+    "feeLabel": "₹100 per team",
     "roundsCount": 1,
     "rounds": [
-      "Round 1: Live Street Play Performance"
+      "Round 1: Live Street Play Performance (10–12 mins)"
     ],
     "preSub": false,
-    "description": "Let your voice be heard through the power of performance! Hosted by the NSS Unit under the motto 'Not Me But You', this street play competition brings teams together to act, express, and inspire through socially impactful street theatre.",
+    "description": "Let your voice be heard through the power of performance! Hosted by the NSS Unit under the motto 'Not Me But You', this inter-collegiate street play competition invites teams to present creative, impactful, and socially relevant themes.",
     "rules": [
-      "Team street play competition hosted by the NSS Unit (National Service Scheme).",
-      "Register online via the official Google Form; detailed schedule, venue, team size, entry fee, and performance guidelines will be shared with registered teams."
+      "Team Participation: Each team may consist of a maximum of 10 members.",
+      "Time Limit: Each team will be given 10–12 minutes to perform.",
+      "Theme & Content: Teams are encouraged to present creative, impactful, and socially relevant themes through their street plays.",
+      "Reporting time, venue, and further competition guidelines will be shared with registered teams."
     ],
     "coordinatorName": "Parth Lokhande",
     "coordinatorPhone": "7208533606",
-    "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLScA3YwG1J59ugvjzr4MlIAtMOXSKnDE_saLDCiLk8rHuFeD2w/viewform?usp=header"
+    "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLScA3YwG1J59ugvjzr4MlIAtMOXSKnDE_saLDCiLk8rHuFeD2w/viewform?usp=header",
+    "posterUrl": "posters/event-street-play-competition.webp"
   }
 ]
