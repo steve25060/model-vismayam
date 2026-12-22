@@ -110,10 +110,10 @@
   left: 50%;
   top: 0;
   bottom: 0;
-  width: 3px;
-  margin-left: -1.5px;
-  background: #825B28;
-  border-radius: 3px;
+  width: 4px;
+  margin-left: -2px;
+  background: rgba(130, 91, 40, 0.24);
+  border-radius: 9999px;
   overflow: hidden;
 }
 
@@ -121,9 +121,9 @@
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 3px;
-  background: linear-gradient(180deg, #B68135 0%, #1E2448 58%, #9E4726 100%);
-  box-shadow: 0 0 12px rgba(182, 129, 53, 0.45);
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #1E2448 0%, #2B3875 65%, #9E4726 100%);
+  box-shadow: 0 0 10px rgba(30, 36, 72, 0.35);
   transform-origin: top center;
   transform: scaleY(0.06);
   will-change: transform;
@@ -159,10 +159,14 @@
   width: 16px;
   height: 16px;
   border-radius: 9999px;
-  background: #ECD3A3;
-  border: 2px solid #59350A;
+  background: #F6E7C6;
+  border: 2px solid rgba(130, 91, 40, 0.45);
   z-index: 2;
-  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .v-stop.r .v-node {
@@ -171,9 +175,10 @@
 }
 
 .v-stop.lit .v-node {
-  border-color: #B68135;
-  background: #B68135;
-  box-shadow: 0 0 0 4px rgba(182, 129, 53, 0.22), 0 0 14px rgba(182, 129, 53, 0.5);
+  border-color: #DFB56A;
+  background: #1E2448;
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px rgba(30, 36, 72, 0.16), 0 0 12px rgba(182, 129, 53, 0.45);
 }
 
 .v-stop::before {
@@ -183,8 +188,8 @@
   right: 0;
   width: 38px;
   height: 2px;
-  background: #825B28;
-  transition: background 0.35s ease;
+  background: rgba(130, 91, 40, 0.28);
+  transition: background-color 0.3s ease;
 }
 
 .v-stop.r::before {
@@ -193,11 +198,11 @@
 }
 
 .v-stop.lit::before {
-  background: linear-gradient(90deg, transparent, #B68135);
+  background: #1E2448;
 }
 
 .v-stop.r.lit::before {
-  background: linear-gradient(270deg, transparent, #B68135);
+  background: #1E2448;
 }
 
 .v-card {
@@ -291,7 +296,7 @@
 
 @media (max-width: 899px) {
   .v-spine {
-    left: 14px;
+    left: 13px;
     margin-left: 0;
   }
 
