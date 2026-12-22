@@ -7,6 +7,7 @@ import { Navbar } from './components/Navbar';
 import { ADMIN_CREDIT } from './config/admin';
 import { committees, events, getCommitteeBySlug, getEventBySlug } from './data/festData';
 import { OFFICIAL_BRANDING } from './lib/branding';
+import { initScrollRise } from './animations/scrollRise';
 import { HomePage } from './pages/HomePage';
 import { isChunkLoadError, safeReloadWithCooldown } from './utils/reloadGuard';
 
@@ -229,6 +230,8 @@ function RouteMetaAndScroll() {
       main.focus({ preventScroll: true });
     }
   }, [pathname]);
+
+  useEffect(() => initScrollRise(), [pathname]);
 
   return (
     <div className="sr-only" aria-live="polite" aria-atomic="true">

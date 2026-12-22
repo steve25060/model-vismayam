@@ -27,7 +27,6 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
   const realmEl = root.querySelector<HTMLElement>('[data-chapter="realm"]');
   const campusStrip = root.querySelector<HTMLElement>('[data-campus-strip]');
   const revealEls = Array.from(root.querySelectorAll<HTMLElement>('[data-mobile-reveal]'));
-  const canvaRiseEls = Array.from(root.querySelectorAll<HTMLElement>('[data-canva-rise]'));
 
   const animatedScrollEls = [
     heroTitle,
@@ -163,61 +162,6 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
     revealEls.forEach((el) => io?.observe(el));
   }
 
-  let riseIo: IntersectionObserver | undefined;
-  if (canvaRiseEls.length > 0) {
-    const revealedSet = new WeakSet<HTMLElement>();
-
-    const revealRiseEl = (el: HTMLElement, delayMs: number, immediate = false) => {
-      if (revealedSet.has(el)) return;
-      revealedSet.add(el);
-      if (immediate) {
-        el.style.transition = 'none';
-        el.style.transitionDelay = '0ms';
-      } else {
-        el.style.transition =
-          'opacity 560ms cubic-bezier(0.22, 1, 0.36, 1), transform 560ms cubic-bezier(0.22, 1, 0.36, 1)';
-        el.style.transitionDelay = `${delayMs}ms`;
-      }
-      el.style.opacity = '1';
-      el.style.transform = 'translate3d(0, 0, 0) scale(1)';
-    };
-
-    const vh = window.innerHeight || 800;
-    canvaRiseEls.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      if (r.top < vh * 0.92) {
-        revealRiseEl(el, 0, true);
-      } else {
-        el.style.transition = 'none';
-        el.style.opacity = '0';
-        el.style.transform = 'translate3d(0, 28px, 0) scale(0.985)';
-      }
-    });
-
-    riseIo = new IntersectionObserver(
-      (entries) => {
-        const currentVh = window.innerHeight || 800;
-        let batchIndex = 0;
-        entries.forEach((entry) => {
-          const el = entry.target as HTMLElement;
-          if (revealedSet.has(el)) return;
-          if (entry.isIntersecting || entry.boundingClientRect.top < currentVh * 0.92) {
-            revealRiseEl(el, batchIndex * 70);
-            batchIndex += 1;
-            riseIo?.unobserve(el);
-          }
-        });
-      },
-      { rootMargin: '0px 0px -10% 0px', threshold: 0.08 },
-    );
-
-    canvaRiseEls.forEach((el) => {
-      if (!revealedSet.has(el)) {
-        riseIo?.observe(el);
-      }
-    });
-  }
-
   return () => {
     if (rafId !== 0) {
       window.cancelAnimationFrame(rafId);
@@ -226,7 +170,6 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
     window.removeEventListener('scroll', scheduleUpdate);
     window.removeEventListener('resize', scheduleUpdate);
     io?.disconnect();
-    riseIo?.disconnect();
 
     animatedScrollEls.forEach((el) => {
       el.style.transform = '';
@@ -236,13 +179,6 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
 
     revealEls.forEach((el) => {
       el.style.transition = '';
-      el.style.opacity = '';
-      el.style.transform = '';
-    });
-
-    canvaRiseEls.forEach((el) => {
-      el.style.transition = '';
-      el.style.transitionDelay = '';
       el.style.opacity = '';
       el.style.transform = '';
     });

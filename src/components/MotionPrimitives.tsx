@@ -66,12 +66,12 @@ export function StaggerReveal({
     const io = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        if (entry && (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight * 1.05)) {
+        if (entry && (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight * 0.94)) {
           setRevealed(true);
           io.disconnect();
         }
       },
-      { rootMargin: '120px 0px 100px 0px', threshold: 0.01 },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
     );
     io.observe(el);
 
@@ -81,7 +81,7 @@ export function StaggerReveal({
   }, [revealed, immediate]);
 
   const isRevealed = immediate || revealed;
-  const delayMs = immediate ? 0 : Math.min(index % 3, 2) * 24;
+  const delayMs = immediate ? 0 : Math.min(index % 3, 2) * 65;
 
   return (
     <div
@@ -89,8 +89,8 @@ export function StaggerReveal({
       style={{
         transitionDelay: isRevealed ? `${delayMs}ms` : '0ms',
       }}
-      className={`transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none motion-reduce:transform-none ${
-        isRevealed ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
+      className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:transform-none ${
+        isRevealed ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-6 scale-[0.985] opacity-0'
       } ${className}`}
     >
       {children}
