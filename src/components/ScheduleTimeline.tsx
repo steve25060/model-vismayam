@@ -126,7 +126,6 @@ interface TimelineStopItem {
   title: string;
   category: Exclude<TimelineCategory, 'All'>;
   committeeName: string;
-  venue?: string;
   description: string;
   event?: FestEvent;
 }
@@ -140,7 +139,6 @@ const INAUGURATION_STOP: TimelineStopItem = {
   title: 'Inauguration Ceremony',
   category: 'Ceremony',
   committeeName: 'Ceremony',
-  venue: 'Main Auditorium Stage',
   description:
     'The ceremonial lamp is lit and Model Vismayam 2027 — वलय officially begins.',
 };
@@ -222,7 +220,6 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
         title: evt.title,
         category: getEventCategory(evt.committeeId),
         committeeName: committee?.shortName ?? evt.committeeId,
-        venue: evt.venue,
         description: evt.description,
         event: evt,
       };
