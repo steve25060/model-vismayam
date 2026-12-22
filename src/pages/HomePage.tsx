@@ -378,7 +378,7 @@ export function HomePage() {
               className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-parchment-elevated px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text"
             >
               <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-              About Model Vismayam
+              About Us
             </span>
 
             <h2
@@ -395,36 +395,55 @@ export function HomePage() {
               <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold/70" />
             </div>
 
-            <p
-              data-canva-rise
-              className="mx-auto mt-4 max-w-prose text-base leading-relaxed text-navy/90"
-            >
-              Proudly hosted by{' '}
-              <strong>{OFFICIAL_BRANDING.trustAndCollege}</strong>, Model Vismayam
-              brings together web engineering and visual design, finance and economic
-              satire, advertising and Marathi brandcraft, dance, vocals, mono-acting,
-              and creative storytelling alongside mathematics relays, cognitive mind
-              games, legal case role-play, murder-mystery deduction, eco treasure
-              hunts, anime art, clay sculpture, collage craft, and pop-culture
-              showdowns.
-            </p>
-            <p
-              data-canva-rise
-              className="mx-auto mt-3 max-w-prose text-sm leading-relaxed text-navy/85 sm:text-base"
-            >
-              Guided by the 2027 theme{' '}
-              <em className="font-script text-lg font-medium text-gold-text">
-                {OFFICIAL_BRANDING.themeEnglish}{' '}
-                <span className="font-devanagari-clean not-italic text-terracotta">
-                  {OFFICIAL_BRANDING.themeDevanagari}
-                </span>
-                : {OFFICIAL_BRANDING.themeTagline}
-              </em>
-              , {committees.length} student-led committees and academic forums curate{' '}
-              {events.length} inter-collegiate competitions across 22–23 January
-              2027, uniting technology, commerce, sciences, law, media, and the
-              performing arts into one celebrated arena of skill, teamwork, and merit.
-            </p>
+            <div className="mx-auto mt-4 max-w-3xl space-y-3 text-sm leading-relaxed text-navy/90 sm:text-base">
+              <p data-canva-rise>
+                Established in 1989 at M.I.D.C., Dombivli (East),{' '}
+                <strong>KSD&apos;s Model College (Empowered Autonomous)</strong> has grown
+                phenomenally in infrastructure and academic stature. Alongside its traditional
+                grant-in-aid B.Com programme, the institute offers job-oriented self-financing
+                courses: B.Com in Accounting &amp; Finance, Banking &amp; Insurance, Financial
+                Markets, Management Studies, and Logistics; B.Sc. in Information Technology,
+                Computer Science, Data Science, and Artificial Intelligence; B.A. in Multimedia
+                &amp; Mass Communication and Psychology; and postgraduate programmes in M.Com
+                (Accountancy, Management, Banking &amp; Finance), M.Sc. Finance, and M.Sc. IT.
+              </p>
+              <p data-canva-rise className="text-navy/85">
+                Accredited with <strong>NAAC &lsquo;A&rsquo; Grade</strong> in 2006–07 and
+                re-accredited with <strong>&lsquo;A&rsquo; Grade</strong> in the second cycle
+                (2014–15), the college earned Autonomous status from the University Grants
+                Commission, New Delhi. Today, it proudly holds{' '}
+                <strong>Empowered Autonomous</strong> status and was awarded{' '}
+                <strong>&lsquo;Best College (Urban Category)&rsquo; 2024–25</strong> by the
+                University of Mumbai.
+              </p>
+              <p data-canva-rise>
+                Continuing its uninterrupted two-day inter-collegiate tradition,{' '}
+                <em className="font-script text-lg font-medium text-gold-text">
+                  {OFFICIAL_BRANDING.themeEnglish}{' '}
+                  <span className="font-devanagari-clean not-italic text-terracotta">
+                    {OFFICIAL_BRANDING.themeDevanagari}
+                  </span>{' '}
+                  2027: {OFFICIAL_BRANDING.themeTagline}
+                </em>{' '}
+                features <strong>{events.length} competitions</strong> carefully designed to
+                spark excitement, intellectual challenge, skill, and healthy competition,
+                culminating in appreciation certificates and prize money for winners.
+              </p>
+              <p data-canva-rise className="text-navy/85">
+                Reflecting on last year&apos;s edition, which welcomed{' '}
+                <strong>1,098 participants representing 24 colleges</strong>, we once again
+                invite undergraduate and postgraduate learners to join us, showcase their
+                talents, and make{' '}
+                <strong>
+                  Model Vismayam{' '}
+                  <span className="font-devanagari-clean text-terracotta">
+                    {OFFICIAL_BRANDING.themeDevanagari}
+                  </span>{' '}
+                  2027
+                </strong>{' '}
+                a magnificent celebration.
+              </p>
+            </div>
 
             <div data-canva-rise className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
@@ -441,6 +460,19 @@ export function HomePage() {
                 Official Rules
               </Link>
             </div>
+
+            <p data-canva-rise className="mt-4 text-xs font-medium text-navy/75">
+              Official Updates:{' '}
+              <a
+                href={OFFICIAL_BRANDING.socials.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-terracotta underline-offset-2 hover:underline"
+              >
+                {OFFICIAL_BRANDING.socials.handle}
+              </a>{' '}
+              · KSD&apos;s Model College (Empowered Autonomous)
+            </p>
           </div>
         </div>
 
