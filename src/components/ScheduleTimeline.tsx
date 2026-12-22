@@ -482,11 +482,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                     <span className="block min-w-0 flex-1">
                       <span className="flex min-w-0 items-baseline gap-1.5 text-xs font-semibold text-gold-text">
                         <span className="shrink-0 font-mono tabular-nums">
-                          {stop.startTime
-                            ? formatTime12h(stop.startTime)
-                            : evt?.roundsCount
-                              ? `Time TBA · ${evt.roundsCount} Round${evt.roundsCount > 1 ? 's' : ''}`
-                              : 'Time TBA'}
+                          {stop.startTime ? formatTime12h(stop.startTime) : 'Time TBA'}
                         </span>
                         <span aria-hidden="true" className="shrink-0 opacity-60 min-[900px]:hidden">
                           ·
