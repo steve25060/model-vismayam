@@ -7,6 +7,7 @@ import {
   Cpu,
   Feather,
   Flame,
+  HeartHandshake,
   Leaf,
   Mic,
   Microscope,
@@ -37,6 +38,7 @@ export const COMMITTEE_VISUALS: Record<string, CommitteeVisual> = {
   'mass-media': { icon: Clapperboard, pigmentA: '#8F363B', pigmentB: '#2B3875', angle: 136 },
   maths: { icon: Sigma, pigmentA: '#1E2448', pigmentB: '#C88D32', angle: 126 },
   'mind-labs': { icon: Brain, pigmentA: '#3B4A8B', pigmentB: '#2E6F73', angle: 133 },
+  nss: { icon: HeartHandshake, pigmentA: '#1E2448', pigmentB: '#B8382C', angle: 136 },
   wdc: { icon: Flame, pigmentA: '#752B11', pigmentB: '#6B3458', angle: 150 },
   connexion: { icon: Mic, pigmentA: '#9E4726', pigmentB: '#2B3875', angle: 137 },
 };

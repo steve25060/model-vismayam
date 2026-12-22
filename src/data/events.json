@@ -751,5 +751,29 @@
     "coordinatorPhone": "8879472991",
     "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLScGy-n8ZbZ56YrB3AlmnUkViwkcXP0WWyd4Omz0tUjm5FPWkQ/viewform?usp=header",
     "posterUrl": "posters/event-twist-and-tale.webp"
+  },
+  {
+    "id": "evt-25",
+    "slug": "street-play-competition",
+    "title": "Street Play Competition",
+    "subtitle": "Act · Express · Inspire — Let Your Voice Be Heard",
+    "committeeId": "nss",
+    "format": "Team",
+    "teamSize": "Team (Details TBA)",
+    "fee": null,
+    "feeLabel": "TBA",
+    "roundsCount": 1,
+    "rounds": [
+      "Round 1: Live Street Play Performance"
+    ],
+    "preSub": false,
+    "description": "Let your voice be heard through the power of performance! Hosted by the NSS Unit under the motto 'Not Me But You', this street play competition brings teams together to act, express, and inspire through socially impactful street theatre.",
+    "rules": [
+      "Team street play competition hosted by the NSS Unit (National Service Scheme).",
+      "Register online via the official Google Form; detailed schedule, venue, team size, entry fee, and performance guidelines will be shared with registered teams."
+    ],
+    "coordinatorName": "Parth Lokhande",
+    "coordinatorPhone": "7208533606",
+    "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLScA3YwG1J59ugvjzr4MlIAtMOXSKnDE_saLDCiLk8rHuFeD2w/viewform?usp=header"
   }
 ]

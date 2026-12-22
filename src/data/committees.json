@@ -204,6 +204,20 @@
     "bannerUrl": "posters/committee-mind-labs.webp"
   },
   {
+    "id": "nss",
+    "slug": "nss-unit",
+    "name": "NSS Unit",
+    "shortName": "NSS Unit",
+    "department": "National Service Scheme",
+    "tagline": "Not Me But You · Social Awareness & Street Theatre",
+    "description": "Guided by the motto 'Not Me But You', the National Service Scheme (NSS) Unit champions social awareness, civic expression, and impactful street theatre.",
+    "status": "live",
+    "accentHex": "#1E2448",
+    "leadName": "Parth Lokhande",
+    "leadPhone": "7208533606",
+    "instagramHandle": "@modelcollege.official"
+  },
+  {
     "id": "wdc",
     "slug": "women-development-cell",
     "name": "Women Development Cell",
