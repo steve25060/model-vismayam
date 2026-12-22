@@ -144,26 +144,26 @@ export function initHomeTimeline(root: HTMLElement): () => void {
       const realmEl = root.querySelector<HTMLElement>('[data-chapter="realm"]');
       if (realmEl) {
         const riseItems = realmEl.querySelectorAll<HTMLElement>('[data-canva-rise]');
-        if (riseItems.length > 0) {
+        riseItems.forEach((item, index) => {
           gsap.fromTo(
-            riseItems,
-            { y: 22, opacity: 0 },
+            item,
+            { y: 26, opacity: 0, scale: 0.985 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.52,
-              stagger: 0.07,
+              scale: 1,
+              duration: 0.58,
+              delay: index < 3 ? index * 0.06 : 0,
               force3D: true,
               ease: 'power3.out',
               scrollTrigger: {
-                trigger: '[data-realm-copy]',
-                start: 'top 86%',
-                end: 'bottom 12%',
+                trigger: item,
+                start: 'top 88%',
                 toggleActions: 'play none none none',
               },
             },
           );
-        }
+        });
 
         gsap.fromTo(
           '[data-campus-strip]',
