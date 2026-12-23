@@ -427,8 +427,8 @@
     "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfPpn2LtJ8BGQFdpz56fO8_M1e0dKe3lQhyqCusAIHu6dimpA/viewform",
     "posterUrl": "posters/event-the-justice-league.webp",
     "day": "Day 2",
-    "startTime": "09:15",
-    "endTime": "11:15"
+    "startTime": "08:45",
+    "endTime": "10:45"
   },
   {
     "id": "evt-15",
@@ -524,8 +524,8 @@
     "coordinatorName": "Atharva Kulkarni",
     "coordinatorPhone": "9967201329",
     "day": "Day 2",
-    "startTime": "09:00",
-    "endTime": "12:00",
+    "startTime": "08:00",
+    "endTime": "11:00",
     "registrationUrl": "https://forms.gle/K6qRxn8E9ipFPuNU7",
     "posterUrl": "posters/event-advengers.webp"
   },
@@ -780,6 +780,8 @@
     "coordinatorName": "Parth Lokhande",
     "coordinatorPhone": "7208533606",
     "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLScA3YwG1J59ugvjzr4MlIAtMOXSKnDE_saLDCiLk8rHuFeD2w/viewform?usp=header",
-    "posterUrl": "posters/event-street-play-competition.webp"
+    "posterUrl": "posters/event-street-play-competition.webp",
+    "startTime": "10:30",
+    "endTime": "13:30"
   }
 ]
