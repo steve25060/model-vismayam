@@ -94,14 +94,16 @@ export function EventCard({
           </p>
         )}
 
-        <p
-          className={`mt-2 text-sm leading-relaxed text-navy-ink/90 ${
-            event.posterUrl ? 'line-clamp-1' : 'line-clamp-2'
-          }`}
-          title={event.description}
-        >
-          {renderMultilingualText(event.description)}
-        </p>
+        {event.description && (
+          <p
+            className={`mt-2 text-sm leading-relaxed text-navy-ink/90 ${
+              event.posterUrl ? 'line-clamp-1' : 'line-clamp-2'
+            }`}
+            title={event.description}
+          >
+            {renderMultilingualText(event.description)}
+          </p>
+        )}
 
         <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-parchment-hairline/70 pt-3 text-xs text-navy-ink/90">
           <div className="flex items-center gap-1.5">

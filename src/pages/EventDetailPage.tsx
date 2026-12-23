@@ -461,7 +461,9 @@ export function EventDetailPage() {
                   />
                 </div>
               )}
-              <p className="max-w-prose leading-relaxed text-navy/85">{renderMultilingualText(event.description)}</p>
+              {event.description && (
+                <p className="max-w-prose leading-relaxed text-navy/85">{renderMultilingualText(event.description)}</p>
+              )}
               {event.topics && event.topics.length > 0 && (
                 <div className="rounded-2xl border border-parchment-hairline bg-parchment p-5">
                   <h3 className="font-display text-sm font-bold uppercase tracking-wider text-gold-text">
