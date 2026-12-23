@@ -103,12 +103,16 @@ export function CommitteeDetailPage() {
               <h1 className="mt-4 font-display text-3xl font-extrabold text-navy sm:text-4xl">
                 {renderMultilingualText(committee.name)}
               </h1>
-              <p className="mt-1 font-script text-xl italic font-semibold text-terracotta">
-                {renderMultilingualText(committee.tagline)}
-              </p>
-              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy-ink/90">
-                {renderMultilingualText(committee.description)}
-              </p>
+              {committee.tagline && (
+                <p className="mt-1 font-script text-xl italic font-semibold text-terracotta">
+                  {renderMultilingualText(committee.tagline)}
+                </p>
+              )}
+              {committee.description && (
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy-ink/90">
+                  {renderMultilingualText(committee.description)}
+                </p>
+              )}
 
               <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-gold/30 pt-5 text-sm">
                 <button

@@ -187,7 +187,7 @@
     "id": "evt-07",
     "slug": "drishyyam",
     "title": "Drishyyam",
-    "subtitle": "The Perfect Murder Mystery · 4-Round Deduction",
+    "subtitle": "The Perfect Murder Mystery",
     "committeeId": "microbiology",
     "day": "Day 2",
     "format": "Team",
@@ -205,7 +205,7 @@
     "description": "Challenges participants to solve a multi-stage murder mystery by applying sharp analytical thinking across 4 progressive rounds. Team event with 2 participants per team.",
     "rules": [
       "Team event strictly with 2 participants per team.",
-      "Features 4 sequential investigative rounds.",
+      "Features 4 exciting rounds.",
       "Specific rules for each round will be announced right before the commencement of that round."
     ],
     "coordinatorName": "Rajkaran Chauhan",
@@ -224,8 +224,8 @@
     "day": "Day 1",
     "format": "Solo",
     "teamSize": "Individual",
-    "fee": 100,
-    "feeLabel": "₹100",
+    "fee": 30,
+    "feeLabel": "₹30",
     "roundsCount": 1,
     "rounds": [
       "Round 1: Live Clay Sculpting (Max 2 Hours)"
@@ -247,7 +247,8 @@
     "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeocJKMEtgFQaYArGYCJKC9aeZCSyFhwEYO2C_dKAHJw4Yegw/viewform",
     "posterUrl": "posters/event-clay-carnival.webp",
     "startTime": "10:45",
-    "endTime": "12:45"
+    "endTime": "12:45",
+    "prizePool": "Prizes: 1st ₹300 · 2nd ₹200 · 3rd ₹100"
   },
   {
     "id": "evt-09",
@@ -433,7 +434,7 @@
     "id": "evt-15",
     "slug": "dimag-ka-dangal",
     "title": "DIMAG KA DANGAL",
-    "subtitle": "Dimag Lagao, Baazi Jeet Jao · 4-Stage Maths & Logic Tournament",
+    "subtitle": "Dimag Lagao, Baazi Jeet Jao",
     "committeeId": "maths",
     "day": "Day 1",
     "format": "Team",
@@ -453,7 +454,7 @@
       "Each team must consist of 4 members.",
       "Round 1 (SudoVerse): A high-speed logic and numbers face-off where the quickest thinker takes the round.",
       "Round 2 (Beat the Battle): A lively music and reflex game where sharp ears and fast hands decide the winner.",
-      "Round 3 (Maths Auction): A strategic bidding showdown where teams risk virtual cash to unlock and solve a mystery challenge.",
+      "Round 3 (Maths Auction): A strategic bidding showdown where teams risk virtual cash to unlock and solve challenges.",
       "Final Round (Pick & Grab the Ball): A fast-paced squad challenge testing quick hands and coordination to score big before time runs out."
     ],
     "coordinatorName": "Yash Sontake, Hitika Nayak",
@@ -541,7 +542,7 @@
     "roundsCount": 3,
     "rounds": [
       "Round 1: Brain Glitch",
-      "Round 2: Hear Me Out! (Paired On-Spot · Bring Earphones)",
+      "Round 2: Hear Me Out!",
       "Round 3: Dhun Mein Dhundh"
     ],
     "preSub": false,
@@ -571,7 +572,7 @@
     "feeLabel": "₹20",
     "roundsCount": 1,
     "rounds": [
-      "Round 1: 1-Hour On-Site Hand-Made A3 Meme Creation"
+      "Round 1: 1-Hour On-Site Hand-Made A3 size Meme Creation"
     ],
     "topics": [
       "Tariff War",
@@ -580,14 +581,15 @@
       "Infrastructure Bottlenecks"
     ],
     "preSub": false,
-    "description": "A 1-hour individual challenge blending economics with original hand-made A3 memes—no mobile phones, no internet, and no copy-paste templates.",
+    "description": "A 1-hour individual challenge blending economics with original hand-made A3 size memes—no mobile phones, no internet, and no copy-paste templates.",
     "rules": [
-      "Individual 1-hour event; A3 paper will be provided by the organisers while participants must bring their own colours, drawing pencils, and stationery.",
+      "Individual 1-hour event; A3 size paper will be provided by the organisers while participants must bring their own colours, drawing pencils, and stationery.",
       "All memes must be original hand-made creations; copying from the internet, social media, or pre-made templates results in immediate disqualification.",
       "Entries must strictly align with one official theme: Tariff War, Inflation, AI and Job Loss, or Infrastructure Bottlenecks.",
-      "Text may be in English, Hindi, or a regional language (such as Marathi), provided it is clear and easily understood by the judges.",
+      "Text must be in English, Hindi, or a regional language (such as Marathi), provided it is clear and easily understood by the judges.",
       "Zero profanity, 18+ content, bullying, personal targeting of students/faculty/administration, hate speech, or political propaganda.",
-      "Judging rubric (20 marks total): Humour & Wit 35% (7 marks), Creativity & Originality 30% (6 marks), Relatability & Theme Fit 25% (5 marks), Visual Clarity 10% (2 marks). Judges' decision is final."
+      "Judging rubric (20 marks total): Humour & Wit 35% (7 marks), Creativity & Originality 30% (6 marks), Relatability & Theme Fit 25% (5 marks), Visual Clarity 10% (2 marks).",
+      "Judges' decision will be final."
     ],
     "coordinatorName": "Daksh Mehta",
     "coordinatorPhone": "8691839110",

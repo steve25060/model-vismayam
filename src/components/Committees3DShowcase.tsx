@@ -623,9 +623,11 @@ export function Committees3DShowcase({
                                 {renderMultilingualText(c.name)}
                               </CardHeadingTag>
                             </Link>
-                            <p className="mt-0.5 min-w-0 whitespace-normal break-words font-script text-[11px] italic font-medium leading-tight text-terracotta sm:mt-0 sm:text-sm lg:text-base">
-                              {renderMultilingualText(c.tagline)}
-                            </p>
+                            {c.tagline && (
+                              <p className="mt-0.5 min-w-0 whitespace-normal break-words font-script text-[11px] italic font-medium leading-tight text-terracotta sm:mt-0 sm:text-sm lg:text-base">
+                                {renderMultilingualText(c.tagline)}
+                              </p>
+                            )}
                           </div>
                           <Link
                             to={`/committees/${c.slug}`}
