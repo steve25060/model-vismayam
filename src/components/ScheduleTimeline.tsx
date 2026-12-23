@@ -529,9 +529,11 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
 
           <div id={`stop-body-${stop.id}`} className="v-body">
             <div>
-              <p className="pt-3 text-xs leading-relaxed text-navy-ink/90 sm:text-sm">
-                {renderMultilingualText(stop.description)}
-              </p>
+              {stop.description && (
+                <p className="pt-3 text-xs leading-relaxed text-navy-ink/90 sm:text-sm">
+                  {renderMultilingualText(stop.description)}
+                </p>
+              )}
 
               {evt && (
                 <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-navy-ink/85">
