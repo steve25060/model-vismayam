@@ -320,21 +320,21 @@ export function HomePage() {
         >
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
             <Link
-              to="/events"
+              to="/events/"
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-gold/80 bg-navy px-5 py-2 text-xs font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover sm:text-sm"
             >
               <Trophy className="h-4 w-4 text-gold-soft" aria-hidden="true" />
               <span>Explore All {events.length} Events</span>
             </Link>
             <Link
-              to="/committees"
+              to="/committees/"
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-gold bg-parchment-elevated/95 px-4 py-2 text-xs font-semibold text-navy shadow-sm transition-colors hover:border-gold-text hover:bg-parchment-subtle sm:text-sm"
             >
               <Compass className="h-4 w-4 text-gold-text" aria-hidden="true" />
               <span>Explore {committees.length} Committees</span>
             </Link>
             <Link
-              to="/schedule"
+              to="/schedule/"
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-terracotta/55 bg-terracotta-soft px-4 py-2 text-xs font-semibold text-terracotta shadow-sm transition-colors hover:border-terracotta hover:bg-[#E8BEB0] sm:text-sm"
             >
               <CalendarCheck2 className="h-4 w-4" aria-hidden="true" />
@@ -447,14 +447,14 @@ export function HomePage() {
 
             <div data-canva-rise className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
-                to="/gallery"
+                to="/gallery/"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-xs font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover sm:text-sm"
               >
                 Explore Legacy &amp; Visual Archive
                 <ArrowRight className="h-4 w-4 text-gold-soft" aria-hidden="true" />
               </Link>
               <Link
-                to="/rules"
+                to="/rules/"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold bg-parchment-elevated px-4 py-2.5 text-xs font-semibold text-navy shadow-sm transition-colors hover:border-gold-text hover:bg-parchment-subtle sm:text-sm"
               >
                 Official Rules
@@ -498,7 +498,7 @@ export function HomePage() {
         heading="All Committee Realms"
         description={`Follow the winding festival trail connecting all ${committees.length} participating committees, academic forums, and live competitions.`}
         ctaLabel="Open Committees Page"
-        ctaTo="/committees"
+        ctaTo="/committees/"
         transparentBg
         storyMode
       />
@@ -534,14 +534,14 @@ export function HomePage() {
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
-                    to="/schedule"
+                    to="/schedule/"
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-parchment-elevated shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-navy-hover"
                   >
                     <CalendarCheck2 className="h-4 w-4 text-gold-soft" aria-hidden="true" />
                     Full Schedule Page
                   </Link>
                   <Link
-                    to="/events"
+                    to="/events/"
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gold bg-parchment px-5 py-2.5 text-sm font-semibold text-navy transition-colors hover:border-gold-text hover:bg-parchment-subtle"
                   >
                     Browse All {events.length} Events
@@ -581,7 +581,7 @@ export function HomePage() {
 
             <div className="flex flex-wrap gap-3">
               <Link
-                to="/contact"
+                to="/contact/"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-parchment-elevated transition-transform hover:-translate-y-0.5 hover:bg-navy-hover"
               >
                 <MapPin className="h-4 w-4 text-gold-soft" aria-hidden="true" />

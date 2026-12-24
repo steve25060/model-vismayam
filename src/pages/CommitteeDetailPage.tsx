@@ -34,7 +34,7 @@ export function CommitteeDetailPage() {
           Please select a committee from our directory.
         </p>
         <Link
-          to="/committees"
+          to="/committees/"
           className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-parchment-elevated"
         >
           All Committees
@@ -55,7 +55,7 @@ export function CommitteeDetailPage() {
   const RealmIcon = getCommitteeVisual(committee.id).icon;
 
   const handleCopyMicroSite = async () => {
-    const shareUrl = `${OFFICIAL_BRANDING.socials.website}/committees/${committee.slug}`;
+    const shareUrl = `${OFFICIAL_BRANDING.socials.website}/committees/${committee.slug}/`;
     const currentSlug = slug ?? null;
     const ok = await copyTextToClipboard(shareUrl);
     if (ok) {
@@ -74,7 +74,7 @@ export function CommitteeDetailPage() {
     <PageReveal>
       <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
         <Link
-          to="/committees"
+          to="/committees/"
           className="mb-6 inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm font-semibold text-gold-text hover:text-navy"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -182,7 +182,7 @@ export function CommitteeDetailPage() {
                 {renderMultilingualText(committee.name)} is finalizing its 2027 problem statements, timings, and registration links. Check back shortly or explore other live committees!
               </p>
               <Link
-                to="/events"
+                to="/events/"
                 className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-parchment-elevated"
               >
                 Browse All Live Events
@@ -210,7 +210,7 @@ export function CommitteeDetailPage() {
           className="mt-12 grid gap-3 border-t border-parchment-hairline pt-6 sm:grid-cols-2"
         >
           <Link
-            to={`/committees/${prevCommittee.slug}`}
+            to={`/committees/${prevCommittee.slug}/`}
             className="group flex min-h-[60px] items-center gap-3 rounded-2xl border border-parchment-hairline bg-parchment-card px-4 py-3 transition-colors hover:border-gold hover:bg-parchment-elevated"
           >
             <ArrowLeft className="h-4 w-4 shrink-0 text-gold-text transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
@@ -225,7 +225,7 @@ export function CommitteeDetailPage() {
           </Link>
 
           <Link
-            to={`/committees/${nextCommittee.slug}`}
+            to={`/committees/${nextCommittee.slug}/`}
             className="group flex min-h-[60px] items-center justify-end gap-3 rounded-2xl border border-parchment-hairline bg-parchment-card px-4 py-3 text-right transition-colors hover:border-gold hover:bg-parchment-elevated"
           >
             <div className="min-w-0">

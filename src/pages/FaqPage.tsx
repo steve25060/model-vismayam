@@ -303,7 +303,7 @@ export function FaqPage() {
         {/* Bottom Helpful Links */}
         <section className="mt-10 grid gap-4 sm:grid-cols-3">
           <Link
-            to="/rules"
+            to="/rules/"
             className="flex min-h-[44px] items-center gap-3 rounded-2xl border border-parchment-hairline bg-parchment-card p-4 transition-colors hover:border-gold"
           >
             <ShieldCheck className="h-5 w-5 shrink-0 text-terracotta" aria-hidden="true" />
@@ -313,7 +313,7 @@ export function FaqPage() {
             </div>
           </Link>
           <Link
-            to="/schedule"
+            to="/schedule/"
             className="flex min-h-[44px] items-center gap-3 rounded-2xl border border-parchment-hairline bg-parchment-card p-4 transition-colors hover:border-gold"
           >
             <CalendarCheck2 className="h-5 w-5 shrink-0 text-gold-text" aria-hidden="true" />
@@ -323,7 +323,7 @@ export function FaqPage() {
             </div>
           </Link>
           <Link
-            to="/contact"
+            to="/contact/"
             className="flex min-h-[44px] items-center gap-3 rounded-2xl border border-parchment-hairline bg-parchment-card p-4 transition-colors hover:border-gold"
           >
             <MapPin className="h-5 w-5 shrink-0 text-sage" aria-hidden="true" />
