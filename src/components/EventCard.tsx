@@ -63,7 +63,7 @@ export function EventCard({
 
         {event.posterUrl && (
           <Link
-            to={`/events/${event.slug}`}
+            to={`/events/${event.slug}/`}
             aria-label={`Open ${event.title} competition page`}
             className="mt-3 block overflow-hidden rounded-2xl border border-gold/45 bg-parchment/90 p-1 shadow-parchment transition-transform duration-200 hover:-translate-y-0.5"
           >
@@ -82,7 +82,7 @@ export function EventCard({
 
         <HeadingTag className="mt-2 font-display text-lg font-bold leading-snug text-navy">
           <Link
-            to={`/events/${event.slug}`}
+            to={`/events/${event.slug}/`}
             className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
           >
             {renderMultilingualText(event.title)}
@@ -170,7 +170,7 @@ export function EventCard({
           </motion.button>
 
           <Link
-            to={`/events/${event.slug}`}
+            to={`/events/${event.slug}/`}
             className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-parchment-elevated transition-all hover:bg-navy-hover group-hover:shadow-sm"
           >
             Details

@@ -76,7 +76,7 @@ export function EventDetailPage() {
           The event URL you visited does not match an active 2027 competition.
         </p>
         <Link
-          to="/events"
+          to="/events/"
           className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-parchment-elevated"
         >
           Browse All Events
@@ -105,7 +105,7 @@ export function EventDetailPage() {
     'forms.gle',
   ]);
   const handleCopyShareLink = async () => {
-    const shareUrl = `${OFFICIAL_BRANDING.socials.website}/events/${event.slug}`;
+    const shareUrl = `${OFFICIAL_BRANDING.socials.website}/events/${event.slug}/`;
     const ok = await copyTextToClipboard(shareUrl);
     if (!isMountedRef.current) return;
     setCopyStatus(ok ? 'copied' : 'blocked');
@@ -198,7 +198,7 @@ export function EventDetailPage() {
       <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link
-            to="/events"
+            to="/events/"
             className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm font-semibold text-gold-text hover:text-navy"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -252,7 +252,7 @@ export function EventDetailPage() {
           <div className="flex flex-wrap items-center gap-2">
             {committee && (
               <Link
-                to={`/committees/${committee.slug}`}
+                to={`/committees/${committee.slug}/`}
                 className="inline-flex min-h-[44px] items-center rounded-full border border-gold/50 bg-parchment-subtle px-3.5 py-1.5 text-xs font-semibold text-gold-text hover:bg-parchment-hairline/50"
               >
                 {committee.name}
@@ -667,7 +667,7 @@ export function EventDetailPage() {
                     : 'Explore More Competitions'}
                 </h2>
                 <Link
-                  to="/events"
+                  to="/events/"
                   className="inline-flex min-h-[44px] items-center rounded-lg px-2 text-sm font-semibold text-gold-text underline-offset-4 hover:text-navy hover:underline"
                 >
                   View all {events.length} events
