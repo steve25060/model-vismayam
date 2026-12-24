@@ -348,7 +348,7 @@ function AppShell() {
               <Route path="/rules" element={<RulesPage />} />
               <Route path="/faq" element={<FaqPage />} />
               <Route path="/gallery" element={<GalleryPage />} />
-              <Route path="/archive" element={<Navigate to="/gallery" replace />} />
+              <Route path="/archive" element={<Navigate to="/gallery/" replace />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>

@@ -26,7 +26,7 @@ export function NotFoundPage() {
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
-            to="/events"
+            to="/events/"
             className="inline-flex min-h-[44px] items-center rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-parchment-elevated transition-transform hover:-translate-y-0.5 hover:bg-navy-hover"
           >
             Browse All Events
@@ -39,19 +39,19 @@ export function NotFoundPage() {
           </Link>
         </div>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-semibold text-gold-text">
-          <Link to="/committees" className="inline-flex min-h-[36px] items-center hover:text-navy hover:underline">
+          <Link to="/committees/" className="inline-flex min-h-[36px] items-center hover:text-navy hover:underline">
             Committees
           </Link>
           <span aria-hidden="true">·</span>
-          <Link to="/schedule" className="inline-flex min-h-[36px] items-center hover:text-navy hover:underline">
+          <Link to="/schedule/" className="inline-flex min-h-[36px] items-center hover:text-navy hover:underline">
             Schedule
           </Link>
           <span aria-hidden="true">·</span>
-          <Link to="/rules" className="inline-flex min-h-[36px] items-center hover:text-navy hover:underline">
+          <Link to="/rules/" className="inline-flex min-h-[36px] items-center hover:text-navy hover:underline">
             Rules
           </Link>
           <span aria-hidden="true">·</span>
-          <Link to="/contact" className="inline-flex min-h-[36px] items-center hover:text-navy hover:underline">
+          <Link to="/contact/" className="inline-flex min-h-[36px] items-center hover:text-navy hover:underline">
             Contact
           </Link>
         </div>

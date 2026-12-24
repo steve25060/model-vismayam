@@ -27,7 +27,7 @@ export function toSquadPitchWhatsAppHref(
   committeeName?: string,
   shareUrl?: string,
 ): string {
-  const url = shareUrl || `${SITE_BASE_URL}/events/${event.slug}`;
+  const url = shareUrl || `${SITE_BASE_URL}/events/${event.slug}/`;
   const slot = formatEventSlot(event);
   const feeBase = event.feeLabel ?? (event.fee !== null ? `₹${event.fee}` : 'Fee TBA');
 
@@ -84,7 +84,7 @@ export function toSavedScheduleWhatsAppHref(
   lines.push(
     '',
     `Total: ${savedEvents.length} event${savedEvents.length === 1 ? '' : 's'} · ${feeSummary} (collected on event day)`,
-    `Plan yours clash-free 👉 ${SITE_BASE_URL}/schedule`,
+    `Plan yours clash-free 👉 ${SITE_BASE_URL}/schedule/`,
   );
 
   return `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
@@ -100,10 +100,10 @@ export function toQuizResultWhatsAppHref(
     '',
     ...matches.map(
       (evt, idx) =>
-        `${idx + 1}. *${evt.title}* (${formatEventSlot(evt)}) — ${SITE_BASE_URL}/events/${evt.slug}`,
+        `${idx + 1}. *${evt.title}* (${formatEventSlot(evt)}) — ${SITE_BASE_URL}/events/${evt.slug}/`,
     ),
     '',
-    `Find your realm in 15 secs 👉 ${SITE_BASE_URL}/events`,
+    `Find your realm in 15 secs 👉 ${SITE_BASE_URL}/events/`,
   ];
 
   return `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;

@@ -87,7 +87,7 @@ export function buildIcsCalendar(events: FestEvent[]): string {
       evt.subtitle || evt.description,
       `Format: ${evt.format} (${evt.teamSize}) · Entry Fee: ${feeText}`,
       `Coordinator: ${evt.coordinatorName}`,
-      `Details & Contact: ${OFFICIAL_BRANDING.socials.website}/events/${evt.slug}`,
+      `Details & Contact: ${OFFICIAL_BRANDING.socials.website}/events/${evt.slug}/`,
     ].join('\n');
 
     lines.push(

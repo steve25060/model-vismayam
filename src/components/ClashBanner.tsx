@@ -68,11 +68,11 @@ export function ClashBanner({ clashes, savedCount, scheduledCount = 0 }: ClashBa
                 className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-terracotta/25 bg-parchment-elevated px-3 py-2"
               >
                 <span className="font-medium text-navy">
-                  <Link className="inline-flex min-h-[32px] items-center underline hover:text-terracotta" to={`/events/${pair.a.slug}`}>
+                  <Link className="inline-flex min-h-[32px] items-center underline hover:text-terracotta" to={`/events/${pair.a.slug}/`}>
                     {pair.a.title}
                   </Link>{' '}
                   ({formatTime12h(pair.a.startTime)}) overlaps{' '}
-                  <Link className="inline-flex min-h-[32px] items-center underline hover:text-terracotta" to={`/events/${pair.b.slug}`}>
+                  <Link className="inline-flex min-h-[32px] items-center underline hover:text-terracotta" to={`/events/${pair.b.slug}/`}>
                     {pair.b.title}
                   </Link>{' '}
                   ({formatTime12h(pair.b.startTime)})

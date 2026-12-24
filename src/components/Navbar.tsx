@@ -8,13 +8,13 @@ import { ScrollProgressBar } from './MotionPrimitives';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
-  { to: '/events', label: 'Events' },
-  { to: '/committees', label: 'Committees' },
-  { to: '/schedule', label: 'Schedule' },
-  { to: '/gallery', label: 'Gallery' },
-  { to: '/rules', label: 'Rules' },
-  { to: '/faq', label: 'FAQ' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/events/', label: 'Events' },
+  { to: '/committees/', label: 'Committees' },
+  { to: '/schedule/', label: 'Schedule' },
+  { to: '/gallery/', label: 'Gallery' },
+  { to: '/rules/', label: 'Rules' },
+  { to: '/faq/', label: 'FAQ' },
+  { to: '/contact/', label: 'Contact' },
 ] as const;
 
 export function Navbar() {
@@ -101,7 +101,7 @@ export function Navbar() {
               }
             >
               {item.label}
-              {item.to === '/schedule' && savedEvents.length > 0 && (
+              {item.to === '/schedule/' && savedEvents.length > 0 && (
                 <motion.span
                   key={savedEvents.length}
                   initial={{ scale: 0.7 }}
@@ -122,7 +122,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <Link
-            to="/schedule"
+            to="/schedule/"
             className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-parchment-elevated transition-transform active:scale-95 lg:hidden ${
               clashes.length > 0
                 ? 'bg-terracotta ring-2 ring-terracotta/30 hover:bg-terracotta/90'
@@ -187,7 +187,7 @@ export function Navbar() {
                     }
                   >
                     <span>{item.label}</span>
-                    {item.to === '/schedule' && savedEvents.length > 0 && (
+                    {item.to === '/schedule/' && savedEvents.length > 0 && (
                       <span
                         className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-bold text-parchment-elevated tabular-nums ${
                           clashes.length > 0 ? 'bg-terracotta' : 'bg-gold-text'

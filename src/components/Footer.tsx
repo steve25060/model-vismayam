@@ -68,7 +68,7 @@ export function Footer() {
                 <li>
                   <Link
                     className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
-                    to="/events"
+                    to="/events/"
                   >
                     All Competitions
                   </Link>
@@ -76,7 +76,7 @@ export function Footer() {
                 <li>
                   <Link
                     className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
-                    to="/committees"
+                    to="/committees/"
                   >
                     Committees
                   </Link>
@@ -84,7 +84,7 @@ export function Footer() {
                 <li>
                   <Link
                     className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
-                    to="/schedule"
+                    to="/schedule/"
                   >
                     My Schedule &amp; Clash Check
                   </Link>
@@ -92,7 +92,7 @@ export function Footer() {
                 <li>
                   <Link
                     className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
-                    to="/gallery"
+                    to="/gallery/"
                   >
                     Legacy &amp; Gallery
                   </Link>
@@ -108,7 +108,7 @@ export function Footer() {
                 <li>
                   <Link
                     className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
-                    to="/rules"
+                    to="/rules/"
                   >
                     Official Rules
                   </Link>
@@ -116,7 +116,7 @@ export function Footer() {
                 <li>
                   <Link
                     className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
-                    to="/faq"
+                    to="/faq/"
                   >
                     Participant FAQs
                   </Link>
@@ -124,7 +124,7 @@ export function Footer() {
                 <li>
                   <Link
                     className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
-                    to="/contact"
+                    to="/contact/"
                   >
                     Campus &amp; Core Council
                   </Link>

@@ -1,2 +1,4 @@
-/archive /gallery 301
-/archive/ /gallery 301
+/archive /gallery/ 301
+/archive/ /gallery/ 301
+/committees/eco-club /committees/green-club/ 301
+/committees/eco-club/ /committees/green-club/ 301

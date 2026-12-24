@@ -76,13 +76,13 @@ export function RulesPage() {
             </div>
             <div className="flex flex-wrap gap-2.5">
               <Link
-                to="/faq"
+                to="/faq/"
                 className="inline-flex min-h-[44px] items-center rounded-xl border border-gold bg-parchment-elevated px-4 py-2 text-xs font-semibold text-navy transition-colors hover:bg-parchment-subtle"
               >
                 Read Practical FAQs
               </Link>
               <Link
-                to="/schedule"
+                to="/schedule/"
                 className="inline-flex min-h-[44px] items-center rounded-xl bg-navy px-5 py-2 text-xs font-semibold text-parchment-elevated transition-transform hover:-translate-y-0.5 hover:bg-navy-hover"
               >
                 Check My Schedule
