@@ -81,7 +81,6 @@ export function buildIcsCalendar(events: FestEvent[]): string {
   for (const evt of events) {
     if (!hasScheduledSlot(evt)) continue;
     const dtStart = toIcsDateTime(evt.day, evt.startTime);
-    const dtEnd = toIcsDateTime(evt.day, evt.endTime);
     const feeText = evt.feeLabel ?? (evt.fee !== null ? `₹${evt.fee}` : 'Fee TBA');
     const description = [
       evt.subtitle || evt.description,
@@ -95,7 +94,6 @@ export function buildIcsCalendar(events: FestEvent[]): string {
       `UID:${sanitizeIcsUidPart(evt.id)}@vismayam2027.model-college.edu.in`,
       `DTSTAMP:${stamp}`,
       `DTSTART;TZID=Asia/Kolkata:${dtStart}`,
-      `DTEND;TZID=Asia/Kolkata:${dtEnd}`,
       `SUMMARY:${escapeIcsText(`${evt.title} — Model Vismayam 2027`)}`,
       `LOCATION:${escapeIcsText("KSD's Model College (Empowered Autonomous), Khambalpada, Kanchangaon, Thakurli, Dombivli East - 421201")}`,
       `DESCRIPTION:${escapeIcsText(description)}`,

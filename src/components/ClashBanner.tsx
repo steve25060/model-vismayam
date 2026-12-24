@@ -78,7 +78,7 @@ export function ClashBanner({ clashes, savedCount, scheduledCount = 0 }: ClashBa
                   ({formatTime12h(pair.b.startTime)})
                 </span>
                 <span className="rounded-full bg-terracotta px-2 py-0.5 text-xs font-bold text-parchment-elevated tabular-nums">
-                  {pair.a.day ?? 'TBA'} · {pair.overlapMinutes} min clash
+                  {pair.a.day ?? 'TBA'} · Same start time
                 </span>
               </li>
             ))}

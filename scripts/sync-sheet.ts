@@ -8,7 +8,7 @@
  * Validates:
  *   - Unique event `id` and `slug`
  *   - `day` is strictly "Day 1" or "Day 2"
- *   - `startTime` and `endTime` match 24h `^\d{2}:\d{2}$` and startTime < endTime
+ *   - `startTime` matches 24h `^\d{2}:\d{2}$`
  *   - `format` is strictly "Solo" or "Team"
  *   - `registrationUrl` and `whatsappUrl` start with `https://`
  *   - `rules` column split by `|`
@@ -20,11 +20,6 @@ import type { FestEvent } from '../src/types/fest';
 
 const TIME_RE = /^\d{2}:\d{2}$/;
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-
-function toMinutes(hhmm: string): number {
-  const [h, m] = hhmm.split(':').map(Number);
-  return h * 60 + m;
-}
 
 function parseCsv(raw: string): Record<string, string>[] {
   const rows: string[][] = [];
@@ -108,14 +103,9 @@ function validateAndMap(records: Record<string, string>[]): FestEvent[] {
     if (row.day !== 'Day 1' && row.day !== 'Day 2') {
       throw new Error(`Row ${lineNo} (${slug}): day must be "Day 1" or "Day 2", got "${row.day}"`);
     }
-    if (!TIME_RE.test(row.startTime) || !TIME_RE.test(row.endTime)) {
+    if (!TIME_RE.test(row.startTime)) {
       throw new Error(
-        `Row ${lineNo} (${slug}): startTime/endTime must match HH:MM (got ${row.startTime} - ${row.endTime})`,
-      );
-    }
-    if (toMinutes(row.startTime) >= toMinutes(row.endTime)) {
-      throw new Error(
-        `Row ${lineNo} (${slug}): startTime (${row.startTime}) must be earlier than endTime (${row.endTime})`,
+        `Row ${lineNo} (${slug}): startTime must match HH:MM (got ${row.startTime})`,
       );
     }
     if (row.format !== 'Solo' && row.format !== 'Team') {
@@ -147,7 +137,6 @@ function validateAndMap(records: Record<string, string>[]): FestEvent[] {
       committeeId: row.committeeId,
       day: row.day,
       startTime: row.startTime,
-      endTime: row.endTime,
       venue: row.venue,
       format: row.format,
       teamSize: row.teamSize || row.format,
@@ -205,9 +194,6 @@ async function main() {
       seenSlugs.add(evt.slug);
       if (evt.startTime && !TIME_RE.test(evt.startTime)) {
         throw new Error(`Invalid startTime format on ${evt.slug}: ${evt.startTime}`);
-      }
-      if (evt.endTime && !TIME_RE.test(evt.endTime)) {
-        throw new Error(`Invalid endTime format on ${evt.slug}: ${evt.endTime}`);
       }
       if (evt.registrationUrl && !evt.registrationUrl.startsWith('https://')) {
         throw new Error(`Invalid HTTPS registrationUrl on ${evt.slug}`);

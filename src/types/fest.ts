@@ -10,7 +10,6 @@ export interface FestEvent {
   committeeId: string;
   day?: 'Day 1' | 'Day 2';
   startTime?: string; // 24h "09:30"
-  endTime?: string;   // 24h "11:30"
   format: 'Solo' | 'Team';
   teamSize: string;
   fee: number | null;

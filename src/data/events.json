@@ -28,8 +28,7 @@
     "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSf5MeVpCYGBF7Ac1ruUpzbLgSaJ914VPBg8Btxnlx31P7jsYw/viewform",
     "posterUrl": "posters/event-multiverse-mania.webp",
     "day": "Day 1",
-    "startTime": "10:30",
-    "endTime": "12:30"
+    "startTime": "10:30"
   },
   {
     "id": "evt-02",
@@ -59,8 +58,7 @@
     "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdIm3M9TGwdoCx-WQpaI2gjVtwadigV5vjJow57E9TkH2t9rw/viewform",
     "posterUrl": "posters/event-project-anime.webp",
     "day": "Day 2",
-    "startTime": "09:45",
-    "endTime": "11:45"
+    "startTime": "09:45"
   },
   {
     "id": "evt-03",
@@ -89,7 +87,6 @@
     "coordinatorPhone": "9819359450, 8655127921, 7900024701",
     "day": "Day 1",
     "startTime": "10:00",
-    "endTime": "13:00",
     "feeLabel": "₹50"
   },
   {
@@ -120,7 +117,6 @@
     "coordinatorPhone": "9323679927, 8108846764, 8767002983",
     "day": "Day 2",
     "startTime": "11:30",
-    "endTime": "14:30",
     "feeLabel": "₹50 (Solo) / ₹70 (Duo)"
   },
   {
@@ -150,7 +146,6 @@
     "coordinatorPhone": "8928562275, 7039296980, 8928737884",
     "day": "Day 1",
     "startTime": "12:00",
-    "endTime": "15:00",
     "feeLabel": "₹50"
   },
   {
@@ -180,7 +175,6 @@
     "coordinatorPhone": "7021386886, 7021778301, 9137759768",
     "day": "Day 2",
     "startTime": "09:30",
-    "endTime": "12:30",
     "feeLabel": "₹50"
   },
   {
@@ -212,8 +206,7 @@
     "coordinatorPhone": "9372054860",
     "registrationUrl": "https://forms.gle/cVbCDYk5KkntjEQMA",
     "posterUrl": "posters/event-drishyyam.webp",
-    "startTime": "10:00",
-    "endTime": "13:00"
+    "startTime": "10:00"
   },
   {
     "id": "evt-08",
@@ -247,7 +240,6 @@
     "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeocJKMEtgFQaYArGYCJKC9aeZCSyFhwEYO2C_dKAHJw4Yegw/viewform",
     "posterUrl": "posters/event-clay-carnival.webp",
     "startTime": "10:45",
-    "endTime": "12:45",
     "prizePool": "Prizes: 1st ₹300 · 2nd ₹200 · 3rd ₹100"
   },
   {
@@ -279,7 +271,6 @@
     "coordinatorPhone": "7620527417",
     "day": "Day 1",
     "startTime": "11:15",
-    "endTime": "13:15",
     "registrationUrl": "https://forms.gle/mXRdzFTCJqDzPhWo8",
     "posterUrl": "posters/event-bolka-brand.webp"
   },
@@ -310,7 +301,6 @@
     "coordinatorPhone": "9082197551",
     "day": "Day 1",
     "startTime": "09:45",
-    "endTime": "10:45",
     "posterUrl": "posters/event-chakravyuh-the-green-maze.webp",
     "registrationUrl": "https://forms.gle/v9YF1DJmGoAFtafNA"
   },
@@ -344,8 +334,7 @@
     "registrationUrl": "https://forms.gle/MjTh3x2aCLbxcQfj9",
     "posterUrl": "posters/event-wings-and-wonders.webp",
     "day": "Day 1",
-    "startTime": "11:45",
-    "endTime": "13:45"
+    "startTime": "11:45"
   },
   {
     "id": "evt-12",
@@ -370,8 +359,7 @@
     "coordinatorName": "Atharva Kulkarni",
     "coordinatorPhone": "9967201329",
     "day": "Day 1",
-    "startTime": "09:30",
-    "endTime": "12:30"
+    "startTime": "09:30"
   },
   {
     "id": "evt-13",
@@ -396,8 +384,7 @@
     "coordinatorName": "Atharva Kulkarni",
     "coordinatorPhone": "9967201329",
     "day": "Day 2",
-    "startTime": "12:00",
-    "endTime": "15:00"
+    "startTime": "12:00"
   },
   {
     "id": "evt-14",
@@ -427,8 +414,7 @@
     "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfPpn2LtJ8BGQFdpz56fO8_M1e0dKe3lQhyqCusAIHu6dimpA/viewform",
     "posterUrl": "posters/event-the-justice-league.webp",
     "day": "Day 2",
-    "startTime": "08:45",
-    "endTime": "10:45"
+    "startTime": "08:45"
   },
   {
     "id": "evt-15",
@@ -461,8 +447,7 @@
     "coordinatorPhone": "7249597670, 9175064498",
     "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdqiRgUO6RawFZyC81CNq2A0yZz21VOFUnagxmhrHvE3lls3A/viewform",
     "posterUrl": "posters/event-dimag-ka-dangal.webp",
-    "startTime": "10:15",
-    "endTime": "13:15"
+    "startTime": "10:15"
   },
   {
     "id": "evt-16",
@@ -495,8 +480,7 @@
     "coordinatorPhone": "8928903273, 9920228332",
     "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfmLE7ZhQtQnNK9zTzdzdidGIb74iLI6CXjirlw4Ju0rjBIBQ/viewform",
     "posterUrl": "posters/event-bhool-bhulaiya-4.webp",
-    "startTime": "10:30",
-    "endTime": "13:30"
+    "startTime": "10:30"
   },
   {
     "id": "evt-17",
@@ -525,7 +509,6 @@
     "coordinatorPhone": "9967201329",
     "day": "Day 2",
     "startTime": "09:00",
-    "endTime": "12:00",
     "registrationUrl": "https://forms.gle/K6qRxn8E9ipFPuNU7",
     "posterUrl": "posters/event-advengers.webp"
   },
@@ -557,8 +540,7 @@
     "registrationUrl": "https://forms.gle/Jf8zopd9JGrrRMAY7",
     "posterUrl": "posters/event-mind-spark.webp",
     "day": "Day 2",
-    "startTime": "11:00",
-    "endTime": "13:00"
+    "startTime": "11:00"
   },
   {
     "id": "evt-19",
@@ -596,8 +578,7 @@
     "registrationUrl": "https://forms.gle/Axz38AogeKosgq2N9",
     "posterUrl": "posters/event-meme-onomics.webp",
     "day": "Day 2",
-    "startTime": "10:15",
-    "endTime": "11:15"
+    "startTime": "10:15"
   },
   {
     "id": "evt-20",
@@ -630,7 +611,6 @@
     "coordinatorPhone": "8928480098, 9967667999",
     "posterUrl": "posters/event-web-devicon.webp",
     "startTime": "10:00",
-    "endTime": "13:00",
     "feeLabel": "₹50"
   },
   {
@@ -661,7 +641,6 @@
     "coordinatorPhone": "8080287545, 8779303400",
     "posterUrl": "posters/event-canvas-clash.webp",
     "startTime": "10:00",
-    "endTime": "13:00",
     "feeLabel": "₹50"
   },
   {
@@ -692,7 +671,6 @@
     "posterUrl": "posters/event-dicey-finance.webp",
     "day": "Day 1",
     "startTime": "11:30",
-    "endTime": "14:30",
     "feeLabel": "₹50 per team"
   },
   {
@@ -703,7 +681,6 @@
     "committeeId": "connexion",
     "day": "Day 1",
     "startTime": "09:00",
-    "endTime": "12:00",
     "format": "Solo",
     "teamSize": "Individual",
     "fee": 30,
@@ -733,7 +710,6 @@
     "committeeId": "connexion",
     "day": "Day 2",
     "startTime": "10:00",
-    "endTime": "13:00",
     "format": "Solo",
     "teamSize": "Individual",
     "fee": 30,
@@ -781,7 +757,6 @@
     "coordinatorPhone": "7208533606",
     "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLScA3YwG1J59ugvjzr4MlIAtMOXSKnDE_saLDCiLk8rHuFeD2w/viewform?usp=header",
     "posterUrl": "posters/event-street-play-competition.webp",
-    "startTime": "09:45",
-    "endTime": "12:45"
+    "startTime": "09:45"
   }
 ]

@@ -122,7 +122,6 @@ interface TimelineStopItem {
   isCeremony?: boolean;
   day?: 'Day 1' | 'Day 2';
   startTime?: string;
-  endTime?: string;
   title: string;
   category: Exclude<TimelineCategory, 'All'>;
   committeeName: string;
@@ -135,7 +134,6 @@ const INAUGURATION_STOP: TimelineStopItem = {
   isCeremony: true,
   day: 'Day 1',
   startTime: '08:30',
-  endTime: '09:00',
   title: 'Inauguration Ceremony',
   category: 'Ceremony',
   committeeName: 'Ceremony',
@@ -216,7 +214,6 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
         id: evt.id,
         day: evt.day,
         startTime: evt.startTime,
-        endTime: evt.endTime,
         title: evt.title,
         category: getEventCategory(evt.committeeId),
         committeeName: committee?.shortName ?? evt.committeeId,

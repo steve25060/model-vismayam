@@ -3,18 +3,15 @@ import type { FestEvent } from '../types/fest';
 export interface ClashPair {
   a: FestEvent;
   b: FestEvent;
-  overlapMinutes: number;
 }
 
 const VALID_HHMM_RE = /^([01]?\d|2[0-3]):([0-5]\d)$/;
 
 export function hasScheduledSlot(
-  event: Pick<FestEvent, 'day' | 'startTime' | 'endTime'>,
-): event is { day: 'Day 1' | 'Day 2'; startTime: string; endTime: string } {
-  if (!event.day || !event.startTime || !event.endTime) return false;
-  const start = toMinutes(event.startTime);
-  const end = toMinutes(event.endTime);
-  return start >= 0 && end > start;
+  event: Pick<FestEvent, 'day' | 'startTime'>,
+): event is { day: 'Day 1' | 'Day 2'; startTime: string } {
+  if (!event.day || !event.startTime) return false;
+  return toMinutes(event.startTime) >= 0;
 }
 
 export function toMinutes(hhmm: string): number {
@@ -55,7 +52,7 @@ export function eventsOverlap(a: FestEvent, b: FestEvent): boolean {
   if (a.id === b.id || !hasScheduledSlot(a) || !hasScheduledSlot(b) || a.day !== b.day) {
     return false;
   }
-  return toMinutes(a.startTime) < toMinutes(b.endTime) && toMinutes(b.startTime) < toMinutes(a.endTime);
+  return toMinutes(a.startTime) === toMinutes(b.startTime);
 }
 
 export function findScheduleClashes(savedEvents: FestEvent[]): ClashPair[] {
@@ -67,13 +64,7 @@ export function findScheduleClashes(savedEvents: FestEvent[]): ClashPair[] {
       const b = savedEvents[j];
       if (!a || !b || !hasScheduledSlot(a) || !hasScheduledSlot(b)) continue;
       if (eventsOverlap(a, b)) {
-        const overlapStart = Math.max(toMinutes(a.startTime), toMinutes(b.startTime));
-        const overlapEnd = Math.min(toMinutes(a.endTime), toMinutes(b.endTime));
-        clashes.push({
-          a,
-          b,
-          overlapMinutes: Math.max(0, overlapEnd - overlapStart),
-        });
+        clashes.push({ a, b });
       }
     }
   }

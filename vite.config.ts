@@ -32,7 +32,6 @@ interface EventJson {
   description: string;
   day?: 'Day 1' | 'Day 2';
   startTime?: string;
-  endTime?: string;
   venue?: string;
   fee: number | null;
   onSpotEntry?: boolean;
@@ -391,7 +390,6 @@ Sitemap: ${siteOrigin}sitemap.xml
           const canonicalUrl = `${siteOrigin}${routePath}/`;
           const comm = committeeMap.get(evt.committeeId);
           const startDate = toIsoDateTime(evt.day, evt.startTime) ?? '2027-01-22';
-          const endDate = toIsoDateTime(evt.day, evt.endTime) ?? '2027-01-23';
 
           const eventJsonLd: Record<string, unknown> = {
             '@context': 'https://schema.org',
@@ -401,7 +399,6 @@ Sitemap: ${siteOrigin}sitemap.xml
             url: canonicalUrl,
             image: `${siteOrigin}og-cover.jpg`,
             startDate,
-            endDate,
             eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
             eventStatus: 'https://schema.org/EventScheduled',
             location: {
