@@ -359,7 +359,8 @@
     "coordinatorName": "Atharva Kulkarni",
     "coordinatorPhone": "9967201329",
     "day": "Day 1",
-    "startTime": "09:30"
+    "startTime": "09:30",
+    "onSpotEntry": true
   },
   {
     "id": "evt-13",
@@ -371,15 +372,18 @@
     "teamSize": "Team",
     "fee": 50,
     "feeLabel": "₹50",
-    "roundsCount": 1,
+    "roundsCount": 4,
     "rounds": [
-      "Round 1: On-Day Team Challenge"
+      "Round 1",
+      "Round 2",
+      "Round 3",
+      "Round 4"
     ],
     "preSub": false,
     "description": "Interactive team fun game challenge hosted by the Accounting Forum.",
     "rules": [
-      "Single-round team fun game challenge.",
-      "Specific gameplay rules will be announced on the day of the event."
+      "4-round team fun game challenge.",
+      "Specific gameplay rules for each round will be announced on the day of the event."
     ],
     "coordinatorName": "Atharva Kulkarni",
     "coordinatorPhone": "9967201329",
