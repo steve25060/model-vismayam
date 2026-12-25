@@ -142,6 +142,8 @@ const INAUGURATION_STOP: TimelineStopItem = {
 };
 
 const SCHEDULE_BANNER_OVERRIDES: Record<string, string> = {
+  'evt-12': 'posters/schedule-10-ka-50.webp',
+  'evt-13': 'posters/schedule-finfinity.webp',
   'ceremony-inauguration': 'posters/schedule-inauguration.webp',
   'evt-02': 'posters/schedule-project-anime.webp',
   'evt-03': 'posters/schedule-reporters-perspective.webp',

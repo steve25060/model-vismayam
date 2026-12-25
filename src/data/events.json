@@ -360,7 +360,8 @@
     "coordinatorPhone": "9967201329",
     "day": "Day 1",
     "startTime": "09:30",
-    "onSpotEntry": true
+    "onSpotEntry": true,
+    "posterUrl": "posters/event-10-ka-50.webp"
   },
   {
     "id": "evt-13",
@@ -388,7 +389,8 @@
     "coordinatorName": "Atharva Kulkarni",
     "coordinatorPhone": "9967201329",
     "day": "Day 2",
-    "startTime": "12:00"
+    "startTime": "12:00",
+    "posterUrl": "posters/event-finfinity.webp"
   },
   {
     "id": "evt-14",
