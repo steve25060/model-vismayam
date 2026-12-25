@@ -263,7 +263,9 @@
     "rules": [
       "फेरी १ (आकर्षक जाहिरात लेखन): स्पर्धकांना एखाद्या वस्तूचे नाव दिले जाईल; त्यावर १० मिनिटांत जाहिरात लेखन करायचे आहे.",
       "फेरी १: आकर्षक घोषवाक्य व मुद्देसूद मजकूर आवश्यक आहे; लेखनासाठी मराठी भाषेचा वापर अनिवार्य आहे आणि आक्षेपार्ह किंवा दिशाभूल करणारा मजकूर नसावा.",
+      "उत्कृष्ट कामगिरी करणारे स्पर्धक पुढील फेरीसाठी निवडले जातील; परीक्षकांचा निर्णय अंतिम व बंधनकारक राहील.",
       "फेरी २ (पोस्टर जाहिरात निर्मिती): दिलेल्या विषयावर किंवा उत्पादनावर २०–३० मिनिटांत पोस्टर तयार करणे (A4 पेपर दिला जाईल; बाकी सामग्री स्पर्धकांनी आणावी).",
+      "उत्कृष्ट कामगिरी करणारे स्पर्धक पुढील फेरीसाठी निवडले जातील; परीक्षकांचा निर्णय अंतिम व बंधनकारक राहील.",
       "फेरी ३ (जाहिरातीचे सादरीकरण): दिलेल्या विषयावर २–३ मिनिटांत संवाद, अभिनय, विनोद, घोषवाक्य आणि प्रभावी मांडणीसह सादरीकरण करणे.",
       "उत्कृष्ट कामगिरी करणारे स्पर्धक पुढील फेरीसाठी निवडले जातील; परीक्षकांचा निर्णय अंतिम व बंधनकारक राहील."
     ],
@@ -340,7 +342,7 @@
     "id": "evt-12",
     "slug": "10-ka-50",
     "title": "10 KA 50",
-    "subtitle": "Rapid Individual Fun Challenge",
+    "subtitle": "Spin the wheel, Get the deal!",
     "committeeId": "accounting",
     "format": "Solo",
     "teamSize": "Individual",
@@ -351,9 +353,9 @@
       "Round 1: On-Day Challenge"
     ],
     "preSub": false,
-    "description": "Fast-paced individual fun game hosted by the Accounting Forum.",
+    "description": "Brains on fire, laughter in the air, let the fun begin! Play, learn, win big cash prizes — the thrill is yours to win!",
     "rules": [
-      "Single-round individual fun game challenge.",
+      "Single-round individual fun game challenge (on-the-spot entry).",
       "Specific gameplay rules will be announced on the day of the event."
     ],
     "coordinatorName": "Atharva Kulkarni",
@@ -367,30 +369,31 @@
     "id": "evt-13",
     "slug": "finfinity",
     "title": "Finfinity",
-    "subtitle": "Team Fun Challenge",
+    "subtitle": "The Accounting Superheroes Showdown",
     "committeeId": "accounting",
     "format": "Team",
-    "teamSize": "Team",
+    "teamSize": "2 members per team",
     "fee": 50,
     "feeLabel": "₹50",
     "roundsCount": 4,
     "rounds": [
-      "Round 1",
-      "Round 2",
-      "Round 3",
-      "Round 4"
+      "Round 1: \"A\"venger\"Z\"",
+      "Round 2: Secret War",
+      "Round 3: Finfinity War",
+      "Round 4: Endgame"
     ],
     "preSub": false,
-    "description": "Interactive team fun game challenge hosted by the Accounting Forum.",
+    "description": "One powerful team of 2 super accountants, and infinite possibilities! Get ready to cross dimensions, unleash your knowledge superpowers, and conquer every challenge together.",
     "rules": [
-      "4-round team fun game challenge.",
-      "Specific gameplay rules for each round will be announced on the day of the event."
+      "4-round team competition (2 members per team) hosted by the Accounting Forum.",
+      "Rounds: \"A\"venger\"Z\" (Round 1), Secret War (Round 2), Finfinity War (Round 3), and Endgame (Round 4); specific gameplay rules for each round will be announced on the day of the event."
     ],
     "coordinatorName": "Atharva Kulkarni",
     "coordinatorPhone": "9967201329",
     "day": "Day 2",
     "startTime": "12:00",
-    "posterUrl": "posters/event-finfinity.webp"
+    "posterUrl": "posters/event-finfinity.webp",
+    "registrationUrl": "https://forms.gle/YfAbRyComgiTEGaZ7"
   },
   {
     "id": "evt-14",
@@ -667,7 +670,7 @@
     "preSub": false,
     "description": "A Snakes & Ladders inspired finance challenge by the Commerce Association spanning Finance Express, Finstant, and Money Heist.",
     "rules": [
-      "3-round team finance competition (2 members per team) hosted by the Commerce Association.",
+      "Team event with 2 members per team hosted by the Commerce Association spanning 3 rounds.",
       "Each team must submit only one registration form using a unique team name.",
       "Rounds cover Finance Express (FastTrack to Finland), Finstant, and Money Heist (बता पैसे का पता); detailed round rules will be briefed before each stage."
     ],

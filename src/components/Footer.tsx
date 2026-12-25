@@ -94,7 +94,7 @@ export function Footer() {
                     className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-gold-text"
                     to="/gallery/"
                   >
-                    Legacy &amp; Gallery
+                    Gallery
                   </Link>
                 </li>
               </ul>
