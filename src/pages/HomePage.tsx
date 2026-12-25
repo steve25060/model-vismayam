@@ -365,7 +365,7 @@ export function HomePage() {
         data-chapter="realm"
         className="relative z-10 scroll-mt-16 overflow-x-clip border-t border-parchment-hairline/70 bg-gradient-to-b from-[#C4995E]/45 via-[#CDA46B]/30 to-transparent pt-10 sm:pt-14"
       >
-        <div className="mx-auto max-w-6xl px-4 pb-8 pt-2 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 pb-10 pt-2 sm:px-6 sm:pb-14">
           <div
             data-realm-copy
             data-mobile-reveal
@@ -516,19 +516,6 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Bottom Committees Campus Quad Illustration */}
-        <div className="relative z-20 mx-auto mt-2 max-w-[1440px] overflow-hidden px-2 pb-6 sm:px-6 sm:pb-10">
-          <img
-            data-campus-strip
-            src={`${ART_BASE}/committees-campus.webp?v=2`}
-            alt="Illustrated Model Vismayam 2027 campus courtyard showcasing participating committees and academic forums"
-            width={1318}
-            height={736}
-            loading="lazy"
-            decoding="async"
-            className="mx-auto w-full max-w-6xl rounded-3xl object-contain"
-          />
-        </div>
       </section>
 
       {/* ALL COMMITTEE REALMS — 1-per-scroll Story Mode along the Serpentine Snake Trail */}
@@ -539,6 +526,12 @@ export function HomePage() {
         description={`Follow the winding festival trail connecting all ${committees.length} participating committees, academic forums, and live competitions.`}
         ctaLabel="Open Committees Page"
         ctaTo="/committees/"
+        headerIllustration={{
+          src: `${ART_BASE}/committees-campus.webp?v=2`,
+          alt: 'Illustrated Model Vismayam 2027 campus courtyard showcasing participating committees and academic forums',
+          width: 1318,
+          height: 736,
+        }}
         transparentBg
         storyMode
       />

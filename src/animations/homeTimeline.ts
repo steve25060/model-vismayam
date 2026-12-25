@@ -142,7 +142,8 @@ export function initHomeTimeline(root: HTMLElement): () => void {
       }
 
       const realmEl = root.querySelector<HTMLElement>('[data-chapter="realm"]');
-      if (realmEl) {
+      const campusStrip = root.querySelector<HTMLElement>('[data-campus-strip]');
+      if (realmEl && campusStrip) {
         gsap.fromTo(
           '[data-campus-strip]',
           { opacity: 0.2, scale: 0.97 },
