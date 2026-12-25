@@ -547,3 +547,56 @@
     transform: none !important;
   }
 }
+
+/* Legacy Visual Archive — Smooth Left-to-Right Seamless Marquee */
+@keyframes legacy-marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.legacy-marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+}
+
+.legacy-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: legacy-marquee-ltr 68s linear infinite;
+}
+
+.legacy-marquee-viewport:hover .legacy-marquee-track,
+.legacy-marquee-viewport:focus-within .legacy-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legacy-marquee-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .legacy-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}

@@ -18,6 +18,7 @@ import { FolioCornerSparks, IMPERIAL_FOLIO_BACKGROUND } from '../components/Foli
 import { GoldenDustCanvas } from '../components/GoldenDustCanvas';
 import { ScheduleTimeline } from '../components/ScheduleTimeline';
 import { committees, events } from '../data/festData';
+import { OFFICIAL_ARCHIVE_PHOTOS } from '../data/galleryPhotos';
 import { OFFICIAL_BRANDING } from '../lib/branding';
 import { initMobileHomeTimeline } from '../animations/mobileHomeTimeline';
 import { isChunkLoadError, safeReloadWithCooldown } from '../utils/reloadGuard';
@@ -443,6 +444,45 @@ export function HomePage() {
                 </strong>{' '}
                 a magnificent celebration.
               </p>
+            </div>
+
+            {/* Seamless Left-to-Right Legacy Photo Marquee (All Gallery Photos) */}
+            <div data-canva-rise className="mt-6 -mx-2 sm:-mx-4">
+              <div
+                className="legacy-marquee-viewport py-1.5"
+                role="region"
+                aria-label="Model Vismayam visual archive photo strip"
+              >
+                <div className="legacy-marquee-track">
+                  {[0, 1].map((copyIdx) => (
+                    <div
+                      key={copyIdx}
+                      aria-hidden={copyIdx === 1 ? true : undefined}
+                      className="flex shrink-0 items-center gap-3 pr-3 sm:gap-3.5 sm:pr-3.5"
+                    >
+                      {OFFICIAL_ARCHIVE_PHOTOS.map((photo) => (
+                        <Link
+                          key={`${copyIdx}-${photo.id}`}
+                          to="/gallery/"
+                          tabIndex={copyIdx === 1 ? -1 : undefined}
+                          aria-label={copyIdx === 0 ? `Open ${photo.title} in Visual Archive` : undefined}
+                          className="group relative block h-32 w-32 shrink-0 overflow-hidden rounded-2xl border border-gold/60 bg-parchment-elevated p-1 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:border-gold-text sm:h-40 sm:w-40"
+                        >
+                          <img
+                            src={photo.src}
+                            alt={copyIdx === 0 ? photo.title : ''}
+                            width={160}
+                            height={160}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full rounded-xl object-cover transition-transform duration-300 group-hover:scale-105"
+                          />
+                        </Link>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <div data-canva-rise className="mt-6 flex flex-wrap items-center justify-center gap-3">
