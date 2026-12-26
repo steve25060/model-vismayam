@@ -87,7 +87,8 @@
     "coordinatorPhone": "9819359450, 8655127921, 7900024701",
     "day": "Day 1",
     "startTime": "10:00",
-    "feeLabel": "₹50"
+    "feeLabel": "₹50",
+    "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSehStXG0anCeEexi-iaBZlAvNcIMDxVNye4acemyv1h7xgiUg/viewform?usp=dialog"
   },
   {
     "id": "evt-04",
@@ -117,7 +118,8 @@
     "coordinatorPhone": "9323679927, 8108846764, 8767002983",
     "day": "Day 2",
     "startTime": "11:30",
-    "feeLabel": "₹50 (Solo) / ₹70 (Duo)"
+    "feeLabel": "₹50 (Solo) / ₹70 (Duo)",
+    "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeocYQsFCsRZ2MYZcEXOm9rpLCd6wCfV_PKMbySrLKANrwPwA/viewform?usp=publish-editor"
   },
   {
     "id": "evt-05",
@@ -146,7 +148,8 @@
     "coordinatorPhone": "8928562275, 7039296980, 8928737884",
     "day": "Day 1",
     "startTime": "12:00",
-    "feeLabel": "₹50"
+    "feeLabel": "₹50",
+    "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLScf43a5msJIKK08iDwMyBVTaTyY7G30S3yraNygHY3MaQaxxw/viewform?usp=dialog"
   },
   {
     "id": "evt-06",
@@ -175,7 +178,8 @@
     "coordinatorPhone": "7021386886, 7021778301, 9137759768",
     "day": "Day 2",
     "startTime": "09:30",
-    "feeLabel": "₹50"
+    "feeLabel": "₹50",
+    "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfqQgo1CY9MhKECcWz3fh5TzC9BrPO5h2sl_fWJkLPao1vhRA/viewform?usp=dialog"
   },
   {
     "id": "evt-07",
@@ -369,7 +373,7 @@
     "id": "evt-13",
     "slug": "finfinity",
     "title": "Finfinity",
-    "subtitle": "The Accounting Superheroes Showdown",
+    "subtitle": "The Accounting Superstar Showdown",
     "committeeId": "accounting",
     "format": "Team",
     "teamSize": "2 members per team",
