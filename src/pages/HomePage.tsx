@@ -185,7 +185,7 @@ export function HomePage() {
               <p className="mt-0.5 whitespace-nowrap font-display text-[clamp(1.02rem,4.5vw,1.8rem)] font-extrabold uppercase leading-[1.08] tracking-[0.05em] text-navy sm:tracking-[0.09em] [@media(max-height:500px)]:text-sm">
                 Model College
               </p>
-              <p className="mt-0.5 whitespace-nowrap font-display text-[clamp(0.65rem,2.75vw,0.92rem)] font-bold uppercase tracking-[0.08em] text-gold-text sm:tracking-[0.16em]">
+              <p className="mt-[1px] whitespace-nowrap font-display text-[clamp(0.65rem,2.75vw,0.92rem)] font-bold uppercase leading-[1.15] tracking-[0.08em] text-gold-text sm:tracking-[0.16em]">
                 (Empowered Autonomous)
               </p>
             </motion.div>
@@ -194,7 +194,7 @@ export function HomePage() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-1 flex flex-col items-center space-y-[1px] font-sans text-[clamp(0.54rem,2.35vw,0.78rem)] font-semibold uppercase leading-[1.3] tracking-[0.03em] text-navy-ink sm:mt-1.5 sm:tracking-[0.06em]"
+              className="mt-0.5 flex flex-col items-center space-y-[1px] font-sans text-[clamp(0.54rem,2.35vw,0.78rem)] font-semibold uppercase leading-[1.3] tracking-[0.03em] text-navy-ink sm:mt-1 sm:tracking-[0.06em]"
             >
               <p className="whitespace-nowrap">Affiliated to the University of Mumbai,</p>
               <p className="whitespace-nowrap">

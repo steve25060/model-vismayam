@@ -24,14 +24,14 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="ml-5 space-y-2 border-l-2 border-gold/45 pl-8 sm:ml-6 sm:pl-9">
+            <div className="ml-5 space-y-1.5 border-l-2 border-gold/45 pl-8 sm:ml-6 sm:pl-9">
               <div>
                 <p className="font-display text-[11px] font-bold uppercase tracking-[0.06em] text-gold-text">
                   Keraleeya Samajam (Regd.) Dombivli&apos;s
                 </p>
-                <p className="mt-0.5 font-display text-sm font-extrabold uppercase tracking-wide text-navy sm:text-base">
+                <p className="mt-0.5 font-display text-sm font-extrabold uppercase leading-tight tracking-wide text-navy sm:text-base">
                   Model College{' '}
-                  <span className="block text-[13.5px] font-semibold text-gold-text sm:inline sm:text-[15.5px]">
+                  <span className="block text-[13.5px] font-semibold leading-tight text-gold-text sm:inline sm:text-[15.5px]">
                     (Empowered Autonomous)
                   </span>
                 </p>
