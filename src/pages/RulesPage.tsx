@@ -42,7 +42,7 @@ export function RulesPage() {
         </div>
 
         {/* Awards & Certificates */}
-        <AwardsShowcase variant="rules" />
+        <AwardsShowcase />
 
         {/* General Rules List */}
         <section className="mt-8 rounded-3xl border border-parchment-hairline bg-parchment-card p-6 shadow-parchment sm:p-8">
