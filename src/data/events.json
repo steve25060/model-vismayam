@@ -243,8 +243,7 @@
     "coordinatorPhone": "8850623913",
     "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeocJKMEtgFQaYArGYCJKC9aeZCSyFhwEYO2C_dKAHJw4Yegw/viewform",
     "posterUrl": "posters/event-clay-carnival.webp",
-    "startTime": "10:45",
-    "prizePool": "Prizes: 1st ₹300 · 2nd ₹200 · 3rd ₹100"
+    "startTime": "10:45"
   },
   {
     "id": "evt-09",
@@ -389,7 +388,7 @@
     "preSub": false,
     "description": "One powerful team of 2 super accountants, and infinite possibilities! Get ready to cross dimensions, unleash your knowledge superpowers, and conquer every challenge together.",
     "rules": [
-      "4-round team competition (2 members per team) hosted by the Accounting Forum.",
+      "4-round team competition (2 members per team) hosted by the Model Accounting Forum.",
       "Rounds: \"A\"venger\"Z\" (Round 1), Secret War (Round 2), Finfinity War (Round 3), and Endgame (Round 4); specific gameplay rules for each round will be announced on the day of the event."
     ],
     "coordinatorName": "Atharva Kulkarni",
@@ -498,7 +497,7 @@
   {
     "id": "evt-17",
     "slug": "advengers",
-    "title": "ADVENGERS — Finance, Advertising & Brand Strategy",
+    "title": "ADVENGERS",
     "subtitle": "Where Advertising Meets Entertainment",
     "committeeId": "commerce",
     "format": "Team",
@@ -722,7 +721,7 @@
     "subtitle": "Where Imagination Takes an Unexpected Turn!",
     "committeeId": "connexion",
     "day": "Day 2",
-    "startTime": "10:00",
+    "startTime": "10:45",
     "format": "Solo",
     "teamSize": "Individual",
     "fee": 30,

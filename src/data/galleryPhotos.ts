@@ -70,7 +70,7 @@ export const OFFICIAL_ARCHIVE_PHOTOS: ArchivePhoto[] = [
     width: 700,
     height: 700,
     category: 'Inauguration',
-    title: 'Ceremonial Samai Lamp Lighting',
+    title: 'Ceremonial Lamp Lighting',
     caption: 'Management dignitaries and the Principal inaugurating the festival with traditional brass lamp lighting.',
   },
   {
@@ -90,15 +90,6 @@ export const OFFICIAL_ARCHIVE_PHOTOS: ArchivePhoto[] = [
     category: 'Inauguration',
     title: 'Opening Ceremony Assembly',
     caption: 'Faculty members, guests, and organizing leads gathered around the ceremonial diya for the fest invocation.',
-  },
-  {
-    id: 'ph_1487',
-    src: `${GALLERY_BASE}/ph_1487.webp`,
-    width: 393,
-    height: 700,
-    category: 'Inauguration',
-    title: 'Keynote Address at Keraleeya Samajam Lectern',
-    caption: 'Opening keynote delivered before the campus trophy showcase celebrating decades of student excellence.',
   },
   {
     id: 'ph_1490',
@@ -225,15 +216,6 @@ export const OFFICIAL_ARCHIVE_PHOTOS: ArchivePhoto[] = [
     category: 'Desks & Podium',
     title: 'Central Registration Canopy Desks',
     caption: 'Committee registration volunteers assisting early-morning inter-collegiate contingents.',
-  },
-  {
-    id: 'ph_1505',
-    src: `${GALLERY_BASE}/ph_1505.webp`,
-    width: 466,
-    height: 700,
-    category: 'Desks & Podium',
-    title: 'Contingent Check-In & Banding',
-    caption: 'Verifying IDs, event passes, and reporting slots at the campus reception tables.',
   },
   {
     id: 'ph_1493',

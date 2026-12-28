@@ -1,7 +1,7 @@
 export const OFFICIAL_BRANDING = {
   trustAndCollege: "Keraleeya Samajam (Regd.) Dombivli's Model College (Empowered Autonomous)",
   accreditation:
-    "Affiliated to the University of Mumbai · Re-Accredited with Grade 'A' by NAAC · Awarded 'Best College (Urban Category)' for 2024–25 by the University of Mumbai",
+    "Affiliated to the University of Mumbai · Re-Accredited with Grade 'A' by NAAC · Conferred 'Best College (Urban Category)' for 2024–25 by the University of Mumbai",
   festTitle: 'MODEL VISMAYAM 2027',
   festSubtitle: 'An Inter-Collegiate Fest',
   themeEnglish: 'Vismayam',

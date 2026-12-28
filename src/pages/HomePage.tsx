@@ -185,7 +185,7 @@ export function HomePage() {
               <p className="mt-0.5 whitespace-nowrap font-display text-[clamp(1.02rem,4.5vw,1.8rem)] font-extrabold uppercase leading-[1.08] tracking-[0.05em] text-navy sm:tracking-[0.09em] [@media(max-height:500px)]:text-sm">
                 Model College
               </p>
-              <p className="mt-0.5 whitespace-nowrap font-display text-[clamp(0.56rem,2.45vw,0.82rem)] font-bold uppercase tracking-[0.08em] text-gold-text sm:tracking-[0.16em]">
+              <p className="mt-0.5 whitespace-nowrap font-display text-[clamp(0.65rem,2.75vw,0.92rem)] font-bold uppercase tracking-[0.08em] text-gold-text sm:tracking-[0.16em]">
                 (Empowered Autonomous)
               </p>
             </motion.div>
@@ -202,7 +202,7 @@ export function HomePage() {
                 <span className="font-bold text-terracotta">&lsquo;A&rsquo;</span> by NAAC,
               </p>
               <p className="whitespace-nowrap">
-                Awarded{' '}
+                Conferred{' '}
                 <span className="font-bold text-terracotta">
                   &lsquo;Best College (Urban Category)&rsquo;
                 </span>
@@ -403,8 +403,8 @@ export function HomePage() {
                 phenomenally in infrastructure and academic stature. Alongside its traditional
                 grant-in-aid B.Com programme, the institute offers job-oriented self-financing
                 courses: B.Com in Accounting &amp; Finance, Banking &amp; Insurance, Financial
-                Markets, Management Studies, and Logistics; B.Sc. in Information Technology,
-                Computer Science, Data Science, and Artificial Intelligence; B.A. in Multimedia
+                Markets, Management Studies, and Logistics and Supply Chain Management; B.Sc. in Information Technology,
+                Computer Science, Data Science, Artificial Intelligence, and Cyber Security; B.A. in Multimedia
                 &amp; Mass Communication and Psychology; and postgraduate programmes in M.Com
                 (Accountancy, Management, Banking &amp; Finance), M.Sc. Finance, and M.Sc. IT.
               </p>
@@ -413,7 +413,7 @@ export function HomePage() {
                 re-accredited with <strong>&lsquo;A&rsquo; Grade</strong> in the second cycle
                 (2014–15), the college earned Autonomous status from the University Grants
                 Commission, New Delhi. Today, it proudly holds{' '}
-                <strong>Empowered Autonomous</strong> status and was awarded{' '}
+                <strong>Empowered Autonomous</strong> status and was conferred{' '}
                 <strong>&lsquo;Best College (Urban Category)&rsquo; 2024–25</strong> by the
                 University of Mumbai.
               </p>
@@ -527,7 +527,7 @@ export function HomePage() {
         ctaLabel="Open Committees Page"
         ctaTo="/committees/"
         headerIllustration={{
-          src: `${ART_BASE}/committees-campus.webp?v=2`,
+          src: `${ART_BASE}/committees-campus.webp?v=3`,
           alt: 'Illustrated Model Vismayam 2027 campus courtyard showcasing participating committees and academic forums',
           width: 1318,
           height: 736,

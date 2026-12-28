@@ -31,7 +31,7 @@ export function Footer() {
                 </p>
                 <p className="mt-0.5 font-display text-sm font-extrabold uppercase tracking-wide text-navy sm:text-base">
                   Model College{' '}
-                  <span className="block text-xs font-semibold text-gold-text sm:inline sm:text-sm">
+                  <span className="block text-[13.5px] font-semibold text-gold-text sm:inline sm:text-[15.5px]">
                     (Empowered Autonomous)
                   </span>
                 </p>
@@ -44,7 +44,7 @@ export function Footer() {
                   <span className="font-bold text-terracotta">&lsquo;A&rsquo;</span> by NAAC
                 </p>
                 <p>
-                  Awarded{' '}
+                  Conferred{' '}
                   <span className="font-bold text-terracotta">
                     &lsquo;Best College (Urban Category)&rsquo;
                   </span>{' '}

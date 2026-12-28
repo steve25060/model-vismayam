@@ -4,7 +4,7 @@ import { AwardsShowcase } from '../components/AwardsShowcase';
 import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
 
 const GENERAL_RULES = [
-  'Registration is valid only after uploading a valid current Academic Year College ID Card or Fee Receipt.',
+  'Registration is valid only after uploading a valid current Academic Year College ID Card or Fee Receipt. The College ID Card or Fee Receipt must be produced physically on the day of the event.',
   'Participants must register via the official Google Form link provided on each competition page (unless marked on-the-spot registration) and pay the entry fee in person on the event day at check-in.',
   'All further schedule updates and reporting instructions will be communicated by the respective organizing committee.',
   'Participants registering for more than one event must verify event timings carefully to avoid schedule clashes.',
