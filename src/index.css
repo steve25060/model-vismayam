@@ -510,6 +510,30 @@
   transform: none;
 }
 
+@keyframes realm-event-dot-glow {
+  0%,
+  100% {
+    background-color: #1e2749;
+    border-color: #b68135;
+    box-shadow:
+      0 0 0 0 rgba(212, 160, 74, 0.75),
+      0 0 3px rgba(212, 160, 74, 0.45);
+  }
+  45% {
+    background-color: #d4a04a;
+    border-color: #f3dda8;
+    box-shadow:
+      0 0 0 5px rgba(212, 160, 74, 0),
+      0 0 9px rgba(212, 160, 74, 0.95);
+  }
+}
+
+.realm-row[data-stage='in'] .realm-event-dot,
+.realm-row[data-reached='true'] .realm-event-dot {
+  animation: realm-event-dot-glow 2.1s ease-in-out infinite;
+  animation-delay: calc(var(--row-d, 0ms) * 2.5);
+}
+
 @keyframes valay-ring-spin {
   from {
     transform: rotate(0deg);
@@ -526,7 +550,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .valay-ring-spin {
+  .valay-ring-spin,
+  .realm-event-dot {
     animation: none !important;
   }
 

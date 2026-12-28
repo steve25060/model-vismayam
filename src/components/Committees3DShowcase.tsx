@@ -696,7 +696,7 @@ export function Committees3DShowcase({
                               >
                                 <span
                                   aria-hidden="true"
-                                  className="absolute -left-[13px] top-4 h-2 w-2 rounded-full border border-gold bg-navy sm:-left-[17px] sm:top-1/2 sm:-translate-y-1/2"
+                                  className="realm-event-dot absolute -left-[13px] top-4 h-2 w-2 rounded-full border border-gold bg-navy sm:-left-[17px] sm:top-1/2 sm:-translate-y-1/2"
                                 />
                                 <Link
                                   to={`/events/${evt.slug}/`}
