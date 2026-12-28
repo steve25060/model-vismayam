@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Printer, ShieldAlert } from 'lucide-react';
+import { AwardsShowcase } from '../components/AwardsShowcase';
 import { PageReveal, StaggerReveal } from '../components/MotionPrimitives';
 
 const GENERAL_RULES = [
@@ -39,6 +40,9 @@ export function RulesPage() {
             Print / Save PDF
           </button>
         </div>
+
+        {/* Awards & Certificates */}
+        <AwardsShowcase variant="rules" />
 
         {/* General Rules List */}
         <section className="mt-8 rounded-3xl border border-parchment-hairline bg-parchment-card p-6 shadow-parchment sm:p-8">

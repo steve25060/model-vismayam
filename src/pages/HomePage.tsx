@@ -10,6 +10,7 @@ import {
   Sparkles,
   Trophy,
 } from 'lucide-react';
+import { AwardsShowcase } from '../components/AwardsShowcase';
 import { BotanicalBorder } from '../components/BotanicalBorder';
 import { VismayamWordmark } from '../components/BrandLogo';
 import { Committees3DShowcase } from '../components/Committees3DShowcase';
@@ -516,6 +517,7 @@ export function HomePage() {
           </div>
         </div>
 
+        <AwardsShowcase variant="home" />
       </section>
 
       {/* ALL COMMITTEE REALMS — 1-per-scroll Story Mode along the Serpentine Snake Trail */}
