@@ -535,9 +535,9 @@
     box-shadow 0.3s ease;
 }
 
-.realm-row[data-reached='true'] .realm-event-dot {
+.realm-event-dot[data-lit='true'] {
   animation: realm-event-dot-glow 2.1s ease-in-out infinite;
-  animation-delay: calc(var(--row-d, 0ms) * 2.5);
+  animation-delay: calc(var(--row-d, 0ms) * 1.5);
 }
 
 @keyframes valay-ring-spin {

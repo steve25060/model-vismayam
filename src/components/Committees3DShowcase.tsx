@@ -36,6 +36,7 @@ interface SnakeGeometry {
   milestones: SnakeMilestone[];
   nodeLens: number[];
   cardBounds: { top: number; bottom: number }[];
+  eventDots: { el: HTMLSpanElement; y: number }[];
   pathLookup: { x: number; y: number }[];
   isCompact: boolean;
 }
@@ -62,6 +63,7 @@ export function Committees3DShowcase({
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const dotRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const eventDotRefs = useRef<Map<string, HTMLSpanElement>>(new Map());
   const guidePathRef = useRef<SVGPathElement | null>(null);
   const activePathRef = useRef<SVGPathElement | null>(null);
   const headRef = useRef<HTMLDivElement | null>(null);
@@ -148,6 +150,9 @@ export function Committees3DShowcase({
         if (headEl) headEl.style.opacity = '0';
         if (headerRef.current) headerRef.current.dataset.in = 'true';
         setDomStage(0, Math.max(0, committees.length - 1), 0, Math.max(0, committees.length - 1), true);
+        for (const item of geo.eventDots) {
+          if (item.el.dataset.lit !== 'true') item.el.dataset.lit = 'true';
+        }
         return;
       }
 
@@ -160,7 +165,7 @@ export function Committees3DShowcase({
 
       const trackRect = canvasEl.getBoundingClientRect();
       const focusY = vh * 0.62 - trackRect.top;
-      const { milestones, totalLen, nodeLens, cardBounds, pathLookup, isCompact } = geo;
+      const { milestones, totalLen, nodeLens, cardBounds, eventDots, pathLookup, isCompact } = geo;
 
       let drawLen = 0;
       const firstMs = milestones[0];
@@ -187,26 +192,38 @@ export function Committees3DShowcase({
       const dashOffset = Math.max(0, totalLen - drawLen);
       activeEl.style.strokeDashoffset = `${dashOffset}`;
 
-      if (headEl) {
-        if (pathLookup.length > 1) {
-          const ratio = clamp(drawLen / totalLen, 0, 1);
-          const fIdx = ratio * (pathLookup.length - 1);
-          const i0 = Math.floor(fIdx);
-          const i1 = Math.min(pathLookup.length - 1, i0 + 1);
-          const frac = fIdx - i0;
-          const p0 = pathLookup[i0];
-          const p1 = pathLookup[i1];
-          if (!p0 || !p1) return;
+      let headY = Number.NEGATIVE_INFINITY;
+      if (pathLookup.length > 1) {
+        const ratio = clamp(drawLen / totalLen, 0, 1);
+        const fIdx = ratio * (pathLookup.length - 1);
+        const i0 = Math.floor(fIdx);
+        const i1 = Math.min(pathLookup.length - 1, i0 + 1);
+        const frac = fIdx - i0;
+        const p0 = pathLookup[i0];
+        const p1 = pathLookup[i1];
+        if (p0 && p1) {
           const bx = p0.x + (p1.x - p0.x) * frac;
           const by = p0.y + (p1.y - p0.y) * frac;
-          const spinDeg = (drawLen * 0.45) % 360;
-          headEl.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0) translate(-50%, -50%)${isCompact ? ' scale(0.58)' : ''}`;
-          if (headRingEl) {
-            headRingEl.style.transform = `rotate(${spinDeg.toFixed(1)}deg)`;
+          headY = drawLen > 0 ? by : Number.NEGATIVE_INFINITY;
+          if (headEl) {
+            const spinDeg = (drawLen * 0.45) % 360;
+            headEl.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0) translate(-50%, -50%)${isCompact ? ' scale(0.58)' : ''}`;
+            if (headRingEl) {
+              headRingEl.style.transform = `rotate(${spinDeg.toFixed(1)}deg)`;
+            }
+            headEl.style.opacity = '1';
           }
-          headEl.style.opacity = '1';
-        } else {
-          headEl.style.opacity = '0';
+        }
+      } else if (headEl) {
+        headEl.style.opacity = '0';
+      }
+
+      for (let i = 0; i < eventDots.length; i += 1) {
+        const item = eventDots[i];
+        if (!item) continue;
+        const nextLit = headY >= item.y ? 'true' : 'false';
+        if (item.el.dataset.lit !== nextLit) {
+          item.el.dataset.lit = nextLit;
         }
       }
 
@@ -326,12 +343,22 @@ export function Committees3DShowcase({
         }
       }
 
+      const eventDots: { el: HTMLSpanElement; y: number }[] = [];
+      eventDotRefs.current.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        eventDots.push({
+          el,
+          y: r.top + r.height / 2 - trackRect.top,
+        });
+      });
+
       geometryRef.current = {
         d: finalD,
         totalLen,
         milestones,
         nodeLens,
         cardBounds: pts.map(({ top, bottom }) => ({ top, bottom })),
+        eventDots,
         pathLookup,
         isCompact: (window.innerWidth || 1024) < 640,
       };
@@ -695,6 +722,12 @@ export function Committees3DShowcase({
                                 className="realm-event-item relative min-w-0"
                               >
                                 <span
+                                  ref={(el) => {
+                                    const key = `${c.id}:${evt.id}`;
+                                    if (el) eventDotRefs.current.set(key, el);
+                                    else eventDotRefs.current.delete(key);
+                                  }}
+                                  data-lit={reducedMotion ? 'true' : 'false'}
                                   aria-hidden="true"
                                   className="realm-event-dot absolute -left-[13px] top-4 h-2 w-2 rounded-full border border-gold bg-navy sm:-left-[17px] sm:top-1/2 sm:-translate-y-1/2"
                                 />
