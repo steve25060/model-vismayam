@@ -510,24 +510,6 @@
   transform: none;
 }
 
-@keyframes realm-event-dot-glow {
-  0%,
-  100% {
-    background-color: #1e2749;
-    border-color: #b68135;
-    box-shadow:
-      0 0 0 0 rgba(212, 160, 74, 0.75),
-      0 0 3px rgba(212, 160, 74, 0.45);
-  }
-  45% {
-    background-color: #d4a04a;
-    border-color: #f3dda8;
-    box-shadow:
-      0 0 0 5px rgba(212, 160, 74, 0),
-      0 0 9px rgba(212, 160, 74, 0.95);
-  }
-}
-
 .realm-event-dot {
   transition:
     background-color 0.3s ease,
@@ -536,8 +518,11 @@
 }
 
 .realm-event-dot[data-lit='true'] {
-  animation: realm-event-dot-glow 2.1s ease-in-out infinite;
-  animation-delay: calc(var(--row-d, 0ms) * 1.5);
+  background-color: #d4a04a;
+  border-color: #f3dda8;
+  box-shadow:
+    0 0 0 3px rgba(212, 160, 74, 0.28),
+    0 0 8px rgba(212, 160, 74, 0.85);
 }
 
 @keyframes valay-ring-spin {
