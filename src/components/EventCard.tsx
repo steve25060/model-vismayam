@@ -44,7 +44,7 @@ export function EventCard({
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center rounded-full border border-gold/45 bg-parchment-sand px-2.5 py-0.5 text-xs font-semibold text-gold-text">
-            {renderMultilingualText(committee?.shortName ?? event.committeeId)}
+            {renderMultilingualText(committee?.name ?? event.committeeId)}
           </span>
 
           <div className="flex flex-wrap items-center gap-1.5">

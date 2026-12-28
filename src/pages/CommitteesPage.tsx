@@ -27,7 +27,7 @@ export function CommitteesPage() {
                   className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-gold/40 bg-parchment-elevated px-3 py-1 text-xs font-semibold text-navy transition-colors hover:border-gold hover:bg-parchment-subtle"
                 >
                   <Icon className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
-                  <span>{renderMultilingualText(c.shortName)}</span>
+                  <span>{renderMultilingualText(c.name)}</span>
                   <span className="font-mono text-[11px] text-navy/70 tabular-nums">({count})</span>
                 </a>
               );

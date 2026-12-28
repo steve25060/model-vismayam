@@ -169,7 +169,7 @@ export function CommitteeDetailPage() {
 
         <section className="mt-10">
           <h2 className="font-display text-2xl font-bold text-navy">
-            Competitions by {renderMultilingualText(committee.shortName)} ({committeeEvents.length})
+            Competitions by {renderMultilingualText(committee.name)} ({committeeEvents.length})
           </h2>
 
           {committeeEvents.length === 0 ? (

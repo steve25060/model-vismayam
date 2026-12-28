@@ -141,7 +141,7 @@ export function EventDetailPage() {
     .filter(Boolean);
   const squadPitchHref = toSquadPitchWhatsAppHref(
     event,
-    committee?.shortName,
+    committee?.name,
   );
 
   const callableCoordinatorPhones = coordinatorPhones
@@ -582,7 +582,7 @@ export function EventDetailPage() {
               <div className="flex flex-col justify-between gap-4 rounded-2xl border border-parchment-hairline bg-parchment p-5 sm:flex-row sm:items-center">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-gold-text">
-                    {`Student Coordinator · ${committee?.shortName ?? 'Event Desk'}`}
+                    {`Student Coordinator · ${committee?.name ?? 'Event Desk'}`}
                   </p>
                   {coordinatorNames.length > 0 &&
                   coordinatorNames.length === coordinatorPhones.length ? (
@@ -663,7 +663,7 @@ export function EventDetailPage() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="font-display text-2xl font-bold text-navy">
                   {sameCommittee.length > 0 && committee
-                    ? `More from ${committee.shortName}`
+                    ? `More from ${committee.name}`
                     : 'Explore More Competitions'}
                 </h2>
                 <Link
