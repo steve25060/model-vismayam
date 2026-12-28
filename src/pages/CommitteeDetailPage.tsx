@@ -85,22 +85,22 @@ export function CommitteeDetailPage() {
           style={{ background: getCommitteeBackdrop(committee.id) }}
           className="rounded-3xl border border-gold/40 p-5 shadow-parchment sm:p-8"
         >
+          <div className="mb-4 flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-parchment-elevated px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
+              <RealmIcon className="h-3.5 w-3.5 shrink-0 text-navy" aria-hidden="true" />
+              {committee.department}
+            </span>
+          </div>
+
           <div
             className={
               committee.bannerUrl
-                ? 'flex flex-col gap-6 lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-8'
+                ? 'flex flex-col gap-5 lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-8'
                 : undefined
             }
           >
             <div className={committee.bannerUrl ? 'order-2 lg:order-1' : undefined}>
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-parchment-elevated px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
-                  <RealmIcon className="h-3.5 w-3.5 text-navy" aria-hidden="true" />
-                  {committee.department}
-                </span>
-              </div>
-
-              <h1 className="mt-4 font-display text-3xl font-extrabold text-navy sm:text-4xl">
+              <h1 className="font-display text-3xl font-extrabold text-navy sm:text-4xl">
                 {renderMultilingualText(committee.name)}
               </h1>
               {committee.tagline && (
