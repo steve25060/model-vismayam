@@ -205,34 +205,34 @@ export function EventDetailPage() {
             Back to All Competitions
           </Link>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full items-center gap-2 sm:w-auto">
             <a
               href={squadPitchHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-sage px-3.5 py-2 text-xs font-semibold text-parchment-elevated hover:bg-sage/90"
+              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-sage px-2.5 py-2 text-[11px] font-semibold text-parchment-elevated hover:bg-sage/90 sm:flex-none sm:px-3.5 sm:text-xs"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <MessageCircle className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
               Squad Pitch on WhatsApp
             </a>
             <button
               type="button"
               onClick={handleCopyShareLink}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-parchment-hairline bg-parchment-elevated px-3.5 py-2 text-xs font-semibold text-navy hover:border-gold"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-parchment-hairline bg-parchment-elevated px-2.5 py-2 text-[11px] font-semibold text-navy hover:border-gold sm:px-3.5 sm:text-xs"
             >
               {copyStatus === 'copied' ? (
                 <>
-                  <Check className="h-4 w-4 text-sage" aria-hidden="true" />
-                  Share Link Copied
+                  <Check className="h-3.5 w-3.5 shrink-0 text-sage sm:h-4 sm:w-4" aria-hidden="true" />
+                  Link Copied
                 </>
               ) : copyStatus === 'blocked' ? (
                 <>
-                  <Share2 className="h-4 w-4 text-terracotta" aria-hidden="true" />
-                  Copy URL from Address Bar
+                  <Share2 className="h-3.5 w-3.5 shrink-0 text-terracotta sm:h-4 sm:w-4" aria-hidden="true" />
+                  Copy URL
                 </>
               ) : (
                 <>
-                  <Share2 className="h-4 w-4 text-gold-text" aria-hidden="true" />
+                  <Share2 className="h-3.5 w-3.5 shrink-0 text-gold-text sm:h-4 sm:w-4" aria-hidden="true" />
                   Copy Share Link
                 </>
               )}
