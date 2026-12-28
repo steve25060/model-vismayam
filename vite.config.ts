@@ -6,7 +6,7 @@ import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 const base = process.env.VITE_BASE || '/';
-const BASE_TITLE = "Model Vismayam 2027 — वलय | KSD's Model College";
+const BASE_TITLE = "Model Vismayam 2027 — वलय | 22nd and 23rd January 2027";
 const DEFAULT_SITE_ORIGIN = 'https://model-vismayam.pages.dev/';
 const ALLOWED_ORIGIN_HOSTS = [
   'model-vismayam.pages.dev',
@@ -200,24 +200,34 @@ function toIsoDateTime(day: 'Day 1' | 'Day 2' | undefined, hhmm: string | undefi
 function spaAndSeoFilesPlugin(): Plugin {
   let outDir = 'dist';
   let projectRoot = process.cwd();
+  let ogCoverVersion = '2';
   return {
     name: 'spa-and-seo-files',
     configResolved(resolved) {
       outDir = path.resolve(resolved.root, resolved.build.outDir);
       projectRoot = resolved.root;
+      const ogCoverPath = path.join(resolved.publicDir, 'og-cover.jpg');
+      if (fs.existsSync(ogCoverPath)) {
+        ogCoverVersion = crypto
+          .createHash('sha256')
+          .update(fs.readFileSync(ogCoverPath))
+          .digest('hex')
+          .slice(0, 8);
+      }
     },
     transformIndexHtml(html) {
       const siteOrigin = resolveSiteOrigin();
       const safeOriginAttr = escapeHtmlAttr(siteOrigin);
       const safeOriginJson = escapeJsonLd(siteOrigin).slice(1, -1);
+      const ogCoverUrlAttr = `${safeOriginAttr}og-cover.jpg?v=${ogCoverVersion}`;
       return html
         .replace(
           /(<meta\s+property="og:image"\s+content=")[^"]+("\s*\/>)/,
-          (_m, p1: string, p2: string) => `${p1}${safeOriginAttr}og-cover.jpg${p2}`,
+          (_m, p1: string, p2: string) => `${p1}${ogCoverUrlAttr}${p2}`,
         )
         .replace(
           /(<meta\s+name="twitter:image"\s+content=")[^"]+("\s*\/>)/,
-          (_m, p1: string, p2: string) => `${p1}${safeOriginAttr}og-cover.jpg${p2}`,
+          (_m, p1: string, p2: string) => `${p1}${ogCoverUrlAttr}${p2}`,
         )
         .replace(
           /(<meta\s+property="og:url"\s+content=")[^"]+("\s*\/>)/,
@@ -249,7 +259,7 @@ function spaAndSeoFilesPlugin(): Plugin {
           changefreq: 'weekly',
           title: BASE_TITLE,
           description:
-            "Model Vismayam 2027 (वलय — The World Beyond Imagination): Official inter-collegiate fest portal of Keraleeya Samajam (Regd.) Dombivli's Model College (Empowered Autonomous). 22–23 January 2027.",
+            "The World Beyond Imagination · Explore 25 inter-collegiate competitions across 15 committees at KSD's Model College (Empowered Autonomous), Dombivli East.",
         },
         {
           path: 'events',
@@ -277,7 +287,7 @@ function spaAndSeoFilesPlugin(): Plugin {
           path: 'rules',
           priority: '0.7',
           changefreq: 'monthly',
-          title: `General Rules · ${BASE_TITLE}`,
+          title: `Rules & Awards · ${BASE_TITLE}`,
           description:
             'Official participant eligibility, ID card verification, registration fees, judging rules, and Best College / Best Contingent award criteria for Model Vismayam 2027.',
         },
@@ -397,7 +407,7 @@ Sitemap: ${siteOrigin}sitemap.xml
             name: evt.title,
             description: evt.description,
             url: canonicalUrl,
-            image: `${siteOrigin}og-cover.jpg`,
+            image: `${siteOrigin}og-cover.jpg?v=${ogCoverVersion}`,
             startDate,
             eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
             eventStatus: 'https://schema.org/EventScheduled',
