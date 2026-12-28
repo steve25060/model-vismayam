@@ -41,7 +41,7 @@ const FAQ_ITEMS: FaqItem[] = [
     category: 'Eligibility & Check-In',
     question: 'Can students from different colleges form a single team?',
     answer:
-      'Team composition follows each competition’s official rules on its event page. Individual (Solo) entries represent your home college, and every team member must carry valid academic ID proof on fest day.',
+      'No. Teams must consist exclusively of students from the same college. Team composition follows each competition’s official rules on its event page. Individual (Solo) entries represent your home college, and every team member must carry valid academic ID proof on fest day.',
   },
   {
     id: 'faq-reporting-time',
@@ -76,7 +76,7 @@ const FAQ_ITEMS: FaqItem[] = [
     category: 'Schedule & Planner',
     question: 'How do I use the My Schedule & Clash Check builder?',
     answer:
-      'Open the Events or Schedule page, expand any event (+), and tap Save. Your browser stores your shortlist locally, flags any overlapping Day 1 or Day 2 slots, totals your event-day entry fees, and lets you export an offline .ics calendar file.',
+      'Open the Events or Schedule page, expand any event (+), and tap Save. Your browser stores your shortlist locally, flags any overlapping Day 1 or Day 2 slots, totals your event-day entry fees, and lets you export an offline .ics calendar file. Note: The organisers will not modify or adjust event schedule to accommodate any participants’ event clashes. Students must plan their participation accordingly.',
   },
   {
     id: 'faq-ics-download',
