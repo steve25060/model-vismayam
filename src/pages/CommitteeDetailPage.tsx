@@ -83,16 +83,16 @@ export function CommitteeDetailPage() {
 
         <section
           style={{ background: getCommitteeBackdrop(committee.id) }}
-          className="rounded-3xl border border-gold/40 p-6 shadow-parchment sm:p-8"
+          className="rounded-3xl border border-gold/40 p-5 shadow-parchment sm:p-8"
         >
           <div
             className={
               committee.bannerUrl
-                ? 'lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-8'
+                ? 'flex flex-col gap-6 lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-8'
                 : undefined
             }
           >
-            <div>
+            <div className={committee.bannerUrl ? 'order-2 lg:order-1' : undefined}>
               <div className="flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-parchment-elevated px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
                   <RealmIcon className="h-3.5 w-3.5 text-navy" aria-hidden="true" />
@@ -153,7 +153,7 @@ export function CommitteeDetailPage() {
             </div>
 
             {committee.bannerUrl && (
-              <div className="mt-6 overflow-hidden rounded-2xl border border-gold/45 bg-parchment/90 p-1.5 shadow-parchment lg:mt-0">
+              <div className="order-1 overflow-hidden rounded-2xl border border-gold/45 bg-parchment/90 p-1.5 shadow-parchment lg:order-2">
                 <img
                   src={`${import.meta.env.BASE_URL}${committee.bannerUrl}`}
                   alt={`${committee.name} official forum banner`}
