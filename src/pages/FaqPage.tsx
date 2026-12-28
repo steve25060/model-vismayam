@@ -233,7 +233,7 @@ export function FaqPage() {
             <div className="rounded-2xl border border-parchment-hairline bg-parchment-card p-8 text-center">
               <p className="font-display text-lg font-bold text-navy">No matching FAQ found</p>
               <p className="mt-1 text-sm text-navy/80">
-                Try clearing your search or checking the Official Rules &amp; Campus Contact pages.
+                Try clearing your search or checking the Rules &amp; Awards or Campus Contact pages.
               </p>
               <button
                 type="button"
@@ -308,8 +308,8 @@ export function FaqPage() {
           >
             <ShieldCheck className="h-5 w-5 shrink-0 text-terracotta" aria-hidden="true" />
             <div>
-              <p className="font-display text-sm font-bold text-navy">General Rules</p>
-              <p className="text-xs text-navy/75">Mandatory campus &amp; competition guidelines</p>
+              <p className="font-display text-sm font-bold text-navy">Rules &amp; Awards</p>
+              <p className="text-xs text-navy/75">Guidelines, awards &amp; certificates</p>
             </div>
           </Link>
           <Link

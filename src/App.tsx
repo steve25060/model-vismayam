@@ -95,7 +95,7 @@ function resolveRouteMeta(rawPathname: string): RouteMeta {
   }
   if (pathname === '/rules') {
     return {
-      title: `General Rules · ${BASE_TITLE}`,
+      title: `Rules & Awards · ${BASE_TITLE}`,
       description:
         'Official participant eligibility, ID card verification, registration fees, judging rules, and Best College / Best Contingent award criteria for Model Vismayam 2027.',
       canonicalPath: '/rules',
