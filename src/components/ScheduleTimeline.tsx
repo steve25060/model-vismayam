@@ -218,7 +218,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
         startTime: evt.startTime,
         title: evt.title,
         category: getEventCategory(evt.committeeId),
-        committeeName: committee?.shortName ?? evt.committeeId,
+        committeeName: committee?.name ?? evt.committeeId,
         description: evt.description,
         event: evt,
       };
