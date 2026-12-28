@@ -479,14 +479,14 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                     </span>
 
                     <span className="block min-w-0 flex-1">
-                      <span className="flex min-w-0 items-baseline gap-1.5 text-xs font-semibold text-gold-text">
+                      <span className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-xs font-semibold leading-snug text-gold-text">
                         <span className="shrink-0 font-mono tabular-nums">
                           {stop.startTime ? formatTime12h(stop.startTime) : 'Time TBA'}
                         </span>
                         <span aria-hidden="true" className="shrink-0 opacity-60 min-[900px]:hidden">
                           ·
                         </span>
-                        <span className="min-w-0 truncate font-sans min-[900px]:hidden">
+                        <span className="min-w-0 font-sans min-[900px]:hidden">
                           {renderMultilingualText(stop.committeeName)}
                         </span>
                       </span>
