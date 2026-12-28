@@ -4,6 +4,7 @@ import type { Committee, FestEvent } from '../types/fest';
 
 const COMMITTEE_SORT_KEYS: Record<string, string> = {
   accounting: 'Accounting Forum',
+  economics: 'Economic Forum',
   marathi: 'Marathi Vangmay Mandal',
 };
 
