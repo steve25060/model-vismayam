@@ -55,7 +55,7 @@ export function EventCard({
             )}
             {event.onSpotEntry && (
               <span className="rounded-full border border-sage/25 bg-sage-soft px-2.5 py-0.5 text-xs font-semibold text-sage">
-                Spot Entry
+                On-Spot Entry
               </span>
             )}
           </div>
