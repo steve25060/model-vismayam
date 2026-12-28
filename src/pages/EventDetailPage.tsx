@@ -335,6 +335,36 @@ export function EventDetailPage() {
               hidden={activeTab !== 'about'}
               className="space-y-5"
             >
+              <div className="space-y-4">
+                <h2 className="font-display text-xl font-bold text-navy">About This Competition</h2>
+                {event.posterUrl && (
+                  <div className="w-full overflow-hidden rounded-2xl border border-gold/45 bg-parchment/90 p-1.5 shadow-parchment">
+                    <img
+                      src={`${import.meta.env.BASE_URL}${event.posterUrl}`}
+                      alt={`${event.title} official event poster`}
+                      width={1280}
+                      height={720}
+                      className="block h-auto w-full rounded-xl"
+                    />
+                  </div>
+                )}
+                {event.description && (
+                  <p className="max-w-prose leading-relaxed text-navy/85">{renderMultilingualText(event.description)}</p>
+                )}
+                {event.topics && event.topics.length > 0 && (
+                  <div className="rounded-2xl border border-parchment-hairline bg-parchment p-5">
+                    <h3 className="font-display text-sm font-bold uppercase tracking-wider text-gold-text">
+                      Themes / Topics
+                    </h3>
+                    <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-navy/90">
+                      {event.topics.map((topic, idx) => (
+                        <li key={`${idx}-${topic.slice(0, 24)}`}>{topic}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+
               <dl className="grid grid-cols-1 gap-4 rounded-2xl border border-parchment-hairline bg-parchment p-4 sm:grid-cols-3">
                 <div>
                   <dt className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
@@ -445,36 +475,6 @@ export function EventDetailPage() {
                     </>
                   )}
                 </button>
-              </div>
-
-              <div className="space-y-4 border-t border-parchment-hairline pt-5">
-                <h2 className="font-display text-xl font-bold text-navy">About This Competition</h2>
-                {event.posterUrl && (
-                  <div className="w-full overflow-hidden rounded-2xl border border-gold/45 bg-parchment/90 p-1.5 shadow-parchment">
-                    <img
-                      src={`${import.meta.env.BASE_URL}${event.posterUrl}`}
-                      alt={`${event.title} official event poster`}
-                      width={1280}
-                      height={720}
-                      className="block h-auto w-full rounded-xl"
-                    />
-                  </div>
-                )}
-                {event.description && (
-                  <p className="max-w-prose leading-relaxed text-navy/85">{renderMultilingualText(event.description)}</p>
-                )}
-                {event.topics && event.topics.length > 0 && (
-                  <div className="rounded-2xl border border-parchment-hairline bg-parchment p-5">
-                    <h3 className="font-display text-sm font-bold uppercase tracking-wider text-gold-text">
-                      Themes / Topics
-                    </h3>
-                    <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-navy/90">
-                      {event.topics.map((topic, idx) => (
-                        <li key={`${idx}-${topic.slice(0, 24)}`}>{topic}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
               </div>
             </div>
 
