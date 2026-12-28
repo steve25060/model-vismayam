@@ -3,6 +3,7 @@ import eventsJson from './events.json';
 import type { Committee, FestEvent } from '../types/fest';
 
 const COMMITTEE_SORT_KEYS: Record<string, string> = {
+  accounting: 'Accounting Forum',
   marathi: 'Marathi Vangmay Mandal',
 };
 
