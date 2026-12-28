@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { to: '/committees/', label: 'Committees' },
   { to: '/schedule/', label: 'Schedule' },
   { to: '/gallery/', label: 'Gallery' },
-  { to: '/rules/', label: 'Rules' },
+  { to: '/rules/', label: 'Rules & Awards' },
   { to: '/faq/', label: 'FAQ' },
   { to: '/contact/', label: 'Contact' },
 ] as const;
