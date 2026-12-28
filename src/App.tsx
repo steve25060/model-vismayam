@@ -42,9 +42,9 @@ const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
 );
 
-const BASE_TITLE = "Model Vismayam 2027 — वलय | KSD's Model College";
+const BASE_TITLE = "Model Vismayam 2027 — वलय | 22nd and 23rd January 2027";
 const DEFAULT_DESC =
-  "Model Vismayam 2027 (वलय — The World Beyond Imagination): Official inter-collegiate fest portal of Keraleeya Samajam (Regd.) Dombivli's Model College (Empowered Autonomous). 22–23 January 2027.";
+  "The World Beyond Imagination · Explore 25 inter-collegiate competitions across 15 committees at KSD's Model College (Empowered Autonomous), Dombivli East.";
 const SITE_ORIGIN = OFFICIAL_BRANDING.socials.website.replace(/\/+$/, '');
 
 interface RouteMeta {
