@@ -325,7 +325,7 @@ export function GalleryPage() {
                     {activePhoto.category} · {String(lightboxIndex + 1).padStart(2, '0')} /{' '}
                     {String(filteredPhotos.length).padStart(2, '0')}
                   </span>
-                  <h3 className="truncate font-display text-lg font-bold text-white sm:text-xl">
+                  <h3 className="font-display text-lg font-bold leading-snug text-white sm:text-xl">
                     {activePhoto.title}
                   </h3>
                 </div>
