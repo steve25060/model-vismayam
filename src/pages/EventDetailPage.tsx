@@ -195,11 +195,11 @@ export function EventDetailPage() {
 
   return (
     <PageReveal>
-      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5 sm:mb-6">
           <Link
             to="/events/"
-            className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm font-semibold text-gold-text hover:text-navy"
+            className="inline-flex min-h-[44px] items-center gap-1.5 py-1.5 text-sm font-semibold text-gold-text hover:text-navy"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to All Competitions
@@ -247,13 +247,13 @@ export function EventDetailPage() {
           </div>
         </div>
 
-        {/* Header Card */}
-        <section className="rounded-3xl border border-parchment-hairline bg-parchment-card p-6 shadow-parchment sm:p-8">
+        {/* Unified Event Card: Compact Header + Immediately Visible Tabs + Panel Content */}
+        <section className="rounded-3xl border border-parchment-hairline bg-parchment-card p-5 shadow-parchment sm:p-8">
           <div className="flex flex-wrap items-center gap-2">
             {committee && (
               <Link
                 to={`/committees/${committee.slug}/`}
-                className="inline-flex min-h-[44px] items-center rounded-full border border-gold/50 bg-parchment-subtle px-3.5 py-1.5 text-xs font-semibold text-gold-text hover:bg-parchment-hairline/50"
+                className="inline-flex min-h-[40px] items-center rounded-full border border-gold/50 bg-parchment-subtle px-3.5 py-1.5 text-xs font-semibold text-gold-text hover:bg-parchment-hairline/50"
               >
                 {committee.name}
               </Link>
@@ -270,134 +270,20 @@ export function EventDetailPage() {
             )}
           </div>
 
-          <h1 className="mt-4 font-display text-3xl font-extrabold text-navy sm:text-4xl">
+          <h1 className="mt-3 font-display text-2xl font-extrabold text-navy sm:text-4xl">
             {renderMultilingualText(event.title)}
           </h1>
           {event.subtitle && (
-            <p className="mt-1 font-script text-xl italic font-semibold text-gold-text">
+            <p className="mt-0.5 font-script text-lg italic font-semibold text-gold-text sm:text-xl">
               {renderMultilingualText(event.subtitle)}
             </p>
           )}
 
-          <dl className="mt-6 grid grid-cols-1 gap-4 rounded-2xl border border-parchment-hairline bg-parchment p-4 sm:grid-cols-3">
-            <div>
-              <dt className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                Date &amp; Time
-              </dt>
-              <dd className="mt-1 text-sm font-bold text-navy tabular-nums">
-                {event.day ? `${formatEventDate(event.day)} (${event.day})` : 'Date TBA'}
-                <span className="block text-xs font-medium text-navy/80">
-                  {event.startTime ? formatTime12h(event.startTime) : 'Time TBA'}
-                </span>
-              </dd>
-            </div>
-
-            <div>
-              <dt className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
-                <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                Format
-              </dt>
-              <dd className="mt-1 text-sm font-bold text-navy">
-                {event.format}
-                <span className="block text-xs font-medium text-navy/80">{event.teamSize}</span>
-              </dd>
-            </div>
-
-            <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-gold-text">
-                Entry Fee
-              </dt>
-              <dd className="mt-1 font-sans text-xl font-bold text-navy tabular-nums">
-                {event.feeLabel ?? (event.fee !== null ? `₹${event.fee}` : 'TBA')}
-                {event.fee !== null && event.fee !== 0 && (
-                  <span className="mt-1 block font-sans text-xs font-medium text-navy/80">
-                    Amount will be collected on event day
-                  </span>
-                )}
-                {event.prizePool && (
-                  <span className="block font-sans text-xs font-medium text-sage">
-                    {event.prizePool}
-                  </span>
-                )}
-              </dd>
-            </div>
-          </dl>
-
-          {potentialClashes.length > 0 && (
-            <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-terracotta/50 bg-terracotta-soft px-4 py-3 text-sm text-navy">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-terracotta" aria-hidden="true" />
-              <div>
-                <p className="font-semibold text-terracotta">
-                  Overlaps with your saved schedule on {event.day}
-                </p>
-                <p className="mt-0.5 text-xs text-navy/85">
-                  Conflicts with:{' '}
-                  {potentialClashes.map((c, idx) => (
-                    <span key={c.id}>
-                      {idx > 0 ? ', ' : ''}
-                      {renderMultilingualText(c.title)} ({formatTime12h(c.startTime)})
-                    </span>
-                  ))}
-                  .
-                </p>
-              </div>
-            </div>
-          )}
-
-          {/* Primary Action CTAs */}
-          <div className="mt-6 flex flex-wrap gap-3">
-            {event.onSpotEntry ? (
-              <span className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-sage px-5 py-3 text-sm font-semibold text-parchment-elevated">
-                On-the-Spot Registration Available
-              </span>
-            ) : safeRegistrationUrl ? (
-              <a
-                href={safeRegistrationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-navy px-6 py-3 text-sm font-semibold text-parchment-elevated hover:bg-navy-hover"
-              >
-                Register via Google Form
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </a>
-            ) : (
-              <span className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-gold/55 bg-parchment-sand px-5 py-3 text-sm font-semibold text-gold-text">
-                Google Form Opening Soon
-              </span>
-            )}
-
-            <button
-              type="button"
-              onClick={() => toggleEvent(event.id)}
-              aria-pressed={saved}
-              className={`inline-flex min-h-[46px] items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition-colors ${
-                saved
-                  ? 'border-gold bg-parchment-subtle text-gold-text'
-                  : 'border-parchment-hairline bg-parchment text-navy hover:border-gold'
-              }`}
-            >
-              {saved ? (
-                <>
-                  <BookmarkCheck className="h-4 w-4" aria-hidden="true" />
-                  Saved in My Schedule
-                </>
-              ) : (
-                <>
-                  <BookmarkPlus className="h-4 w-4" aria-hidden="true" />
-                  Add to My Schedule
-                </>
-              )}
-            </button>
-          </div>
-        </section>
-
-        {/* Interactive Tabs: About · Rules · Timeline · FAQs · Contact */}
-        <section className="mt-8 rounded-3xl border border-parchment-hairline bg-parchment-card p-6 sm:p-8">
+          {/* Interactive Tabs: About · Rules · Timeline · FAQs · Contact */}
           <div
             role="tablist"
             aria-label="Event information sections"
-            className="flex flex-wrap gap-2 border-b border-parchment-hairline pb-4"
+            className="mt-5 flex flex-wrap gap-2 border-y border-parchment-hairline py-3.5"
           >
             {tabs.map((tab, idx) => {
               const active = activeTab === tab.id;
@@ -439,7 +325,7 @@ export function EventDetailPage() {
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6"
+            className="mt-5 sm:mt-6"
           >
             <div
               id="panel-about"
@@ -447,35 +333,149 @@ export function EventDetailPage() {
               aria-labelledby="tab-about"
               tabIndex={0}
               hidden={activeTab !== 'about'}
-              className="space-y-4"
+              className="space-y-5"
             >
-              <h2 className="font-display text-xl font-bold text-navy">About This Competition</h2>
-              {event.posterUrl && (
-                <div className="w-full overflow-hidden rounded-2xl border border-gold/45 bg-parchment/90 p-1.5 shadow-parchment">
-                  <img
-                    src={`${import.meta.env.BASE_URL}${event.posterUrl}`}
-                    alt={`${event.title} official event poster`}
-                    width={1280}
-                    height={720}
-                    className="block h-auto w-full rounded-xl"
-                  />
+              <dl className="grid grid-cols-1 gap-4 rounded-2xl border border-parchment-hairline bg-parchment p-4 sm:grid-cols-3">
+                <div>
+                  <dt className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
+                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                    Date &amp; Time
+                  </dt>
+                  <dd className="mt-1 text-sm font-bold text-navy tabular-nums">
+                    {event.day ? `${formatEventDate(event.day)} (${event.day})` : 'Date TBA'}
+                    <span className="block text-xs font-medium text-navy/80">
+                      {event.startTime ? formatTime12h(event.startTime) : 'Time TBA'}
+                    </span>
+                  </dd>
+                </div>
+
+                <div>
+                  <dt className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-gold-text">
+                    <Users className="h-3.5 w-3.5" aria-hidden="true" />
+                    Format
+                  </dt>
+                  <dd className="mt-1 text-sm font-bold text-navy">
+                    {event.format}
+                    <span className="block text-xs font-medium text-navy/80">{event.teamSize}</span>
+                  </dd>
+                </div>
+
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-gold-text">
+                    Entry Fee
+                  </dt>
+                  <dd className="mt-1 font-sans text-xl font-bold text-navy tabular-nums">
+                    {event.feeLabel ?? (event.fee !== null ? `₹${event.fee}` : 'TBA')}
+                    {event.fee !== null && event.fee !== 0 && (
+                      <span className="mt-1 block font-sans text-xs font-medium text-navy/80">
+                        Amount will be collected on event day
+                      </span>
+                    )}
+                    {event.prizePool && (
+                      <span className="block font-sans text-xs font-medium text-sage">
+                        {event.prizePool}
+                      </span>
+                    )}
+                  </dd>
+                </div>
+              </dl>
+
+              {potentialClashes.length > 0 && (
+                <div className="flex items-start gap-2.5 rounded-xl border border-terracotta/50 bg-terracotta-soft px-4 py-3 text-sm text-navy">
+                  <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-terracotta" aria-hidden="true" />
+                  <div>
+                    <p className="font-semibold text-terracotta">
+                      Overlaps with your saved schedule on {event.day}
+                    </p>
+                    <p className="mt-0.5 text-xs text-navy/85">
+                      Conflicts with:{' '}
+                      {potentialClashes.map((c, idx) => (
+                        <span key={c.id}>
+                          {idx > 0 ? ', ' : ''}
+                          {renderMultilingualText(c.title)} ({formatTime12h(c.startTime)})
+                        </span>
+                      ))}
+                      .
+                    </p>
+                  </div>
                 </div>
               )}
-              {event.description && (
-                <p className="max-w-prose leading-relaxed text-navy/85">{renderMultilingualText(event.description)}</p>
-              )}
-              {event.topics && event.topics.length > 0 && (
-                <div className="rounded-2xl border border-parchment-hairline bg-parchment p-5">
-                  <h3 className="font-display text-sm font-bold uppercase tracking-wider text-gold-text">
-                    Themes / Topics
-                  </h3>
-                  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-navy/90">
-                    {event.topics.map((topic, idx) => (
-                      <li key={`${idx}-${topic.slice(0, 24)}`}>{topic}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+
+              {/* Primary Action CTAs */}
+              <div className="flex flex-wrap gap-3">
+                {event.onSpotEntry ? (
+                  <span className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-sage px-5 py-3 text-sm font-semibold text-parchment-elevated">
+                    On-the-Spot Registration Available
+                  </span>
+                ) : safeRegistrationUrl ? (
+                  <a
+                    href={safeRegistrationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-navy px-6 py-3 text-sm font-semibold text-parchment-elevated hover:bg-navy-hover"
+                  >
+                    Register via Google Form
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <span className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-gold/55 bg-parchment-sand px-5 py-3 text-sm font-semibold text-gold-text">
+                    Google Form Opening Soon
+                  </span>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => toggleEvent(event.id)}
+                  aria-pressed={saved}
+                  className={`inline-flex min-h-[46px] items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition-colors ${
+                    saved
+                      ? 'border-gold bg-parchment-subtle text-gold-text'
+                      : 'border-parchment-hairline bg-parchment text-navy hover:border-gold'
+                  }`}
+                >
+                  {saved ? (
+                    <>
+                      <BookmarkCheck className="h-4 w-4" aria-hidden="true" />
+                      Saved in My Schedule
+                    </>
+                  ) : (
+                    <>
+                      <BookmarkPlus className="h-4 w-4" aria-hidden="true" />
+                      Add to My Schedule
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="space-y-4 border-t border-parchment-hairline pt-5">
+                <h2 className="font-display text-xl font-bold text-navy">About This Competition</h2>
+                {event.posterUrl && (
+                  <div className="w-full overflow-hidden rounded-2xl border border-gold/45 bg-parchment/90 p-1.5 shadow-parchment">
+                    <img
+                      src={`${import.meta.env.BASE_URL}${event.posterUrl}`}
+                      alt={`${event.title} official event poster`}
+                      width={1280}
+                      height={720}
+                      className="block h-auto w-full rounded-xl"
+                    />
+                  </div>
+                )}
+                {event.description && (
+                  <p className="max-w-prose leading-relaxed text-navy/85">{renderMultilingualText(event.description)}</p>
+                )}
+                {event.topics && event.topics.length > 0 && (
+                  <div className="rounded-2xl border border-parchment-hairline bg-parchment p-5">
+                    <h3 className="font-display text-sm font-bold uppercase tracking-wider text-gold-text">
+                      Themes / Topics
+                    </h3>
+                    <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-navy/90">
+                      {event.topics.map((topic, idx) => (
+                        <li key={`${idx}-${topic.slice(0, 24)}`}>{topic}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
             </div>
 
             <div
