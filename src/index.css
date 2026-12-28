@@ -528,7 +528,13 @@
   }
 }
 
-.realm-row[data-stage='in'] .realm-event-dot,
+.realm-event-dot {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
 .realm-row[data-reached='true'] .realm-event-dot {
   animation: realm-event-dot-glow 2.1s ease-in-out infinite;
   animation-delay: calc(var(--row-d, 0ms) * 2.5);
