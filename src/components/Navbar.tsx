@@ -80,8 +80,8 @@ export function Navbar() {
             <span className="block truncate font-display text-[13px] font-bold tracking-wider text-navy sm:text-base">
               VISMAYAM 2027
             </span>
-            <span className="block truncate text-[11px] font-semibold text-terracotta sm:text-xs">
-              <span lang="mr" className="font-devanagari-clean">वलय</span> · KSD&apos;s Model College
+            <span className="block truncate text-[10px] font-semibold text-terracotta min-[390px]:text-[11px] sm:text-xs">
+              <span lang="mr" className="font-devanagari-clean">वलय</span> · The World Beyond Imagination
             </span>
           </div>
         </Link>
