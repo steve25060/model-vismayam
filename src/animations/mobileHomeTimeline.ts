@@ -8,7 +8,7 @@ function easeOutQuad(t: number): number {
 
 /**
  * Lightweight, zero-GSAP mobile/tablet (< 1024px) scroll & reveal controller.
- * Keeps a smooth, refined Valay portal scroll-spin & gentle zoom without
+ * Keeps a smooth, expressive Valay portal scroll-spin & zoom without
  * hollowing out the core, stretching the botanical border, or pushing buttons
  * into the bottom frame.
  */
@@ -50,21 +50,21 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
 
       if (heroTitle) {
         const p = easeOutQuad(progress);
-        heroTitle.style.transform = `translate3d(0, ${(-14 * p).toFixed(2)}px, 0)`;
-        heroTitle.style.opacity = String(Number((1 - 0.25 * p).toFixed(3)));
+        heroTitle.style.transform = `translate3d(0, ${(-16 * p).toFixed(2)}px, 0)`;
+        heroTitle.style.opacity = String(Number((1 - 0.28 * p).toFixed(3)));
       }
 
       if (valayRing) {
-        const scaleTarget = isTallMobile ? 1.14 : 1.08;
-        const deg = 120 * progress;
+        const scaleTarget = isTallMobile ? 1.22 : 1.12;
+        const deg = 210 * progress;
         const scale = 1 + (scaleTarget - 1) * progress;
         valayRing.style.transformOrigin = '50% 50%';
         valayRing.style.transform = `translate3d(0, 0, 0) rotate(${deg.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
       }
 
       if (valayGroove) {
-        const scaleTarget = isTallMobile ? 1.1 : 1.05;
-        const opacityTarget = isTallMobile ? 0.72 : 0.85;
+        const scaleTarget = isTallMobile ? 1.16 : 1.08;
+        const opacityTarget = isTallMobile ? 0.65 : 0.82;
         const scale = 1 + (scaleTarget - 1) * progress;
         const opacity = 1 - (1 - opacityTarget) * progress;
         valayGroove.style.transformOrigin = '50% 50%';
@@ -73,8 +73,8 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
       }
 
       if (valayCore) {
-        const scaleTarget = isTallMobile ? 1.07 : 1.03;
-        const opacityTarget = isTallMobile ? 0.82 : 0.9;
+        const scaleTarget = isTallMobile ? 1.11 : 1.05;
+        const opacityTarget = isTallMobile ? 0.72 : 0.86;
         const scale = 1 + (scaleTarget - 1) * progress;
         const opacity = 1 - (1 - opacityTarget) * progress;
         valayCore.style.transformOrigin = '50% 50%';
@@ -83,7 +83,7 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
       }
 
       if (scrollCue) {
-        const p = easeOutQuad(clamp01(progress / 0.35));
+        const p = easeOutQuad(clamp01(progress / 0.3));
         scrollCue.style.transform = `translate3d(0, ${(6 * p).toFixed(2)}px, 0)`;
         scrollCue.style.opacity = String(Number((1 - p).toFixed(3)));
       }

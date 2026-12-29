@@ -157,7 +157,7 @@ export function HomePage() {
       {/* HERO — THE AWAKENING PORTAL (Refined Sticky Portal Scroll on Mobile & Pinned 3D Portal on Desktop) */}
       <div
         data-portal-track
-        className="relative z-20 min-h-[128svh] lg:min-h-0 [@media(max-height:520px)]:min-h-0"
+        className="relative z-20 min-h-[155svh] lg:min-h-0 [@media(max-height:520px)]:min-h-0"
       >
         <section
           data-chapter="portal"
