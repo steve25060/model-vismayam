@@ -176,7 +176,7 @@ export function Footer() {
 
         <p className="mt-3 border-t border-parchment-hairline/50 pt-4 text-center text-xs font-medium text-navy/85">
           Designed &amp; built with ❤️ by{' '}
-          <span className="font-semibold text-navy">Stavan Wadekar</span>
+          <span className="font-bold text-navy">Stavan Wadekar</span>
         </p>
       </div>
     </footer>
