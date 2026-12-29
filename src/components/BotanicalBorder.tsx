@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 interface BotanicalBorderProps {
   variant?: 'hero' | 'ambient';
@@ -11,6 +11,10 @@ interface CornerConfig {
   washA: string;
   washB: string;
 }
+
+const CORNER_SIZE = 108;
+const STEM_OFFSET = 14;
+const STRIP_THICKNESS = 32;
 
 const CORNERS: CornerConfig[] = [
   {
@@ -54,81 +58,106 @@ function CornerSprig({
 }) {
   const gradId = `${uid}-wash-${corner.id}`;
   const gradBId = `${uid}-washb-${corner.id}`;
-  const sizeClass = heroMode
-    ? 'h-24 w-24 sm:h-36 sm:w-36 lg:h-44 lg:w-44'
-    : 'h-20 w-20 sm:h-28 sm:w-28 lg:h-36 lg:w-36';
 
   return (
     <svg
-      viewBox="0 0 220 220"
+      width={CORNER_SIZE}
+      height={CORNER_SIZE}
+      viewBox="0 0 108 108"
       fill="none"
       aria-hidden="true"
       style={{ transform: corner.flipTransform }}
-      className={`pointer-events-none absolute ${corner.posClass} ${sizeClass} overflow-visible`}
+      className={`pointer-events-none absolute ${corner.posClass} h-[108px] w-[108px] overflow-visible`}
     >
       <defs>
         <radialGradient id={gradId} cx="18%" cy="18%" r="68%">
-          <stop offset="0%" stopColor={corner.washA} stopOpacity={heroMode ? '0.32' : '0.22'} />
-          <stop offset="55%" stopColor={corner.washB} stopOpacity={heroMode ? '0.16' : '0.1'} />
+          <stop offset="0%" stopColor={corner.washA} stopOpacity={heroMode ? '0.3' : '0.2'} />
+          <stop offset="55%" stopColor={corner.washB} stopOpacity={heroMode ? '0.15' : '0.09'} />
           <stop offset="100%" stopColor={corner.washB} stopOpacity="0" />
         </radialGradient>
         <radialGradient id={gradBId} cx="42%" cy="12%" r="45%">
-          <stop offset="0%" stopColor={corner.washB} stopOpacity={heroMode ? '0.22' : '0.14'} />
+          <stop offset="0%" stopColor={corner.washB} stopOpacity={heroMode ? '0.2' : '0.12'} />
           <stop offset="100%" stopColor={corner.washB} stopOpacity="0" />
         </radialGradient>
       </defs>
 
       {/* Soft Corner Watercolor Washes */}
-      <circle cx="44" cy="44" r="110" fill={`url(#${gradId})`} />
-      <ellipse cx="96" cy="30" rx="70" ry="34" fill={`url(#${gradBId})`} />
+      <circle cx="24" cy="24" r="56" fill={`url(#${gradId})`} />
+      <ellipse cx="52" cy="18" rx="38" ry="18" fill={`url(#${gradBId})`} />
 
       <g stroke="#2C1D11" strokeLinecap="round" strokeLinejoin="round">
-        {/* Corner Vine Stems seamlessly connecting into top/bottom & side repeating stems at x=220/y=220 */}
+        {/* Corner vine stems exiting cleanly at exact (108, 14) and (14, 108) */}
         <path
-          d="M 16 74 C 28 38, 60 20, 114 18 C 158 16, 190 16, 220 14"
-          strokeWidth="1.25"
-          strokeOpacity="0.84"
+          d="M 14 48 C 18 24, 34 15, 62 14.5 C 82 14, 96 14, 108 14"
+          strokeWidth="1.15"
+          strokeOpacity="0.82"
         />
         <path
-          d="M 74 16 C 38 28, 20 60, 18 114 C 16 158, 16 190, 14 220"
-          strokeWidth="1.25"
-          strokeOpacity="0.84"
+          d="M 48 14 C 24 18, 15 34, 14.5 62 C 14 82, 14 96, 14 108"
+          strokeWidth="1.15"
+          strokeOpacity="0.82"
         />
-        <path d="M 24 56 C 42 54, 56 42, 58 24" strokeWidth="1" strokeOpacity="0.65" />
+        <path d="M 19 36 C 29 35, 35 29, 36 19" strokeWidth="0.95" strokeOpacity="0.62" />
 
         {/* Horizontal Corner Leaves */}
-        <path d="M 86 20 C 92 9, 106 9, 110 17 C 102 22, 92 22, 86 20 Z" fill="#6F8C60" fillOpacity="0.48" strokeWidth="1" />
-        <path d="M 122 18 C 129 27, 142 26, 145 18 C 137 13, 127 14, 122 18 Z" fill="#6F8C60" fillOpacity="0.45" strokeWidth="1" />
-        <path d="M 156 17 C 163 8, 176 9, 179 16 C 171 21, 161 21, 156 17 Z" fill="#D6A04B" fillOpacity="0.44" strokeWidth="1" />
-        <path d="M 188 15 C 195 23, 206 22, 209 15 C 202 11, 194 11, 188 15 Z" fill="#6F8C60" fillOpacity="0.42" strokeWidth="1" />
+        <path
+          d="M 52 14 C 57 7, 67 7, 70 13.5 C 64 17.5, 57 17.5, 52 14 Z"
+          fill="#6F8C60"
+          fillOpacity="0.48"
+          strokeWidth="1"
+        />
+        <path
+          d="M 78 14 C 83 21, 93 20.5, 96 14 C 90 10.5, 83 10.5, 78 14 Z"
+          fill="#D6A04B"
+          fillOpacity="0.44"
+          strokeWidth="1"
+        />
 
         {/* Vertical Corner Leaves */}
-        <path d="M 20 86 C 9 92, 9 106, 17 110 C 22 102, 22 92, 20 86 Z" fill="#6F8C60" fillOpacity="0.48" strokeWidth="1" />
-        <path d="M 18 122 C 27 129, 26 142, 18 145 C 13 137, 14 127, 18 122 Z" fill="#B85D3B" fillOpacity="0.34" strokeWidth="1" />
-        <path d="M 17 156 C 8 163, 9 176, 16 179 C 21 171, 21 161, 17 156 Z" fill="#6F8C60" fillOpacity="0.45" strokeWidth="1" />
-        <path d="M 15 188 C 23 195, 22 206, 15 209 C 11 202, 11 194, 15 188 Z" fill="#D6A04B" fillOpacity="0.42" strokeWidth="1" />
+        <path
+          d="M 14 52 C 7 57, 7 67, 13.5 70 C 17.5 64, 17.5 57, 14 52 Z"
+          fill="#6F8C60"
+          fillOpacity="0.48"
+          strokeWidth="1"
+        />
+        <path
+          d="M 14 78 C 21 83, 20.5 93, 14 96 C 10.5 90, 10.5 83, 14 78 Z"
+          fill="#B85D3B"
+          fillOpacity="0.34"
+          strokeWidth="1"
+        />
 
         {/* Corner Wildflower Rosette */}
-        <g transform="translate(34, 34)" strokeWidth="1">
-          <path d="M 0 -12 C 4 -6, 4 -3, 0 0 C -4 -3, -4 -6, 0 -12 Z" fill="#E8B968" fillOpacity="0.58" />
-          <path d="M 12 0 C 6 4, 3 4, 0 0 C 3 -4, 6 -4, 12 0 Z" fill="#E8B968" fillOpacity="0.58" />
-          <path d="M 0 12 C -4 6, -4 3, 0 0 C 4 3, 4 6, 0 12 Z" fill="#E8B968" fillOpacity="0.58" />
-          <path d="M -12 0 C -6 -4, -3 -4, 0 0 C -3 4, -6 4, -12 0 Z" fill="#E8B968" fillOpacity="0.58" />
-          <circle cx="0" cy="0" r="2.8" fill="#9E4726" fillOpacity="0.72" />
+        <g transform="translate(23, 23)" strokeWidth="0.95">
+          <path d="M 0 -8 C 2.8 -4, 2.8 -2, 0 0 C -2.8 -2, -2.8 -4, 0 -8 Z" fill="#E8B968" fillOpacity="0.6" />
+          <path d="M 8 0 C 4 2.8, 2 2.8, 0 0 C 2 -2.8, 4 -2.8, 8 0 Z" fill="#E8B968" fillOpacity="0.6" />
+          <path d="M 0 8 C -2.8 4, -2.8 2, 0 0 C 2.8 2, 2.8 4, 0 8 Z" fill="#E8B968" fillOpacity="0.6" />
+          <path d="M -8 0 C -4 -2.8, -2 -2.8, 0 0 C -2 2.8, -4 2.8, -8 0 Z" fill="#E8B968" fillOpacity="0.6" />
+          <circle cx="0" cy="0" r="2.1" fill="#9E4726" fillOpacity="0.76" />
         </g>
 
         {/* Celestial Crescent Moon & Sparkle Stars */}
         <path
-          d="M 56 44 A 8.5 8.5 0 1 0 67 55 A 6.5 6.5 0 1 1 56 44 Z"
+          d="M 37 29 A 5.5 5.5 0 1 0 44 36 A 4.2 4.2 0 1 1 37 29 Z"
           fill="#D6A04B"
           fillOpacity="0.78"
-          strokeWidth="0.9"
+          strokeWidth="0.85"
         />
-        <path d="M 72 34 L 74 38.5 L 78.5 40.5 L 74 42.5 L 72 47 L 70 42.5 L 65.5 40.5 L 70 38.5 Z" fill="#D6A04B" fillOpacity="0.82" strokeWidth="0.75" />
-        <path d="M 40 70 L 41.5 73.5 L 45 75 L 41.5 76.5 L 40 80 L 38.5 76.5 L 35 75 L 38.5 73.5 Z" fill="#D6A04B" fillOpacity="0.75" strokeWidth="0.75" />
-        <circle cx="92" cy="34" r="1.4" fill="#2C1D11" fillOpacity="0.6" />
-        <circle cx="34" cy="92" r="1.4" fill="#2C1D11" fillOpacity="0.6" />
-        <circle cx="52" cy="59" r="1.2" fill="#9E4726" fillOpacity="0.7" />
+        <path
+          d="M 48 22 L 49.4 25 L 52.4 26.4 L 49.4 27.8 L 48 30.8 L 46.6 27.8 L 43.6 26.4 L 46.6 25 Z"
+          fill="#D6A04B"
+          fillOpacity="0.82"
+          strokeWidth="0.7"
+        />
+        <path
+          d="M 26.4 43.6 L 27.5 46.2 L 30.1 47.3 L 27.5 48.4 L 26.4 51 L 25.3 48.4 L 22.7 47.3 L 25.3 46.2 Z"
+          fill="#D6A04B"
+          fillOpacity="0.76"
+          strokeWidth="0.7"
+        />
+        <circle cx="66" cy="24" r="1.15" fill="#2C1D11" fillOpacity="0.58" />
+        <circle cx="24" cy="66" r="1.15" fill="#2C1D11" fillOpacity="0.58" />
+        <circle cx="35" cy="39" r="1" fill="#9E4726" fillOpacity="0.7" />
       </g>
     </svg>
   );
@@ -137,23 +166,28 @@ function CornerSprig({
 function ContinuousHorizontalVines({
   uid,
   edge,
+  span,
   heroMode,
 }: {
   uid: string;
   edge: 'top' | 'bottom';
+  span: number;
   heroMode: boolean;
 }) {
-  const patId = `${uid}-hvine-${edge}`;
+  if (span <= 8) return null;
+
   const washId = `${uid}-hwash-${edge}`;
+  const count = Math.max(1, Math.round(span / 128));
+  const seg = span / count;
 
   return (
     <svg
       aria-hidden="true"
-      className={`pointer-events-none absolute left-[76px] right-[76px] sm:left-[126px] sm:right-[126px] lg:left-[156px] lg:right-[156px] ${
-        edge === 'top' ? 'top-0' : 'bottom-0 rotate-180'
-      } h-6 w-[calc(100%-152px)] sm:h-8 sm:w-[calc(100%-252px)] lg:h-9 lg:w-[calc(100%-312px)] ${
-        heroMode ? 'opacity-90' : 'opacity-50 sm:opacity-65'
-      }`}
+      viewBox={`0 0 ${span} ${STRIP_THICKNESS}`}
+      preserveAspectRatio="none"
+      className={`pointer-events-none absolute left-[108px] right-[108px] h-[32px] w-[calc(100%-216px)] ${
+        edge === 'top' ? 'top-0' : 'bottom-0 scale-y-[-1]'
+      } ${heroMode ? 'opacity-90' : 'opacity-50 sm:opacity-65'}`}
     >
       <defs>
         <linearGradient id={washId} x1="0" y1="0" x2="0" y2="1">
@@ -161,34 +195,56 @@ function ContinuousHorizontalVines({
           <stop offset="55%" stopColor="#D6A04B" stopOpacity="0.08" />
           <stop offset="100%" stopColor="#D6A04B" stopOpacity="0" />
         </linearGradient>
-        <pattern id={patId} width="150" height="32" patternUnits="userSpaceOnUse">
-          <g stroke="#2C1D11" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.05">
-            {/* Undulating continuous horizontal vine stem */}
-            <path
-              d="M 0 12 Q 37.5 18 75 12 T 150 12"
-              fill="none"
-              strokeOpacity="0.72"
-            />
-            {/* Alternating botanical leaves */}
-            <path d="M 18 14 C 24 6, 36 7, 39 14 C 32 18, 24 18, 18 14 Z" fill="#6F8C60" fillOpacity="0.45" />
-            <path d="M 52 13 C 58 21, 70 21, 73 13 C 66 9, 58 9, 52 13 Z" fill="#D6A04B" fillOpacity="0.42" />
-            <path d="M 96 11 C 102 4, 114 5, 117 12 C 110 15, 102 15, 96 11 Z" fill="#6F8C60" fillOpacity="0.45" />
-            <path d="M 124 14 C 130 22, 141 21, 144 14 C 137 10, 129 10, 124 14 Z" fill="#B85D3B" fillOpacity="0.32" />
-            {/* Small celestial star & blossoms */}
-            <path
-              d="M 84 15 L 85.8 18.5 L 89.5 20 L 85.8 21.5 L 84 25 L 82.2 21.5 L 78.5 20 L 82.2 18.5 Z"
-              fill="#D6A04B"
-              fillOpacity="0.82"
-              strokeWidth="0.75"
-            />
-            <circle cx="44" cy="22" r="1.2" fill="#9E4726" fillOpacity="0.7" />
-            <circle cx="118" cy="21" r="1.2" fill="#2C1D11" fillOpacity="0.55" />
-            <circle cx="6" cy="20" r="1" fill="#2C1D11" fillOpacity="0.45" />
-          </g>
-        </pattern>
       </defs>
-      <rect width="100%" height="100%" fill={`url(#${washId})`} />
-      <rect width="100%" height="100%" fill={`url(#${patId})`} />
+      <rect width={span} height={STRIP_THICKNESS} fill={`url(#${washId})`} />
+
+      <g stroke="#2C1D11" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.05">
+        {Array.from({ length: count }, (_, idx) => {
+          const x0 = idx * seg;
+          const xMid = x0 + seg * 0.5;
+          const xEnd = x0 + seg;
+          const l1 = x0 + seg * 0.2;
+          const l2 = x0 + seg * 0.5;
+          const l3 = x0 + seg * 0.8;
+          const starX = x0 + seg * 0.65;
+
+          return (
+            <g key={idx}>
+              {/* Seamless wave segment starting & ending cleanly on y=14 */}
+              <path
+                d={`M ${x0} ${STEM_OFFSET} Q ${x0 + seg * 0.25} ${STEM_OFFSET + 4} ${xMid} ${STEM_OFFSET} T ${xEnd} ${STEM_OFFSET}`}
+                fill="none"
+                strokeOpacity="0.78"
+              />
+              {/* Whole unclipped alternating leaves */}
+              <path
+                d={`M ${l1 - 9} ${STEM_OFFSET + 1} C ${l1 - 3} ${STEM_OFFSET - 6}, ${l1 + 7} ${STEM_OFFSET - 5}, ${l1 + 10} ${STEM_OFFSET + 1} C ${l1 + 4} ${STEM_OFFSET + 5}, ${l1 - 3} ${STEM_OFFSET + 5}, ${l1 - 9} ${STEM_OFFSET + 1} Z`}
+                fill="#6F8C60"
+                fillOpacity="0.46"
+              />
+              <path
+                d={`M ${l2 - 9} ${STEM_OFFSET} C ${l2 - 3} ${STEM_OFFSET + 7}, ${l2 + 7} ${STEM_OFFSET + 7}, ${l2 + 10} ${STEM_OFFSET} C ${l2 + 4} ${STEM_OFFSET - 4}, ${l2 - 3} ${STEM_OFFSET - 4}, ${l2 - 9} ${STEM_OFFSET} Z`}
+                fill={idx % 2 === 0 ? '#D6A04B' : '#B85D3B'}
+                fillOpacity={idx % 2 === 0 ? '0.44' : '0.34'}
+              />
+              <path
+                d={`M ${l3 - 9} ${STEM_OFFSET - 1} C ${l3 - 3} ${STEM_OFFSET - 7}, ${l3 + 7} ${STEM_OFFSET - 6}, ${l3 + 10} ${STEM_OFFSET} C ${l3 + 4} ${STEM_OFFSET + 4}, ${l3 - 3} ${STEM_OFFSET + 4}, ${l3 - 9} ${STEM_OFFSET - 1} Z`}
+                fill="#6F8C60"
+                fillOpacity="0.46"
+              />
+              {/* 4-point celestial star & accent dots */}
+              <path
+                d={`M ${starX} 18 L ${starX + 1.6} 21 L ${starX + 4.8} 22.4 L ${starX + 1.6} 23.8 L ${starX} 26.8 L ${starX - 1.6} 23.8 L ${starX - 4.8} 22.4 L ${starX - 1.6} 21 Z`}
+                fill="#D6A04B"
+                fillOpacity="0.82"
+                strokeWidth="0.72"
+              />
+              <circle cx={x0 + seg * 0.35} cy={23} r="1.15" fill="#9E4726" fillOpacity="0.7" />
+              <circle cx={x0 + seg * 0.92} cy={22} r="1.1" fill="#2C1D11" fillOpacity="0.52" />
+            </g>
+          );
+        })}
+      </g>
     </svg>
   );
 }
@@ -196,24 +252,29 @@ function ContinuousHorizontalVines({
 function ContinuousVerticalVines({
   uid,
   side,
+  span,
   heroMode,
 }: {
   uid: string;
   side: 'left' | 'right';
+  span: number;
   heroMode: boolean;
 }) {
-  const patId = `${uid}-vvine-${side}`;
+  if (span <= 8) return null;
+
   const washId = `${uid}-vwash-${side}`;
+  const count = Math.max(1, Math.round(span / 128));
+  const seg = span / count;
 
   return (
     <svg
       aria-hidden="true"
+      viewBox={`0 0 ${STRIP_THICKNESS} ${span}`}
+      preserveAspectRatio="none"
       style={side === 'right' ? { transform: 'scaleX(-1)' } : undefined}
-      className={`pointer-events-none absolute bottom-[76px] top-[76px] sm:bottom-[126px] sm:top-[126px] lg:bottom-[156px] lg:top-[156px] ${
+      className={`pointer-events-none absolute bottom-[108px] top-[108px] h-[calc(100%-216px)] w-[32px] ${
         side === 'left' ? 'left-0' : 'right-0'
-      } h-[calc(100%-152px)] w-6 sm:h-[calc(100%-252px)] sm:w-8 lg:h-[calc(100%-312px)] lg:w-9 ${
-        heroMode ? 'opacity-90' : 'opacity-45 sm:opacity-65'
-      }`}
+      } ${heroMode ? 'opacity-90' : 'opacity-45 sm:opacity-65'}`}
     >
       <defs>
         <linearGradient id={washId} x1="0" y1="0" x2="1" y2="0">
@@ -221,49 +282,97 @@ function ContinuousVerticalVines({
           <stop offset="55%" stopColor="#D6A04B" stopOpacity="0.09" />
           <stop offset="100%" stopColor="#D6A04B" stopOpacity="0" />
         </linearGradient>
-        <pattern id={patId} width="32" height="150" patternUnits="userSpaceOnUse">
-          <g stroke="#2C1D11" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.05">
-            {/* Continuous vertical meandering vine stem */}
-            <path
-              d="M 12 0 Q 18 37.5 12 75 T 12 150"
-              fill="none"
-              strokeOpacity="0.72"
-            />
-            {/* Alternating botanical leaves & wildflower bud */}
-            <path d="M 14 18 C 6 24, 7 36, 14 39 C 18 32, 18 24, 14 18 Z" fill="#6F8C60" fillOpacity="0.46" />
-            <path d="M 13 52 C 21 58, 21 70, 13 73 C 9 66, 9 58, 13 52 Z" fill="#B85D3B" fillOpacity="0.34" />
-            <path d="M 11 96 C 4 102, 5 114, 12 117 C 15 110, 15 102, 11 96 Z" fill="#6F8C60" fillOpacity="0.46" />
-            <path d="M 14 124 C 22 130, 21 141, 14 144 C 10 137, 10 129, 14 124 Z" fill="#D6A04B" fillOpacity="0.44" />
-            {/* 4-point celestial star & crescent sparkle dots */}
-            <path
-              d="M 20 84 L 21.8 87.5 L 25.5 89 L 21.8 90.5 L 20 94 L 18.2 90.5 L 14.5 89 L 18.2 87.5 Z"
-              fill="#D6A04B"
-              fillOpacity="0.82"
-              strokeWidth="0.75"
-            />
-            <circle cx="22" cy="44" r="1.2" fill="#2C1D11" fillOpacity="0.55" />
-            <circle cx="21" cy="118" r="1.2" fill="#9E4726" fillOpacity="0.7" />
-            <circle cx="20" cy="6" r="1" fill="#2C1D11" fillOpacity="0.45" />
-          </g>
-        </pattern>
       </defs>
-      <rect width="100%" height="100%" fill={`url(#${washId})`} />
-      <rect width="100%" height="100%" fill={`url(#${patId})`} />
+      <rect width={STRIP_THICKNESS} height={span} fill={`url(#${washId})`} />
+
+      <g stroke="#2C1D11" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.05">
+        {Array.from({ length: count }, (_, idx) => {
+          const y0 = idx * seg;
+          const yMid = y0 + seg * 0.5;
+          const yEnd = y0 + seg;
+          const l1 = y0 + seg * 0.2;
+          const l2 = y0 + seg * 0.5;
+          const l3 = y0 + seg * 0.8;
+          const starY = y0 + seg * 0.65;
+
+          return (
+            <g key={idx}>
+              {/* Seamless vertical wave segment starting & ending cleanly on x=14 */}
+              <path
+                d={`M ${STEM_OFFSET} ${y0} Q ${STEM_OFFSET + 4} ${y0 + seg * 0.25} ${STEM_OFFSET} ${yMid} T ${STEM_OFFSET} ${yEnd}`}
+                fill="none"
+                strokeOpacity="0.78"
+              />
+              {/* Whole unclipped alternating leaves */}
+              <path
+                d={`M ${STEM_OFFSET + 1} ${l1 - 9} C ${STEM_OFFSET - 6} ${l1 - 3}, ${STEM_OFFSET - 5} ${l1 + 7}, ${STEM_OFFSET + 1} ${l1 + 10} C ${STEM_OFFSET + 5} ${l1 + 4}, ${STEM_OFFSET + 5} ${l1 - 3}, ${STEM_OFFSET + 1} ${l1 - 9} Z`}
+                fill="#6F8C60"
+                fillOpacity="0.46"
+              />
+              <path
+                d={`M ${STEM_OFFSET} ${l2 - 9} C ${STEM_OFFSET + 7} ${l2 - 3}, ${STEM_OFFSET + 7} ${l2 + 7}, ${STEM_OFFSET} ${l2 + 10} C ${STEM_OFFSET - 4} ${l2 + 4}, ${STEM_OFFSET - 4} ${l2 - 3}, ${STEM_OFFSET} ${l2 - 9} Z`}
+                fill={idx % 2 === 0 ? '#B85D3B' : '#D6A04B'}
+                fillOpacity={idx % 2 === 0 ? '0.36' : '0.44'}
+              />
+              <path
+                d={`M ${STEM_OFFSET - 1} ${l3 - 9} C ${STEM_OFFSET - 7} ${l3 - 3}, ${STEM_OFFSET - 6} ${l3 + 7}, ${STEM_OFFSET} ${l3 + 10} C ${STEM_OFFSET + 4} ${l3 + 4}, ${STEM_OFFSET + 4} ${l3 - 3}, ${STEM_OFFSET - 1} ${l3 - 9} Z`}
+                fill="#6F8C60"
+                fillOpacity="0.46"
+              />
+              {/* 4-point celestial star & accent dots */}
+              <path
+                d={`M 22.4 ${starY - 4.8} L 23.8 ${starY - 1.6} L 26.8 ${starY} L 23.8 ${starY + 1.6} L 22.4 ${starY + 4.8} L 21 ${starY + 1.6} L 18 ${starY} L 21 ${starY - 1.6} Z`}
+                fill="#D6A04B"
+                fillOpacity="0.82"
+                strokeWidth="0.72"
+              />
+              <circle cx={23} cy={y0 + seg * 0.35} r="1.15" fill="#2C1D11" fillOpacity="0.54" />
+              <circle cx={22} cy={y0 + seg * 0.92} r="1.1" fill="#9E4726" fillOpacity="0.7" />
+            </g>
+          );
+        })}
+      </g>
     </svg>
   );
 }
 
 /**
  * Full 4-sided hand-drawn botanical ink & watercolor stationery frame matching
- * the Model Vismayam poster border: seamless tiling vine edges on all 4 sides,
+ * the Model Vismayam poster border: seamless joined vine edges on all 4 sides,
  * floral & celestial corner clusters, watercolor washes, and double hairline rules.
  */
 export function BotanicalBorder({ variant = 'hero' }: BotanicalBorderProps) {
   const uid = useId().replace(/:/g, '');
   const heroMode = variant === 'hero';
+  const frameRef = useRef<HTMLDivElement | null>(null);
+  const [size, setSize] = useState({ w: 380, h: 720 });
+
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el) return;
+
+    const update = () => {
+      const nextW = Math.round(el.clientWidth);
+      const nextH = Math.round(el.clientHeight);
+      if (nextW > 0 && nextH > 0) {
+        setSize((prev) => (prev.w === nextW && prev.h === nextH ? prev : { w: nextW, h: nextH }));
+      }
+    };
+
+    update();
+    if (typeof ResizeObserver === 'undefined') return;
+
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const hSpan = Math.max(0, size.w - CORNER_SIZE * 2);
+  const vSpan = Math.max(0, size.h - CORNER_SIZE * 2);
 
   return (
     <div
+      ref={frameRef}
       data-hero-vines={heroMode ? '' : undefined}
       aria-hidden="true"
       className={
@@ -284,11 +393,11 @@ export function BotanicalBorder({ variant = 'hero' }: BotanicalBorderProps) {
         }`}
       />
 
-      {/* Full Continuous 4-Edge Repeating Botanical Vine Strips */}
-      <ContinuousHorizontalVines uid={uid} edge="top" heroMode={heroMode} />
-      <ContinuousHorizontalVines uid={uid} edge="bottom" heroMode={heroMode} />
-      <ContinuousVerticalVines uid={uid} side="left" heroMode={heroMode} />
-      <ContinuousVerticalVines uid={uid} side="right" heroMode={heroMode} />
+      {/* Full Continuous 4-Edge Seamless Botanical Vine Strips */}
+      <ContinuousHorizontalVines uid={uid} edge="top" span={hSpan} heroMode={heroMode} />
+      <ContinuousHorizontalVines uid={uid} edge="bottom" span={hSpan} heroMode={heroMode} />
+      <ContinuousVerticalVines uid={uid} side="left" span={vSpan} heroMode={heroMode} />
+      <ContinuousVerticalVines uid={uid} side="right" span={vSpan} heroMode={heroMode} />
 
       {/* 4 Symmetrical Botanical & Celestial Watercolor Corners */}
       {CORNERS.map((corner) => (
