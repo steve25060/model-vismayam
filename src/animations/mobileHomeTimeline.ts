@@ -8,9 +8,9 @@ function easeOutQuad(t: number): number {
 
 /**
  * Lightweight, zero-GSAP mobile/tablet (< 1024px) scroll & reveal controller.
- * Fades out only the top college header ([data-hero-title]) and bottom action
- * buttons ([data-hero-actions]) on scroll, keeping the spinning Valay portal
- * and botanical border crisp and full-opacity in the spotlight.
+ * Syncs hero text/button fade-out across the sticky phase and keeps the Valay
+ * portal spinning and zooming continuously all the way until the About Us
+ * section arrives at the top of the viewport.
  */
 export function initMobileHomeTimeline(root: HTMLElement): () => void {
   const portalEl = root.querySelector<HTMLElement>('[data-chapter="portal"]');
@@ -45,48 +45,55 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
       const rect = portalTrack.getBoundingClientRect();
       const isTallMobile = vh > 500;
       const startTop = 64;
-      const travel = isTallMobile
+      const scrolled = Math.max(0, startTop - rect.top);
+
+      // Phase 1: sticky pin travel (0 -> 1 while hero stays pinned before About Us enters)
+      const stickyTravel = isTallMobile
         ? Math.max(1, rect.height - (vh - startTop))
-        : Math.max(1, rect.height + startTop);
-      const progress = clamp01((startTop - rect.top) / travel);
+        : Math.max(1, rect.height * 0.55);
+      const stickyProgress = clamp01(scrolled / stickyTravel);
+
+      // Full runway: 0 -> 1 all the way until About Us reaches the top below the navbar
+      const fullTravel = Math.max(1, rect.height * 0.92);
+      const portalProgress = clamp01(scrolled / fullTravel);
 
       if (heroTitle) {
-        const p = easeOutQuad(clamp01(progress / 0.45));
+        const p = easeOutQuad(clamp01((stickyProgress - 0.04) / 0.84));
         heroTitle.style.transform = `translate3d(0, ${(-22 * p).toFixed(2)}px, 0)`;
         heroTitle.style.opacity = String(Number((1 - p).toFixed(3)));
       }
 
       if (valayRing) {
-        const scaleTarget = isTallMobile ? 1.26 : 1.12;
-        const deg = 210 * progress;
-        const scale = 1 + (scaleTarget - 1) * progress;
+        const scaleTarget = isTallMobile ? 1.28 : 1.14;
+        const deg = 240 * portalProgress;
+        const scale = 1 + (scaleTarget - 1) * portalProgress;
         valayRing.style.transformOrigin = '50% 50%';
         valayRing.style.transform = `translate3d(0, 0, 0) rotate(${deg.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
       }
 
       if (valayGroove) {
-        const scaleTarget = isTallMobile ? 1.2 : 1.08;
-        const scale = 1 + (scaleTarget - 1) * progress;
+        const scaleTarget = isTallMobile ? 1.22 : 1.1;
+        const scale = 1 + (scaleTarget - 1) * portalProgress;
         valayGroove.style.transformOrigin = '50% 50%';
         valayGroove.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
       }
 
       if (valayCore) {
-        const scaleTarget = isTallMobile ? 1.14 : 1.05;
-        const scale = 1 + (scaleTarget - 1) * progress;
+        const scaleTarget = isTallMobile ? 1.15 : 1.06;
+        const scale = 1 + (scaleTarget - 1) * portalProgress;
         valayCore.style.transformOrigin = '50% 50%';
         valayCore.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
       }
 
       if (heroActions) {
-        const p = easeOutQuad(clamp01(progress / 0.45));
+        const p = easeOutQuad(clamp01((stickyProgress - 0.04) / 0.84));
         heroActions.style.transform = `translate3d(0, ${(14 * p).toFixed(2)}px, 0)`;
         heroActions.style.opacity = String(Number((1 - p).toFixed(3)));
         heroActions.style.pointerEvents = p > 0.85 ? 'none' : '';
       }
 
       if (scrollCue) {
-        const p = easeOutQuad(clamp01(progress / 0.25));
+        const p = easeOutQuad(clamp01(stickyProgress / 0.35));
         scrollCue.style.transform = `translate3d(0, ${(6 * p).toFixed(2)}px, 0)`;
         scrollCue.style.opacity = String(Number((1 - p).toFixed(3)));
       }
