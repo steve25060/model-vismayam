@@ -75,7 +75,7 @@ export function Navbar() {
           to="/"
           className="group flex min-h-[44px] min-w-0 items-center gap-2 rounded-lg pr-1 transition-opacity hover:opacity-90 sm:gap-2.5 sm:pr-2"
         >
-          <BrandLogo className="h-9 w-9 shrink-0 drop-shadow-sm transition-transform duration-500 motion-safe:group-hover:rotate-[14deg] motion-safe:group-hover:scale-105 sm:h-10 sm:w-10" />
+          <BrandLogo className="h-9 w-9 shrink-0 drop-shadow-sm transition-transform duration-300 motion-safe:group-hover:scale-105 sm:h-10 sm:w-10" />
           <div className="min-w-0 leading-tight">
             <span className="block truncate font-display text-[13px] font-bold tracking-wider text-navy sm:text-base">
               VISMAYAM 2027
