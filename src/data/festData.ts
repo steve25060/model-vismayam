@@ -6,6 +6,7 @@ const COMMITTEE_SORT_KEYS: Record<string, string> = {
   accounting: 'Accounting Forum',
   economics: 'Economic Forum',
   marathi: 'Marathi Vangmay Mandal',
+  'mind-labs': 'Mind Labs',
 };
 
 function getDaySortRank(day: FestEvent['day']): number {
