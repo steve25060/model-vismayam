@@ -8,19 +8,30 @@ function easeOutQuad(t: number): number {
 
 /**
  * Lightweight, zero-GSAP mobile/tablet (< 1024px) scroll & reveal controller.
- * Keeps the hero section scrolling naturally with zero sticky-dive distortion
- * or address-bar height jumps, while preserving the scroll-cue fade, campus
- * parallax, and IntersectionObserver section reveals.
+ * Keeps a smooth, refined Valay portal scroll-spin & gentle zoom without
+ * hollowing out the core, stretching the botanical border, or pushing buttons
+ * into the bottom frame.
  */
 export function initMobileHomeTimeline(root: HTMLElement): () => void {
+  const portalEl = root.querySelector<HTMLElement>('[data-chapter="portal"]');
+  const portalTrack = root.querySelector<HTMLElement>('[data-portal-track]') || portalEl;
+  const heroTitle = root.querySelector<HTMLElement>('[data-hero-title]');
+  const valayRing = root.querySelector<HTMLElement>('[data-valay-ring]');
+  const valayGroove = root.querySelector<HTMLElement>('[data-valay-groove]');
+  const valayCore = root.querySelector<HTMLElement>('[data-valay-core]');
   const scrollCue = root.querySelector<HTMLElement>('[data-scroll-cue]');
   const realmEl = root.querySelector<HTMLElement>('[data-chapter="realm"]');
   const campusStrip = root.querySelector<HTMLElement>('[data-campus-strip]');
   const revealEls = Array.from(root.querySelectorAll<HTMLElement>('[data-mobile-reveal]'));
 
-  const animatedScrollEls = [scrollCue, campusStrip].filter(
-    (el): el is HTMLElement => el !== null,
-  );
+  const animatedScrollEls = [
+    heroTitle,
+    valayRing,
+    valayGroove,
+    valayCore,
+    scrollCue,
+    campusStrip,
+  ].filter((el): el is HTMLElement => el !== null);
 
   let rafId = 0;
 
@@ -28,10 +39,54 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
     rafId = 0;
     const vh = window.innerHeight || 800;
 
-    if (scrollCue) {
-      const p = easeOutQuad(clamp01(window.scrollY / 120));
-      scrollCue.style.transform = `translate3d(0, ${(6 * p).toFixed(2)}px, 0)`;
-      scrollCue.style.opacity = String(Number((1 - p).toFixed(3)));
+    if (portalEl && portalTrack) {
+      const rect = portalTrack.getBoundingClientRect();
+      const isTallMobile = vh > 500;
+      const startTop = 64;
+      const travel = isTallMobile
+        ? Math.max(1, rect.height - (vh - startTop))
+        : Math.max(1, rect.height + startTop);
+      const progress = clamp01((startTop - rect.top) / travel);
+
+      if (heroTitle) {
+        const p = easeOutQuad(progress);
+        heroTitle.style.transform = `translate3d(0, ${(-14 * p).toFixed(2)}px, 0)`;
+        heroTitle.style.opacity = String(Number((1 - 0.25 * p).toFixed(3)));
+      }
+
+      if (valayRing) {
+        const scaleTarget = isTallMobile ? 1.14 : 1.08;
+        const deg = 120 * progress;
+        const scale = 1 + (scaleTarget - 1) * progress;
+        valayRing.style.transformOrigin = '50% 50%';
+        valayRing.style.transform = `translate3d(0, 0, 0) rotate(${deg.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+      }
+
+      if (valayGroove) {
+        const scaleTarget = isTallMobile ? 1.1 : 1.05;
+        const opacityTarget = isTallMobile ? 0.72 : 0.85;
+        const scale = 1 + (scaleTarget - 1) * progress;
+        const opacity = 1 - (1 - opacityTarget) * progress;
+        valayGroove.style.transformOrigin = '50% 50%';
+        valayGroove.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
+        valayGroove.style.opacity = String(Number(opacity.toFixed(3)));
+      }
+
+      if (valayCore) {
+        const scaleTarget = isTallMobile ? 1.07 : 1.03;
+        const opacityTarget = isTallMobile ? 0.82 : 0.9;
+        const scale = 1 + (scaleTarget - 1) * progress;
+        const opacity = 1 - (1 - opacityTarget) * progress;
+        valayCore.style.transformOrigin = '50% 50%';
+        valayCore.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
+        valayCore.style.opacity = String(Number(opacity.toFixed(3)));
+      }
+
+      if (scrollCue) {
+        const p = easeOutQuad(clamp01(progress / 0.35));
+        scrollCue.style.transform = `translate3d(0, ${(6 * p).toFixed(2)}px, 0)`;
+        scrollCue.style.opacity = String(Number((1 - p).toFixed(3)));
+      }
     }
 
     if (realmEl && campusStrip) {
