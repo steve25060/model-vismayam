@@ -38,6 +38,9 @@ const GalleryPage = lazy(() =>
 const ContactPage = lazy(() =>
   import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })),
 );
+const AdminPage = lazy(() =>
+  import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })),
+);
 const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
 );
@@ -52,6 +55,7 @@ interface RouteMeta {
   description: string;
   canonicalPath: string;
   isNotFound: boolean;
+  noIndex?: boolean;
 }
 
 function normalizeSlug(raw: string): string {
@@ -127,6 +131,15 @@ function resolveRouteMeta(rawPathname: string): RouteMeta {
         "Campus address, Central Line Dombivli East transit directions, map, and Fest Core Council contacts for Model Vismayam 2027 at KSD's Model College.",
       canonicalPath: '/contact',
       isNotFound: false,
+    };
+  }
+  if (pathname === '/admin') {
+    return {
+      title: `Admin · ${BASE_TITLE}`,
+      description: DEFAULT_DESC,
+      canonicalPath: '/admin',
+      isNotFound: false,
+      noIndex: true,
     };
   }
   if (pathname.startsWith('/events/')) {
@@ -211,7 +224,9 @@ function RouteMetaAndScroll() {
     canonicalLink.setAttribute('href', canonicalUrl);
 
     const existingRobots = document.head.querySelector('meta[name="robots"]');
-    if (meta.isNotFound) {
+    if (meta.noIndex) {
+      setMetaTag('name', 'robots', 'noindex, nofollow');
+    } else if (meta.isNotFound) {
       setMetaTag('name', 'robots', 'noindex, follow');
     } else if (existingRobots) {
       existingRobots.remove();
@@ -350,6 +365,7 @@ function AppShell() {
               <Route path="/gallery" element={<GalleryPage />} />
               <Route path="/archive" element={<Navigate to="/gallery/" replace />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/admin" element={<AdminPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>

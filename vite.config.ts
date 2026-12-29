@@ -371,6 +371,14 @@ Sitemap: ${siteOrigin}sitemap.xml
         });
         fs.writeFileSync(path.join(outDir, '404.html'), notFoundHtml, 'utf8');
 
+        // Hidden /admin route (excluded from sitemap.xml, noindex/nofollow)
+        const adminHtml = buildRouteHtml(template, {
+          title: `Admin · ${BASE_TITLE}`,
+          description: 'Admin portal for Model Vismayam 2027.',
+          robots: 'noindex, nofollow',
+        });
+        writeStaticRoutePage(outDir, 'admin', adminHtml);
+
         for (const item of staticPaths) {
           if (!item.path) continue;
           const html = buildRouteHtml(template, {
