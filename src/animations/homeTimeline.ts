@@ -97,6 +97,18 @@ export function initHomeTimeline(root: HTMLElement): () => void {
             0,
           )
           .to(
+            '[data-valay-groove]',
+            {
+              scale: 1.22,
+              opacity: 0.14,
+              force3D: true,
+              transformOrigin: '50% 50%',
+              ease: 'none',
+              duration: 1,
+            },
+            0,
+          )
+          .to(
             '[data-valay-core]',
             {
               scale: 1.14,

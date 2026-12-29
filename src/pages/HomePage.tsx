@@ -280,13 +280,13 @@ export function HomePage() {
 
             <div
               data-valay-ring
-              className="pointer-events-none absolute inset-0 h-full w-full rounded-full shadow-[0_12px_24px_rgba(30,36,72,0.24)] will-change-transform"
+              className="pointer-events-none absolute inset-0 h-full w-full rounded-full shadow-[0_0_26px_rgba(30,36,72,0.26)] will-change-transform"
             >
               <img
                 src={`${ART_BASE}/valay-outer-ring.webp`}
                 alt="Ornate golden Valay ring motif"
-                width={1200}
-                height={1200}
+                width={730}
+                height={730}
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
@@ -296,21 +296,28 @@ export function HomePage() {
 
             {/* Orbital Navy & Brass Groove uniting the Outer Ring & Inner Seal */}
             <div
+              data-valay-groove
               aria-hidden="true"
-              className="pointer-events-none absolute h-[64.5%] w-[64.5%] rounded-full border border-dashed border-navy/55 bg-[#EFE0C0]/55 ring-1 ring-gold/45 will-change-transform motion-safe:animate-[spin_42s_linear_infinite_reverse]"
-            />
+              className="pointer-events-none absolute h-[64.5%] w-[64.5%] will-change-transform"
+            >
+              <div className="h-full w-full rounded-full border border-dashed border-navy/55 bg-[#EFE0C0]/45 ring-1 ring-gold/45 motion-safe:animate-[spin_42s_linear_infinite_reverse]" />
+            </div>
 
-            <img
+            <div
               data-valay-core
-              src={`${ART_BASE}/valay-inner-core.webp`}
-              alt="Vismayam वलय — The World Beyond Imagination"
-              width={800}
-              height={800}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              className="pointer-events-none relative h-[59%] w-[59%] rounded-full object-contain ring-2 ring-navy/75 shadow-[0_0_22px_rgba(182,129,53,0.36),0_10px_22px_rgba(30,36,72,0.24)]"
-            />
+              className="pointer-events-none relative h-[56.5%] w-[56.5%] overflow-hidden rounded-full ring-2 ring-navy/75 shadow-[0_0_22px_rgba(182,129,53,0.36),0_10px_22px_rgba(30,36,72,0.24)] will-change-transform"
+            >
+              <img
+                src={`${ART_BASE}/valay-inner-core.webp`}
+                alt="Vismayam वलय — The World Beyond Imagination"
+                width={800}
+                height={800}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="h-full w-full scale-[1.06] object-cover"
+              />
+            </div>
           </div>
         </motion.div>
 

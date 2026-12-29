@@ -20,6 +20,7 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
   const portalTrack = root.querySelector<HTMLElement>('[data-portal-track]') || portalEl;
   const heroTitle = root.querySelector<HTMLElement>('[data-hero-title]');
   const valayRing = root.querySelector<HTMLElement>('[data-valay-ring]');
+  const valayGroove = root.querySelector<HTMLElement>('[data-valay-groove]');
   const valayCore = root.querySelector<HTMLElement>('[data-valay-core]');
   const heroVines = root.querySelector<HTMLElement>('[data-hero-vines]');
   const heroActions = root.querySelector<HTMLElement>('[data-hero-actions]');
@@ -31,6 +32,7 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
   const animatedScrollEls = [
     heroTitle,
     valayRing,
+    valayGroove,
     valayCore,
     heroVines,
     heroActions,
@@ -65,6 +67,16 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
         const scale = 1 + (scaleTarget - 1) * progress;
         valayRing.style.transformOrigin = '50% 50%';
         valayRing.style.transform = `translate3d(0, 0, 0) rotate(${deg.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+      }
+
+      if (valayGroove) {
+        const scaleTarget = isTallMobile ? 1.26 : 1.08;
+        const opacityTarget = isTallMobile ? 0.14 : 0.78;
+        const scale = 1 + (scaleTarget - 1) * progress;
+        const opacity = 1 - (1 - opacityTarget) * progress;
+        valayGroove.style.transformOrigin = '50% 50%';
+        valayGroove.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
+        valayGroove.style.opacity = String(Number(opacity.toFixed(3)));
       }
 
       if (valayCore) {
