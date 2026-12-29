@@ -6,22 +6,22 @@ const AWARDS_ITEMS = [
     id: 'best-college-award',
     title: 'Best College Award',
     description:
-      'Prestigious overall championship honour awarded to the top-performing visiting college across Model Vismayam 2027.',
+      'The prestigious overall championship honour, shall be awarded to the best-performing visiting college at Model Vismayam 2027.',
     icon: Trophy,
     iconBoxClass: 'border-gold/55 bg-parchment-subtle text-gold-text',
   },
   {
     id: 'cash-prizes-winner-certificates',
     title: 'Exciting Cash Prizes & Winner Certificates',
-    description: `Winners across all ${events.length} inter-collegiate competitions receive cash prizes and official merit certificates.`,
+    description: `Winners of all ${events.length} inter-collegiate competitions are entitled to receive cash prizes and official merit certificates.`,
     icon: Award,
     iconBoxClass: 'border-terracotta/45 bg-terracotta-soft text-terracotta',
   },
   {
     id: 'e-certificate-every-participant',
-    title: 'E-Certificate for Every Participant',
+    title: 'E-Certificate for All Participants',
     description:
-      'Every registered participant receives an official Model Vismayam 2027 digital participation certificate.',
+      'Every registered participant will receive an official Model Vismayam 2027 digital participation certificate.',
     icon: BadgeCheck,
     iconBoxClass: 'border-navy/35 bg-parchment-elevated text-navy',
   },
