@@ -529,10 +529,10 @@ export function Committees3DShowcase({
           >
             <defs>
               <linearGradient id={`snake-grad-${uid}`} x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#B68135" />
-                <stop offset="35%" stopColor="#9E4726" />
-                <stop offset="70%" stopColor="#1E2448" />
-                <stop offset="100%" stopColor="#B68135" />
+                <stop offset="0%" stopColor="#D63B74" />
+                <stop offset="38%" stopColor="#C21E56" />
+                <stop offset="72%" stopColor="#8E1747" />
+                <stop offset="100%" stopColor="#D63B74" />
               </linearGradient>
             </defs>
 
@@ -540,7 +540,7 @@ export function Committees3DShowcase({
             <path
               ref={guidePathRef}
               fill="none"
-              stroke="rgba(182, 129, 53, 0.34)"
+              stroke="rgba(194, 30, 86, 0.32)"
               strokeWidth="2.5"
               strokeDasharray="6 8"
               strokeLinecap="round"
