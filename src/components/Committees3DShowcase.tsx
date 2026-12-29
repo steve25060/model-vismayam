@@ -649,7 +649,7 @@ export function Committees3DShowcase({
                   {/* Serpentine Committee Card with GPU-composited Pan + Fade-In/Fade-Away & Spotlight */}
                   <article
                     style={{ background: getCommitteeBackdrop(c.id) }}
-                    className="realm-card relative flex flex-col overflow-hidden rounded-3xl border-[1.5px] border-[#9A6E30]/80 shadow-[0_14px_32px_-10px_rgba(28,34,68,0.24)] transform-gpu"
+                    className="realm-card relative flex flex-col overflow-hidden rounded-3xl border border-gold/45 shadow-sm transform-gpu"
                   >
                     {/* Edge-to-Edge Exact 16:9 Committee Banner (Zero Crop across Mobile, Tablet & Desktop) */}
                     {c.bannerUrl && (
@@ -657,7 +657,7 @@ export function Committees3DShowcase({
                         <Link
                           to={`/committees/${c.slug}/`}
                           aria-label={`Open ${c.name} forum page`}
-                          className="group/banner relative block w-full overflow-hidden rounded-xl border border-gold/45 bg-[#FBF3E2] p-0.5 shadow-sm"
+                          className="group/banner relative block w-full overflow-hidden rounded-xl border border-gold/45 bg-parchment/90 p-0.5 shadow-sm"
                         >
                           <img
                             src={`${import.meta.env.BASE_URL}${c.bannerUrl}`}
@@ -702,7 +702,7 @@ export function Committees3DShowcase({
                       </div>
 
                       {/* Connected Competitions Spine inside this Committee Node (Staggered Cascade) */}
-                      <div className="mt-1.5 min-h-0 min-w-0 rounded-xl border border-[#B68135]/50 bg-[#ECDAB4]/90 px-2 py-1.5 sm:mt-2 sm:rounded-2xl sm:px-3 sm:py-2">
+                      <div className="mt-1.5 min-h-0 min-w-0 rounded-xl border border-gold/35 bg-parchment-elevated/90 px-2 py-1.5 sm:mt-2 sm:rounded-2xl sm:px-3 sm:py-2">
                         <p className="font-mono text-[9px] font-bold uppercase leading-tight tracking-[0.07em] text-gold-text sm:text-[11px] sm:tracking-[0.1em]">
                           {committeeEvents.length > 0
                             ? `Connected Competitions (${committeeEvents.length})`

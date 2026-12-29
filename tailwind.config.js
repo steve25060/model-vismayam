@@ -6,7 +6,7 @@ export default {
       colors: {
         parchment: {
           DEFAULT: '#E0C08D',
-          card: '#F8EED8',
+          card: '#ECD3A3',
           sand: '#DFBE8B',
           elevated: '#F6E7C6',
           subtle: '#DABA84',
@@ -39,7 +39,7 @@ export default {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       boxShadow: {
-        parchment: '0 14px 34px -12px rgba(30, 36, 72, 0.22)',
+        parchment: '0 12px 34px -12px rgba(30, 36, 72, 0.14)',
         medallion: '0 24px 60px -15px rgba(138, 90, 30, 0.25)',
       },
     },
