@@ -2,16 +2,13 @@ function clamp01(value: number): number {
   return value < 0 ? 0 : value > 1 ? 1 : value;
 }
 
-function easeOutQuad(t: number): number {
-  return 1 - (1 - t) * (1 - t);
-}
-
 /**
  * Lightweight, zero-GSAP mobile/tablet (< 1024px) scroll & reveal controller.
- * Two-stage mobile portal transition:
- *   - First scroll (~0% -> 50%): bottom action buttons fade out while top header stays visible.
- *   - Second scroll (~50% -> 100%): top college header fades out, leaving only the
- *     spinning, zooming Valay portal inside the steady botanical frame right into About Us.
+ * Fades the top college header ([data-hero-title]) and bottom action buttons
+ * ([data-hero-actions]) linearly in parallel across the two-scroll sticky phase:
+ *   - First scroll (~50%): both reach ~50% opacity together.
+ *   - Second scroll (~100%): both reach 0% opacity together while the full-opacity
+ *     Valay portal spins and zooms smoothly into About Us.
  */
 export function initMobileHomeTimeline(root: HTMLElement): () => void {
   const portalEl = root.querySelector<HTMLElement>('[data-chapter="portal"]');
@@ -21,7 +18,6 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
   const valayGroove = root.querySelector<HTMLElement>('[data-valay-groove]');
   const valayCore = root.querySelector<HTMLElement>('[data-valay-core]');
   const heroActions = root.querySelector<HTMLElement>('[data-hero-actions]');
-  const scrollCue = root.querySelector<HTMLElement>('[data-scroll-cue]');
   const realmEl = root.querySelector<HTMLElement>('[data-chapter="realm"]');
   const campusStrip = root.querySelector<HTMLElement>('[data-campus-strip]');
   const revealEls = Array.from(root.querySelectorAll<HTMLElement>('[data-mobile-reveal]'));
@@ -32,7 +28,6 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
     valayGroove,
     valayCore,
     heroActions,
-    scrollCue,
     campusStrip,
   ].filter((el): el is HTMLElement => el !== null);
 
@@ -58,19 +53,19 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
       const fullTravel = Math.max(1, rect.height * 0.92);
       const portalProgress = clamp01(scrolled / fullTravel);
 
-      // Stage 1 (first scroll): bottom Explore -> Schedule buttons fade out cleanly
-      if (heroActions) {
-        const p = easeOutQuad(clamp01((stickyProgress - 0.04) / 0.44));
-        heroActions.style.transform = `translate3d(0, ${(14 * p).toFixed(2)}px, 0)`;
-        heroActions.style.opacity = String(Number((1 - p).toFixed(3)));
-        heroActions.style.pointerEvents = p > 0.85 ? 'none' : '';
+      // Linear parallel fade: ~50% visible on 1st scroll, 0% visible on 2nd scroll
+      const fadeP = clamp01(stickyProgress / 0.95);
+      const syncedOpacity = String(Number((1 - fadeP).toFixed(3)));
+
+      if (heroTitle) {
+        heroTitle.style.transform = `translate3d(0, ${(-20 * fadeP).toFixed(2)}px, 0)`;
+        heroTitle.style.opacity = syncedOpacity;
       }
 
-      // Stage 2 (second scroll): top Keraleeya Samajam -> Fest header fades out cleanly
-      if (heroTitle) {
-        const p = easeOutQuad(clamp01((stickyProgress - 0.46) / 0.48));
-        heroTitle.style.transform = `translate3d(0, ${(-22 * p).toFixed(2)}px, 0)`;
-        heroTitle.style.opacity = String(Number((1 - p).toFixed(3)));
+      if (heroActions) {
+        heroActions.style.transform = `translate3d(0, ${(14 * fadeP).toFixed(2)}px, 0)`;
+        heroActions.style.opacity = syncedOpacity;
+        heroActions.style.pointerEvents = fadeP > 0.85 ? 'none' : '';
       }
 
       if (valayRing) {
@@ -93,12 +88,6 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
         const scale = 1 + (scaleTarget - 1) * portalProgress;
         valayCore.style.transformOrigin = '50% 50%';
         valayCore.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
-      }
-
-      if (scrollCue) {
-        const p = easeOutQuad(clamp01(stickyProgress / 0.25));
-        scrollCue.style.transform = `translate3d(0, ${(6 * p).toFixed(2)}px, 0)`;
-        scrollCue.style.opacity = String(Number((1 - p).toFixed(3)));
       }
     }
 
