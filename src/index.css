@@ -112,8 +112,7 @@
   bottom: 0;
   width: 4px;
   margin-left: -2px;
-  background: rgba(117, 43, 17, 0.22);
-  box-shadow: 0 0 0 1px rgba(117, 43, 17, 0.28);
+  background: rgba(223, 86, 134, 0.22);
   border-radius: 9999px;
   overflow: hidden;
 }
@@ -123,8 +122,8 @@
   width: 100%;
   height: 100%;
   border-radius: 9999px;
-  background: linear-gradient(180deg, #F1D4C8 0%, #E8BEB0 55%, #D69888 100%);
-  box-shadow: 0 0 10px rgba(241, 212, 200, 0.65);
+  background: linear-gradient(180deg, #EA749D 0%, #DF5686 52%, #C63F70 100%);
+  box-shadow: 0 0 12px rgba(223, 86, 134, 0.42);
   transform-origin: top center;
   transform: scaleY(0.06);
   will-change: transform;
@@ -161,7 +160,7 @@
   height: 16px;
   border-radius: 9999px;
   background: #F6E7C6;
-  border: 2px solid rgba(117, 43, 17, 0.42);
+  border: 2px solid rgba(223, 86, 134, 0.48);
   z-index: 2;
   transition:
     background-color 0.3s ease,
@@ -176,10 +175,10 @@
 }
 
 .v-stop.lit .v-node {
-  border-color: #752B11;
-  background: #F1D4C8;
+  border-color: #FAD8E4;
+  background: #DF5686;
   transform: scale(1.12);
-  box-shadow: 0 0 0 4px rgba(241, 212, 200, 0.45), 0 0 10px rgba(117, 43, 17, 0.28);
+  box-shadow: 0 0 0 4px rgba(223, 86, 134, 0.2), 0 0 12px rgba(234, 116, 157, 0.55);
 }
 
 .v-stop::before {
@@ -189,7 +188,7 @@
   right: 0;
   width: 38px;
   height: 2px;
-  background: rgba(117, 43, 17, 0.26);
+  background: rgba(223, 86, 134, 0.28);
   transition: background-color 0.3s ease;
 }
 
@@ -199,11 +198,11 @@
 }
 
 .v-stop.lit::before {
-  background: #E8BEB0;
+  background: #DF5686;
 }
 
 .v-stop.r.lit::before {
-  background: #E8BEB0;
+  background: #DF5686;
 }
 
 .v-card {
@@ -379,19 +378,18 @@
 }
 
 .realm-spur {
-  background: rgba(241, 212, 200, 0.55);
-  opacity: 0.7;
+  background: rgba(223, 86, 134, 0.32);
+  opacity: 0.65;
   transition: background-color 0.35s ease, opacity 0.35s ease;
 }
 
 .realm-row[data-reached='true'] .realm-spur {
-  background: #E8BEB0;
-  box-shadow: 0 0 0 0.5px rgba(117, 43, 17, 0.35);
+  background: #DF5686;
   opacity: 1;
 }
 
 .realm-dot {
-  border-color: rgba(117, 43, 17, 0.45);
+  border-color: rgba(223, 86, 134, 0.52);
   background-color: #F6E7C6;
   color: rgba(30, 36, 72, 0.75);
   transition:
@@ -403,16 +401,16 @@
 
 .realm-row[data-reached='true'] .realm-dot {
   transform: translateY(-50%) scale(1.05);
-  border-color: #752B11;
-  background-color: #F1D4C8;
-  color: #752B11;
+  border-color: #FAD8E4;
+  background-color: #DF5686;
+  color: #FFF8F0;
 }
 
 .realm-row[data-spot='true'] .realm-dot {
   transform: translateY(-50%) scale(1.1);
-  border-color: #752B11;
-  background-color: #F1D4C8;
-  color: #752B11;
+  border-color: #FAD8E4;
+  background-color: #DF5686;
+  color: #FFF8F0;
 }
 
 .realm-row[data-side='left'] .realm-dot {
