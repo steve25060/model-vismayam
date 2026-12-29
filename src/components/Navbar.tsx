@@ -70,17 +70,17 @@ export function Navbar() {
       ref={headerRef}
       className="sticky top-0 z-40 border-b border-parchment-hairline/80 bg-[#D5B380]/[0.98] lg:bg-[#D5B380]/95 lg:backdrop-blur-md"
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-2 sm:gap-4 sm:px-6 sm:py-2.5">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 px-3 py-2 sm:gap-4 sm:px-6 sm:py-2.5">
         <Link
           to="/"
-          className="group flex min-h-[44px] min-w-0 items-center gap-2 rounded-lg pr-1 transition-opacity hover:opacity-90 sm:gap-2.5 sm:pr-2"
+          className="group flex min-h-[44px] min-w-0 items-center gap-2 rounded-lg pr-0.5 transition-opacity hover:opacity-90 sm:gap-2.5 sm:pr-2"
         >
           <BrandLogo className="h-9 w-9 shrink-0 drop-shadow-sm transition-transform duration-300 motion-safe:group-hover:scale-105 sm:h-10 sm:w-10" />
           <div className="min-w-0 leading-tight">
             <span className="block truncate font-display text-[13px] font-bold tracking-wider text-navy sm:text-base">
               VISMAYAM 2027
             </span>
-            <span className="block truncate text-[10px] font-semibold text-terracotta min-[390px]:text-[11px] sm:text-xs">
+            <span className="block whitespace-nowrap text-[clamp(0.56rem,2.35vw,0.75rem)] font-semibold tracking-[-0.01em] text-terracotta sm:tracking-normal">
               <span lang="mr" className="font-devanagari-clean">वलय</span> · The World Beyond Imagination
             </span>
           </div>
@@ -120,10 +120,10 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <Link
             to="/schedule/"
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-parchment-elevated transition-transform active:scale-95 lg:hidden ${
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-parchment-elevated transition-transform active:scale-95 sm:px-3 lg:hidden ${
               clashes.length > 0
                 ? 'bg-terracotta ring-2 ring-terracotta/30 hover:bg-terracotta/90'
                 : 'bg-navy hover:bg-navy-hover'
