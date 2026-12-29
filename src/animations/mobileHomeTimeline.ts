@@ -8,9 +8,9 @@ function easeOutQuad(t: number): number {
 
 /**
  * Lightweight, zero-GSAP mobile/tablet (< 1024px) scroll & reveal controller.
- * Keeps a smooth, expressive Valay portal scroll-spin & zoom without
- * hollowing out the core, stretching the botanical border, or pushing buttons
- * into the bottom frame.
+ * Fades out only the top college header ([data-hero-title]) and bottom action
+ * buttons ([data-hero-actions]) on scroll, keeping the spinning Valay portal
+ * and botanical border crisp and full-opacity in the spotlight.
  */
 export function initMobileHomeTimeline(root: HTMLElement): () => void {
   const portalEl = root.querySelector<HTMLElement>('[data-chapter="portal"]');
@@ -19,6 +19,7 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
   const valayRing = root.querySelector<HTMLElement>('[data-valay-ring]');
   const valayGroove = root.querySelector<HTMLElement>('[data-valay-groove]');
   const valayCore = root.querySelector<HTMLElement>('[data-valay-core]');
+  const heroActions = root.querySelector<HTMLElement>('[data-hero-actions]');
   const scrollCue = root.querySelector<HTMLElement>('[data-scroll-cue]');
   const realmEl = root.querySelector<HTMLElement>('[data-chapter="realm"]');
   const campusStrip = root.querySelector<HTMLElement>('[data-campus-strip]');
@@ -29,6 +30,7 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
     valayRing,
     valayGroove,
     valayCore,
+    heroActions,
     scrollCue,
     campusStrip,
   ].filter((el): el is HTMLElement => el !== null);
@@ -49,13 +51,13 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
       const progress = clamp01((startTop - rect.top) / travel);
 
       if (heroTitle) {
-        const p = easeOutQuad(progress);
-        heroTitle.style.transform = `translate3d(0, ${(-16 * p).toFixed(2)}px, 0)`;
-        heroTitle.style.opacity = String(Number((1 - 0.28 * p).toFixed(3)));
+        const p = easeOutQuad(clamp01(progress / 0.45));
+        heroTitle.style.transform = `translate3d(0, ${(-22 * p).toFixed(2)}px, 0)`;
+        heroTitle.style.opacity = String(Number((1 - p).toFixed(3)));
       }
 
       if (valayRing) {
-        const scaleTarget = isTallMobile ? 1.22 : 1.12;
+        const scaleTarget = isTallMobile ? 1.26 : 1.12;
         const deg = 210 * progress;
         const scale = 1 + (scaleTarget - 1) * progress;
         valayRing.style.transformOrigin = '50% 50%';
@@ -63,27 +65,28 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
       }
 
       if (valayGroove) {
-        const scaleTarget = isTallMobile ? 1.16 : 1.08;
-        const opacityTarget = isTallMobile ? 0.65 : 0.82;
+        const scaleTarget = isTallMobile ? 1.2 : 1.08;
         const scale = 1 + (scaleTarget - 1) * progress;
-        const opacity = 1 - (1 - opacityTarget) * progress;
         valayGroove.style.transformOrigin = '50% 50%';
         valayGroove.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
-        valayGroove.style.opacity = String(Number(opacity.toFixed(3)));
       }
 
       if (valayCore) {
-        const scaleTarget = isTallMobile ? 1.11 : 1.05;
-        const opacityTarget = isTallMobile ? 0.72 : 0.86;
+        const scaleTarget = isTallMobile ? 1.14 : 1.05;
         const scale = 1 + (scaleTarget - 1) * progress;
-        const opacity = 1 - (1 - opacityTarget) * progress;
         valayCore.style.transformOrigin = '50% 50%';
         valayCore.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
-        valayCore.style.opacity = String(Number(opacity.toFixed(3)));
+      }
+
+      if (heroActions) {
+        const p = easeOutQuad(clamp01(progress / 0.45));
+        heroActions.style.transform = `translate3d(0, ${(14 * p).toFixed(2)}px, 0)`;
+        heroActions.style.opacity = String(Number((1 - p).toFixed(3)));
+        heroActions.style.pointerEvents = p > 0.85 ? 'none' : '';
       }
 
       if (scrollCue) {
-        const p = easeOutQuad(clamp01(progress / 0.3));
+        const p = easeOutQuad(clamp01(progress / 0.25));
         scrollCue.style.transform = `translate3d(0, ${(6 * p).toFixed(2)}px, 0)`;
         scrollCue.style.opacity = String(Number((1 - p).toFixed(3)));
       }
@@ -166,6 +169,7 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
       el.style.transform = '';
       el.style.transformOrigin = '';
       el.style.opacity = '';
+      el.style.pointerEvents = '';
     });
 
     revealEls.forEach((el) => {
