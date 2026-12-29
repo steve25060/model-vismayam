@@ -23,7 +23,8 @@ import { OFFICIAL_BRANDING } from '../lib/branding';
 import { initMobileHomeTimeline } from '../animations/mobileHomeTimeline';
 import { isChunkLoadError, safeReloadWithCooldown } from '../utils/reloadGuard';
 
-const ART_BASE = `${import.meta.env.BASE_URL}art`;
+const BASE_URL = import.meta.env.BASE_URL || '/';
+const ART_BASE = `${BASE_URL}art`;
 
 interface CountdownState {
   days: number;
@@ -177,24 +178,44 @@ export function HomePage() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col items-center"
+              className="grid w-full max-w-2xl grid-cols-[auto_1fr_auto] items-center gap-2 sm:gap-5 lg:gap-7"
             >
-              <p className="whitespace-nowrap font-display text-[clamp(0.56rem,2.55vw,0.85rem)] font-bold uppercase tracking-[0.06em] text-gold-text sm:tracking-[0.14em]">
-                Keraleeya Samajam (Regd.) Dombivli&apos;s
-              </p>
-              <p className="mt-0.5 whitespace-nowrap font-display text-[clamp(1.02rem,4.5vw,1.8rem)] font-extrabold uppercase leading-[1.08] tracking-[0.05em] text-navy sm:tracking-[0.09em] [@media(max-height:500px)]:text-sm">
-                Model College
-              </p>
-              <p className="mt-[1px] whitespace-nowrap font-display text-[clamp(0.65rem,2.75vw,0.92rem)] font-bold uppercase leading-[1.15] tracking-[0.08em] text-gold-text sm:tracking-[0.16em]">
-                (Empowered Autonomous)
-              </p>
+              <img
+                src={`${BASE_URL}model-college-logo.png`}
+                alt="Model College Emblem"
+                width={192}
+                height={192}
+                loading="eager"
+                decoding="async"
+                className="h-10 w-10 shrink-0 rounded-full bg-white object-contain ring-[1.5px] ring-gold/75 shadow-sm min-[390px]:h-12 min-[390px]:w-12 sm:h-16 sm:w-16 lg:h-[74px] lg:w-[74px]"
+              />
+              <div className="flex min-w-0 flex-col items-center">
+                <p className="whitespace-nowrap font-display text-[clamp(0.48rem,2.05vw,0.85rem)] font-bold uppercase tracking-[0.04em] text-gold-text sm:tracking-[0.14em]">
+                  Keraleeya Samajam (Regd.) Dombivli&apos;s
+                </p>
+                <p className="mt-0.5 whitespace-nowrap font-display text-[clamp(0.96rem,4.1vw,1.8rem)] font-extrabold uppercase leading-[1.08] tracking-[0.04em] text-navy sm:tracking-[0.09em] [@media(max-height:500px)]:text-sm">
+                  Model College
+                </p>
+                <p className="mt-[1px] whitespace-nowrap font-display text-[clamp(0.56rem,2.3vw,0.92rem)] font-bold uppercase leading-[1.15] tracking-[0.06em] text-gold-text sm:tracking-[0.16em]">
+                  (Empowered Autonomous)
+                </p>
+              </div>
+              <img
+                src={`${BASE_URL}ksd-logo.png`}
+                alt="Keraleeya Samajam Dombivli Emblem"
+                width={192}
+                height={192}
+                loading="eager"
+                decoding="async"
+                className="h-10 w-10 shrink-0 rounded-full bg-white object-contain ring-[1.5px] ring-gold/75 shadow-sm min-[390px]:h-12 min-[390px]:w-12 sm:h-16 sm:w-16 lg:h-[74px] lg:w-[74px]"
+              />
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-0.5 flex flex-col items-center space-y-[1px] font-sans text-[clamp(0.54rem,2.35vw,0.78rem)] font-semibold uppercase leading-[1.3] tracking-[0.03em] text-navy-ink sm:mt-1 sm:tracking-[0.06em]"
+              className="mt-1 flex flex-col items-center space-y-[1px] font-sans text-[clamp(0.54rem,2.35vw,0.78rem)] font-semibold uppercase leading-[1.3] tracking-[0.03em] text-navy-ink sm:mt-1.5 sm:tracking-[0.06em]"
             >
               <p className="whitespace-nowrap">Affiliated to the University of Mumbai,</p>
               <p className="whitespace-nowrap">

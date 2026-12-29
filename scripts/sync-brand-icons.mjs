@@ -7,18 +7,25 @@ const rootDir = path.resolve(__dirname, '..');
 const dataPath = path.join(__dirname, 'brand-icons-data.json');
 const assets = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 
-const writePng = (relPath, key) => {
+const writePng = (relPath, b64) => {
   const target = path.join(rootDir, relPath);
   fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.writeFileSync(target, Buffer.from(assets[key], 'base64'));
+  fs.writeFileSync(target, Buffer.from(b64, 'base64'));
 };
 
-writePng('public/vismayam-logo.png', 'logo192');
-writePng('public/icon-192.png', 'logo192');
-writePng('public/favicon-48x48.png', 'fav48');
-writePng('public/favicon-96x96.png', 'fav96');
-writePng('public/apple-touch-icon.png', 'apple180');
-writePng('public/icon-512.png', 'icon512');
+writePng('public/vismayam-logo.png', assets.logo192);
+writePng('public/icon-192.png', assets.logo192);
+writePng('public/favicon-48x48.png', assets.fav48);
+writePng('public/favicon-96x96.png', assets.fav96);
+writePng('public/apple-touch-icon.png', assets.apple180);
+writePng('public/icon-512.png', assets.icon512);
+
+const collegePath = path.join(__dirname, 'college-logos-data.json');
+if (fs.existsSync(collegePath)) {
+  const college = JSON.parse(fs.readFileSync(collegePath, 'utf8'));
+  writePng('public/model-college-logo.png', college.modelCollege);
+  writePng('public/ksd-logo.png', college.ksd);
+}
 
 // Build standard PNG-in-ICO 48x48 favicon.ico from favicon-48x48.png
 const png48 = Buffer.from(assets.fav48, 'base64');
