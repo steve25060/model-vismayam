@@ -8,9 +8,10 @@ function easeOutQuad(t: number): number {
 
 /**
  * Lightweight, zero-GSAP mobile/tablet (< 1024px) scroll & reveal controller.
- * Syncs hero text/button fade-out across the sticky phase and keeps the Valay
- * portal spinning and zooming continuously all the way until the About Us
- * section arrives at the top of the viewport.
+ * Two-stage mobile portal transition:
+ *   - First scroll (~0% -> 50%): bottom action buttons fade out while top header stays visible.
+ *   - Second scroll (~50% -> 100%): top college header fades out, leaving only the
+ *     spinning, zooming Valay portal inside the steady botanical frame right into About Us.
  */
 export function initMobileHomeTimeline(root: HTMLElement): () => void {
   const portalEl = root.querySelector<HTMLElement>('[data-chapter="portal"]');
@@ -47,18 +48,27 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
       const startTop = 64;
       const scrolled = Math.max(0, startTop - rect.top);
 
-      // Phase 1: sticky pin travel (0 -> 1 while hero stays pinned before About Us enters)
+      // Sticky pin travel (~70svh = ~2 mobile thumb scrolls)
       const stickyTravel = isTallMobile
         ? Math.max(1, rect.height - (vh - startTop))
         : Math.max(1, rect.height * 0.55);
       const stickyProgress = clamp01(scrolled / stickyTravel);
 
-      // Full runway: 0 -> 1 all the way until About Us reaches the top below the navbar
+      // Full runway until About Us reaches the top below the navbar
       const fullTravel = Math.max(1, rect.height * 0.92);
       const portalProgress = clamp01(scrolled / fullTravel);
 
+      // Stage 1 (first scroll): bottom Explore -> Schedule buttons fade out cleanly
+      if (heroActions) {
+        const p = easeOutQuad(clamp01((stickyProgress - 0.04) / 0.44));
+        heroActions.style.transform = `translate3d(0, ${(14 * p).toFixed(2)}px, 0)`;
+        heroActions.style.opacity = String(Number((1 - p).toFixed(3)));
+        heroActions.style.pointerEvents = p > 0.85 ? 'none' : '';
+      }
+
+      // Stage 2 (second scroll): top Keraleeya Samajam -> Fest header fades out cleanly
       if (heroTitle) {
-        const p = easeOutQuad(clamp01((stickyProgress - 0.04) / 0.84));
+        const p = easeOutQuad(clamp01((stickyProgress - 0.46) / 0.48));
         heroTitle.style.transform = `translate3d(0, ${(-22 * p).toFixed(2)}px, 0)`;
         heroTitle.style.opacity = String(Number((1 - p).toFixed(3)));
       }
@@ -85,15 +95,8 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
         valayCore.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
       }
 
-      if (heroActions) {
-        const p = easeOutQuad(clamp01((stickyProgress - 0.04) / 0.84));
-        heroActions.style.transform = `translate3d(0, ${(14 * p).toFixed(2)}px, 0)`;
-        heroActions.style.opacity = String(Number((1 - p).toFixed(3)));
-        heroActions.style.pointerEvents = p > 0.85 ? 'none' : '';
-      }
-
       if (scrollCue) {
-        const p = easeOutQuad(clamp01(stickyProgress / 0.35));
+        const p = easeOutQuad(clamp01(stickyProgress / 0.25));
         scrollCue.style.transform = `translate3d(0, ${(6 * p).toFixed(2)}px, 0)`;
         scrollCue.style.opacity = String(Number((1 - p).toFixed(3)));
       }

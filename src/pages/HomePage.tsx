@@ -154,10 +154,10 @@ export function HomePage() {
       {/* Full-Homepage Falling Botanical Leaves */}
       <FallingLeavesCanvas variant="ambient" />
 
-      {/* HERO — THE AWAKENING PORTAL (Refined Sticky Portal Scroll on Mobile & Pinned 3D Portal on Desktop) */}
+      {/* HERO — THE AWAKENING PORTAL (Two-Stage Sticky Portal Scroll on Mobile & Pinned 3D Portal on Desktop) */}
       <div
         data-portal-track
-        className="relative z-20 min-h-[138svh] lg:min-h-0 [@media(max-height:520px)]:min-h-0"
+        className="relative z-20 min-h-[170svh] lg:min-h-0 [@media(max-height:520px)]:min-h-0"
       >
         <section
           data-chapter="portal"
