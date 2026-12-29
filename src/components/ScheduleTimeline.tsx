@@ -5,22 +5,12 @@ import {
   ArrowUpRight,
   BookmarkCheck,
   BookmarkPlus,
-  Brain,
   CalendarCheck2,
-  Cpu,
   Download,
   ExternalLink,
-  Flame,
-  Gamepad2,
-  Leaf,
   MessageCircle,
-  Microscope,
-  Music,
   Plus,
-  Scale,
-  Sparkles,
   Trash2,
-  TrendingUp,
   Users,
 } from 'lucide-react';
 import { ClashBanner } from './ClashBanner';
@@ -33,41 +23,6 @@ import type { FestEvent } from '../types/fest';
 import { formatTime12h, hasScheduledSlot, toMinutes } from '../utils/clashChecker';
 import { downloadScheduleIcs } from '../utils/icsExport';
 import { toSavedScheduleWhatsAppHref } from '../utils/whatsapp';
-
-function StopIcon({ event }: { event: { committeeId: string; slug: string } }) {
-  if (event.committeeId === 'ceremony') {
-    return <Flame className="h-5 w-5 text-terracotta" aria-hidden="true" />;
-  }
-  if (event.slug.includes('revolt')) {
-    return <Gamepad2 className="h-5 w-5 text-navy" aria-hidden="true" />;
-  }
-  if (event.committeeId === 'bnb' || event.committeeId === 'maths') {
-    return <Cpu className="h-5 w-5 text-navy" aria-hidden="true" />;
-  }
-  if (event.committeeId === 'cultural' || event.committeeId === 'wdc' || event.committeeId === 'nss') {
-    return <Music className="h-5 w-5 text-terracotta" aria-hidden="true" />;
-  }
-  if (event.committeeId === 'mind-labs') {
-    return <Brain className="h-5 w-5 text-navy" aria-hidden="true" />;
-  }
-  if (event.committeeId === 'microbiology') {
-    return <Microscope className="h-5 w-5 text-sage" aria-hidden="true" />;
-  }
-  if (event.committeeId === 'green-club') {
-    return <Leaf className="h-5 w-5 text-sage" aria-hidden="true" />;
-  }
-  if (event.committeeId === 'legal') {
-    return <Scale className="h-5 w-5 text-navy" aria-hidden="true" />;
-  }
-  if (
-    event.committeeId === 'commerce' ||
-    event.committeeId === 'accounting' ||
-    event.committeeId === 'economics'
-  ) {
-    return <TrendingUp className="h-5 w-5 text-gold-text" aria-hidden="true" />;
-  }
-  return <Sparkles className="h-5 w-5 text-gold-text" aria-hidden="true" />;
-}
 
 interface TimelineStopItem {
   id: string;
@@ -418,10 +373,6 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
                   })()}
 
                   <span className="v-sh w-full">
-                    <span className="v-ic">
-                      <StopIcon event={evt ?? { committeeId: 'ceremony', slug: stop.id }} />
-                    </span>
-
                     <span className="block min-w-0 flex-1">
                       <span className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-xs font-semibold leading-snug text-gold-text">
                         <span className="shrink-0 font-mono tabular-nums">
