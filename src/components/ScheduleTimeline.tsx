@@ -34,54 +34,6 @@ import { formatTime12h, hasScheduledSlot, toMinutes } from '../utils/clashChecke
 import { downloadScheduleIcs } from '../utils/icsExport';
 import { toSavedScheduleWhatsAppHref } from '../utils/whatsapp';
 
-type TimelineCategory =
-  | 'All'
-  | 'Ceremony'
-  | 'Tech & Logic'
-  | 'Cultural'
-  | 'Commerce & Biz'
-  | 'Lit & Legal'
-  | 'Science & Eco';
-
-const CATEGORY_CHIPS: TimelineCategory[] = [
-  'All',
-  'Ceremony',
-  'Tech & Logic',
-  'Cultural',
-  'Commerce & Biz',
-  'Lit & Legal',
-  'Science & Eco',
-];
-
-function getEventCategory(committeeId: string): Exclude<TimelineCategory, 'All'> {
-  switch (committeeId) {
-    case 'ceremony':
-      return 'Ceremony';
-    case 'bnb':
-    case 'maths':
-      return 'Tech & Logic';
-    case 'cultural':
-    case 'wdc':
-    case 'nss':
-      return 'Cultural';
-    case 'commerce':
-    case 'accounting':
-    case 'economics':
-    case 'connexion':
-      return 'Commerce & Biz';
-    case 'legal':
-    case 'marathi':
-    case 'mass-media':
-      return 'Lit & Legal';
-    case 'microbiology':
-    case 'green-club':
-    case 'mind-labs':
-      return 'Science & Eco';
-    default:
-      return 'Lit & Legal';
-  }
-}
-
 function StopIcon({ event }: { event: { committeeId: string; slug: string } }) {
   if (event.committeeId === 'ceremony') {
     return <Flame className="h-5 w-5 text-terracotta" aria-hidden="true" />;
@@ -123,7 +75,6 @@ interface TimelineStopItem {
   day?: 'Day 1' | 'Day 2';
   startTime?: string;
   title: string;
-  category: Exclude<TimelineCategory, 'All'>;
   committeeName: string;
   description: string;
   event?: FestEvent;
@@ -135,7 +86,6 @@ const INAUGURATION_STOP: TimelineStopItem = {
   day: 'Day 1',
   startTime: '08:30',
   title: 'Inauguration Ceremony',
-  category: 'Ceremony',
   committeeName: 'Ceremony',
   description:
     'The ceremonial lamp is lit and Model Vismayam 2027 — वलय officially begins.',
@@ -180,7 +130,6 @@ interface ScheduleTimelineProps {
 export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelineProps) {
   const [viewMode, setViewMode] = useState<'all' | 'saved'>('all');
   const [activeScrollDay, setActiveScrollDay] = useState<'Day 1' | 'Day 2'>('Day 1');
-  const [categoryFilter, setCategoryFilter] = useState<TimelineCategory>('All');
   const [openStopIds, setOpenStopIds] = useState<Record<string, boolean>>({});
   const [confirmClear, setConfirmClear] = useState(false);
 
@@ -217,7 +166,6 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
         day: evt.day,
         startTime: evt.startTime,
         title: evt.title,
-        category: getEventCategory(evt.committeeId),
         committeeName: committee?.name ?? evt.committeeId,
         description: evt.description,
         event: evt,
@@ -228,19 +176,15 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
       mapped.push(INAUGURATION_STOP);
     }
 
-    const filtered = mapped.filter(
-      (item) => categoryFilter === 'All' || item.category === categoryFilter,
-    );
-
-    const d1 = filtered
+    const d1 = mapped
       .filter((item) => item.day === 'Day 1')
       .sort((a, b) => toMinutes(a.startTime ?? '23:59') - toMinutes(b.startTime ?? '23:59'));
 
-    const d2 = filtered
+    const d2 = mapped
       .filter((item) => item.day === 'Day 2')
       .sort((a, b) => toMinutes(a.startTime ?? '23:59') - toMinutes(b.startTime ?? '23:59'));
 
-    const tba = filtered.filter((item) => !item.day);
+    const tba = mapped.filter((item) => !item.day);
 
     return {
       day1Stops: d1,
@@ -248,7 +192,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
       tbaStops: tba,
       allStops: [...d1, ...d2, ...tba],
     };
-  }, [categoryFilter, savedEvents, viewMode]);
+  }, [savedEvents, viewMode]);
 
   // Animate reveal + glowing spine fill, lit nodes, and active Day 1 / Day 2 tracking imperatively (zero scroll re-renders)
   useEffect(() => {
@@ -623,11 +567,11 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
           </h1>
         )}
         <p className="mt-2 max-w-2xl text-sm text-navy/80">
-          Scroll smoothly from Day 1 straight into Day 2 along one continuous timeline. Filter by category, tap any stop to expand, and save events to check for clashes.
+          Scroll smoothly from Day 1 straight into Day 2 along one continuous timeline. Tap any stop to expand and save events to check for clashes.
         </p>
       </div>
 
-      {/* Status + Day Jump / Saved Filter + Category Chips */}
+      {/* Status + Day Jump / Saved Filter */}
       <div className="mb-7 space-y-4">
         <div className="flex flex-col justify-between gap-3 rounded-2xl border border-gold/45 bg-parchment-sand px-4 py-3.5 shadow-sm sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -726,7 +670,7 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
           />
         )}
 
-        {/* Day Jump / View Switch + Category Chips */}
+        {/* Day Jump / View Switch */}
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div role="group" aria-label="Schedule day view" className="grid w-full shrink-0 grid-cols-3 rounded-2xl border border-parchment-hairline bg-parchment-sand p-1 sm:inline-flex sm:w-fit sm:rounded-full">
             <button
@@ -766,20 +710,6 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
               My Saved ({savedEvents.length})
             </button>
           </div>
-
-          <div role="group" aria-label="Filter schedule by category" className="v-chips flex gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0">
-            {CATEGORY_CHIPS.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                aria-pressed={categoryFilter === cat}
-                onClick={() => setCategoryFilter(cat)}
-                className={`v-chip ${categoryFilter === cat ? 'on' : ''}`}
-              >
-                {cat.toUpperCase()}
-              </button>
-            ))}
-          </div>
         </div>
       </div>
 
@@ -789,27 +719,20 @@ export function ScheduleTimeline({ compactHeading = false }: ScheduleTimelinePro
           <CalendarCheck2 className="mx-auto h-9 w-9 text-gold-text" aria-hidden="true" />
           {compactHeading ? (
             <h3 className="mt-3 font-display text-xl font-bold text-navy">
-              {viewMode === 'saved'
-                ? 'No Saved Competitions Yet'
-                : 'No Stops Match This Category'}
+              No Saved Competitions Yet
             </h3>
           ) : (
             <h2 className="mt-3 font-display text-xl font-bold text-navy">
-              {viewMode === 'saved'
-                ? 'No Saved Competitions Yet'
-                : 'No Stops Match This Category'}
+              No Saved Competitions Yet
             </h2>
           )}
           <p className="mx-auto mt-1.5 max-w-md text-sm text-navy/75">
-            {viewMode === 'saved'
-              ? 'Switch back to Full Schedule, tap any stop to expand it, and click Save to build your clash-free itinerary.'
-              : 'Reset the category filter to All to view both Day 1 and Day 2 schedules.'}
+            Switch back to Full Schedule, tap any stop to expand it, and click Save to build your clash-free itinerary.
           </p>
           <button
             type="button"
             onClick={() => {
               setViewMode('all');
-              setCategoryFilter('All');
             }}
             className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-navy px-5 py-2.5 text-xs font-semibold text-parchment-elevated hover:bg-navy-hover"
           >
