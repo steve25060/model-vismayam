@@ -5,7 +5,7 @@ import { BrandLogo, VismayamWordmark } from './BrandLogo';
 
 export function Footer() {
   return (
-    <footer className="relative z-20 mt-auto border-t border-parchment-hairline/80 bg-[#CFA972]/80 text-navy backdrop-blur-sm">
+    <footer className="relative z-20 mt-auto border-t border-parchment-hairline/80 bg-parchment-deep/80 text-navy backdrop-blur-sm">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="space-y-4 md:col-span-6">

@@ -176,9 +176,9 @@
 
 .v-stop.lit .v-node {
   border-color: #FAD8E4;
-  background: #DF5686;
+  background: #C63F70;
   transform: scale(1.12);
-  box-shadow: 0 0 0 4px rgba(223, 86, 134, 0.2), 0 0 12px rgba(234, 116, 157, 0.55);
+  box-shadow: 0 0 0 4px rgba(198, 63, 112, 0.22), 0 0 12px rgba(234, 116, 157, 0.55);
 }
 
 .v-stop::before {
@@ -402,14 +402,14 @@
 .realm-row[data-reached='true'] .realm-dot {
   transform: translateY(-50%) scale(1.05);
   border-color: #FAD8E4;
-  background-color: #DF5686;
+  background-color: #C63F70;
   color: #FFF8F0;
 }
 
 .realm-row[data-spot='true'] .realm-dot {
   transform: translateY(-50%) scale(1.1);
   border-color: #FAD8E4;
-  background-color: #DF5686;
+  background-color: #C63F70;
   color: #FFF8F0;
 }
 

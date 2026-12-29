@@ -6,6 +6,8 @@ export default {
       colors: {
         parchment: {
           DEFAULT: '#E0C08D',
+          base: '#D5B380',
+          deep: '#CFA972',
           card: '#ECD3A3',
           sand: '#DFBE8B',
           elevated: '#F6E7C6',
@@ -21,14 +23,22 @@ export default {
           DEFAULT: '#B68135',
           text: '#59350A',
           soft: '#E2C99E',
+          badge: '#F3DDA8',
         },
         terracotta: {
           DEFAULT: '#752B11',
           soft: '#F1D4C8',
+          softHover: '#E8BEB0',
         },
         sage: {
           DEFAULT: '#385433',
           soft: '#DCE7D6',
+        },
+        lotus: {
+          light: '#EA749D',
+          DEFAULT: '#DF5686',
+          deep: '#C63F70',
+          ring: '#FAD8E4',
         },
       },
       fontFamily: {
