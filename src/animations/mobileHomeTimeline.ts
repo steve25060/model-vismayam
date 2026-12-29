@@ -6,39 +6,21 @@ function easeOutQuad(t: number): number {
   return 1 - (1 - t) * (1 - t);
 }
 
-function easeInQuad(t: number): number {
-  return t * t;
-}
-
 /**
  * Lightweight, zero-GSAP mobile/tablet (< 1024px) scroll & reveal controller.
- * Preserves the sticky portal dive, campus parallax, and reveal transitions
- * without downloading the 44 KB gzipped gsap-vendor chunk on phones.
+ * Keeps the hero section scrolling naturally with zero sticky-dive distortion
+ * or address-bar height jumps, while preserving the scroll-cue fade, campus
+ * parallax, and IntersectionObserver section reveals.
  */
 export function initMobileHomeTimeline(root: HTMLElement): () => void {
-  const portalEl = root.querySelector<HTMLElement>('[data-chapter="portal"]');
-  const portalTrack = root.querySelector<HTMLElement>('[data-portal-track]') || portalEl;
-  const heroTitle = root.querySelector<HTMLElement>('[data-hero-title]');
-  const valayRing = root.querySelector<HTMLElement>('[data-valay-ring]');
-  const valayGroove = root.querySelector<HTMLElement>('[data-valay-groove]');
-  const valayCore = root.querySelector<HTMLElement>('[data-valay-core]');
-  const heroVines = root.querySelector<HTMLElement>('[data-hero-vines]');
-  const heroActions = root.querySelector<HTMLElement>('[data-hero-actions]');
   const scrollCue = root.querySelector<HTMLElement>('[data-scroll-cue]');
   const realmEl = root.querySelector<HTMLElement>('[data-chapter="realm"]');
   const campusStrip = root.querySelector<HTMLElement>('[data-campus-strip]');
   const revealEls = Array.from(root.querySelectorAll<HTMLElement>('[data-mobile-reveal]'));
 
-  const animatedScrollEls = [
-    heroTitle,
-    valayRing,
-    valayGroove,
-    valayCore,
-    heroVines,
-    heroActions,
-    scrollCue,
-    campusStrip,
-  ].filter((el): el is HTMLElement => el !== null);
+  const animatedScrollEls = [scrollCue, campusStrip].filter(
+    (el): el is HTMLElement => el !== null,
+  );
 
   let rafId = 0;
 
@@ -46,68 +28,10 @@ export function initMobileHomeTimeline(root: HTMLElement): () => void {
     rafId = 0;
     const vh = window.innerHeight || 800;
 
-    if (portalEl && portalTrack) {
-      const rect = portalTrack.getBoundingClientRect();
-      const isTallMobile = vh > 500;
-      const startTop = 64;
-      const travel = isTallMobile
-        ? Math.max(1, rect.height - (vh - startTop))
-        : Math.max(1, rect.height + startTop);
-      const progress = clamp01((startTop - rect.top) / travel);
-
-      if (heroTitle) {
-        const p = easeOutQuad(clamp01(progress / 0.42));
-        heroTitle.style.transform = `translate3d(0, ${(-36 * p).toFixed(2)}px, 0)`;
-        heroTitle.style.opacity = String(Number((1 - p).toFixed(3)));
-      }
-
-      if (valayRing) {
-        const scaleTarget = isTallMobile ? 1.35 : 1.12;
-        const deg = 165 * progress;
-        const scale = 1 + (scaleTarget - 1) * progress;
-        valayRing.style.transformOrigin = '50% 50%';
-        valayRing.style.transform = `translate3d(0, 0, 0) rotate(${deg.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
-      }
-
-      if (valayGroove) {
-        const scaleTarget = isTallMobile ? 1.26 : 1.08;
-        const opacityTarget = isTallMobile ? 0.14 : 0.78;
-        const scale = 1 + (scaleTarget - 1) * progress;
-        const opacity = 1 - (1 - opacityTarget) * progress;
-        valayGroove.style.transformOrigin = '50% 50%';
-        valayGroove.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
-        valayGroove.style.opacity = String(Number(opacity.toFixed(3)));
-      }
-
-      if (valayCore) {
-        const p = easeInQuad(clamp01(progress / 0.9));
-        const scaleTarget = isTallMobile ? 1.14 : 1.04;
-        const opacityTarget = isTallMobile ? 0.08 : 0.75;
-        const scale = 1 + (scaleTarget - 1) * p;
-        const opacity = 1 - (1 - opacityTarget) * p;
-        valayCore.style.transformOrigin = '50% 50%';
-        valayCore.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
-        valayCore.style.opacity = String(Number(opacity.toFixed(3)));
-      }
-
-      if (heroVines) {
-        const opacityTarget = isTallMobile ? 0.4 : 0.65;
-        const scale = 1 + 0.06 * progress;
-        const opacity = 1 - (1 - opacityTarget) * progress;
-        heroVines.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
-        heroVines.style.opacity = String(Number(opacity.toFixed(3)));
-      }
-
-      if (heroActions) {
-        const yTarget = isTallMobile ? 42 : 12;
-        heroActions.style.transform = `translate3d(0, ${(yTarget * progress).toFixed(2)}px, 0)`;
-      }
-
-      if (scrollCue) {
-        const p = easeOutQuad(clamp01(progress / 0.28));
-        scrollCue.style.transform = `translate3d(0, ${(8 * p).toFixed(2)}px, 0)`;
-        scrollCue.style.opacity = String(Number((1 - p).toFixed(3)));
-      }
+    if (scrollCue) {
+      const p = easeOutQuad(clamp01(window.scrollY / 120));
+      scrollCue.style.transform = `translate3d(0, ${(6 * p).toFixed(2)}px, 0)`;
+      scrollCue.style.opacity = String(Number((1 - p).toFixed(3)));
     }
 
     if (realmEl && campusStrip) {

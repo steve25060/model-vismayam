@@ -154,14 +154,14 @@ export function HomePage() {
       {/* Full-Homepage Falling Botanical Leaves */}
       <FallingLeavesCanvas variant="ambient" />
 
-      {/* HERO — THE AWAKENING PORTAL (Sticky Scroll Dive on Mobile & Pinned 3D Portal on Desktop) */}
+      {/* HERO — THE AWAKENING PORTAL (Natural Flow on Mobile & Pinned 3D Portal on Desktop) */}
       <div
         data-portal-track
-        className="relative z-20 min-h-[155svh] lg:min-h-0 [@media(max-height:520px)]:min-h-0"
+        className="relative z-20"
       >
         <section
           data-chapter="portal"
-          className="sticky top-16 flex h-[calc(100dvh-64px)] min-h-[540px] flex-col items-center justify-evenly gap-1.5 overflow-hidden px-7 py-7 sm:h-auto sm:min-h-[calc(100dvh-64px)] sm:justify-center sm:gap-4 sm:px-10 sm:py-9 lg:relative lg:top-auto lg:h-[calc(100svh-68px)] lg:max-h-[840px] lg:min-h-[600px] lg:justify-between lg:px-14 lg:py-10 [@media(max-height:520px)]:relative [@media(max-height:520px)]:top-auto [@media(max-height:520px)]:h-auto [@media(max-height:520px)]:min-h-0 [@media(max-height:520px)]:max-h-none [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:py-4"
+          className="relative flex min-h-[calc(100svh-64px)] flex-col items-center justify-evenly gap-2 overflow-hidden px-7 py-7 sm:justify-center sm:gap-4 sm:px-10 sm:py-9 lg:h-[calc(100svh-68px)] lg:max-h-[840px] lg:min-h-[600px] lg:justify-between lg:px-14 lg:py-10 [@media(max-height:520px)]:min-h-0 [@media(max-height:520px)]:max-h-none [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:py-4"
         >
         {/* Seamless canvas rendered once by AppShell — avoid duplicate blend seams */}
 
