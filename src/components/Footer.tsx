@@ -13,13 +13,13 @@ export function Footer() {
               <BrandLogo className="h-10 w-10 shrink-0 drop-shadow-sm sm:h-12 sm:w-12" />
               <div className="min-w-0 leading-tight">
                 <p className="whitespace-nowrap font-display text-[15px] font-extrabold tracking-wide min-[390px]:text-base sm:text-xl">
-                  <VismayamWordmark /> <span className="text-navy">·</span>{' '}
-                  <span className="font-devanagari-clean text-terracotta">
-                    {OFFICIAL_BRANDING.themeDevanagari}
-                  </span>
+                  <VismayamWordmark />
                 </p>
                 <p className="mt-0.5 font-script text-sm italic font-medium text-gold-text sm:text-lg">
-                  Valay — {OFFICIAL_BRANDING.themeTagline}
+                  <span className="font-devanagari-clean not-italic text-terracotta">
+                    {OFFICIAL_BRANDING.themeDevanagari}
+                  </span>{' '}
+                  - {OFFICIAL_BRANDING.themeTagline}
                 </p>
               </div>
             </div>
