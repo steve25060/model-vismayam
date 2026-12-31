@@ -19,7 +19,7 @@ export function Footer() {
                   </span>
                 </p>
                 <p className="mt-0.5 font-script text-sm italic font-medium text-gold-text sm:text-lg">
-                  {OFFICIAL_BRANDING.themeEnglish} — {OFFICIAL_BRANDING.themeTagline}
+                  Valay — {OFFICIAL_BRANDING.themeTagline}
                 </p>
               </div>
             </div>
