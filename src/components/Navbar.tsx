@@ -77,8 +77,8 @@ export function Navbar() {
         >
           <BrandLogo className="h-9 w-9 shrink-0 drop-shadow-sm transition-transform duration-300 motion-safe:group-hover:scale-105 sm:h-10 sm:w-10" />
           <div className="min-w-0 leading-tight">
-            <span className="block truncate font-display text-[13px] font-bold tracking-wider text-navy sm:text-base">
-              VISMAYAM 2027
+            <span className="block whitespace-nowrap font-display text-[clamp(0.68rem,3.1vw,0.95rem)] font-bold tracking-[0.04em] text-navy sm:text-base sm:tracking-wider">
+              MODEL VISMAYAM 2027
             </span>
             <span className="block whitespace-nowrap text-[clamp(0.56rem,2.35vw,0.75rem)] font-semibold tracking-[-0.01em] text-terracotta sm:tracking-normal">
               <span lang="mr" className="font-devanagari-clean">वलय</span> · The World Beyond Imagination
